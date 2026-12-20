@@ -140,14 +140,18 @@ function richCloth(tint=0xffffff){
  const mat=pbr(new T.MeshPhysicalMaterial({color:tint,map:imageMap('mantle'),side:T.DoubleSide,sheen:.48,sheenColor:0x803e29,sheenRoughness:.72}),'mantle',{normal:.8,env:.5})
  mat.onBeforeCompile=shader=>{
  shader.uniforms.snowAmt=WEATHER.snow
- shader.fragmentShader='uniform float snowAmt;\n'+SNOW_GLSL+shader.fragmentShader.replace('#include <map_fragment>',`
+ shader.uniforms.wetAmt=WEATHER.wet
+ shader.fragmentShader='uniform float snowAmt,wetAmt;\n'+SNOW_GLSL+shader.fragmentShader.replace('#include <map_fragment>',`
  #include <map_fragment>
  vec3 wN=inverseTransformDirection(normalize(vNormal),viewMatrix);
  float wSn=wNoise(vMapUv*vec2(24.,29.))*.64+wNoise(vMapUv*vec2(61.,53.)+5.1)*.36;\n float wSnow=snowAmt*smoothstep(.26,.85,wN.y+(wSn-.5)*.62);
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.83,.94)*(.8+.32*diffuseColor.b),wSnow);
+ float wWet=wetAmt*(1.-wSnow)*(.5+.5*wNoise(vMapUv*vec2(19.,23.)+7.3));
+ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.6,.64,.72),wWet);
  `).replace('#include <roughnessmap_fragment>',`
  #include <roughnessmap_fragment>
  roughnessFactor=mix(roughnessFactor,.93,wSnow);
+ roughnessFactor=mix(roughnessFactor,.16+.2*roughnessFactor,wWet*.88);
  `).replace('#include <normal_fragment_maps>',`
  #include <normal_fragment_maps>
  {

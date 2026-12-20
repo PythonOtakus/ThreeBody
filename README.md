@@ -39,6 +39,14 @@
 
 主菜单中的三体模拟是独立的等质量三体演示，采用带软化项的数值积分。剧情中的太阳运行和灾难由任务触发。两者互不影响。
 
+## 1.9 版资源管线与湿润层
+
+- 内嵌图集由 PNG 重编码为 WebP（角色/场景 q88，天空全景 q92），仍以 data URL 内嵌在 `assets/materials-bundle.js`、`outfit.js`、`regalia.js`、`mineral.js` 中：四个 bundle 合计由 44.6 MB 降到 6.2 MB；`assets/pbr.js` 维持 JPEG data URL（5.69 MB，13 张派生贴图）。内嵌文本总量由约 50 MB 降到约 12 MB，解码后仍是原尺寸纹理。
+- 贴图改为直接创建的 `Image` 元素加载（`js/cinema.js` 的 `loadTex`），避开 `THREE.ImageLoader` 默认 `crossOrigin='anonymous'` 在 `file://` 下被 CORS 拒绝的问题；双击 `index.html` 离线运行与 http 部署均可使用。
+- `tools/build-pbr.py` 直接读取 bundle 内嵌的 WebP/PNG 图集，重新生成派生法线与 ORM 并写回 `assets/pbr.js`，不再需要额外源文件。
+- 新增湿润层 `WEATHER.wet`：角色靠近或进入湖泊（含浸泡演出）时，布料、披风、甲胄逐渐变暗偏冷、粗糙度下降并出现湿亮反光，离开湖岸后缓慢变干；暴雪积雪优先于湿润层。
+- 1.9 对照截图见 `docs/media/pbr/pbr-v19-*.jpg`；`verify16 / events16 / replay16 / pbr-audit` 全部通过。
+
 ## 1.8 版世界法线与天气层
 
 - `tools/build-pbr.py` 现在同时为世界平铺的 `shale / masonry / mineral` 图集推导 768 px 法线贴图（`assets/pbr.js` 增至约 5.7 MB，共 8 组派生贴图：5 组法线+ORM、3 组仅法线）。

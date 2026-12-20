@@ -1,17 +1,25 @@
 'use strict'
-// Shared image sources are embedded once so opening index.html under file:// also works.
+// Image sources live in assets/tex and load as plain <img> elements so relative file:// paths work
+// without the crossOrigin restrictions of THREE.ImageLoader.
 const vault=new Map()
-// Weather drivers shared by character/prop materials: snow settles on up-facing surfaces in blizzards.
-const WEATHER={snow:{value:0}}
+function loadTex(url,cs,repeat=true){
+ const img=new Image(),tex=new T.Texture(img)
+ tex.colorSpace=cs
+ if(repeat)tex.wrapS=tex.wrapT=T.RepeatWrapping
+ tex.anisotropy=8;tex.userData.shared=true
+ img.onload=()=>{tex.needsUpdate=true}
+ img.src=url
+ return tex
+}
+// Weather drivers shared by character/prop materials: snow settles on up-facing surfaces in blizzards,
+// wet darkens and glosses clothing near the lake or after wading.
+const WEATHER={snow:{value:0},wet:{value:0}}
 const SNOW_GLSL="float wHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat wNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wHash(i),wHash(i+vec2(1.,0.)),f.x),mix(wHash(i+vec2(0.,1.)),wHash(i+vec2(1.,1.)),f.x),f.y);}\n"
 function imageMap(id,decode=true){
  const key=id+(decode?'-rgb':'-raw')
  if(vault.has(key))return vault.get(key)
- const map=new T.TextureLoader().load(artwork[id])
- map.colorSpace=decode?T.SRGBColorSpace:T.NoColorSpace
- if(id!=='horizon'&&id!=='nightfall')map.wrapS=map.wrapT=T.RepeatWrapping
- map.anisotropy=8
- map.userData.shared=true
+ const sky=id==='horizon'||id==='nightfall'
+ const map=loadTex(artwork[id],decode?T.SRGBColorSpace:T.NoColorSpace,!sky)
  vault.set(key,map)
  return map
 }
@@ -21,11 +29,7 @@ function pbrTex(id,kind){
  if(vault.has(key))return vault.get(key)
  const src=typeof PBR!=='undefined'&&PBR[id]?PBR[id][kind]:null
  if(!src)return null
- const tex=new T.TextureLoader().load(src)
- tex.colorSpace=T.NoColorSpace
- tex.wrapS=tex.wrapT=T.RepeatWrapping
- tex.anisotropy=8
- tex.userData.shared=true
+ const tex=loadTex(src,T.NoColorSpace,true)
  vault.set(key,tex)
  return tex
 }

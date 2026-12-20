@@ -11,7 +11,7 @@
 
 | 脚本 | 作用 | 输出 |
 |---|---|---|
-| `build-pbr.py` | 从 `mantle / bronze / portraits / armour / regalia` 五张图集推导法线与 ORM（R=AO，G=粗糙度，B=金属度），并从 `shale / masonry / mineral` 推导平铺法线，写入 `assets/pbr.js` | `assets/pbr.js`，QA 拼图写入临时目录 |
+| `build-pbr.py` | 直接读取 bundle 内嵌的 WebP 图集：从 `mantle / bronze / portraits / armour / regalia` 推导法线与 ORM（R=AO，G=粗糙度，B=金属度），从 `shale / masonry / mineral` 推导平铺法线，全部以 JPEG data URL 写入 `assets/pbr.js` | `assets/pbr.js`，QA 拼图写入临时目录 |
 | `pbr-shots.cjs <tag> [ids]` | 在 7 个固定任务机位（或指定 `ch.step`）截取对话/场景画面 | `docs/media/pbr/pbr-<tag>-<id>.jpg` |
 | `pbr-closeup.cjs <tag>` | 截取纣王特写（演出回放） | `docs/media/pbr/pbr-<tag>-king.jpg` |
 | `pbr-audit.cjs` | 检查 PBR 贴图缓存、环境探针、绘制调用、低画质切换 | 控制台 |
@@ -24,7 +24,8 @@
 
 ## 说明
 
-- `docs/media/pbr/` 中 `pbr-before-*` 为 1.6 原版，`pbr-after-*` 为 1.7 材质升级版，`pbr-v18-*` 为 1.8 世界法线/积雪/SSAO 版。
+- 图集以 WebP data URL 内嵌在 `assets/materials-bundle.js`、`outfit.js`、`regalia.js`、`mineral.js`（合计约 6.2 MB），派生贴图以 JPEG data URL 内嵌在 `assets/pbr.js`；全部保持 `file://` 离线可用。
+- `docs/media/pbr/` 中 `pbr-before-*` 为 1.6 原版，`pbr-after-*` 为 1.7 材质升级版，`pbr-v18-*` 为 1.8 世界法线/积雪/SSAO 版，`pbr-v19-*` 为 1.9 WebP 管线/湿润层版。
 - `tools/out/`、`_archive/`、`releases/`、`reference/` 已列入 `.gitignore`。
 - `checks/*16.cjs` 保留发布 1.6 时的文件名；它们直接测试仓库根目录的当前版本。
 - `_archive/check/` 保存了 1.1–1.6 的整包快照、历史脚本与未用于页面的旧截图，仅作本地参考，不随仓库分发。

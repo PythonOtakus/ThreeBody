@@ -188,6 +188,8 @@ function landscape(level,inside){
  const p=hero.position
  const heat=weather==='triple'?clamp(.16+t*.24):0
  climate.value.set(weather==='snow'?clamp(.31+t*.051):0,heat,t);WEATHER.snow.value=climate.value.x
+ const wetAim=!inside&&weather!=='snow'?clamp(1.45-Math.hypot(p.x+20,(p.z+20)*1.24)/10.2,0,1):0
+ WEATHER.wet.value+=(wetAim-WEATHER.wet.value)*clamp(dt*.5)
  const progress=launch?.(t)??0
  const flash=T.MathUtils.smoothstep(progress,.02,.31)*(1-T.MathUtils.smoothstep(progress,.35,.87))
  flags?.()

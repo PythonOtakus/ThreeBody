@@ -4,14 +4,18 @@ function garment(color=0xffffff,metalness=.07,roughness=.74){
  const mat=pbr(new T.MeshStandardMaterial({map:imageMap('regalia'),color,side:T.DoubleSide}),'regalia',{normal:.9,env:.5})
  mat.onBeforeCompile=shader=>{
  shader.uniforms.snowAmt=WEATHER.snow
- shader.fragmentShader='uniform float snowAmt;\n'+SNOW_GLSL+shader.fragmentShader.replace('#include <map_fragment>',`
+ shader.uniforms.wetAmt=WEATHER.wet
+ shader.fragmentShader='uniform float snowAmt,wetAmt;\n'+SNOW_GLSL+shader.fragmentShader.replace('#include <map_fragment>',`
  #include <map_fragment>
  vec3 wN=inverseTransformDirection(normalize(vNormal),viewMatrix);
  float wSn=wNoise(vMapUv*vec2(27.,33.))*.64+wNoise(vMapUv*vec2(73.,61.)+3.7)*.36;\n float wSnow=snowAmt*smoothstep(.26,.84,wN.y+(wSn-.5)*.62);
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.83,.94)*(.8+.32*diffuseColor.b),wSnow);
+ float wWet=wetAmt*(1.-wSnow)*(.5+.5*wNoise(vMapUv*vec2(19.,23.)+7.3));
+ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.6,.64,.72),wWet);
  `).replace('#include <roughnessmap_fragment>',`
  #include <roughnessmap_fragment>
  roughnessFactor=mix(roughnessFactor,.93,wSnow);
+ roughnessFactor=mix(roughnessFactor,.16+.2*roughnessFactor,wWet*.88);
  `).replace('#include <normal_fragment_maps>',`
  #include <normal_fragment_maps>
  {
