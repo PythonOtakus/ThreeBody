@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三体 · 演出回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% -16%,#263142,transparent 60%),#0c0e12;color:#eee7db;font:15px/1.7 "Microsoft YaHei",sans-serif}
+main{width:min(92vw,1340px);margin:5vh auto 9vh}header{display:flex;align-items:center;justify-content:space-between}
+h1,h2{font-family:SimSun,serif;letter-spacing:.12em;font-weight:500;margin:0}h1{font-size:clamp(22px,3vw,34px)}h2{font-size:20px}
+p{color:#abb1ba;margin:8px 0 30px}a{color:#e0c394;text-decoration:none}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px 18px}
+section a{aspect-ratio:1.7;position:relative;overflow:hidden;background:#111;border:1px solid #c4a77440}
+img{position:absolute;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;transition:transform .65s}
+a:focus-visible,a:hover{outline:1px solid #dcc598}a:hover img{transform:scale(1.055)}
+div{position:absolute;inset:auto 0 0;padding:19% 6% 5%;background:linear-gradient(transparent,#08090cef 56%,#08090c)}
+small{letter-spacing:.18em}h2{color:white}h2::after{content:'▷';float:right;font:16px Arial;color:#ebd5aa}
+</style>
+<main><header><h1>三体 · 演出回放</h1><a href="../index.html">进入主线 ↗</a></header>
+<p>选择片段进入实时场景。对话自动推进，按 E 或点按「下一句」可提前续句。回放不写入主线存档，含剧情剧透。</p>
+<section></section></main>
+<script>
+const episodes=[
+['0.0','荒原初遇','周文王与追随者'],['0.4','阴阳交汇之地','周文王'],['0.6','万年历','纣王与周文王'],['0.7','浸泡之令','纣王与周文王'],
+['1.1','空心的宇宙','墨子'],['2.2','没有万年历的人','教皇与伽利略'],['2.3','三颗太阳','亚里士多德'],['3.0','三千万人','冯·诺伊曼'],
+['4.0','一曲莫扎特','爱因斯坦'],['4.1','大撕裂','秘书长'],['5.0','四光年之外','送行人']]
+episodes.forEach(([id,title,who],i)=>{
+ const a=document.createElement('a')
+ a.href='../index.html?replay='+id
+ a.innerHTML='<img alt="" src="media/scene16-'+id+'.jpg"><div><small>'+String(i+1).padStart(2,'0')+'　'+who+'</small><h2>'+title+'</h2></div>'
+ document.querySelector('section').append(a)
+})
+</script>
+</html>

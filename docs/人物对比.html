@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三体 · 角色实机对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 24% 0,#262221,#101114 68%);min-height:100vh;color:#f7ead4;font:15px/1.75 system-ui,"Microsoft Yahei",sans-serif}
+main{width:min(1440px,94%);margin:auto;padding:25px 0}header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{border-bottom:1px solid #ccac7444;padding-bottom:14px}h1{font:500 clamp(22px,2vw,34px) "STSong","SimSun",serif;letter-spacing:.13em;margin:0}small,a{color:#ddb782;text-decoration:none}a:hover{color:white}
+article{display:grid;grid-template-columns:minmax(0,1fr) min(310px,24vw);gap:3vw;align-items:center;margin:24px auto}section{min-height:0}nav{gap:7px;justify-content:start}button{border:1px solid #ffffff22;background:#15141587;color:#d8cfbf;font:inherit;padding:5px 13px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#493624;border-color:#b78f59;color:#ffdfa5}
+figure{--split:41%;position:relative;margin:auto;aspect-ratio:1;width:min(100%,78vh);overflow:hidden;background:#181515}
+figure.land{width:100%;aspect-ratio:16/9}img{position:absolute;width:100%;height:100%;display:block;object-fit:contain}#prev{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#track{position:absolute;height:100%;left:var(--split);border-left:1px solid #fff2d2;box-shadow:0 0 8px #0008}
+#track:before{content:'‹　›';line-height:42px;position:absolute;top:50%;left:-22px;width:42px;border:1px solid #f8d7a8;text-align:center;border-radius:50%;background:#100f0dd1}
+figure b{position:absolute;top:13px;left:12px;font:14px/2 Georgia;background:#201811cb;padding:0 11px}b.new{right:12px;left:auto;color:#ffda98}
+input{position:absolute;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}
+figure:focus-within{outline:2px solid #dbb477}figure.land :not(#next){display:none}
+p{color:#c3bdb2;margin:13px 0 24px}h2{font:500 21px "STSong","SimSun",serif;letter-spacing:.12em}
+@media(max-width:860px){article{display:flex;flex-direction:column;align-items:stretch}aside{order:-1}h2{display:none}p{margin:9px 0}nav{gap:5px}button{padding:4px 9px;font-size:14px}main{padding:16px 0}}
+</style>
+<main><header><h1>三体　·　角色实机对比</h1><a href="../index.html">进入游戏　↗</a></header>
+<article><section><figure><img id="next" alt="1.3 版人物实机截图"><img id="prev" alt="1.2 版同机位截图">
+<b>1.2</b><b class="new">1.3</b><span id="track"></span><input aria-label="拖动对比新旧版本" type="range" min="0" max="100" value="41"></figure></section>
+<aside><small>01　/　同机位对比</small><h2>海人</h2><nav></nav><p>左右拖动分界线比较两版。实机截图采用相同的相机参数，待机动作会随时间变化。</p>
+<small>02　/　实机画面</small><nav></nav><p>游戏中按 P 暂停取景，选择面部、全身或背影，拖动鼠标环视。</p></aside></article></main>
+<script>
+const box=document.querySelector('figure'),slider=document.querySelector('input')
+slider.oninput=()=>box.style.setProperty('--split',slider.value+'%')
+const groups=[{face:'面部',full:'全身',chest:'衣甲',side:'侧面',back:'背影'},{'new-sheet':'冲刺连续帧',wen13:'周文王',play13:'开场',sun13:'大日',night13:'长夜',qin13:'秦军',fleet13:'远征'}]
+groups.forEach((entries,i)=>{
+ for(const [k,label] of Object.entries(entries)){
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>{
+ for(const el of document.querySelectorAll('button'))el.setAttribute('aria-pressed',String(el===b))
+ box.classList.toggle('land',!!i)
+ document.querySelector('#next').src='media/'+(i?k:'new-'+k)+'.jpg'
+ if(!i)document.querySelector('#prev').src='media/old-'+k+'.jpg'
+ }
+ document.querySelectorAll('nav')[i].appendChild(b)
+ }
+})
+document.querySelector('button').click()
+</script></html>

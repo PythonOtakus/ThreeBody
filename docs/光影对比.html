@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三体 · 实机画面对比 1.4 / 1.5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1016;color:#ddd9cf;font:14px/1.6 "Microsoft YaHei",sans-serif}
+main{width:min(94%,1250px,149vh);margin:auto;padding:22px 0 54px}
+header,section,nav{display:flex;align-items:center;gap:18px}header{margin-bottom:16px}
+h1{font:500 23px/1.5 "Songti SC",SimSun,serif;letter-spacing:.12em;margin:0}
+header span{margin-right:auto;color:#8d989e;letter-spacing:.15em}a,button{color:#cfb682;text-decoration:none;cursor:pointer}
+a:hover{color:white}figure{margin:0;position:relative;aspect-ratio:16/9;background:#151d25;--x:39%;overflow:hidden}
+img{width:100%;display:block}figure img{position:absolute;inset:0}
+#old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+b{position:absolute;top:3%;left:2%;font:13px monospace;letter-spacing:.1em;background:#09121bbb;color:#fff;padding:4px 9px}
+b+b{left:auto;right:2%;color:#f3d3a0}i{position:absolute;inset:0 auto 0 var(--x);width:1px;background:#ffe9c6dd;box-shadow:0 0 10px #151014}
+i:after{content:'‹  ›';white-space:pre;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:1px solid #ffe4bb;background:#181818ba;color:#ffe4bb;font:21px/36px Arial;text-align:center}
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:1px solid #cfb682}
+section{margin:18px 0}h2{margin:0;font:normal 20px SimSun,serif;letter-spacing:.11em;color:#fff}
+#num{font:13px monospace;color:#c4a773}
+p{margin:0 auto 0 0;color:#acb3ba}button{border:1px solid #43484f;padding:6px 12px;background:none;font:inherit;flex-shrink:0}
+button:hover{border-color:#d8c4a3;color:#fff}
+nav{gap:7px;overflow:auto;scrollbar-width:thin;padding-bottom:9px}nav button{width:calc((100% - 63px)/10);min-width:92px;padding:0;border-color:transparent;opacity:.6}
+nav button[aria-pressed=true],nav button:hover{opacity:1;border-color:#d4b887}
+details{border-top:1px solid #31373e;margin-top:14px;padding:12px 0;color:#a5aeb8;font-size:13px}summary{cursor:pointer}#stats{color:#e0c79c;margin:9px 0;font-variant-numeric:tabular-nums}
+@media(max-width:820px){header span{display:none}h1{margin-right:auto;font-size:17px}main{padding-top:12px}header,section{gap:10px;flex-wrap:wrap;font-size:12px}p{order:4;width:100%}h2{margin-right:auto;font-size:17px}section{margin:12px 0}i:after{width:30px;height:30px;font:18px/29px Arial}b{font-size:11px}}
+</style>
+<main>
+<header><h1>三体 · 实机对比</h1><span>1.4　/　1.5</span><a href="场景对比.html">往期影像</a><a href="../index.html">进入游戏 ↗</a></header>
+<figure><img id="now" alt="1.5 版"><img id="old" alt="1.4 版"><b>1.4</b><b>1.5</b><i></i>
+<input id="split" type="range" aria-label="拖动对比两版画面，左边为旧版" min="0" max="100" value="39" step=".1"></figure>
+<section><span id="num"></span><h2></h2><p></p><button id="prev" aria-label="上一幅">←</button><button id="next" aria-label="下一幅">→</button></section>
+<nav aria-label="场景缩略图"></nav>
+<details><summary>查看当前机位的渲染统计</summary><div id="stats"></div>
+离线 Edge，1280 × 720，高画质，AMD Radeon RX 5600 OEM。两版使用相同的任务、站位、朝向和时间输入。数据计入阴影、反射和后期处理等渲染步骤，固定时间下已缓存的镜面探针不重复刷新。绘制调用和三角形数反映渲染工作量，实际流畅度还取决于硬件和场景运动。</details>
+</main>
+<script>
+const scenes=[
+ ['plaza','联合国广场','拖动分界线，观察湿石板上的倒影和远处的玻璃幕墙。'],
+ ['mirror','双塔之间','抬头看摆锤下方映出的环形基座和月面的明暗交界。'],
+ ['bank','干仓与湖岸','湖面映出天光和岸上的建筑，搬运者在干仓前往返。'],
+ ['legion','秦军列阵','近处士兵增加了叠甲、护颈、腕甲和发髻。'],
+ ['departure','远航','千艘飞船在空中列阵。观察月面阴影与送行的人群。'],
+ ['road','前往朝歌','沿荒原望向巨摆，比较路旁岩层和旅人脚下的阴影。'],
+ ['dusk','荒原行旅','逆光下观察风蚀岩石和旗帜的轮廓。'],
+ ['camp','长夜篝火','观察披风在火光下的褶皱和脚下的接触阴影。'],
+ ['palace','朝歌王宫','观察殿内火光下的衣料与人物投影。'],
+ ['gate','教廷门前','观察立柱与石墙之间的明暗层次。']]
+const metrics={"road":[[767,4074862],[468,2301798]],"dusk":[[678,3785702],[511,2157256]],"camp":[[609,3702402],[757,2616196]],"bank":[[371,3216736],[518,2571590]],"palace":[[361,973792],[275,348632]],"gate":[[308,2380588],[299,1004268]],"legion":[[593,5478422],[321,2122148]],"plaza":[[465,1493240],[403,525122]],"mirror":[[399,1329616],[425,575754]],"departure":[[281,3713074],[261,1451010]]}
+const el=s=>document.querySelector(s),url=(v,n)=>'media/v'+v+'-'+scenes[n][0]+'.jpg'
+let n=0
+scenes.forEach(([name,label],j)=>{
+ const button=document.createElement('button'),img=new Image()
+ img.src=url(15,j);img.alt=label;button.append(img);button.title=label
+ button.onclick=()=>show(j);el('nav').append(button)
+})
+function show(j){
+ n=(j+scenes.length)%scenes.length
+ const [id,label,hint]=scenes[n]
+ el('#old').src=url(14,n);el('#now').src=url(15,n);el('h2').textContent=label;el('p').textContent=hint
+ el('#num').textContent=String(n+1).padStart(2,'0')+' / 10'
+ const rail=el('nav')
+ Array.from(rail.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+ rail.scrollLeft=rail.children[n].offsetLeft-rail.offsetLeft-(rail.clientWidth-rail.children[n].clientWidth)/2
+ el('#stats').textContent=[14,15].map(v=>{
+ const [a,b]=metrics[id][v-14]
+ return '1.'+(v-10)+'　'+a+' 次绘制 · '+b.toLocaleString('zh-CN')+' 个三角形'
+ }).join('　　 /　　 ')
+}
+el('#next').onclick=()=>show(n+1);el('#prev').onclick=()=>show(n-1)
+el('#split').oninput=e=>el('figure').style.setProperty('--x',e.target.value+'%')
+show(0)
+</script>
+</html>

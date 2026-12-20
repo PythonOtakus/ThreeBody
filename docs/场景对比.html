@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三体 · 实机影像 1.4</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0d1014}
+body{margin:0;color:#f6e6ca;background:radial-gradient(ellipse at 30% -30%,#3c3127 0%,#121417 57%,#0d1014 88%);font:15px/1.7 "Microsoft YaHei",sans-serif;min-height:100vh}
+main{max-width:1152px;margin:auto;padding:25px 4vw 46px}
+header,nav,.controls{display:flex;gap:10px;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid #ad916444;padding-bottom:18px;margin-bottom:24px}
+h1{font:400 clamp(17px,2.2vw,25px) SimSun,serif;letter-spacing:.13em;margin:0}
+a{color:#e2bd83;text-decoration:none;font-size:14px}a:hover{text-decoration:underline}
+button{font:inherit;font-size:14px;color:inherit;border:1px solid #b0956752;background:#171819;padding:7px 18px;cursor:pointer}
+button:hover{border-color:#ddbe89}
+button.on{background:#dab377;color:#1c130c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}
+figure{margin:0;position:relative;background:#111;outline:1px solid #d9c69e30}
+img{display:block;width:100%;height:auto}
+figcaption{position:absolute;left:10px;top:10px;background:#101215c9;color:#efcf99;letter-spacing:.08em;padding:2px 11px;font:14px/1.8 Georgia}
+.controls input{flex:1;min-width:50px;accent-color:#d7ac71}
+.controls button{padding:4px 12px}
+output{font:15px Georgia;color:#d7ac71;font-variant-numeric:tabular-nums}
+p{color:#c4bdb2;margin:13px 0 0;font-size:14px}section{margin:29px 0 0;border-top:1px solid #ad916444;padding-top:18px}
+nav{flex-wrap:wrap}
+#stills{gap:6px}#stills button{padding:5px 10px}
+#plate{margin-top:13px;border:1px solid #cab78140}
+@media(max-width:640px){main{padding:16px}.grid{grid-template-columns:1fr}header{margin-bottom:16px}.controls{gap:5px}.controls button{font-size:13px;padding:5px 9px}}
+</style>
+<main>
+<header><h1>三体　/　场景实机对比</h1><a href="../index.html">进入游戏　↗</a></header>
+<nav id="modes"><button class="on" data-kind="fire">篝火</button><button data-kind="stone">伏羲巨摆</button></nav>
+<div class="grid">
+<figure><img id="old" width="512" height="360" alt="1.3 版实机"><figcaption>1.3</figcaption></figure>
+<figure><img id="current" width="512" height="360" alt="1.4 版实机"><figcaption>1.4</figcaption></figure>
+</div>
+<div class="controls"><button id="play">暂停</button><button id="prev" aria-label="上一帧">‹</button><button id="next" aria-label="下一帧">›</button>
+<input aria-label="当前帧" type="range" id="seek" min="0" value="0"><output id="frame"></output></div>
+<p id="note"></p>
+<section>
+<nav id="stills"></nav>
+<img id="plate" width="1152" height="648" alt="新版实机">
+</section>
+</main>
+<script src="media/reels14.js"></script>
+<script>
+const $=id=>document.getElementById(id)
+let frame=0,total=0,hz=24,last=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,cache
+function run(v){playing=v;$('play').textContent=playing?'暂停':'播放'}
+function seek(n){
+ frame=(n+total)%total
+ $('seek').value=frame
+ $('frame').textContent=String(frame+1).padStart(2,'0')+' / '+total
+ $('old').src=cache[0][frame].src
+ $('current').src=cache[1][frame].src
+}
+function show(kind){
+ const stone=kind==='stone'
+ cache=['13','14'].map(v=>motionFrames[kind+v].map(uri=>{const pic=new Image;pic.src=uri;return pic}))
+ total=cache[0].length;hz=stone?total*.784/(2*Math.PI):24
+ $('seek').max=total-1
+ for(const b of $('modes').children)b.classList.toggle('on',b.dataset.kind===kind)
+ $('note').textContent=stone?'镜头跟随球心，朝向保持固定。两版按相同摆动阶段对齐，以新版周期播放。可观察石纹与绳结的相对位置。':'两版均取自第一处篝火，每秒采样 24 帧。留意火根、火舌分叉和地面反光。短片结束后从头循环。'
+ seek(0)
+}
+$('modes').onclick=e=>{if(e.target.dataset.kind)show(e.target.dataset.kind)}
+$('play').onclick=()=>run(!playing)
+$('seek').oninput=e=>{run(false);seek(+e.target.value)}
+$('prev').onclick=()=>{run(false);seek(frame-1)}
+$('next').onclick=()=>{run(false);seek(frame+1)}
+function tick(now){
+ if(playing&&now-last>=1000/hz){seek(frame+1);last=now-(now-last)%(1000/hz)}
+ if(!playing)last=now
+ requestAnimationFrame(tick)
+}
+for(const [id,title] of Object.entries({monument:'三体纪念碑',silver:'镜面摆锤',violin:'琴声',lake:'湖畔干仓',soak:'浸泡',snow:'长夜',hall:'王宫',mo:'双层铜球',burn:'烈焰',gothic:'教廷',chapel:'烛台',triple:'三日凌空',qin:'秦一号',fleet:'星阵',launch:'启航'})){
+ const b=document.createElement('button');b.textContent=title
+ b.onclick=()=>{for(const n of $('stills').children)n.classList.toggle('on',n===b);$('plate').src='media/'+id+'14.jpg';$('plate').alt=title}
+ $('stills').append(b)
+}
+$('stills').firstChild.click();run(playing);show('fire');requestAnimationFrame(tick)
+</script>
+</html>

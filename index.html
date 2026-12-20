@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e0b">
+<title>三体 · THREE BODY</title>
+<link rel="icon" href="assets/orbit.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/rpg.css">
+<link rel="preload" href="assets/cover.png" as="image">
+</head>
+<body>
+<div id="world" aria-hidden="true"><div class="plate" style="background-image:url(assets/cover.png)"></div></div>
+<div id="shade"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="ui"></main>
+<nav id="tools" aria-label="快捷操作"></nav>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<template id="logo">
+<h1 aria-label="三体 THREE BODY">
+<svg viewBox="0 0 400 200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#ffefc9"/><stop offset=".42" stop-color="#fff6df"/><stop offset=".75" stop-color="#f3dbac"/><stop offset="1" stop-color="#bf925a"/></linearGradient>
+<filter id="stone" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".37" numOctaves="4" seed="19" result="noise"/>
+<feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.18 0 0 0 0 0.1 0 0 0 0 0.04 4 0 0 0 -2.5" result="fleck"/>
+<feComposite in="fleck" in2="SourceGraphic" operator="in" result="dust"/>
+<feBlend in="dust" in2="SourceGraphic" mode="multiply"/>
+</filter>
+<path id="flare" d="M-10 0Q0 -0.6 0 -13Q.6 0 10 0Q0 .6 0 13Q-.6 0 -10 0" fill="#fff3d0"/>
+</defs>
+<g fill="none" stroke="#e0b77f" stroke-width=".72">
+<ellipse cx="200" cy="101" rx="198" ry="48" transform="rotate(-22 200 101)" opacity=".65"/>
+</g>
+<g fill="url(#metal)" filter="url(#stone)">
+<path d="M39 42L148 42 169 25 188 48 184 51H43Z M52 97H136L155 81 174 102 170 106H56Z M17 158H160L181 139 203 164 198 168H22Z"/>
+<path d="M242 12L272 24 263 28Q252 53 240 69L254 75 248 80V181L228 188V85L199 110Q229 62 242 12Z M301 13L331 20 322 26V62H356L372 46 391 67 387 71H327Q348 111 396 131L377 151Q344 123 322 78V137H333L345 124 359 140 356 145H322V183L302 190V145H270L266 137H302V93Q280 129 248 151Q281 110 292 71H260L256 62H302Z"/>
+</g>
+<g class="glints"><use href="#flare" x="68" y="175"/><use href="#flare" x="316" y="21"/><circle cx="179" cy="58" r="2" fill="#ffe9b2"/></g>
+</svg>
+<div class="english"><i></i>THREE BODY<i></i></div>
+</h1>
+</template>
+<script src="js/universe.js"></script>
+<script src="js/story.js"></script>
+<script src="js/game.js"></script>
+<script src="assets/three.min.js"></script>
+<script src="js/forge.js"></script>
+<script src="js/models.js"></script>
+<script src="assets/materials-bundle.js"></script>
+<script src="assets/outfit.js"></script>
+<script src="assets/regalia.js"></script>
+<script src="assets/mineral.js"></script>
+<script src="assets/pbr.js"></script>
+<script src="js/visibility.js"></script>
+<script src="js/drape.js"></script>
+<script src="js/suit.js"></script>
+<script src="js/costume.js"></script>
+<script src="js/relic.js"></script>
+<script src="js/portraits.js"></script>
+<script src="js/cinema.js"></script>
+<script src="js/materials.js"></script>
+<script src="js/tailor.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/architecture.js"></script>
+<script src="js/pendula.js"></script>
+<script src="js/wilds.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/ranks.js"></script>
+<script src="js/hearth.js"></script>
+<script src="js/monument.js"></script>
+<script src="js/observatory.js"></script>
+<script src="js/sanctuary.js"></script>
+<script src="js/shore.js"></script>
+<script src="js/revival.js"></script>
+<script src="js/signals.js"></script>
+<script src="js/violin.js"></script>
+<script src="js/reflection.js"></script>
+<script src="js/realm.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/encounters.js"></script>
+<script src="js/journey.js"></script>
+<script>
+if(replayId&&Object.hasOwn(exchanges,replayId)){
+ const [ch,n]=replayId.split('.').map(Number)
+ const [x,z]=quest[ch][n]
+ Object.assign(save,{xyz:[x,z+1.85,0],name:save.name||'海人',supplies:null})
+ play(ch,n,true)
+ const back=document.createElement('a')
+ back.href='docs/演出回放.html';back.textContent='‹　返回回放目录'
+ back.style.cssText='position:fixed;left:3vw;top:3vh;color:#ffeac3;z-index:99;padding:8px 15px;background:#0b111ac9;text-decoration:none;font-size:14px'
+ document.body.append(back)
+ const waiting=()=>{if(mode!=='play'||c!==ch||s!==n)return
+ if(nearby&&!modal.open&&[...vault.values()].every(tex=>tex.image?.complete))use()
+ else requestAnimationFrame(waiting)}
+ requestAnimationFrame(waiting)
+}
+</script>
+</body>
+</html>

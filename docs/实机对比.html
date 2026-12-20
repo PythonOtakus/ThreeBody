@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三体 · 实机对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(13px,3vw,44px);background:#0c0c0b;color:#f4dfbd;font:15px 'Microsoft Yahei',sans-serif}main{max-width:1600px;margin:auto}header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}h1{font:normal clamp(18px,2.4vw,32px) SimSun,serif;letter-spacing:.16em;margin:.4em 0}a{color:#dfb776;text-decoration:none}figure{position:relative;aspect-ratio:16/9;margin:20px 0;--x:35%;overflow:hidden}img{width:100%;display:block;position:absolute;inset:0}#old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.label{position:absolute;bottom:15%;padding:6px 13px;color:#fff;background:#100c09ab;font-size:13px}.right{right:0}#bar{position:absolute;left:var(--x);height:100%;width:1px;background:#fff9;box-shadow:0 0 8px #000}#bar:after{content:'‹ ›';position:absolute;left:0;top:50%;transform:translate(-50%,-50%);min-width:42px;padding:10px 0;background:#221a13cf;text-align:center;border:1px solid #ffe2b9;border-radius:50%}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0}figure:focus-within{outline:1px solid #d2ad75}
+button{cursor:pointer;color:#dad4ca;border:1px solid #ffffff20;padding:9px 14px;background:none;font:inherit}button:hover,.on{color:#ffe4b1;background:#352719;border-color:#b78043}nav{justify-content:start}p{color:#b2ab9e;font-size:14px}figure.single #old,figure.single span,figure.single input{display:none}
+</style>
+<main><header><h1>三体　·　实机画面</h1><a href="../index.html">进入游戏　↗</a></header>
+<figure><img id="current" src="./media/v12.jpg" alt="新版实机截图"><img id="old" src="./media/next-RPG.jpg" alt="上一版实机截图"><span class="label">1.1</span><span class="label right">1.2</span><span id="bar"></span><input type="range" min="0" max="100" value="35" aria-label="移动新旧版本分界线"></figure>
+<nav></nav>
+<p>拖动分界线比较两版开场。其余为 1.2 版实机截图。游戏中按 P 可暂停取景并保存照片。</p></main>
+<script>
+const box=document.querySelector('figure'),r=document.querySelector('input')
+r.oninput=()=>box.style.setProperty('--x',r.value+'%')
+for(const [k,label] of Object.entries({'v12':'开场对比','v12-glass':'五层沙漏','v12-blue':'蓝色小太阳','v12-camp':'大日升起','v12-clock':'伏羲巨摆','v12-hall':'觐见纣王','v12-qin':'秦一号','v12-fleet':'远征','v12-photo':'拍照模式'})){
+ let b=document.createElement('button');b.textContent=label
+ if(k==='v12')b.className='on'
+ b.onclick=()=>{document.querySelector('.on').className='';b.className='on';box.classList.toggle('single',k!=='v12');document.querySelector('#current').src='./media/'+k+'.jpg'}
+ document.querySelector('nav').appendChild(b)
+}
+</script>
+</html>

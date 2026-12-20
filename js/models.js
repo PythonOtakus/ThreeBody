@@ -1,0 +1,184 @@
+'use strict'
+const T=THREE, V=T.Vector3
+function group(parent,x=0,y=0,z=0){
+ const node=new T.Group();node.position.set(x,y,z);parent.add(node);return node
+}
+const forms={block:new T.BoxGeometry(),bead:new T.SphereGeometry(1,8,6),sphere:new T.SphereGeometry(1,18,14),cyl:new T.CylinderGeometry(1,1,1,14),cone:new T.CylinderGeometry(.04,1,1,9),rock:new T.DodecahedronGeometry(1,0),tusk:new T.CylinderGeometry(.78,1,1,14)}
+const paints=new Map()
+function paint(color){
+ if(color.isMaterial)return color
+ if(!paints.has(color))paints.set(color,new T.MeshStandardMaterial({color,roughness:.87}))
+ return paints.get(color)
+}
+function piece(root,shape,color,x,y,z,a,b,d){
+ const m=new T.Mesh(typeof shape==='string'?forms[shape]:shape,paint(color))
+ m.position.set(x,y,z);m.scale.set(a,b,d);m.castShadow=m.receiveShadow=true;root.add(m);return m
+}
+const block=(p,col,...v)=>piece(p,'block',col,...v)
+const ball=(p,col,...v)=>piece(p,Math.max(v[3],v[4],v[5])<.043?'bead':'sphere',col,...v)
+const tube=(p,col,x,y,z,r,l,s='cyl')=>piece(p,s,col,x,y,z,r,l,r)
+function rod(p,col,a,b,r){
+ const v=new V(...a),u=new V(...b),m=tube(p,col,...v.clone().lerp(u,.5).toArray(),r,v.distanceTo(u))
+ m.quaternion.setFromUnitVectors(new V(0,1,0),u.sub(v).normalize());return m
+}
+const gold=new T.MeshStandardMaterial({color:0xbb8040,roughness:.36,metalness:.55})
+const metal=new T.MeshStandardMaterial({color:0x57544f,roughness:.32,metalness:.6})
+// Batch repeated elements into one draw per material and geometry.
+function batch(root){
+ root.updateWorldMatrix(true,true)
+ const inv=root.matrixWorld.clone().invert(),by=new Map()
+ root.traverse(m=>{
+ if(!m.isMesh||m.isInstancedMesh||m.userData.dynamic)return
+ const k=m.geometry.uuid+m.material.uuid
+ if(!by.has(k))by.set(k,[])
+ by.get(k).push(m)
+ })
+ for(let list of by.values()){
+ if(list.length<3)continue
+ let first=list[0],inst=new T.InstancedMesh(first.geometry,first.material,list.length)
+ inst.castShadow=first.castShadow;inst.receiveShadow=first.receiveShadow
+ list.forEach((m,i)=>{inst.setMatrixAt(i,new T.Matrix4().multiplyMatrices(inv,m.matrixWorld));m.removeFromParent()})
+ root.add(inst)
+ }}
+function adventurer(root,style=0){
+ const node=group(root),hip=group(node,0,.952),chest=group(hip),legs=[],arms=[]
+ const dark=0x201914,leather=0x452b1c
+ const wrap=style?garment(style===1?0xac9d81:style===2?0x968174:0x545268):richCloth()
+ for(const sign of [-1,1]){
+ const thigh=group(hip,sign*.094),calf=group(thigh,0,-.448),boot=group(calf,0,-.437)
+ legs.push({thigh,calf,boot,sign})
+ const upper=group(chest,sign*(style===1?.183:.204),.526),fore=group(upper,0,-.316)
+ arms.push({upper,fore,sign})
+ }
+ const head=group(chest,0,.727,-.031)
+ const expression=portrait(head,style)
+ dress(chest,arms,legs,style)
+ const tails=coatTails(chest,legs,style),cape=windCape(chest,wrap,style)
+ let blade=group(chest,-.192,.113,.035);blade.scale.setScalar(.78);blade.rotation.x=-.58;blade.rotation.z=-.07
+ block(blade,0x211a14,0,-.395,0,.075,.79,.046)
+ block(blade,gold,0,0,0,.186,.032,.075);tube(blade,leather,0,.133,0,.025,.25)
+ for(let i=0;i<9;i++)tube(blade,i%3?dark:gold,0,.02+i*.031,0,.029,.012)
+ ball(blade,gold,0,.263,0,.042,.035,.04)
+ block(blade,gold,0,-.78,0,.08,.06,.05)
+ let pack
+ if(style===1&&c===0)pack=sandClock(chest)
+ if(style===0){
+ const straps=group(chest,-.016,.173,.207);straps.rotation.x=-.131;straps.scale.setScalar(.78)
+ const scabbard=group(straps,.04,0,.039);scabbard.rotation.z=-.78
+ block(scabbard,bronzeTrim(),0,-.115,0,.096,1.03,.055)
+ for(let x of [-.042,.042])block(scabbard,gold,x,-.119,.029,.005,1.02,.006)
+ for(let y of [-.635,-.594,-.21,.25,.37]){
+ block(scabbard,gold,0,y,0,.105,.016,.068)
+ block(scabbard,dark,0,y-.012,0,.108,.009,.071)
+ ball(scabbard,gold,0,y,.037,.011,.013,.006)}
+ for(let i=0;i<5;i++)block(scabbard,gold,0,.393+i*.009,0,.26-i*.031,.012,.071)
+ for(let i=0;i<17;i++)tube(scabbard,i%6===0?gold:leather,0,.45+i*.016,0,.035,.007).rotation.z=.36
+ block(scabbard,bronzeTrim(),0,.407,0,.244,.04,.09)
+ cut(scabbard,smith(0xbc976f),[[.744,.033,.033],[.59,.031,.031],[.429,.034,.034]],islands[2])
+ for(let j=0;j<10;j++)tube(scabbard,j%3?dark:gold,0,.457+j*.03,0,.035,.014)
+ const ornament=smith()
+ cut(scabbard,ornament,[[.795,.008,.008],[.788,.045,.045],[.776,.055,.055],[.754,.063,.063],[.727,.039,.039],[.705,.032,.032]],islands[3],0,40,14)
+ tube(scabbard,gold,0,.758,0,.064,.007)
+ tube(scabbard,gold,0,.732,0,.043,.007)
+ swordDress(straps,scabbard)
+ batch(straps)
+ blade.removeFromParent()
+ }
+ // Flatten static details within each joint, preserving the independent pivots.
+ for(const pivot of [...legs.flatMap(l=>[l.boot,l.calf,l.thigh]),...arms.flatMap(a=>[a.fore,a.upper]),chest]){
+ const moving=pivot.children.filter(k=>k===head||k.userData.dynamic||k===pack?.pivot||legs.some(l=>l.boot===k||l.calf===k)||arms.some(a=>a.upper===k||a.fore===k))
+ moving.forEach(k=>pivot.remove(k))
+ forge(pivot);moving.forEach(k=>pivot.add(k))
+ }
+ let phase=0,pace=0,lag=0,prevYaw=0,lean=0,gaze=0,nod=0
+ function animate(t,dt,speed,jump,gesture,ground){
+ const run=clamp((speed-3.8)/3.5)
+ pace+=(clamp(speed/1.35)-pace)*(1-Math.exp(-dt*18))
+ const sway=node.rotation.y-prevYaw
+ prevYaw=node.rotation.y
+ lean+=(clamp(Math.atan2(sin(sway),cos(sway))*5,-1,1)*pace-lean)*clamp(dt*8)
+ lag+=((run+.29*pace+.18*jump)-lag)*clamp(dt*6)
+ const stride=1.48+clamp((speed-1)/2.85)*.88+run*1.07
+ phase=(phase+dt*speed/stride)%1
+ const gait=phase*tau,beat=sin(gait)
+ const stance=.52-.15*clamp(speed/3.85)-.095*run
+ const breath=sin(2.13*t+style*1.38)
+ const low=.919-.061*pace-.022*run-.032*jump+.0035*breath
+ const reach=actor.reach||0
+ hip.position.y=low-.27*reach+.019-.034*pace*cos(2*gait-stance*tau)+.014*run
+ const idle=1-pace
+ const shift=idle*(.018+.012*sin(.86*t+style))
+ hip.position.x=.019*sin(gait+1.2)*pace+shift
+ const cue=actor.cue
+ const watch=cue?.target??(style?hero?.node:team.find(n=>n.node.visible&&n.node.position.distanceToSquared(node.position)<19)?.node)
+ let attention=0,vertical=0
+ if(watch){
+ const dx=watch.position.x-node.position.x,dz=watch.position.z-node.position.z,r=Math.hypot(dx,dz)
+ const yaw=Math.atan2(-dx,-dz)-node.rotation.y,theta=Math.atan2(sin(yaw),cos(yaw))
+ if((cue||r<5)&&Math.abs(theta)<1.51){
+ attention=clamp(theta,-.75,.75)*(1-.63*pace)
+ vertical=clamp(Math.atan2(watch.position.y-node.position.y,r),-.24,.24)
+ }}
+ gaze=T.MathUtils.damp(gaze,attention,6,dt);nod=T.MathUtils.damp(nod,vertical,6,dt)
+ chest.rotation.set(-.021-.095*pace-.123*run-.126*gesture-.032*(style===1),.139*cos(gait+.41)*pace+.022*breath+.136*idle+.18*gaze,.04*pace*beat-.14*lean+shift*1.38)
+ head.rotation.set(.025+.083*pace+.096*run-.086*gesture+.018*breath+nod,sin(t*.69)*.093+.23*lean+gaze-.114*idle,-.037*pace*beat-shift*.96)
+ if(cue){
+ head.rotation.x-=cue.nod+.034*cue.brow
+ head.rotation.z+=.053*cue.brow
+ chest.rotation.y-=cue.arm*.24
+ chest.rotation.x-=cue.arm*.079+cue.bow*.61
+ }
+ chest.rotation.x-=.52*reach
+ head.rotation.x+=.17*reach
+ const hold=pack?pack.update(dt,t):0
+ if(hold){
+ const glance=(1+sin(1.37*t))*.5
+ head.rotation.y+=hold*(.149+.43*glance)
+ head.rotation.x-=hold*(.09+.29*glance)
+ }
+ for(const {thigh,calf,boot,sign} of legs){
+ const f=(phase+(sign>0?.5:0))%1,air=clamp((f-stance)/(1-stance))
+ const swing=sin(air*Math.PI)
+ const travel=f<stance?.5-f/stance:-.5*cos(air*Math.PI)-.15*sin(air*tau)
+ const fore=travel*stride*stance*pace+sign*.081*(1-pace)+jump*sign*.264
+ const lateral=sign*(.084+.036*(1-pace))
+ thigh.position.x=lateral
+ const a=node.rotation.y,p=node.position
+ const d=ground?clamp(ground(p.x+cos(a)*lateral-sin(a)*fore,p.z-sin(a)*lateral-cos(a)*fore)-p.y,-.1,.14):0
+ const height=hip.position.y-.081-d*(1-jump)-(.141+.142*run)*pace*swing*(1+.37*cos(air*Math.PI))-jump*(sign>0?.32:.18)
+ const length=clamp(Math.hypot(height,fore),.141,.885)
+ const bend=Math.acos(clamp((.448**2+length**2-.437**2)/(.896*length),-1,1))
+ thigh.rotation.x=Math.atan2(fore,height)+bend
+ calf.rotation.x=Math.acos(clamp((.448**2+.437**2-length**2)/(2*.448*.437),-1,1))-Math.PI
+ const slope=ground?clamp((ground(p.x-sin(a)*.12,p.z-cos(a)*.12)-ground(p.x+sin(a)*.12,p.z+cos(a)*.12))/.24,-.36,.36):0
+ boot.rotation.x=-thigh.rotation.x-calf.rotation.x+slope*(1-swing)*(1-jump)-pace*swing*(.29+.56*run)*(1+.6*cos(air*Math.PI))-jump*.35
+ boot.rotation.y=-sign*(.15-.09*pace)
+ }
+ for(const {upper,fore,sign} of arms){
+ fore.rotation.set(0,0,0)
+ const arm=sign*cos(gait-stance*2.15)
+ upper.rotation.x=.54*reach+(.49+.37*run)*arm*pace-.27*pace-.143+.123*sign*(1-pace)+(sign===1?gesture*.91:0)
+ fore.rotation.x=.33*reach+.348+.054*sign+.028*breath+pace*(.52+run*.46+.19*arm)
+ upper.rotation.z=sign*(.168+.149*pace+.41*jump+.017*breath)
+ upper.rotation.y=sign*(.099+run*.096)
+ if(cue&&sign===1){
+ upper.rotation.x+=cue.arm*.76
+ upper.rotation.z+=cue.arm*.37
+ fore.rotation.x+=cue.arm*1.33
+ fore.rotation.y-=cue.arm*.71
+ }
+ if(hold&&sign===-1)pack.reach(upper,fore)
+ }
+ const voice=cue?.speech??0
+  actor.updateClothes=()=>{
+ expression(t,dt,pace,voice,cue?.brow??0)
+ tails(t,dt,run,pace,lean)
+ cape(t,dt,lag,pace,lean,Math.abs(beat))
+ actor.updateClothes=null
+ }
+ if(!actor.distant||actor.perform||node.position.distanceToSquared(camera.position)<196)actor.updateClothes()
+ }
+ const actor={node,animate,pack,head,legs,arms,hip,chest}
+ actor.detail=adaptiveCostume(actor,style)
+ return actor
+}
