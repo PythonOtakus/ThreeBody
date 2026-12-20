@@ -87,14 +87,16 @@ function skydome(level){
  gl_FragColor=vec4(col,1.);}
  `})
 }
-// The moving stone samples both albedo and bump in its own coordinate frame.
+// World-space relief: albedo tile plus derived tangent-space normal map (TBN from screen derivatives).
+// The moving stone keeps its gradient relief in its own coordinate frame.
 function relief(kind,climate=null){
- const land=kind==='land',rock=kind==='rock',bob=kind==='bob',cliff=kind==='cliff'
+ const land=kind==='land',rock=kind==='rock',bob=kind==='bob',cliff=kind==='cliff',wall=!land&&!rock&&!bob&&!cliff
  const mat=new T.MeshStandardMaterial({color:land?0xbbaf9f:0xd1c1af,roughness:land?.68:.76,vertexColors:land})
  mat.customProgramCacheKey=()=>kind
  mat.onBeforeCompile=shader=>{
- if(land)shader.uniforms.climate=climate
+ shader.uniforms.climate=climate||{value:new V()}
  shader.uniforms.stoneTex={value:imageMap(cliff?'mineral':land||rock||bob?'shale':'masonry')}
+ shader.uniforms.stoneNrm={value:pbrTex(cliff?'mineral':land||rock||bob?'shale':'masonry','n')}
  shader.vertexShader='varying vec3 wp; varying vec3 wn;\n'+shader.vertexShader.replace('#include <project_vertex>',`
  #include <project_vertex>
  ${bob?`wp=transformed;wn=normal;`:`wp=(modelMatrix*
@@ -104,7 +106,14 @@ function relief(kind,climate=null){
  vec4(transformed,1.)).xyz;
  wn=inverseTransformDirection(transformedNormal,viewMatrix);`}
  `)
- shader.fragmentShader='uniform vec3 climate;uniform sampler2D stoneTex;varying vec3 wp;varying vec3 wn;\n'+shader.fragmentShader
+ shader.fragmentShader='uniform vec3 climate;uniform sampler2D stoneTex,stoneNrm;varying vec3 wp;varying vec3 wn;\n'+SNOW_GLSL+shader.fragmentShader
+ const tbn=uv=>`
+ vec3 dP1=dFdx(-vViewPosition),dP2=dFdy(-vViewPosition);
+ vec2 du1=dFdx(${uv}),du2=dFdy(${uv});
+ vec3 t2=cross(dP2,normal),t1=cross(normal,dP1);
+ vec3 T=t2*du1.x+t1*du2.x,B=t2*du1.y+t1*du2.y;
+ float ti=inversesqrt(max(dot(T,T),dot(B,B)));
+ normal=normalize(mat3(T*ti,B*ti,normal)*normalize(nT));`
  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
  vec2 P=wp.xz;
  ${land?`
@@ -115,6 +124,7 @@ function relief(kind,climate=null){
  vec3 albedo=mix(sampleA,sampleB,.26+.22*patches);
  float wet=1.-smoothstep(-.24,-.12,wp.y+.17*patches+.023*sin(P.x*5.)+.41*albedo.r);
  diffuseColor.rgb*=pow(albedo*1.4,vec3(1.25))*mix(1.99,.74,wet);
+ float rime=climate.x*smoothstep(.024,.72,.52+patches*.35+wn.y*.49-albedo.g*.33);
  `:`
  ${cliff?`
  vec3 axis=pow(abs(wn),vec3(3.2));
@@ -139,26 +149,33 @@ function relief(kind,climate=null){
  vec3 albedo=texture2D(stoneTex,P*${rock?'.76':'.144'}).rgb;`}
  float wet=.0;
  diffuseColor.rgb*=albedo*1.32;
+ float rn=wNoise(wp.xz*1.35)*.62+wNoise(wp.xz*4.3+2.1)*.38;\n float rime=climate.x*smoothstep(.42,.9,wn.y+(rn-.5)*.56)*.88${cliff?'*(.55+.45*smoothstep(-.2,.5,wn.y))':''};
  `}
- ${land?`
- float rime=climate.x*smoothstep(.024,.72,.52+patches*.35+wn.y*.49-albedo.g*.33);
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.71,.83,.94)*(.82+.36*albedo.b),rime);
- wet*=1.-rime;
- `:''}
+ ${land?'wet*=1.-rime;':''}
  float ht=dot(albedo,vec3(.32,.53,.15));
  `).replace('#include <roughnessmap_fragment>',`
  #include <roughnessmap_fragment>
- roughnessFactor=clamp(roughnessFactor+.15-.33*ht-wet*.51,.19,.94);
+ roughnessFactor=mix(clamp(roughnessFactor+.15-.33*ht-wet*.51,.19,.94),.93,rime);
  `).replace('#include <normal_fragment_maps>',`
  vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);
  vec3 nx=cross(sy,normal),ny=cross(normal,sx);
  float det=dot(sx,nx);
  vec3 reliefGrad=sign(det)*(dFdx(ht)*nx+dFdy(ht)*ny);
  ${land?`
- vec2 stride=vec2(.0028,0.);
- float hX=texture2D(stoneTex,uvA+stride).r-texture2D(stoneTex,uvA-stride).r;
- float hZ=texture2D(stoneTex,uvA+stride.yx).r-texture2D(stoneTex,uvA-stride.yx).r;
- normal=normalize(normal+mat3(viewMatrix)*vec3(-hX,0.,-hZ)*3.*(1.-wet*.69));
+ vec3 nA=texture2D(stoneNrm,uvA).xyz*2.-1.;
+ vec3 nB=texture2D(stoneNrm,mat2(.714,.7,-.7,.714)*P*.104).xyz*2.-1.;
+ vec2 nxy=mix(nA.xy,mat2(.714,-.7,.7,.714)*nB.xy,.26+.22*patches)*(1.42*(1.-wet*.55)*(1.-rime*.35));
+ vec3 nT=normalize(vec3(nxy,1.));
+ ${tbn('uvA')}
+ `:rock?`
+ vec2 nuv=P*.76;
+ vec3 nT=normalize(vec3((texture2D(stoneNrm,nuv).xy*2.-1.)*1.15,1.));
+ ${tbn('nuv')}
+ `:wall?`
+ vec2 nuv=P*.144;
+ vec3 nT=normalize(vec3((texture2D(stoneNrm,nuv).xy*2.-1.),1.));
+ ${tbn('nuv')}
  `:`
  normal=normalize(normal*max(.0000001,abs(det))-reliefGrad*.027);
  `}

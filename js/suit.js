@@ -3,12 +3,21 @@ const pattern=[[.005,.005,.495,.495],[.505,.005,.995,.495],[.005,.505,.495,.995]
 function garment(color=0xffffff,metalness=.07,roughness=.74){
  const mat=pbr(new T.MeshStandardMaterial({map:imageMap('regalia'),color,side:T.DoubleSide}),'regalia',{normal:.9,env:.5})
  mat.onBeforeCompile=shader=>{
- shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`
+ shader.uniforms.snowAmt=WEATHER.snow
+ shader.fragmentShader='uniform float snowAmt;\n'+SNOW_GLSL+shader.fragmentShader.replace('#include <map_fragment>',`
+ #include <map_fragment>
+ vec3 wN=inverseTransformDirection(normalize(vNormal),viewMatrix);
+ float wSn=wNoise(vMapUv*vec2(27.,33.))*.64+wNoise(vMapUv*vec2(73.,61.)+3.7)*.36;\n float wSnow=snowAmt*smoothstep(.26,.84,wN.y+(wSn-.5)*.62);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.83,.94)*(.8+.32*diffuseColor.b),wSnow);
+ `).replace('#include <roughnessmap_fragment>',`
+ #include <roughnessmap_fragment>
+ roughnessFactor=mix(roughnessFactor,.93,wSnow);
+ `).replace('#include <normal_fragment_maps>',`
  #include <normal_fragment_maps>
  {
   vec2 wuv=vMapUv*vec2(196.,232.);
   float fade=1.-smoothstep(.22,.62,length(fwidth(wuv)));
-  float wh=(sin(wuv.x)*sin(wuv.y)+.35*sin(wuv.x*2.03+1.3)+.35*sin(wuv.y*2.01+.7))*fade;
+  float wh=(sin(wuv.x)*sin(wuv.y)+.35*sin(wuv.x*2.03+1.3)+.35*sin(wuv.y*2.01+.7))*fade*(1.-wSnow*.8);
   vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);
   vec3 wx=cross(sy,normal),wy=cross(normal,sx);
   float wd=dot(sx,wx);

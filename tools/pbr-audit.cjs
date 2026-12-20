@@ -10,7 +10,7 @@ const {chromium}=require('playwright')
   await p.context().setOffline(true)
   await p.goto(ROOT+'index.html')
   await p.waitForFunction(()=>typeof play==='function'&&typeof vault!=='undefined'&&typeof PBR!=='undefined')
-  const info=await p.evaluate(()=>({pbr:Object.keys(PBR).map(k=>k+':'+Math.round((PBR[k].n.length+PBR[k].o.length)*0.75/1024)+'KB')}))
+  const info=await p.evaluate(()=>({pbr:Object.keys(PBR).map(k=>k+':'+Math.round((PBR[k].n.length+(PBR[k].o?PBR[k].o.length:0))*0.75/1024)+'KB'+(PBR[k].o?'':'/n')),vault:typeof vault!=='undefined'?vault.size:0}))
   console.log('PBR sets',info.pbr.join(' '))
   const run=async(id,label)=>{
    await p.evaluate(id=>{

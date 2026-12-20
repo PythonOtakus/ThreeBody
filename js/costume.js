@@ -13,8 +13,21 @@ function tailored(parent,mat,columns,rows,shape,uvRect=[0,0,1,1]){
 }
 const islands=[[.006,.006,.494,.494],[.507,.006,.994,.494],[.006,.507,.494,.994],[.506,.507,.995,.622]]
 function smith(tint=0xffffff,iron=.41){
- // Per-pixel metalness now comes from the armour ORM map: gilt relief is metallic, leather stays dielectric.
- return pbr(new T.MeshStandardMaterial({color:tint,map:imageMap('armour'),side:T.DoubleSide}),'armour',{normal:.95,env:1})
+ // Per-pixel metalness comes from the armour ORM map: gilt relief is metallic, leather stays dielectric.
+ const mat=pbr(new T.MeshStandardMaterial({color:tint,map:imageMap('armour'),side:T.DoubleSide}),'armour',{normal:.95,env:1})
+ mat.onBeforeCompile=shader=>{
+  shader.uniforms.snowAmt=WEATHER.snow
+  shader.fragmentShader='uniform float snowAmt;\n'+SNOW_GLSL+shader.fragmentShader.replace('#include <map_fragment>',`
+  #include <map_fragment>
+  vec3 wN=inverseTransformDirection(normalize(vNormal),viewMatrix);
+  float wSn=wNoise(vMapUv*vec2(27.,33.))*.64+wNoise(vMapUv*vec2(73.,61.)+3.7)*.36;\n  float wSnow=snowAmt*smoothstep(.26,.84,wN.y+(wSn-.5)*.62);
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.83,.94)*(.8+.32*diffuseColor.b),wSnow);
+  `).replace('#include <roughnessmap_fragment>',`
+  #include <roughnessmap_fragment>
+  roughnessFactor=mix(roughnessFactor,.93,wSnow);
+  `)
+ }
+ return mat
 }
 function swordDress(straps,scabbard){
  const m=smith()

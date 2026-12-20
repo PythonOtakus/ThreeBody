@@ -1,6 +1,9 @@
 'use strict'
 // Shared image sources are embedded once so opening index.html under file:// also works.
 const vault=new Map()
+// Weather drivers shared by character/prop materials: snow settles on up-facing surfaces in blizzards.
+const WEATHER={snow:{value:0}}
+const SNOW_GLSL="float wHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat wNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wHash(i),wHash(i+vec2(1.,0.)),f.x),mix(wHash(i+vec2(0.,1.)),wHash(i+vec2(1.,1.)),f.x),f.y);}\n"
 function imageMap(id,decode=true){
  const key=id+(decode?'-rgb':'-raw')
  if(vault.has(key))return vault.get(key)
@@ -95,18 +98,29 @@ function cinema(gl){
  }
  lin=mix(lin,sum/total,smoothstep(.55,1.5,coc));
  }
- // Contact shading across nearby depth discontinuities. Ignore distant silhouettes.
- if(z<55. && inv.x<.0013){
- float occ=0.;
- float seed=noise(gl_FragCoord.xy)*6.28318;
- vec2 delta=vec2(cos(seed),sin(seed));
- for(int j=0;j<10;j++){
- delta=mat2(-.737,.675,-.675,-.737)*delta;
- float r=(1.+float(j)*.27)*min(9.,28./max(z,2.));
- float diff=z-dist(uv+inv*delta*r);
- occ+=smoothstep(.008,.13,diff)*(1.-smoothstep(.2,1.35,diff));
- }
- lin*=1.-.059*occ;
+ // Screen-space ambient occlusion from reconstructed view positions and derivative normals.
+ if(z<46.){
+  vec3 P0=vec3((uv*2.-1.)*vec2(tanX,tanY)*z,-z);
+  vec3 N0=normalize(cross(dFdx(P0),dFdy(P0)));
+  if(N0.z<0.)N0=-N0;
+  if(N0.z>.12){
+   vec3 std=abs(N0.y)<.92?vec3(0.,1.,0.):vec3(1.,0.,0.);
+   vec3 T0=normalize(cross(std,N0)),B0=cross(N0,T0);
+   float seed=noise(gl_FragCoord.xy)*6.28318;
+   float occ=0.;
+   float R=.36;
+   for(int j=0;j<12;j++){
+    float a=seed+float(j)*2.39996,rr=sqrt((float(j)+.5)/12.);
+    vec3 dir=normalize(T0*cos(a)+B0*sin(a)+N0*.55);
+    vec3 Ps=P0+dir*R*(.25+.75*rr);
+    float zs=-Ps.z;
+    vec2 suv=.5+.5*vec2(Ps.x/(tanX*zs),Ps.y/(tanY*zs));
+    if(suv.x<.003||suv.x>.997||suv.y<.003||suv.y>.997)continue;
+    float diff=zs-dist(suv);
+    occ+=smoothstep(.004,.05,diff)*(1.-smoothstep(R*.7,R*1.6,diff));
+   }
+   lin*=1.-.46*(occ/12.)*(1.-smoothstep(24.,46.,z));
+  }
  }
  if(!indoor){
  // Integrate light through the layer of windblown dust near the ground.

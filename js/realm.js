@@ -24,7 +24,7 @@ function landscape(level,inside){
  scene.fog=new T.FogExp2(0xbb8265,.011)
  const climate={value:new V()}
  let envKey=''
- const surfaceMat=level===4?paving():inside?relief('wall'):relief('land',climate)
+ const surfaceMat=level===4?paving():inside?relief('wall',climate):relief('land',climate)
  const cuts=inside||level===4?2:332
  const geo=new T.PlaneGeometry(200,200,cuts,cuts);geo.rotateX(-Math.PI/2)
  const pos=geo.attributes.position,colors=[]
@@ -35,7 +35,7 @@ function landscape(level,inside){
  colors.push(shade,shade*.93,shade*.88)}
  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals()
  const earth=new T.Mesh(geo,surfaceMat);earth.receiveShadow=true;scene.add(earth)
- const masonry=relief('wall'),brass=bronzeTrim()
+ const masonry=relief('wall',climate),brass=bronzeTrim()
  function pillar(x,z,H,width=1.05,mat=masonry){
  const y=surface(x,z)
  if(level!==4)carvings(city,x,z,H,width,y,masonry,brass)
@@ -61,14 +61,14 @@ function landscape(level,inside){
  if(!inside){
  if(level!==4){
  const crag=new T.IcosahedronGeometry(1,1),grain=new T.IcosahedronGeometry(1,0)
- const rockMat=relief('rock')
+ const rockMat=relief('rock',climate)
  for(let i=0;i<7100;i++){
  let x=random()*158-79,z=random()*162-77
  const r=.025+random()**5*(Math.abs(x)<5?.082:Math.abs(x)>21?.74:.39)
  let a=piece(stone,r<.117?grain:crag,rockMat,x,surface(x,z)-.25*r,z,r*1.64,r*(.21+random()*.44),r*.97)
  a.rotation.set(random()*.4,random()*6,random()*.4);a.castShadow=r>=.117
  }
- const cliff=relief('cliff')
+ const cliff=relief('cliff',climate)
  outskirts(scene,stone,cliff,surface,random,level)
  if(level<4)escarpments(scene,surface,random,cliff)
  if(level===0||level===1)winterTrees(scene,surface,random,objects)
@@ -187,7 +187,7 @@ function landscape(level,inside){
  function update(t,dt,hero,cam,day,weather){
  const p=hero.position
  const heat=weather==='triple'?clamp(.16+t*.24):0
- climate.value.set(weather==='snow'?clamp(.31+t*.051):0,heat,t)
+ climate.value.set(weather==='snow'?clamp(.31+t*.051):0,heat,t);WEATHER.snow.value=climate.value.x
  const progress=launch?.(t)??0
  const flash=T.MathUtils.smoothstep(progress,.02,.31)*(1-T.MathUtils.smoothstep(progress,.35,.87))
  flags?.()

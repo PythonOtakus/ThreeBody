@@ -138,12 +138,22 @@ function fineHair(parent,count,colors,sample){
 }
 function richCloth(tint=0xffffff){
  const mat=pbr(new T.MeshPhysicalMaterial({color:tint,map:imageMap('mantle'),side:T.DoubleSide,sheen:.48,sheenColor:0x803e29,sheenRoughness:.72}),'mantle',{normal:.8,env:.5})
- mat.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`
+ mat.onBeforeCompile=shader=>{
+ shader.uniforms.snowAmt=WEATHER.snow
+ shader.fragmentShader='uniform float snowAmt;\n'+SNOW_GLSL+shader.fragmentShader.replace('#include <map_fragment>',`
+ #include <map_fragment>
+ vec3 wN=inverseTransformDirection(normalize(vNormal),viewMatrix);
+ float wSn=wNoise(vMapUv*vec2(24.,29.))*.64+wNoise(vMapUv*vec2(61.,53.)+5.1)*.36;\n float wSnow=snowAmt*smoothstep(.26,.85,wN.y+(wSn-.5)*.62);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.83,.94)*(.8+.32*diffuseColor.b),wSnow);
+ `).replace('#include <roughnessmap_fragment>',`
+ #include <roughnessmap_fragment>
+ roughnessFactor=mix(roughnessFactor,.93,wSnow);
+ `).replace('#include <normal_fragment_maps>',`
  #include <normal_fragment_maps>
  {
   vec2 wuv=vMapUv*vec2(240.,270.);
   float fade=1.-smoothstep(.22,.62,length(fwidth(wuv)));
-  float wh=(sin(wuv.x)*sin(wuv.y)+.35*sin(wuv.x*2.03+1.3)+.35*sin(wuv.y*2.01+.7))*fade;
+  float wh=(sin(wuv.x)*sin(wuv.y)+.35*sin(wuv.x*2.03+1.3)+.35*sin(wuv.y*2.01+.7))*fade*(1.-wSnow*.8);
   vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);
   vec3 wx=cross(sy,normal),wy=cross(normal,sx);
   float wd=dot(sx,wx);

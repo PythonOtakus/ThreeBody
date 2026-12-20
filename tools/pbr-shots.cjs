@@ -1,6 +1,6 @@
 // Captures fixed gameplay/dialogue poses (outputs to docs/media/pbr) for material before/after comparison.
 const path=require('path'),ROOT='file:///'+path.resolve(__dirname,'..').replace(/\\/g,'/')+'/'
-// Usage: node check/pbr-shots.cjs <tag> [ids]
+// Usage: node tools/pbr-shots.cjs <tag> [chapter.step,...]
 const {chromium}=require('playwright')
 const tag=process.argv[2]||'before'
 const ids=(process.argv[3]||'0.0,0.6,1.1,2.2,3.0,4.0,5.0').split(',')
