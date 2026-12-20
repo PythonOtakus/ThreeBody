@@ -9,26 +9,36 @@ function section(profile,t){
  return q+.5*s*(r-p+s*(2*p-5*q+4*r-slope+s*(3*(q-r)+slope-p)))
  })
 }
+// Landmarks measured on the regenerated (Doubao) portrait tiles, as fractions of one tile from the top.
+// ey = eye line, hy = front hairline, ht = top of hair, my = mouth line, cy = chin/beard bottom, px = pupil offset, mx = face centre x.
+const FACE=[
+ {ey:.418,hy:.172,ht:.020,my:.750,cy:.935,px:.1438,mx:.495},
+ {ey:.430,hy:.190,ht:.045,my:.708,cy:.935,px:.1074,mx:.496},
+ {ey:.447,hy:.200,ht:.025,my:.744,cy:.935,px:.1184,mx:.494},
+ {ey:.422,hy:.170,ht:.025,my:.752,cy:.945,px:.1347,mx:.497},
+]
 function livingSkin(style,expression){
- const mat=pbr(new T.MeshStandardMaterial({map:imageMap('portraits'),side:T.DoubleSide}),'portraits',{normal:.55,metal:false,env:.45})
+ const F=FACE[style]
+ const mat=pbr(new T.MeshStandardMaterial({map:imageMap('portraits'),side:T.DoubleSide}),'portraits',{normal:.72,metal:false,env:.45})
  mat.customProgramCacheKey=()=> 'living-skin'
  mat.onBeforeCompile=shader=>{
  shader.uniforms.expression={value:expression}
- shader.uniforms.features={value:new V(style%2*.5,Math.floor(style/2)*.5,[.287,.289,.285,.304][style])}
- shader.vertexShader="varying float cheek;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n cheek=smoothstep(.016,.042,position.z);")
- shader.fragmentShader='varying float cheek;uniform vec4 expression;uniform vec3 features;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+ shader.uniforms.features={value:new V(style%2*.5,Math.floor(style/2)*.5,F.ey)}
+ shader.uniforms.marks={value:new T.Vector4(F.px,.05,.019,F.my)}
+ shader.vertexShader="varying float cheek;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n cheek=0.;")
+ shader.fragmentShader='varying float cheek;uniform vec4 expression;uniform vec4 marks;uniform vec3 features;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
  vec2 tile=features.xy;
  vec2 face=(vec2(vMapUv.x,1.-vMapUv.y)-tile)*2.;
  float x=abs(face.x-.5),y=face.y;
  float eyeY=features.z;
- vec2 pupil=vec2((x-.18)/.1,(y-eyeY)/.036);
+ vec2 pupil=vec2((x-marks.x)/marks.y,(y-eyeY)/marks.z);
  float mask=1.-smoothstep(.68,1.,length(pupil));
  float blink=expression.x*(1.-smoothstep(.65,1.22,abs(pupil.x)));
- float lid=eyeY+.024-(1.-blink)*.065*sqrt(max(0.,1.-pupil.x*pupil.x));
- float closed=blink*(1.-smoothstep(lid-.004,lid+.004,y)) * smoothstep(eyeY-.086,eyeY-.033,y);
- float shift=(1.-smoothstep(.014,.052,abs(y-.208)))*.009*expression.z;
+ float lid=eyeY+.020-(1.-blink)*.043*sqrt(max(0.,1.-min(1.,pupil.x*pupil.x)));
+ float closed=blink*(1.-smoothstep(lid-.004,lid+.004,y)) * smoothstep(eyeY-.075,eyeY-.018,y);
+ float shift=(1.-smoothstep(.014,.052,abs(y-eyeY)))*.006*expression.z;
  vec2 coord=face+vec2(mask*expression.y*.006,shift);
- coord.y-=expression.w*.008*smoothstep(.62,.7,y);
+ coord.y-=expression.w*.008*smoothstep(marks.w-.105,marks.w-.02,y);
  vec2 base=tile+.5*coord;
  vec3 original=texture2D(map,vec2(base.x,1.-base.y)).rgb;
  vec3 cover=texture2D(map,vec2(base.x,1.-tile.y-(eyeY-.05+y*.014)*.5)).rgb;
@@ -38,11 +48,11 @@ function livingSkin(style,expression){
  float fringe=1.-smoothstep(-.028,.052,y-rootLine);
  float growth=.63+.31*cos(1041.*x+21.*y);
  tone*=1.-fringe*(.42+.31*growth);
- tone*=1.-.25*smoothstep(.822,.988,y);
+ tone*=1.-.25*smoothstep(.86,.99,y);
  float cavity=exp(-3.6*(pupil.y+.72)*(pupil.y+.72))*(1.-smoothstep(.5,1.3,abs(pupil.x)));
  tone*=1.-.15*cavity;
  tone*=1.-.56*blink*exp(-((y-lid)*(y-lid)*91204.));
- float lip=exp(-pow(abs((y-.716)/(.005+.013*expression.w)),2.))*(1.-smoothstep(.065,.129,x));
+ float lip=exp(-pow(abs((y-marks.w)/(.0042+.011*expression.w)),2.))*(1.-smoothstep(.05,.09,x));
  tone*=1.-.82*expression.w*lip;
  diffuseColor.rgb*=mix(tone,vec3(.105,.054,.032),cheek);
  `)
@@ -56,39 +66,6 @@ function livingSkin(style,expression){
  `)
  }
  return mat
-}
-// Equirect iris/sclera swatch for the glossy eyeballs (front pole sits at u=.25, v=.5).
-const eyeWet=new Map(),eyeGeo=new T.SphereGeometry(.0125,22,14)
-function eyePaint(style){
- if(eyeWet.has(style))return eyeWet.get(style)
- const c=document.createElement('canvas');c.width=256;c.height=128
- const g=c.getContext('2d')
- g.fillStyle='#b9a998';g.fillRect(0,0,256,128)
- const haze=g.createLinearGradient(0,0,0,128)
- haze.addColorStop(0,'rgba(44,28,20,.9)');haze.addColorStop(.30,'rgba(54,36,26,.28)')
- haze.addColorStop(.5,'rgba(54,36,26,.04)');haze.addColorStop(.7,'rgba(54,36,26,.28)');haze.addColorStop(1,'rgba(44,28,20,.92)')
- g.fillStyle=haze;g.fillRect(0,0,256,128)
- const [iris,limb,glow]=[['#5a3a20','#22130a','#946532'],['#66717a','#242b31','#a4aeb5'],['#3c2413','#1a0e07','#6f4826'],['#3a5870','#18242f','#7093ad']][style&3]
- const cx=64,cy=64
- const d=g.createRadialGradient(cx-4,cy-4,2,cx,cy,27)
- d.addColorStop(0,glow);d.addColorStop(.42,iris);d.addColorStop(.82,iris);d.addColorStop(1,limb)
- g.fillStyle=d;g.beginPath();g.ellipse(cx,cy,27,27,0,0,tau);g.fill()
- g.save();g.beginPath();g.ellipse(cx,cy,26,26,0,0,tau);g.clip()
- for(let i=0;i<56;i++){
-  const a=i*2.39996,r0=9+((i*37)%11),r1=19+((i*13)%8)
-  g.strokeStyle=i%2?'rgba(14,7,3,.30)':'rgba(255,232,200,.16)';g.lineWidth=.9
-  g.beginPath();g.moveTo(cx+cos(a)*r0,cy+sin(a)*r0);g.lineTo(cx+cos(a)*r1,cy+sin(a)*r1);g.stroke()
- }
- g.restore()
- g.fillStyle='#060403';g.beginPath();g.ellipse(cx,cy,10,10,0,0,tau);g.fill()
- g.strokeStyle='rgba(6,4,2,.82)';g.lineWidth=2.8;g.beginPath();g.ellipse(cx,cy,27,27,0,0,tau);g.stroke()
- g.fillStyle='rgba(255,248,235,.55)';g.beginPath();g.ellipse(cx-10,cy-11,3.6,2.5,-.6,0,tau);g.fill()
- // Upper-lid cast shadow across the top of the sclera/iris.
- const lid=g.createLinearGradient(0,0,0,128)
- lid.addColorStop(.30,'rgba(20,10,6,.72)');lid.addColorStop(.5,'rgba(20,10,6,0)')
- g.fillStyle=lid;g.fillRect(0,0,256,128)
- const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace
- eyeWet.set(style,t);return t
 }
 function portrait(head,style){
  const expression=new T.Vector4()
@@ -106,9 +83,27 @@ function portrait(head,style){
  let x=-sin(a)*w,y=h+j*q*q,z=-f*front**.77+b*Math.max(0,-cos(a))
  const g=(cx,cy,sx,sy)=>Math.exp(-(((q-cx)/sx)**2+((v-cy)/sy)**2))
  const eye=g(.44,.264,.26,.047)
- const nose=.014*g(0,.366,.125,.16)+.019*g(0,.462,.154,.052)+.011*g(.155,.485,.092,.036)-.006*g(0,.521,.25,.021)
+ // Base mask volumes plus anatomical forms: brow ridge, lids over the eyeballs, cheekbones, lips, chin and creases.
+ const nose=.014*g(0,.366,.125,.16)+.019*g(0,.462,.154,.052)+.004*g(0,.496,.085,.032)+.011*g(.155,.485,.092,.036)
  const mouth=.004*g(0,.618,.338,.056)+.004*g(0,.681,.26,.027)-.004*g(0,.719,.236,.032)
- z-=front*(nose+mouth+.006*g(.45,.183,.41,.048)+.007*g(.59,.378,.32,.085)-.007*eye+.007*g(0,.803,.4,.061))
+ const form=nose+mouth+.006*g(.45,.183,.41,.048)+.007*g(.59,.378,.32,.085)-.0066*eye+.007*g(0,.803,.4,.061)
+  +.0052*g(.42,.176,.32,.034)
+  +.0030*g(0,.192,.14,.036)
+  -.0028*g(.155,.222,.08,.028)
+  +.0072*g(.56,.435,.21,.056)
+  -.0042*g(.60,.565,.19,.062)
+  -.0020*g(.31,.555,.075,.05)
+  -.0022*g(.20,.495,.05,.022)
+  -.0022*g(0,.578,.055,.04)
+  +.0062*g(0,.634,.20,.026)
+  +.0072*g(0,.688,.17,.028)
+  -.0032*g(0,.662,.22,.0095)
+  -.0028*g(.175,.662,.07,.022)
+  +.0062*g(0,.775,.19,.046)
+  +.0022*g(.44,.333,.24,.03)
+  +.0052*g(.44,.229,.32,.020)
+  +.0028*g(.44,.300,.28,.014)
+ z-=front*form
  y+=Math.min(0,cos(a))*(-j*.92)
  return [x,y,z]
  }
@@ -116,20 +111,22 @@ function portrait(head,style){
  const {uv,position}=face.geometry.attributes
  let lastMouth=0
  const rest=position.array.slice()
+ // Piecewise mapping: eyeballs align with px exactly (hw = px/.44), forehead spans hy..ey, crown spans ht..hy.
+ // The back of the skull blends into the hair region of the same plate so no separate wig shell is needed.
+ const F=FACE[style],hw=F.px/.44,hs=hw/.33
+ const kn=[[0,F.ht],[.09,F.hy],[.264,F.ey],[.52,F.ey+(F.my-F.ey)*.69],[.66,F.my],[.95,F.cy],[1,F.cy+.012]]
+ const vmap=v=>{for(let k=1;k<kn.length;k++)if(v<=kn[k][0]){const a=kn[k-1],b=kn[k];return a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0])}return kn[kn.length-1][1]}
+ const bandEnd=Math.max(F.ht+.05,F.hy-.035)
  for(let i=0;i<uv.count;i++){
- const a=(uv.getX(i)-.5)*tau,v=1-uv.getY(i),q=sin(a)
- const jaw=clamp((v-.601)/.332)
- const u=.5+q*(.416-.077*T.MathUtils.smoothstep(v,.366,.498)-.095*jaw*jaw)
- uv.setXY(i,ox+u*.5,1-oy-.5*clamp(v*1.087,.004,.989))
+  const a=(uv.getX(i)-.5)*tau,v=1-uv.getY(i),q=sin(a),c=cos(a)
+  const jaw=clamp((v-.601)/.332)
+  const uF=F.mx+q*(hw-.061*hs*T.MathUtils.smoothstep(v,.366,.498)-.075*hs*jaw*jaw)
+  const bn=1-T.MathUtils.smoothstep(c,-.36,.16)
+  const uB=.5+q*hw
+  const yB=F.ht+(bandEnd-F.ht)*clamp(v/.55)
+  const yF=vmap(v),u=uF+(uB-uF)*bn,ym=yF+(yB-yF)*bn
+  uv.setXY(i,ox+u*.5,1-oy-.5*clamp(ym,.004,.996))
  }
- // Glossy eyeballs nested into the painted sockets; collapse on blink so the eyelid pass reads.
- const eyeMat=new T.MeshPhysicalMaterial({map:eyePaint(style),roughness:.16,clearcoat:.85,clearcoatRoughness:.06,metalness:0})
- eyeMat.userData.envK=1.15
- const eyes=[-1,1].map(sign=>{
-  const e=new T.Mesh(eyeGeo,eyeMat)
-  // Vertically compressed sphere: the face surface clips it into an almond-shaped opening.
-  e.position.set(sign*.0343,.0222,-.0702);e.rotation.y=Math.PI;e.scale.set(1,.58,1);head.add(e);return e
- })
  const nape=pbr(new T.MeshStandardMaterial({color:0xcda78b,roughness:.89,map:imageMap("portraits")}),'portraits',{normal:.4,metal:false,rough:false,env:.4})
  // Neck joins the underside of the mandible and flares into the collar.
  tailored(head,nape,42,14,(u,v)=>{
@@ -154,8 +151,7 @@ function portrait(head,style){
  jaw=T.MathUtils.damp(jaw,voice*syllable,32,dt)
  const mouth=jaw<.002?0:jaw
  expression.set(blink,look*(1-.77*voice),.34*sin(t*.86)+1.54*brow+.31*mouth,mouth)
- const lid=Math.max(.06,1-blink*.96),depth=Math.max(.1,1-blink*.93)
- for(const e of eyes){e.scale.set(1,.58*lid,depth);e.rotation.y=Math.PI+look*.2}
+
  // Blend the lower jaw and lips separately, preserving the upper face.
  if(lastMouth!==mouth){
  lastMouth=mouth

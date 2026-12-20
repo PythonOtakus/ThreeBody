@@ -170,7 +170,7 @@ def to_data_url(arr, size, quality):
 CFG = {
     'mantle':    dict(normal=2.4, fine=.30, ao=.85, aoRadius=7, rough=.88),
     'bronze':    dict(normal=5.0, fine=.45, ao=1.05, aoRadius=7, rough=.60),
-    'portraits': dict(normal=1.25, fine=.30, ao=.55, aoRadius=9, rough=.66),
+    'portraits': dict(normal=1.65, fine=.42, ao=.55, aoRadius=9, rough=.66),
     'armour':    dict(normal=4.2, fine=.40, ao=1.0, aoRadius=7, rough=.80),
     'regalia':   dict(normal=3.1, fine=.40, ao=.95, aoRadius=7, rough=.86),
     # World-tiled surfaces: normals only (ORM is handled procedurally in the relief shader).

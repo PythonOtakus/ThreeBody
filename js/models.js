@@ -40,6 +40,11 @@ function batch(root){
  list.forEach((m,i)=>{inst.setMatrixAt(i,new T.Matrix4().multiplyMatrices(inv,m.matrixWorld));m.removeFromParent()})
  root.add(inst)
  }}
+// Mixamo-derived swing curves (js/motion.js), sampled with wrap-around and blended walk -> run.
+function motionAt(clip,joint,axis,ph){
+ const f=clip.frames,a=(joint==='hipPos'?clip.hipPos:clip.joints[joint])[axis],x=(((ph%1)+1)%1)*f,i=Math.floor(x),u=x-i
+ return a[i%f]*(1-u)+a[(i+1)%f]*u
+}
 function adventurer(root,style=0){
  const node=group(root),hip=group(node,0,.952),chest=group(hip),legs=[],arms=[]
  const dark=0x201914,leather=0x452b1c
@@ -101,14 +106,20 @@ function adventurer(root,style=0){
  const stride=1.48+clamp((speed-1)/2.85)*.88+run*1.07
  phase=(phase+dt*speed/stride)%1
  const gait=phase*tau,beat=sin(gait)
- const stance=.52-.15*clamp(speed/3.85)-.095*run
+ // Mocap curves keep left-leg-forward at 0.25; our IK gait lands the left foot at phase 0.
+ const mp=(phase+.25)%1
+ const stance=.58-.17*run
  const breath=sin(2.13*t+style*1.38)
  const low=.919-.061*pace-.022*run-.032*jump+.0035*breath
  const reach=actor.reach||0
- hip.position.y=low-.27*reach+.019-.034*pace*cos(2*gait-stance*tau)+.014*run
+ // Mixamo Xbot curves: hips bob/sway, pelvis list/twist, thorax counter-rotation and arm swing.
+ const mo=(j,a)=>motionAt(MOTION.walk,j,a,mp)*(1-run)+motionAt(MOTION.run,j,a,mp)*run
+ const bob=mo('hipPos','y'),swayX=mo('hipPos','x'),hipAmp=pace*(1-.45*clamp(reach))
+ hip.position.y=low-.27*reach+.019+.014*run+bob*pace*(1-.5*jump)
  const idle=1-pace
  const shift=idle*(.018+.012*sin(.86*t+style))
- hip.position.x=.019*sin(gait+1.2)*pace+shift
+ hip.position.x=-swayX*pace+shift
+ hip.rotation.set(-mo('hipRot','x')*hipAmp,mo('hipRot','y')*hipAmp*.92,-mo('hipRot','z')*hipAmp)
  const cue=actor.cue
  const watch=cue?.target??(style?hero?.node:team.find(n=>n.node.visible&&n.node.position.distanceToSquared(node.position)<19)?.node)
  let attention=0,vertical=0
@@ -120,8 +131,8 @@ function adventurer(root,style=0){
  vertical=clamp(Math.atan2(watch.position.y-node.position.y,r),-.24,.24)
  }}
  gaze=T.MathUtils.damp(gaze,attention,6,dt);nod=T.MathUtils.damp(nod,vertical,6,dt)
- chest.rotation.set(-.021-.095*pace-.123*run-.126*gesture-.032*(style===1),.139*cos(gait+.41)*pace+.022*breath+.136*idle+.18*gaze,.04*pace*beat-.14*lean+shift*1.38)
- head.rotation.set(.025+.083*pace+.096*run-.086*gesture+.018*breath+nod,sin(t*.69)*.093+.23*lean+gaze-.114*idle,-.037*pace*beat-shift*.96)
+ chest.rotation.set(-.021-.095*pace-.123*run-.126*gesture-.032*(style===1)-mo('chest','x')*hipAmp-.09*jump,mo('chest','y')*1.35*hipAmp+.022*breath+.136*idle+.18*gaze,-mo('chest','z')*1.25*hipAmp-.14*lean+shift*1.38)
+ head.rotation.set(.025+.083*pace+.096*run-.086*gesture+.018*breath+nod-mo('head','x')*hipAmp,mo('head','y')*1.15*hipAmp+sin(t*.69)*.093*(.3+.7*idle)+.23*lean+gaze-.114*idle,-mo('head','z')*1.1*hipAmp-shift*.96)
  if(cue){
  head.rotation.x-=cue.nod+.034*cue.brow
  head.rotation.z+=.053*cue.brow
@@ -140,27 +151,36 @@ function adventurer(root,style=0){
  const f=(phase+(sign>0?.5:0))%1,air=clamp((f-stance)/(1-stance))
  const swing=sin(air*Math.PI)
  const travel=f<stance?.5-f/stance:-.5*cos(air*Math.PI)-.15*sin(air*tau)
- const fore=travel*stride*stance*pace+sign*.081*(1-pace)+jump*sign*.264
+ const fore=travel*stride*stance*pace+sign*.081*(1-pace)+jump*sign*.22
  const lateral=sign*(.084+.036*(1-pace))
  thigh.position.x=lateral
  const a=node.rotation.y,p=node.position
  const d=ground?clamp(ground(p.x+cos(a)*lateral-sin(a)*fore,p.z-sin(a)*lateral-cos(a)*fore)-p.y,-.1,.14):0
- const height=hip.position.y-.081-d*(1-jump)-(.141+.142*run)*pace*swing*(1+.37*cos(air*Math.PI))-jump*(sign>0?.32:.18)
+ const height=hip.position.y-.081-d*(1-jump)-(.141+.142*run)*pace*swing*(1+.37*cos(air*Math.PI))-jump*(.26+.06*sign)
  const length=clamp(Math.hypot(height,fore),.141,.885)
  const bend=Math.acos(clamp((.448**2+length**2-.437**2)/(.896*length),-1,1))
  thigh.rotation.x=Math.atan2(fore,height)+bend
  calf.rotation.x=Math.acos(clamp((.448**2+.437**2-length**2)/(2*.448*.437),-1,1))-Math.PI
  const slope=ground?clamp((ground(p.x-sin(a)*.12,p.z-cos(a)*.12)-ground(p.x+sin(a)*.12,p.z+cos(a)*.12))/.24,-.36,.36):0
  boot.rotation.x=-thigh.rotation.x-calf.rotation.x+slope*(1-swing)*(1-jump)-pace*swing*(.29+.56*run)*(1+.6*cos(air*Math.PI))-jump*.35
+ // heel strike (toe up) rolling through flat to toe-off (heel lifted) during stance
+ if(f<stance)boot.rotation.x+=pace*(1-jump)*(.5-f/stance)*2*(.2-.05*run)
  boot.rotation.y=-sign*(.15-.09*pace)
  }
  for(const {upper,fore,sign} of arms){
  fore.rotation.set(0,0,0)
- const arm=sign*cos(gait-stance*2.15)
- upper.rotation.x=.54*reach+(.49+.37*run)*arm*pace-.27*pace-.143+.123*sign*(1-pace)+(sign===1?gesture*.91:0)
- fore.rotation.x=.33*reach+.348+.054*sign+.028*breath+pace*(.52+run*.46+.19*arm)
+ const right=sign>0,side=right?1:-1
+ const swing=motionAt(MOTION.walk,right?'armR':'armL','y',mp)*(1-run)*side+motionAt(MOTION.run,right?'armR':'armL','y',mp)*run*side
+ const elbow=motionAt(MOTION.walk,right?'foreR':'foreL','y',mp)*(1-run)*side+motionAt(MOTION.run,right?'foreR':'foreL','y',mp)*run*side
+ upper.rotation.x=.54*reach+swing*pace*(1-.3*clamp(reach))-.05*pace-.143*(1-pace)+.02*sign*(1-pace)+(sign===1?gesture*.91:0)
+ fore.rotation.x=Math.max(-.05,.33*reach+.348+.028*breath+.054*sign*(1-pace)+.1*run+elbow*Math.min(1,pace))
  upper.rotation.z=sign*(.168+.149*pace+.41*jump+.017*breath)
  upper.rotation.y=sign*(.099+run*.096)
+ if(jump>0){
+ upper.rotation.x-=jump*(sign>0?.5:.28)
+ upper.rotation.z+=sign*.22*jump
+ fore.rotation.x+=jump*.42
+ }
  if(cue&&sign===1){
  upper.rotation.x+=cue.arm*.76
  upper.rotation.z+=cue.arm*.37
