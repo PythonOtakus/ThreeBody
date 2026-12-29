@@ -1,0 +1,485 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-22T19:26:23",
+ "stage": "CourtCast",
+ "project_scope": "E:/Projects/ThreeBody/ThreeBody.uproject (UE 5.9); write root restricted to Stage/CourtCast",
+ "editor_and_process_statement": {
+  "ue_operated": false,
+  "pie_run": false,
+  "mcp_used": false,
+  "desktop_operated": false,
+  "editor_started_or_restarted": false,
+  "standalone_started": false,
+  "build_script_run": false,
+  "git_commit_or_clean": false,
+  "upload_or_credentials": false,
+  "note": "All work offline: file reads, Blender background CPU authoring, Python static verification. No live UE result is claimed."
+ },
+ "licensing_statement": "Only already-owned local assets are used: /Game/Guard Chinese Ancient Guard (Fab 5afb5897-282e-4e4f-97fc-bba3f14c2392, owned personal license recorded in docs/UE5/CHINESE_GUARD.md) and Epic Games Game Animation Sample already present in Stage/Fab/MotionSample. No paid purchase, no license tier selection, no new terms accepted, no credential access, no private endpoint access, no project text upload.",
+ "actual_usage_summary": {
+  "rope_pullers_28": {
+   "mesh": "SK_Guard + SK_Guard_Head (shared assets, 28 real skeletal mesh body components + 28 head components)",
+   "anim": "7 station-mother sources play CC_RopePull_Loop (after import; fallback MM_Idle) via native AnimationSingleNode -> ABP_Guard retarget -> SK_Guard; 21 followers via official LeaderPoseComponent to station mother body",
+   "materials": "5 shared 256px tinted MIDs from MI_Guard_Clo/Misc/Pants/Skirt/Weapon for earth-tone puller identity; MI_Guard_Head + MI_Guard_EyeR_Baked unchanged; body M_Transparent section hidden; head Teeth/Eyelashes/occlusion/lacrimal sections hidden",
+   "groom_cloth_face": "0 Grooms, 0 cloth simulation/actors, 0 morph target updates, 0 per-puller unique materials"
+  },
+  "warehouse_guard_1": {
+   "mesh": "SK_Guard + SK_Guard_Head + 2 Grooms (GRM_Guard1/2 with bindings) as a single instance",
+   "anim": "native AnimationSingleNode MM_Idle -> ABP_Guard retarget (same proven GuardPass01 chain)",
+   "materials": "original /Game/Guard MI_* unchanged; all head/body material slots kept; cloth simulation off, Groom simulation off/shadow off"
+  },
+  "preserved_untouched": "Cave-gate real guards (ThreeBodyGuardPass01), King Zhou style-2 branch, Wenwang, Bo follower, HeroNext player (cowl/scroll/hair/cloth/materials), giant pendulum structure and ropes, all formal Source/Content/Config/uproject/Tools files."
+ },
+ "owned_local_fab_assets": {
+  "source": "Chinese Ancient Guard (Fab, ankagamestudio)",
+  "files": [
+   {
+    "path": "Content/Guard/Characters/Guard/SK_Guard.uasset",
+    "role": "guard body skeletal mesh; 125,362 polygons per seller page; material slots M_clo10/M_misc10/M_pants10/M_skirt8/M_weapon10/M_Transparent",
+    "used_by": "parent mesh for puller bodies and warehouse guard body",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset (personal license per CHINESE_GUARD.md); runtime shared, not modified",
+    "exists": true,
+    "bytes": 24373274,
+    "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3"
+   },
+   {
+    "path": "Content/Guard/Characters/Guard/SK_Guard_Head.uasset",
+    "role": "guard head skeletal mesh; 6,872 polygons / 51 Morph-* shapes",
+    "used_by": "puller heads (2 of 6 sections kept per puller) and warehouse guard head (all sections)",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset (personal license); never 28 heavy head/morph update sets",
+    "exists": true,
+    "bytes": 2565215,
+    "sha256": "9126e1e9acc1e0d77a7260ac627a0edd4d9af568d5c02d3a84b651a8251b93d9"
+   },
+   {
+    "path": "Content/Guard/Characters/Guard/SKEL_Guard.uasset",
+    "role": "guard skeleton (152 bones incl. skirt/weapon/face); included via mesh/ABP dependency",
+    "used_by": "skeletal dependency of SK_Guard, SK_Guard_Head, ABP_Guard",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 53951,
+    "sha256": "d773b7d4b1347b3e70395e8c8b7d0d77261b9e6e567b0b06f43d1ac93e99762b"
+   },
+   {
+    "path": "Content/Guard/Blueprints/ABP_Guard.uasset",
+    "role": "guard AnimBlueprint with RetargetPoseFromMesh + RTG_Guard; target SKEL_Guard",
+    "used_by": "mother bodies (7) + warehouse body (1) via SetAnimInstanceClass",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 43671,
+    "sha256": "dab03dc540f9b256db8a325554d6feffe8014b62f5aff1da0cc196dd1e14f8b9"
+   },
+   {
+    "path": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Quinn_Simple.uasset",
+    "role": "source retarget mesh on SK_Mannequin skeleton",
+    "used_by": "hidden AnimationSingleNode source for 7 station mothers + 1 warehouse guard",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset (Demo subset used as retarget source, proven by GuardPass01)",
+    "exists": true,
+    "bytes": 16253160,
+    "sha256": "29826fd25cb92436282dd8a0142ae0fd5efeaa77f0844bd9d06dd1560ab31821"
+   },
+   {
+    "path": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.uasset",
+    "role": "native idle AnimSequence on SK_Mannequin",
+    "used_by": "warehouse guard idle and puller fallback idle if CC_RopePull_Loop is not imported yet",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 1437648,
+    "sha256": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8"
+   },
+   {
+    "path": "Content/Guard/Materials/MI_Guard_Clo.uasset",
+    "role": "armor/cloth material instance (parent M_Guard_Base; texture params B/N/ORM)",
+    "used_by": "base for puller earth-tone tinted MID (Clo slot) and warehouse original material",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 10471,
+    "sha256": "805726ae2eb4b2332e81a435e3185ee14b72a9b4bc2a019753955abf5c62d632"
+   },
+   {
+    "path": "Content/Guard/Materials/MI_Guard_Pants.uasset",
+    "role": "pants material instance",
+    "used_by": "base for puller tinted MID (Pants slot) and warehouse original",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 13976,
+    "sha256": "89ee583b0be3927ea56177b3f266c6bfd9d087415f3968bca941b642699143d7"
+   },
+   {
+    "path": "Content/Guard/Materials/MI_Guard_Skirt.uasset",
+    "role": "skirt/armor skirt material instance",
+    "used_by": "base for puller tinted MID (Skirt slot) and warehouse original",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 12910,
+    "sha256": "dcbac3c5d4e87f76d110dfb965ed9792f46411743219947146fa109218f9e714"
+   },
+   {
+    "path": "Content/Guard/Materials/MI_Guard_Misc.uasset",
+    "role": "misc/accessories material instance",
+    "used_by": "base for puller tinted MID (Misc slot) and warehouse original",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 13999,
+    "sha256": "1aa47f695d14f1f46503443cd5cb3fc72848e4f4fa3cb791cbc75c1ac3e9c5c0"
+   },
+   {
+    "path": "Content/Guard/Materials/MI_Guard_Weapon.uasset",
+    "role": "weapon + forearm guard material instance (slot M_weapon10; not hidden to preserve forearms)",
+    "used_by": "base for puller tinted MID (Weapon slot) and warehouse original",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 15736,
+    "sha256": "41478bb00959de2b5a8b90f528bb4ee579ad3273313cad4f20e4269352d50904"
+   },
+   {
+    "path": "Content/Guard/Materials/MI_Guard_Head.uasset",
+    "role": "skin/head material instance",
+    "used_by": "unchanged head material for pullers (keep slot) and warehouse guard",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 19743,
+    "sha256": "eeb82348c4dd79a881a74102d2e476b0cd8e4701ecedea3a59dc55d32b66ab50"
+   },
+   {
+    "path": "Content/Guard/Materials/M_Guard_Base.uasset",
+    "role": "base opaque PBR material with texture parameters B/N/ORM; no vector/scalar tint parameters",
+    "used_by": "dependency of body MI_*; tint achieved via runtime RT base-color parameter B override",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 17944,
+    "sha256": "3c93cbf99b59f7bbb3f6e8232fc49311951eeb628434782022d36cd0bf9ef4b2"
+   },
+   {
+    "path": "Content/Guard/Characters/Guard/GRM_Guard1.uasset",
+    "role": "Groom hair asset 1",
+    "used_by": "warehouse guard only (single instance; simulation disabled); never loaded for pullers",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset (heavy Groom isolated to 1 guard)",
+    "exists": true,
+    "bytes": 7939666,
+    "sha256": "aa80c9af9731a65c9b97f91b63d3ab56adf954de36e2240205a74b8b6b5d282c"
+   },
+   {
+    "path": "Content/Guard/Characters/Guard/GRM_Guard1_Binding.uasset",
+    "role": "Groom binding 1 to SK_Guard_Head",
+    "used_by": "warehouse guard only",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 6716,
+    "sha256": "ce2c3fccaaace64a8dfb1a489fd40d9b180a572fcbe7cc2ae54cc65cbf3c5d1b"
+   },
+   {
+    "path": "Content/Guard/Characters/Guard/GRM_Guard2.uasset",
+    "role": "Groom hair asset 2",
+    "used_by": "warehouse guard only (single instance; simulation disabled); never loaded for pullers",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 8465225,
+    "sha256": "521f2a95f1667421c6d678819476a56d9be40db9fc6f59eb0e080bf15878dae5"
+   },
+   {
+    "path": "Content/Guard/Characters/Guard/GRM_Guard2_Binding.uasset",
+    "role": "Groom binding 2 to SK_Guard_Head",
+    "used_by": "warehouse guard only",
+    "source": "Fab listing 5afb5897-282e-4e4f-97fc-bba3f14c2392 / ankagamestudio / Chinese Ancient Guard (per docs/UE5/CHINESE_GUARD.md: owned=true, licenses=[personal], acquired via official Fab install before this task; no new license tier selected or terms accepted in this task)",
+    "ownership": "owned local Fab asset",
+    "exists": true,
+    "bytes": 6883,
+    "sha256": "b54607916c001be3ad95116676ae790da566e2ebcc03a20a929878a1626d1722"
+   }
+  ]
+ },
+ "owned_motion_sample_assets": {
+  "source": "Epic Games Game Animation Sample",
+  "files": [
+   {
+    "path": "Stage/CourtCast/Assets/Reference/MSR_M_Relaxed_Stand_Idle_Loop.json",
+    "role": "pinned 93-bone clean UEFN FK bundle (rest/idle pose + hierarchy) used by Blender builder",
+    "used_by": "Blender authoring base pose/hierarchy; read-only copy pinned in this Stage to avoid concurrent mutation of Stage/MotionSourceReview",
+    "source": "Epic Games Game Animation Sample (Fab listing 880e319a-a59e-4ed2-b268-b32dac7fa016), local Stage/Fab/MotionSample content already present/owned before this task",
+    "ownership": "derived from owned Epic Game Animation Sample via read-only parser; pinned in CourtCast",
+    "exists": true,
+    "bytes": 2593185,
+    "sha256": "eea06c741cf486acf77dd230e5ddd52a78878fc3df99f26174ce9089fb9a1ef0"
+   },
+   {
+    "path": "Stage/Fab/MotionSample/Content/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.uasset",
+    "role": "UEFN Mannequin skeleton/mesh source (91 raw + 2 virtual bones)",
+    "used_by": "source skeleton for CC_RopePull_Loop clean source in later UE import",
+    "source": "Epic Games Game Animation Sample (Fab listing 880e319a-a59e-4ed2-b268-b32dac7fa016), local Stage/Fab/MotionSample content already present/owned before this task",
+    "ownership": "owned local Epic Fab content; read-only",
+    "exists": true,
+    "bytes": 107472,
+    "sha256": "26aa510d87237584db9d6e27c382699f22d8ea2d0935dc0caa929faba70f2c70"
+   },
+   {
+    "path": "Stage/Fab/MotionSample/Content/Characters/UEFN_Mannequin/Animations/Idle/M_Relaxed_Stand_Idle_Loop.uasset",
+    "role": "original idle motion sample package",
+    "used_by": "provenance of pinned base pose (not loaded in UE by import script)",
+    "source": "Epic Games Game Animation Sample (Fab listing 880e319a-a59e-4ed2-b268-b32dac7fa016), local Stage/Fab/MotionSample content already present/owned before this task",
+    "ownership": "owned local Epic Fab content; read-only",
+    "exists": true,
+    "bytes": 2984080,
+    "sha256": "f06254fb7402bbc809c03de801bf44c66a218e90bed818b99c55b10af29bdf82"
+   },
+   {
+    "path": "Stage/Fab/MotionSample/Content/Characters/UEFN_Mannequin/Animations/Interactions/Shoves/M_relaxed_ragdoll_shove_stand_F_A.uasset",
+    "role": "two-handed forward exertion motion sample (100 frames, 3.33s)",
+    "used_by": "read-only reference measurement for two-hand forward reach / bracing posture; NOT loaded in runtime or import",
+    "source": "Epic Games Game Animation Sample (Fab listing 880e319a-a59e-4ed2-b268-b32dac7fa016), local Stage/Fab/MotionSample content already present/owned before this task",
+    "ownership": "owned local Epic Fab content; read-only",
+    "exists": true,
+    "bytes": 1440138,
+    "sha256": "b09c5d0dcf480f3a0a09b0ded8131c22125efa00423c5c4877cc430ce270ac6e"
+   },
+   {
+    "path": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Stand_Idle_Loop.json",
+    "role": "parallel stage mutable copy (changed outside this task during execution)",
+    "used_by": "NOT used as pinned input; only provenance of copy; external stage not modified by CourtCast",
+    "source": "parallel Stage/MotionSourceReview (not owned by this task)",
+    "ownership": "other task's work; untouched",
+    "exists": true,
+    "bytes": 2593185,
+    "sha256": "eea06c741cf486acf77dd230e5ddd52a78878fc3df99f26174ce9089fb9a1ef0"
+   }
+  ]
+ },
+ "existing_project_assets_readonly": {
+  "note": "not modified by this task; part of baseline verification",
+  "files": [
+   {
+    "path": "Source/ThreeBody/ThreeBodyGuardPass01.inl",
+    "role": "existing cave-gate real guard system (GuardGateL/R, preview, lazy load)",
+    "used_by": "read-only baseline; NOT modified; no duplicate cave guards created by CourtCast",
+    "source": "Existing project asset in /Game/Guard (read-only; not modified by CourtCast)",
+    "ownership": "existing project source (untouched)",
+    "exists": true,
+    "bytes": 59942,
+    "sha256": "ce8c595ec54158614c997f92488034beb0908eea7dce18114882b9ae8637be3b"
+   },
+   {
+    "path": "Source/ThreeBody/ThreeBodyHeroGuardPass.inl",
+    "role": "existing player (HeroNext) appearance using Chinese Ancient Guard; player hair/cloth/cowl/scroll preserved",
+    "used_by": "read-only baseline; NOT modified; player assets unchanged",
+    "source": "Existing project asset in /Game/Guard (read-only; not modified by CourtCast)",
+    "ownership": "existing project source (untouched)",
+    "exists": true,
+    "bytes": 82609,
+    "sha256": "b3d6f6348a5595e429dd0685d13a4c9f7ce306e54b2b3899096d9bea45d52e7d"
+   },
+   {
+    "path": "Source/ThreeBody/ThreeBodyHeroGait.inl",
+    "role": "existing player native gait driver",
+    "used_by": "read-only baseline; NOT modified",
+    "source": "Existing project asset in /Game/Guard (read-only; not modified by CourtCast)",
+    "ownership": "existing project source (untouched)",
+    "exists": true,
+    "bytes": 25435,
+    "sha256": "1051f714fc129e6b12f0203f8b346af52a92a615ef82f34c7960d3a25ba4d1c6"
+   },
+   {
+    "path": "Content/Data/threebody-hero-next.json",
+    "role": "existing player appearance config (Grooms, cloth, cowl, scroll, materials)",
+    "used_by": "read-only; NOT modified",
+    "source": "Existing project asset in /Game/Guard (read-only; not modified by CourtCast)",
+    "ownership": "existing project data (untouched)",
+    "exists": true,
+    "bytes": 9784,
+    "sha256": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114"
+   },
+   {
+    "path": "Content/Data/threebody-guard-pass01.json",
+    "role": "existing cave-gate guard placement/preview config",
+    "used_by": "read-only; NOT modified",
+    "source": "Existing project asset in /Game/Guard (read-only; not modified by CourtCast)",
+    "ownership": "existing project data (untouched)",
+    "exists": true,
+    "bytes": 9782,
+    "sha256": "e9ffa9cd0203ca4970ed9979f5e2b7f3f1ef403e6aacac76b71bb610d1dae9db"
+   },
+   {
+    "path": "Content/Guard/Characters/Guard/RTG_Guard.uasset",
+    "role": "IK retargeter used by ABP_Guard",
+    "used_by": "existing runtime chain dependency; NOT modified",
+    "source": "Existing project asset in /Game/Guard (read-only; not modified by CourtCast)",
+    "ownership": "existing project asset (untouched)",
+    "exists": true,
+    "bytes": 24639,
+    "sha256": "68edae5ad063d2e5a3c101dfe75bd8cd6f4de9c56b4aba4999122be49e095f83"
+   },
+   {
+    "path": "Content/Guard/Characters/Guard/IK_Guard.uasset",
+    "role": "IK Rig for SK_Guard",
+    "used_by": "existing runtime chain dependency; NOT modified",
+    "source": "Existing project asset in /Game/Guard (read-only; not modified by CourtCast)",
+    "ownership": "existing project asset (untouched)",
+    "exists": true,
+    "bytes": 121735,
+    "sha256": "4b0dd67dcc0e61d87adf75f7b1c4ee1c4ac1c6970340b1569b147b537ce76907"
+   }
+  ]
+ },
+ "generated_assets": {
+  "note": "all generated and written strictly inside Stage/CourtCast",
+  "files": [
+   {
+    "path": "Stage/CourtCast/Assets/Anims/CC_RopePull_Loop.bundle.json",
+    "role": "authored 93-bone/121-key/30fps/4.0s rope-pull loop raw FK bundle (UEFN skeleton)",
+    "used_by": "UE import script creates clean source AnimSequence then retargets to SK_Mannequin",
+    "source": "CourtCast Blender authoring (Blender 5.2.2 LTS background factory-startup, CPU only)",
+    "ownership": "new work authored in this task from owned base pose + kinematic Blender IK; safe to merge with patch",
+    "exists": true,
+    "bytes": 902796,
+    "sha256": "6772466e693fbf9a9523cd8bb2f65ad7580af0d9d57cb5d1094d0f6016d342db"
+   },
+   {
+    "path": "Stage/CourtCast/Assets/Anims/CC_RopePull_Loop.bundle.sha256",
+    "role": "sha256 pin of bundle",
+    "used_by": "import preflight/apply integrity check",
+    "source": "CourtCast",
+    "ownership": "new work",
+    "exists": true,
+    "bytes": 96,
+    "sha256": "0dea9145649a603d8feae896551338aecbd3c00391cad958401663ad276e7639"
+   },
+   {
+    "path": "Stage/CourtCast/Assets/Anims/CC_RopePull_Loop.fbx",
+    "role": "baked UEFN armature + 121-frame action FBX (DCC inspection/fallback source)",
+    "used_by": "DCC inspection; UE import uses JSON bundle path (lower overhead/precision)",
+    "source": "CourtCast Blender export",
+    "ownership": "new work",
+    "exists": true,
+    "bytes": 1254476,
+    "sha256": "1f70ee84d499d17ff24b0690fa6cd2fdd05a3a89292551fdd009d0f92dcfe6ab"
+   },
+   {
+    "path": "Stage/CourtCast/Assets/Anims/CC_RopePull_Loop.validation.json",
+    "role": "offline Blender kinematics validation report (IK residuals, seam, lean, grip radial, per-frame metrics)",
+    "used_by": "static acceptance evidence; not engine runtime result",
+    "source": "CourtCast",
+    "ownership": "new work",
+    "exists": true,
+    "bytes": 250350,
+    "sha256": "242b6cc6d536304adda8e13a806553bd29c551b644f03d19eedf20357f533afd"
+   },
+   {
+    "path": "Stage/CourtCast/Assets/Docs/CC_RopePull_Loop_offline_kinematics.png",
+    "role": "offline stick-figure kinematics contact sheet (side/front views, rope line and grip)",
+    "used_by": "offline inspection only; not an engine screenshot",
+    "source": "CourtCast",
+    "ownership": "new work",
+    "exists": true,
+    "bytes": 44804,
+    "sha256": "969466c4a9ea322d4cb3dd28b96c308fd39776a48ad374dcb631f685990719d9"
+   },
+   {
+    "path": "Stage/CourtCast/Overlay/Source/ThreeBody/ThreeBodyCourtCast.inl",
+    "role": "runtime private non-reflected implementation for 7x4 pullers + 1 warehouse guard",
+    "used_by": "included by patched ThreeBodyWorldDirector.cpp",
+    "source": "CourtCast",
+    "ownership": "new work; merge as Source/ThreeBody/ThreeBodyCourtCast.inl",
+    "exists": true,
+    "bytes": 46031,
+    "sha256": "2e5d44a74d52b58c89206caf976d48a41868b1ec0c237a5c77bbfedcc5ec2bce"
+   },
+   {
+    "path": "Stage/CourtCast/Overlay/Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+    "role": "overlay copy of formal director with 5 minimal replacements / 13 changed lines",
+    "used_by": "source for minimal patch",
+    "source": "CourtCast",
+    "ownership": "derived from baseline ThreeBodyWorldDirector.cpp",
+    "exists": true,
+    "bytes": 80177,
+    "sha256": "abb3453bc0cb196fa68a624bcae334a1760a9cc6ffd213bed9e15edef1a1c014"
+   },
+   {
+    "path": "Stage/CourtCast/Patches/CourtCast_combined.patch",
+    "role": "combined unified diff (new inl + WorldDirector edits)",
+    "used_by": "git apply --check / git apply after user approval",
+    "source": "CourtCast",
+    "ownership": "new work; verified in Stage sandbox + rollback drill",
+    "exists": true,
+    "bytes": 49954,
+    "sha256": "1600ef259aa7c80bcd7e9d6d109f6a031c84fd43561693e7a5fe10f7fbed2095"
+   },
+   {
+    "path": "Stage/CourtCast/Baseline/baseline_hashes.json",
+    "role": "baseline hashes of protected project files and key assets",
+    "used_by": "offline verification",
+    "source": "CourtCast",
+    "ownership": "snapshot; formal files untouched",
+    "exists": true,
+    "bytes": 6066,
+    "sha256": "d017d8ce75595e922bc82175b9e2d6cd67a1f6098183a1aea4945750fde35881"
+   },
+   {
+    "path": "Stage/CourtCast/Reports/offline_verify.json",
+    "role": "offline static verification report (65/65 checks)",
+    "used_by": "acceptance evidence (offline only)",
+    "source": "CourtCast",
+    "ownership": "new work",
+    "exists": true,
+    "bytes": 7018,
+    "sha256": "b737cb4f9241421041094a38ee5d3351857b2458193eead4443a01ec6e088e78"
+   },
+   {
+    "path": "Stage/CourtCast/Reports/overlay_and_rollback_drill.json",
+    "role": "patch apply/rollback drill report",
+    "used_by": "acceptance evidence",
+    "source": "CourtCast",
+    "ownership": "new work",
+    "exists": true,
+    "bytes": 1841,
+    "sha256": "a8fbfa98c91ba97f9aedb029cb9f05e33d6ce453b81c108bd92bccd1c421a83d"
+   }
+  ]
+ },
+ "public_fab_candidates_not_acquired": [
+  {
+   "title": "Free Sample Animation Set",
+   "seller": "VanillaLoop",
+   "fabUrl": "https://www.fab.com/listings/5b737d10-b4cd-4294-8f6b-757b9088039d",
+   "price_observed": "Free (schema.org price 0.0 KRW; public page fetched read-only)",
+   "formats": [
+    "Unreal Engine",
+    "Unity"
+   ],
+   "rig": "Epic Skeleton (UE5 Mannequin), IK bones included",
+   "relevant_clip": "Pull Set: Two-handed rope pulling loop (Unreal Engine)",
+   "status": "NOT owned, NOT downloaded, NOT installed, NOT used in assets or patch",
+   "reason_not_used": "Not present in local Fab library/cache; adding to library / selecting license / accepting any terms is forbidden in this task. Listed only as a user-authorized zero-cost candidate.",
+   "if_user_adds_later": "After user adds/acquires via official Fab flow and imports to UE, the clip can be evaluated as a drop-in replacement for CC_RopePull_Loop (runtime kRopeAnimPath) without code restructuring; requires license confirmation by user."
+  },
+  {
+   "title": "Pull Set",
+   "seller": "not verified on public page snapshot",
+   "fabUrl": "https://www.fab.com/listings/5450332f-725b-4559-a603-8407d6a6787f",
+   "description_observed": "64 unique animations (root motion + in-place): two-handed heavy pulling, bracing, heaving, rope winding/unwinding; Epic Skeleton (UE5 Mannequin)",
+   "status": "NOT acquired, NOT downloaded, NOT used; price/license not assumed; paid candidate not selected"
+  }
+ ],
+ "unreal_import_plan": {
+  "executed": false,
+  "program": "Stage/CourtCast/Tools/ue_import_ropepull.py",
+  "bundle": "Stage/CourtCast/Assets/Anims/CC_RopePull_Loop.bundle.json",
+  "temp_source": "/Game/Guard/CourtCast/_Src/RopePull_Loop (deleted after verified output unless CC_KEEP_SOURCE=1)",
+  "final_asset": "/Game/Guard/CourtCast/Anims/CC_RopePull_Loop (SK_Mannequin skeleton, 30fps, 120 frames, 4.0s, rootless/ZERO lock, no notify tracks)",
+  "requires": "later user-authorized resident UE 5.9 session (same PID), PIE=false; see Docs/UE_IMPORT_AND_ACCEPTANCE.md"
+ }
+}

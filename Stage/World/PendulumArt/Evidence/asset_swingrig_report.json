@@ -1,0 +1,313 @@
+{
+  "name": "SM_Pendulum_SwingRig",
+  "verts": 33520,
+  "polys": 29840,
+  "tris": 59488,
+  "bounds_min": [
+    -1.472,
+    -1.4857,
+    -19.9491
+  ],
+  "bounds_max": [
+    1.4381,
+    1.4992,
+    0.2211
+  ],
+  "size": [
+    2.91,
+    2.9849,
+    20.1702
+  ],
+  "uv_layers": [
+    "UVMap"
+  ],
+  "materials": [
+    "M_PendulumRope",
+    "M_PendulumStoneWear"
+  ],
+  "material_slots_used": [
+    0,
+    1
+  ],
+  "nominal_frame": "origin = swing pivot; +Z up; bob centre (0,0,-18.44), R=1.54",
+  "material_slot_order": [
+    "M_PendulumRope",
+    "M_PendulumStoneWear"
+  ],
+  "dependencies": [
+    "T_Pendulum_Rope_D/N/R (Rope003)",
+    "T_Pendulum_Stone_D/N/R (Rock061)",
+    "sculpted SM_Pendulum_Bob geometry via Work/bob_verts.npy"
+  ],
+  "report": {
+    "nominal": {
+      "H": 20.0,
+      "bob_center_z": -18.44,
+      "bob_radius": 1.54,
+      "rope_radius": 0.052
+    },
+    "eye": {
+      "turns": 5,
+      "center_radius_m": 0.163,
+      "y_positions_m": [
+        -0.292,
+        -0.146,
+        0.0,
+        0.146,
+        0.292
+      ],
+      "axle_radius_m": 0.105,
+      "radial_clearance_m": 0.006
+    },
+    "girth_bands": {
+      "count": 2,
+      "h_norm": [
+        0.4,
+        0.16
+      ],
+      "normals": [
+        [
+          0.08504844456911087,
+          0.06003419682383537,
+          0.9945665597915649
+        ],
+        [
+          -0.05503647401928902,
+          0.0750497430562973,
+          0.9956598281860352
+        ]
+      ],
+      "min_surface_clearance_m": [
+        0.0047,
+        0.0043
+      ]
+    },
+    "cradle_slings": {
+      "count": 4,
+      "pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "min_surface_clearance_m": 0.0043,
+      "bottom_surface_z_m": -19.788,
+      "bottom_rope_center_z_m": -19.845,
+      "bottom_lashing_turns": 3,
+      "slings": [
+        {
+          "pair": [
+            0,
+            2
+          ],
+          "points": 96,
+          "length_m": 6.032,
+          "lowest_z_m": -19.899,
+          "min_clearance_m": 0.0044
+        },
+        {
+          "pair": [
+            1,
+            3
+          ],
+          "points": 96,
+          "length_m": 5.819,
+          "lowest_z_m": -19.877,
+          "min_clearance_m": 0.0044
+        },
+        {
+          "pair": [
+            4,
+            6
+          ],
+          "points": 96,
+          "length_m": 5.234,
+          "lowest_z_m": -19.877,
+          "min_clearance_m": 0.0045
+        },
+        {
+          "pair": [
+            5,
+            7
+          ],
+          "points": 96,
+          "length_m": 5.063,
+          "lowest_z_m": -19.89,
+          "min_clearance_m": 0.0043
+        }
+      ]
+    },
+    "vertical_ropes": {
+      "count": 8,
+      "min_surface_clearance_m": 0.0048,
+      "ropes": [
+        {
+          "attach": 6,
+          "band": 1,
+          "band_sample": 65,
+          "start": [
+            0.06,
+            -0.23,
+            -0.235
+          ],
+          "end": [
+            -0.6751,
+            -1.3239,
+            -18.1301
+          ],
+          "length_m": 17.944,
+          "min_clearance_m": 0.022
+        },
+        {
+          "attach": 3,
+          "band": 0,
+          "band_sample": 77,
+          "start": [
+            -0.0427,
+            -0.1643,
+            -0.235
+          ],
+          "end": [
+            0.4327,
+            -1.0873,
+            -17.792
+          ],
+          "length_m": 17.588,
+          "min_clearance_m": 0.0581
+        },
+        {
+          "attach": 7,
+          "band": 1,
+          "band_sample": 89,
+          "start": [
+            0.0693,
+            -0.0986,
+            -0.235
+          ],
+          "end": [
+            1.1599,
+            -0.5546,
+            -18.0866
+          ],
+          "length_m": 17.891,
+          "min_clearance_m": 0.0522
+        },
+        {
+          "attach": 2,
+          "band": 0,
+          "band_sample": 53,
+          "start": [
+            -0.0724,
+            -0.0329,
+            -0.235
+          ],
+          "end": [
+            -1.2163,
+            -0.388,
+            -17.6932
+          ],
+          "length_m": 17.499,
+          "min_clearance_m": 0.048
+        },
+        {
+          "attach": 0,
+          "band": 0,
+          "band_sample": 5,
+          "start": [
+            0.0441,
+            0.0329,
+            -0.235
+          ],
+          "end": [
+            1.2574,
+            0.4403,
+            -17.9529
+          ],
+          "length_m": 17.764,
+          "min_clearance_m": 0.0048
+        },
+        {
+          "attach": 5,
+          "band": 1,
+          "band_sample": 41,
+          "start": [
+            -0.0561,
+            0.0986,
+            -0.235
+          ],
+          "end": [
+            -1.2887,
+            0.6412,
+            -18.3121
+          ],
+          "length_m": 18.127,
+          "min_clearance_m": 0.0356
+        },
+        {
+          "attach": 4,
+          "band": 1,
+          "band_sample": 17,
+          "start": [
+            0.078,
+            0.1643,
+            -0.235
+          ],
+          "end": [
+            0.5867,
+            1.2366,
+            -18.2533
+          ],
+          "length_m": 18.057,
+          "min_clearance_m": 0.0234
+        },
+        {
+          "attach": 1,
+          "band": 0,
+          "band_sample": 29,
+          "start": [
+            -0.0543,
+            0.23,
+            -0.235
+          ],
+          "end": [
+            -0.3604,
+            1.2574,
+            -17.8657
+          ],
+          "length_m": 17.663,
+          "min_clearance_m": 0.0268
+        }
+      ]
+    },
+    "knots": {
+      "count": 8,
+      "turns_per_knot": 4,
+      "bridle_loop_per_knot": 1,
+      "binding_radius_m": 0.023
+    },
+    "whipping": {
+      "turns": 6,
+      "z_range_m": [
+        -0.45,
+        -0.285
+      ],
+      "ellipse_m": [
+        0.118,
+        0.3
+      ]
+    }
+  },
+  "design_note": "8 tension ropes + 2 girth bands + 4 under-stone cradle U-slings + 3 bottom lashing wraps + 8 wrapped knots + 2 conformal chafe rings"
+}

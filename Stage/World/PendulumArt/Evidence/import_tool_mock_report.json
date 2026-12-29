@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "textures": [
+    {
+      "name": "T_Pendulum_Bob_D",
+      "status": "imported",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "T_Pendulum_Bob_N",
+      "status": "imported",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "textures_count": 18,
+  "materials": [
+    {
+      "name": "M_PendulumStone",
+      "status": "created",
+      "expressions": 27
+    },
+    {
+      "name": "M_PendulumStoneWear",
+      "status": "created",
+      "expressions": 27
+    },
+    {
+      "name": "M_PendulumBob",
+      "status": "created",
+      "expressions": 27
+    },
+    {
+      "name": "M_PendulumRope",
+      "status": "created",
+      "expressions": 27
+    },
+    {
+      "name": "M_PendulumWood",
+      "status": "created",
+      "expressions": 27
+    },
+    {
+      "name": "M_PendulumIron",
+      "status": "created",
+      "expressions": 31
+    },
+    {
+      "name": "M_PendulumRopeCoil",
+      "status": "created",
+      "expressions": 17
+    }
+  ],
+  "meshes_count": 9,
+  "validate_ok": true,
+  "failed": []
+}

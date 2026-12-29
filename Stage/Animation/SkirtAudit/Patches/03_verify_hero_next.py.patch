@@ -1,0 +1,179 @@
+diff --git a/Tools/HeroNext/verify_hero_next.py b/Tools/HeroNext/verify_hero_next.py
+index 3c4136d..0df0b1b 100644
+--- a/Tools/HeroNext/verify_hero_next.py
++++ b/Tools/HeroNext/verify_hero_next.py
+@@ -8,9 +8,15 @@
+   * native single-node animation/pose path unchanged (crash-path regression kept)
+   * legacy Stage/HeroNext patches + installer sandbox still verified in installed mode
+ 
++SkirtAudit (2026-12-22): performance.disable_cloth=False keeps the original SK_Guard
++ChaosCloth (Wuxia_Clothing + PHYS_Guard leg capsules) active for the outer skirt section;
++this verifier now asserts cloth enabled + real embedded cloth asset/config/collider evidence.
++
+ It validates:
+   * baseline applicability (project files still match Baseline or already Installed)
+   * staged candidate files, config reproducibility, asset existence & metadata
++  * real SK_Guard / Wuxia_Clothing / PHYS_Guard / ChaosClothConfig cloth evidence
++    (section 0 cloth binding, 2352-vertex physical mesh, MaxDistance 0..100, leg capsules)
+   * static safety constraints (no reflection/header changes, no global static
+     destructor caches, async load + weak callback, PIE cleanup, GuardPass01
+     log-key isolation, finished-material data mode, accessory-only RT/MID pipeline)
+@@ -355,8 +361,10 @@
+     perf = cfg["performance"]
+     check(perf["async_load"] is True and perf["hide_until_ready"] is True, "async load + hide until ready")
+     check(perf["body_forced_lod"] >= 2 and perf["head_forced_lod"] >= 2, "LOD request configured (runtime clamps to available LODs)")
+-    check(perf["disable_cloth"] is True and perf["groom_simulation"] is False and perf["groom_cast_shadow"] is False,
+-          "cloth/Groom simulation/shadow disabled for low-spec")
++    check(perf["disable_cloth"] is False and perf["groom_simulation"] is False and perf["groom_cast_shadow"] is False,
++          "cloth simulation enabled for outer-skirt/leg avoidance; Groom simulation/shadow disabled")
++    check('"disable_cloth": false' in cand_cfg.read_text(encoding="utf-8"),
++          "generated config serializes disable_cloth=false (cannot silently revert to true)")
+     anim = cfg["animation"]
+     check(anim["walk_natural_speed_fallback"] > 0 and anim["jog_natural_speed_fallback"] > 0, "natural speed fallbacks valid")
+     check(anim["jog_playrate_max"] >= 810.0 / anim["jog_natural_speed_fallback"], "jog playrate max covers 8.1 m/s sprint")
+@@ -417,6 +425,126 @@
+         p = asset_disk(a["animations"][key]["path"])
+         b = p.read_bytes() if p.exists() else b""
+         check(b"SK_Mannequin" in b and b"AnimSequence" in b, f"animation {key} is SK_Mannequin AnimSequence")
++
++    # ------------------------------------------------------------------ real cloth asset evidence (SkirtAudit)
++    skirt_tool = SCRIPT.parent.parent / "SkirtAudit" / "uasset_cloth.py"
++    check(skirt_tool.exists(), "Tools/SkirtAudit/uasset_cloth.py present for cloth evidence", str(skirt_tool))
++    if skirt_tool.exists():
++        try:
++            import importlib.util
++            _spec = importlib.util.spec_from_file_location("skirtaudit_uasset_cloth", str(skirt_tool))
++            ucmod = importlib.util.module_from_spec(_spec)
++            _spec.loader.exec_module(ucmod)
++            ev = ucmod.collect_evidence(PROJECT_ROOT)
++            skv = ev["sk_guard"]
++            cav = skv["cloth_asset"]
++            pmv = cav["physical_mesh"]
++            phv = ev["phys_guard"]
++            rc = ev["rest_clearance"]
++            check([m["material"] for m in skv["material_slots"]]
++                  == ["MI_Guard_Skirt", "M_Transparent", "MI_Guard_Pants", "MI_Guard_Clo", "MI_Guard_Weapon", "MI_Guard_Misc"],
++                  "SK_Guard has the 6 finished material slots in order (MI_Guard_Skirt first)")
++            check([m["slot_name"] for m in skv["material_slots"]]
++                  == ["M_skirt8", "M_skirt_004", "M_pants10", "M_clo10", "M_weapon10", "M_misc10"],
++                  "SK_Guard material slot names match Guard assets")
++            totv = skv["totals"]
++            check(totv["section_count"] == 6 and totv["lod_count"] == 1 and totv["vertices"] == 77632
++                  and totv["triangles"] == 125362 and totv["index_buffer_count"] == 376086
++                  and totv["active_bone_indices_count"] == 143,
++                  "SK_Guard LOD0: 6 sections / 77632 verts / 125362 tris / 376086 indices", totv)
++            s0 = skv["sections"][0]
++            check(s0["material"] == "MI_Guard_Skirt" and s0["material_index"] == 0 and s0["num_vertices"] == 11218
++                  and s0["num_triangles"] == 18966 and s0["base_index"] == 0 and s0["base_vertex_index"] == 0
++                  and s0["cloth_mapping_lods"] == [56090] and s0["correspond_cloth_asset_index"] == 0
++                  and s0["clothing_asset_guid"] == cav["asset_guid"] and s0["clothing_asset_lod_index"] == 0
++                  and s0["bone_map_length"] == 78 and s0["max_bone_influences"] == 12,
++                  "SK_Guard section 0 (MI_Guard_Skirt) is cloth-driven: 11218 verts, 56090 (=5x) mappings, GUID/LOD0",
++                  {k: s0[k] for k in ("material", "num_vertices", "num_triangles", "cloth_mapping_lods",
++                                       "correspond_cloth_asset_index", "clothing_asset_guid", "clothing_asset_lod_index")})
++            check(cav["physics_asset"] == "PHYS_Guard" and cav["reference_bone_index"] == 1
++                  and cav["reference_bone_name"] == "pelvis" and cav["used_bone_count"] == 78
++                  and cav["used_bone_indices_match_skeleton_names"] is True and cav["lod_map"] == [0]
++                  and cav["lod_data_count"] == 1 and cav["asset_guid"] == "3327ce3a5f3f7845ac0df51ae3f6d182",
++                  "Wuxia_Clothing: PHYS_Guard, refbone pelvis, 78 used bones, LodMap [0], expected GUID", cav["asset_guid"])
++            check(cav["cloth_configs_map"] == {"ChaosClothConfig": "ChaosClothConfig",
++                                               "ChaosClothSharedSimConfig": "ChaosClothSharedSimConfig"},
++                  "Wuxia_Clothing references both embedded cloth config assets")
++            check(pmv["vertices"] == 2352 and pmv["normals"] == 2352 and pmv["indices"] == 13200
++                  and pmv["triangles"] == 4400 and pmv["max_vertex_index"] == 2351
++                  and pmv["max_bone_weights"] == 12 and pmv["num_fixed_verts"] == 0
++                  and pmv["inverse_masses_nonzero"] == 0 and pmv["bone_data_vertices"] == 2352
++                  and pmv["bone_data_weight_errors"] == 0 and pmv["bone_data_max_nonzero_influences"] == 12,
++                  "Wuxia_Clothing physical mesh: 2352 verts / 4400 tris / 12 influences / clean weights", pmv)
++            wm = pmv["weight_maps"]
++            check(set(wm.keys()) == {"1", "2", "3", "4"} and wm["1"]["num_values"] == 2352
++                  and wm["1"]["target"] == "MaxDistance" and wm["1"]["min"] == 0.0 and wm["1"]["max"] == 100.0
++                  and wm["1"]["zeros"] == 273 and wm["1"]["positive"] == 2079
++                  and abs(wm["1"]["mean"] - 65.9369) < 0.05
++                  and all(wm[k]["num_values"] == 0 for k in ("2", "3", "4")),
++                  "Wuxia_Clothing MaxDistance map complete (min 0 / max 100 / 273 fixed / 2079 dynamic); other maps empty", wm["1"])
++            pw = pmv["point_weight_maps"]
++            check(len(pw) == 1 and pw[0]["target"] == "MaxDistance" and pw[0]["enabled"] is True
++                  and pw[0]["num_values"] == 2352 and pw[0]["values_equal_weightmap_1"] is True
++                  and pmv["point_weight_maps_equal_weightmap_1"] is True,
++                  "Wuxia_Clothing enabled editable MaxDistance point weight map matches runtime map", pw)
++            lf = pmv["lod_flags"]
++            check(lf["bUseMultipleInfluences"] is True and abs(lf["SkinningKernelRadius"] - 100.0) < 1e-6
++                  and lf["bSmoothTransition"] is True
++                  and pmv["tethers"]["GeodesicTethers"]["present"] is True
++                  and pmv["tethers"]["GeodesicTethers"]["tethers"] == 1871
++                  and pmv["tethers"]["EuclideanTethers"]["tethers"] == 0,
++                  "Wuxia_Clothing LOD0 flags (multi-influence / kernel 100 / smooth) + geodesic tethers 1871", {"flags": lf, "tethers": pmv["tethers"]})
++            ws = pmv["cloth_weight_sums_by_group"]
++            check(abs(ws.get("skirt", 0) - 1473.22) < 0.5 and abs(ws.get("front", 0) - 307.28) < 0.5
++                  and abs(ws.get("pelvis", 0) - 303.93) < 0.5 and abs(ws.get("thigh", 0) - 160.46) < 0.5
++                  and abs(ws.get("spine", 0) - 107.11) < 0.5 and ws.get("calf", 0) < 0.2,
++                  "Wuxia_Clothing physical mesh weights mainly skirt/front/pelvis/thigh/spine", ws)
++            cc = skv["cloth_configs"]["ChaosClothConfig"]
++            sc = skv["cloth_configs"]["ChaosClothSharedSimConfig"]
++            cov = cc["overrides"] if cc else {}
++            ceff = cc["effective"] if cc else {}
++            sov = sc["overrides"] if sc else {}
++            seff = sc["effective"] if sc else {}
++            check(set(cov.keys()) == {"bUseBendingElements", "CollisionThickness", "FrictionCoefficient", "bUseCCD",
++                                      "DampingCoefficient", "AnimDriveStiffness"}
++                  and cov.get("bUseBendingElements") is True and abs(cov.get("CollisionThickness", 0) - 3.0) < 1e-6
++                  and abs(cov.get("FrictionCoefficient", -1) - 0.0) < 1e-6 and cov.get("bUseCCD") is True
++                  and abs(cov.get("DampingCoefficient", 0) - 0.05) < 1e-6
++                  and cov.get("AnimDriveStiffness") == {"Low": 0.4}
++                  and ceff.get("AnimDriveStiffness") == {"Low": 0.4, "High": 1.0},
++                  "ChaosClothConfig overrides: bending elements, thickness 3, friction 0, CCD, damping .05, anim drive .4..1",
++                  cov)
++            check(ceff.get("bUseLegacyBackstop") is False and ceff.get("bUseSelfCollisions") is False
++                  and ceff.get("bUseSelfCollisionSpheres") is False and abs(ceff.get("Density", 0) - 0.35) < 1e-6
++                  and ceff.get("bUseGeodesicDistance") is True
++                  and ceff.get("EdgeStiffnessWeighted") == {"Low": 1.0, "High": 1.0},
++                  "ChaosClothConfig effective defaults sensible (density .35, geodesic, no self collision)", ceff.get("Density"))
++            check(sov == {"IterationCount": 2} and seff.get("MaxIterationCount") == 10
++                  and seff.get("SubdivisionCount") == 1 and seff.get("bUseLocalSpaceSimulation") is True
++                  and seff.get("bUseXPBDConstraints") is False,
++                  "ChaosClothSharedSimConfig: 2 solver iterations, max 10, 1 substep, local-space simulation", {"overrides": sov, "effective": seff})
++            check(phv["body_count"] == 22 and phv["shape_count"] == 23
++                  and phv["bones_without_requested_colliders"] == [] and len(phv["leg_capsules"]) == 4
++                  and len(phv["pelvis_capsules"]) == 2
++                  and [c["bone"] for c in phv["leg_capsules"]] == ["thigh_l", "calf_l", "thigh_r", "calf_r"]
++                  and abs(phv["leg_capsules"][0]["radius"] - 9.75) < 1e-3
++                  and abs(phv["leg_capsules"][1]["radius"] - 10.0) < 1e-3
++                  and abs(phv["leg_capsules"][2]["radius"] - 9.75) < 1e-3
++                  and abs(phv["leg_capsules"][3]["radius"] - 10.5) < 1e-3,
++                  "PHYS_Guard: 22 bodies / 23 shapes with thigh+calf capsule colliders (ChaosCloth extracts all)",
++                  {"bodies": phv["body_count"], "shapes": phv["shape_count"],
++                   "leg_radii": [round(c["radius"], 2) for c in phv["leg_capsules"]]})
++            check(rc["cloth_physical_mesh"]["penetrating_gt_0cm"] == 0
++                  and abs(rc["cloth_physical_mesh"]["min_cm"] - 1.904) < 0.05
++                  and rc["cloth_physical_mesh"]["near_within_3cm"] == 65
++                  and rc["render_section0_MI_Guard_Skirt"]["penetrating_gt_0cm"] == 0
++                  and abs(rc["render_section0_MI_Guard_Skirt"]["min_cm"] - 0.978) < 0.05
++                  and rc["render_section0_MI_Guard_Skirt"]["near_within_3cm"] == 405
++                  and rc["render_section1_M_Transparent"]["near_within_3cm"] == 65,
++                  "Rest-pose cloth/skirt clearance clean vs leg capsules (min ~1.9cm physical / ~0.98cm render, 0 inside)",
++                  {"cloth": rc["cloth_physical_mesh"], "section0": rc["render_section0_MI_Guard_Skirt"]})
++        except Exception as exc:
++            check(False, "SkirtAudit real cloth asset evidence parses and validates", str(exc))
+ 
+     # ------------------------------------------------------------------ C++ static checks
+     cpp_text = read_text(cand_cpp)
+@@ -478,8 +606,17 @@
+     check("SetLeaderPoseComponent(Body, true, true)" in inl_code, "head leader-posed to body")
+     check("SetMorphTarget" in cpp_code + inl_code and "HERO_EXPR_SETUP" in inl_text and "HERO_EXPR_BLINK" in inl_text,
+           "head morph expression setup/blink present")
++    # SkirtAudit: the existing native cloth switch must stay wired to Config.Perf.bDisableCloth
++    # (false => bAllowClothActors=true, bDisableClothSimulation=false) and set before RegisterComponent.
++    cloth_assign = inl_text.find("Body->bAllowClothActors = !Config.Perf.bDisableCloth;")
++    cloth_disable = inl_text.find("Body->bDisableClothSimulation = Config.Perf.bDisableCloth;")
++    body_register = inl_text.find("Body->RegisterComponent();", max(0, cloth_assign))
++    check(cloth_assign >= 0 and cloth_disable > cloth_assign and body_register > cloth_disable,
++          "body cloth actors/simulation wired from Config.Perf.bDisableCloth before RegisterComponent")
++    check('ReadBool(*PerfObj, TEXT("disable_cloth"), Out.Perf.bDisableCloth);' in inl_text,
++          "runtime reads performance.disable_cloth into Perf.bDisableCloth")
+     check("bDisableClothSimulation" in inl_code and "bAllowClothActors" in inl_code and "bEnableUpdateRateOptimizations = false" in inl_code,
+-          "cloth disabled + URO disabled for native source synchronization")
++          "native cloth toggle present + URO disabled for native source synchronization")
+     check("bOverrideSettings" in inl_text and "bEnableSimulation" in inl_text and "SimulationSettings" in inl_text,
+           "Groom simulation explicitly overridden off via reflection")
+     check("ShowMaterialSection" in inl_code and "HIDDEN_SLOT" in inl_text,

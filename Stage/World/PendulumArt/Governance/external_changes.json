@@ -1,0 +1,15 @@
+{
+  "schema": "pendulumart_external_changes_v1",
+  "note": "Files outside Stage/PendulumArt observed changed by OTHER concurrent sessions between baseline capture and final static verification; PendulumArt never writes outside its stage.",
+  "changes": [
+    {
+      "path": "Stage/OpeningArt/Scripts/extract_textures.py",
+      "baseline_sha256": "ea7b63a9ad428f03e91f0140e515a56269f6f0596e09b2e55afc6a1ebb5d4ab1",
+      "baseline_bytes": 15000,
+      "observed_sha256": "8cc56c92191086af1e44211a1d64284d210d233c6bfd6f8acfc745046a7db55b",
+      "observed_bytes": 16896,
+      "observed_mtime_local": "2026-12-22T19:20:45+08:00",
+      "attribution": "external concurrent session (not Stage/PendulumArt); only read-only import was used by our extraction script"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "generated": "2026-12-22 23:25:44",
+  "root": "E:\\Projects\\ThreeBody\\Stage\\ElderSkinRescue",
+  "files": [
+    {
+      "path": "HANDOFF.md",
+      "bytes": 9479,
+      "sha256": "68e80822a4bf0f074a204b417b24413b970212c9c5f431f79ec02789d804a887"
+    },
+    {
+      "path": "Deliver/SK_Wenwang_ElderGarments_Rescue.fbx",
+      "bytes": 7096146,
+      "sha256": "a21cec8db8753187de9c814554f971d15985d1dd39862ba989458467a41ae1f4"
+    },
+    {
+      "path": "Tools/ue/import_rescue_elder_ue.py",
+      "bytes": 9903,
+      "sha256": "6f98e62471e9b357168e4e51ba2e230737d5f742567b80be15a4670bd2a3ea7f"
+    },
+    {
+      "path": "Tools/build_rescue_fbx.py",
+      "bytes": 28074,
+      "sha256": "2e174b577736aee51974fe2508b1774cf9450092de2b4e7d46668c666492f0ba"
+    },
+    {
+      "path": "Tools/fbx_lib.py",
+      "bytes": 8335,
+      "sha256": "0c0ffb4f673f84a81ae33a083491bd71c93ee4028b0344d2ba041f95ce1901c4"
+    },
+    {
+      "path": "Tools/verify_fbx.py",
+      "bytes": 12461,
+      "sha256": "dc6467d069883aa57ed33fcb99055a9fb2164e7a7a5b2d543984ee4e120016b9"
+    },
+    {
+      "path": "Tools/verify_blender.py",
+      "bytes": 8534,
+      "sha256": "d87d225b16607648db444c2636ffad3063288cce49bba4ab231f201b1697c560"
+    },
+    {
+      "path": "Tools/dump_body_bones.py",
+      "bytes": 1695,
+      "sha256": "dd048153e6a0d427a260d8103c0c0bf0a81fac321ab0a69b4530044d73ff36bb"
+    },
+    {
+      "path": "Tools/diag_rigs.py",
+      "bytes": 11482,
+      "sha256": "47ccc5b816ed10c287ec97eb745ea3cf296b96a00fa0e663c94f45f0bcd20be5"
+    },
+    {
+      "path": "Tools/render_rescue_preview.py",
+      "bytes": 4545,
+      "sha256": "9d99680cd358645d65d69a9f253860318c5254084c75fd4dc6d35813a4681a1a"
+    },
+    {
+      "path": "Previews/rescue_rest_front.png",
+      "bytes": 795572,
+      "sha256": "5274a017a18b09181a6254ad098435d918c79a758741d1b04092647221cb8a39"
+    },
+    {
+      "path": "Previews/rescue_rest_back.png",
+      "bytes": 783279,
+      "sha256": "205fc8e9e83b791cebb563fcdc5adaad72a32070f466e4d55cd00e939196ccb9"
+    },
+    {
+      "path": "Reports/rescue_build_report.json",
+      "bytes": 9489,
+      "sha256": "c8adbcdcfe6482c945d398da7a5e5566c048f4ace1ec9f2757e835c4ce9032cf"
+    },
+    {
+      "path": "Reports/rescue_verify.json",
+      "bytes": 3951,
+      "sha256": "bca913b9834c85c416a386bbf58b946888756a46b39a97813f9dca05c5213020"
+    },
+    {
+      "path": "Reports/rescue_blender_verify.json",
+      "bytes": 7440,
+      "sha256": "6ebb0951d9a121dcd6101074c9852167cc95cdedc9c716b67a9ea17212982f65"
+    },
+    {
+      "path": "Reports/input_hashes.json",
+      "bytes": 3112,
+      "sha256": "8f8a76bd60b45406211145269918ef32783d54b3b41d8cc727b597a080526aac"
+    },
+    {
+      "path": "Reports/input_hashes_extra.json",
+      "bytes": 4578,
+      "sha256": "55cd1d4e376cae80f68125e7f57cb4f281f2f7eae692417c040dfe8c8a464b77"
+    }
+  ]
+}

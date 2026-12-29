@@ -1,0 +1,1246 @@
+{
+  "verifier": "Stage/GaitStudio/Tools/GaitStudio/verify_gaitstudio.py",
+  "utc": "2026-12-22T06:43:17Z",
+  "scope": "offline only; no UE/MCP/compile/PIE/git executed; real disk/engine/asset/QA-run data checked",
+  "ok": true,
+  "passed": 180,
+  "total": 180,
+  "failed": [],
+  "checks": [
+    {
+      "category": "controls",
+      "name": "live protected files unchanged vs recorded baseline hashes",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "controls",
+      "name": "live ThreeBodyHeroGuardPass.inl equals baseline copy",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "controls",
+      "name": "no /Game/Guard/GaitStudio assets pre-exist in live Content",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "controls",
+      "name": "live Content/Data/threebody-hero-next.json remains untouched (cloth flag/values unchanged)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "controls",
+      "name": "ThreeBody.uproject EngineAssociation is 5.9 and untouched in this stage",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "patch",
+      "name": "candidate inl is byte-reproducible from baseline via anchored hooks",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "patch",
+      "name": "patch01 applies to baseline and yields candidate inl byte-for-byte",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "patch",
+      "name": "patch02 creates new inl byte-for-byte (including BOM/LF)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "patch",
+      "name": "new inl is UTF-8 BOM + LF like parent inl",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "patch",
+      "name": "combined patch equals patch01 + patch02 in sequence",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "patch",
+      "name": "ThreeBodyHeroGuardPass.inl minimal diff <= 140 added lines",
+      "pass": true,
+      "detail": {
+        "added_lines": 54
+      }
+    },
+    {
+      "category": "patch",
+      "name": "only 3 baseline lines replaced (1 comment + idle single-node call + ApplyNativeAnimation drive)",
+      "pass": true,
+      "detail": [
+        "\t\t\t// 复用 GuardPass01 已验证的原生单节点路径：初始待机由源网格自身 tick 求值，ABP_Guard 重定向。",
+        "\t\t\tApplyNativeAnimation(TEXT(\"idle\"), 1.0f, true);",
+        "\t\t\tApplyNativeAnimation(Key, PlayRate, false);"
+      ]
+    },
+    {
+      "category": "safety",
+      "name": "new inl has no custom pose sampling/blending/pose-node API",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "safety",
+      "name": "new inl adds no reflection types/macros (UCLASS/USTRUCT/UPROPERTY/UFUNCTION)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "safety",
+      "name": "new inl has no static local/global state",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "safety",
+      "name": "new inl performs no NewObject/LoadObject/Direct UObject creation",
+      "pass": true,
+      "detail": {
+        "NewObject": false,
+        "LoadObject": false
+      }
+    },
+    {
+      "category": "safety",
+      "name": "new inl contains no legacy PlayAnimation/single-node calls",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "single-node fallback mode switch appears only in TryActivate fallback + Deactivate (2x)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "only AnimMontage.h + PackageName.h + ThreeBodyHeroGait.inl includes added",
+      "pass": true,
+      "detail": [
+        "#include \"Animation/AnimMontage.h\"",
+        "#include \"Misc/PackageName.h\"",
+        "#include \"ThreeBodyHeroGait.inl\""
+      ]
+    },
+    {
+      "category": "safety",
+      "name": "protected cloth/material/camera/legacy-config lines remain byte-identical in parent inl",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "safety",
+      "name": "new inl does not modify cloth/material/light/input/movement/capsule behavior",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "consistency",
+      "name": "C++ tuning default present: CrouchWalkEnterSpeed = 85.0f",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "consistency",
+      "name": "C++ tuning default present: CrouchWalkExitSpeed = 55.0f",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "consistency",
+      "name": "C++ tuning default present: CrouchSwitchDebounce = 0.12f",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "consistency",
+      "name": "C++ tuning default present: CrouchWalkNaturalSpeed = 190.0f",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "consistency",
+      "name": "C++ tuning default present: CrouchWalkRateMin = 0.65f",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "consistency",
+      "name": "C++ tuning default present: CrouchWalkRateMax = 1.35f",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "consistency",
+      "name": "C++ tuning default present: CrouchBlendIn = 0.24f",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "consistency",
+      "name": "C++ tuning default present: CrouchBlendOut = 0.28f",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "local engine version is 5.9.0 / CL 61469031",
+      "pass": true,
+      "detail": {
+        "MajorVersion": 5,
+        "MinorVersion": 9,
+        "PatchVersion": 0,
+        "Changelist": 61469031,
+        "CompatibleChangelist": 0,
+        "IsLicenseeVersion": 0,
+        "IsPromotedBuild": 1,
+        "BranchName": "++UE5+Release-5.9"
+      }
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: SkeletalMeshComponent.h :: void SetAnimInstanceClass(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: SkeletalMeshComponent.h :: void SetAnimationMode(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: SkeletalMeshComponent.h :: GetAnimInstance() const",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: SkeletalMeshComponent.h :: GetAnimationMode() const",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimInstance.h :: float Montage_Play(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimInstance.h :: void Montage_Stop(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimInstance.h :: void Montage_SetPlayRate(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimInstance.h :: void Montage_SetNextSection(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimInstance.h :: bool Montage_IsActive(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimInstance.h :: void StopAllMontages(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimMontage.h :: CreateSlotAnimationAsDynamicMontage(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimMontage.h :: FName GetGroupName() const",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimSequence.h :: bool HasRootMotion() const override",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimSequence.h :: bool bEnableRootMotion",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimSequenceBase.h :: GetPlayLength() const",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimationAsset.h :: GetSkeleton()",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: PackageName.h :: DoesPackageExist(const FString& LongPackageName",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: BlendSpaceScriptingLibrary.h :: GetController(UBlendSpace* BlendSpace)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: BlendSpaceScriptingLibrary.h :: Setup(UBlendSpace* BlendSpace",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: BlendSpaceController.h :: AddSample(const FBlendSample& Sample",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: BlendSpaceController.h :: AddAnimationSample(const UAnimSequence* Animation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: BlendSpaceController.h :: SetAxisParameter(int32 AxisIndex",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: BlendSpaceController.h :: ClearSamples(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimationBlueprintLibrary.h :: AddNodeAssetOverride(UAnimBlueprint* AnimBlueprint",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimationBlueprintLibrary.h :: GetAnimationGraphs(UAnimBlueprint* AnimationBlueprint",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimationBlueprintLibrary.h :: GetNodesOfClass(UAnimBlueprint* AnimationBlueprint",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimBlueprintFactory.h :: TSubclassOf<class UAnimInstance> ParentClass",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimBlueprintFactory.h :: TObjectPtr<class USkeleton> TargetSkeleton",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: BlueprintEditorLibrary.h :: CompileBlueprint(UBlueprint* Blueprint)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: BlueprintEditorLibrary.h :: GeneratedClass(UBlueprint* BlueprintObj)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimBlueprintCompiler.cpp :: bIsDerivedAnimBlueprint && DefaultAnimInstance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimBlueprintCompiler.cpp :: AssetOverrides",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimBlueprintCompiler.cpp :: GraphNode->OverrideAssets(Context)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimGraphNode_BlendSpacePlayer.cpp :: void UAnimGraphNode_BlendSpacePlayer::OnOverrideAssets(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimGraphNode_SequencePlayer.cpp :: void UAnimGraphNode_SequencePlayer::OnOverrideAssets(",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: AnimBlueprint.h :: ParentAssetOverrides",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: BlendSpace.h :: bool bMirror",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "5.9 header token: MirrorDataTable.h :: class UMirrorDataTable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine",
+      "name": "every engine call used by new inl exists in verified 5.9 headers",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "engine",
+      "name": "builder references verified official 5.9 Python APIs",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "engine",
+      "name": "builder has no subprocess/socket/urllib and defaults to probe",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "ABP_Unarmed skeleton is SK_Mannequin",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "ABP_Unarmed imports all override targets",
+      "pass": true,
+      "detail": [
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Rigs/CR_Mannequin_FootIK"
+      ]
+    },
+    {
+      "category": "assets",
+      "name": "ABP_Unarmed keeps DefaultSlot + FootIK ControlRig + native state machines",
+      "pass": true,
+      "detail": {
+        "?": 1,
+        "AnimBlueprint": 1,
+        "AnimBlueprintExtension_Attributes": 1,
+        "AnimBlueprintExtension_Base": 1,
+        "AnimBlueprintExtension_CachedPose": 1,
+        "AnimBlueprintExtension_PropertyAccess": 1,
+        "AnimBlueprintExtension_StateMachine": 1,
+        "AnimBlueprintGeneratedClass": 1,
+        "AnimGraphNodeBinding_Base": 26,
+        "AnimGraphNode_BlendSpacePlayer": 1,
+        "AnimGraphNode_ControlRig": 1,
+        "AnimGraphNode_Root": 1,
+        "AnimGraphNode_SaveCachedPose": 1,
+        "AnimGraphNode_SequencePlayer": 4,
+        "AnimGraphNode_Slot": 1,
+        "AnimGraphNode_StateMachine": 2,
+        "AnimGraphNode_StateResult": 6,
+        "AnimGraphNode_TransitionResult": 8,
+        "AnimGraphNode_UseCachedPose": 1,
+        "AnimStateAliasNode": 2,
+        "AnimStateEntryNode": 2,
+        "AnimStateNode": 6,
+        "AnimStateTransitionNode": 8,
+        "AnimationGraph": 1,
+        "AnimationStateGraph": 6,
+        "AnimationStateMachineGraph": 2,
+        "AnimationTransitionGraph": 8,
+        "EdGraph": 1,
+        "EdGraphNode_Comment": 6,
+        "Function": 5,
+        "K2Node_CallFunction": 10,
+        "K2Node_CommutativeAssociativeBinaryOperator": 2,
+        "K2Node_DynamicCast": 1,
+        "K2Node_Event": 2,
+        "K2Node_ExecutionSequence": 1,
+        "K2Node_Knot": 3,
+        "K2Node_PromotableOperator": 3,
+        "K2Node_Select": 1,
+        "K2Node_VariableGet": 21,
+        "K2Node_VariableSet": 7,
+        "ScriptStruct": 2
+      }
+    },
+    {
+      "category": "assets",
+      "name": "ABP_Unarmed has 1 BlendSpacePlayer + 4 SequencePlayers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "BS_Idle_Walk_Run axes are Direction[-180,180] & Speed[0,600] on SK_Mannequin",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Direction",
+          "min": -180.0,
+          "max": 180.0,
+          "grid": 8,
+          "snap": true,
+          "wrap": false
+        },
+        {
+          "name": "Speed",
+          "min": 0.0,
+          "max": 600.0,
+          "grid": null,
+          "snap": true,
+          "wrap": false
+        }
+      ]
+    },
+    {
+      "category": "assets",
+      "name": "BS_Idle_Walk_Run has 27 samples (template duplicated then cleared via official setup)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "ABP_Guard still retargets from parent skeletal mesh on SKEL_Guard",
+      "pass": true,
+      "detail": [
+        "ParentSkeletalMeshComponent"
+      ]
+    },
+    {
+      "category": "assets",
+      "name": "staged extra hash matches manifest: M_Neutral_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "read-only GASP source exists & matches: M_Neutral_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "tier matches PoseSearch presence: M_Neutral_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source skeleton SK_UEFN_Mannequin + non-empty: M_Neutral_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source notifies subset of MotionTransfer stub plan: M_Neutral_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "staged extra hash matches manifest: M_Relaxed_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "read-only GASP source exists & matches: M_Relaxed_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "tier matches PoseSearch presence: M_Relaxed_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source skeleton SK_UEFN_Mannequin + non-empty: M_Relaxed_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source notifies subset of MotionTransfer stub plan: M_Relaxed_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "staged extra hash matches manifest: M_Neutral_Walk_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "read-only GASP source exists & matches: M_Neutral_Walk_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "tier matches PoseSearch presence: M_Neutral_Walk_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source skeleton SK_UEFN_Mannequin + non-empty: M_Neutral_Walk_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source notifies subset of MotionTransfer stub plan: M_Neutral_Walk_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "staged extra hash matches manifest: M_Neutral_Walk_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "read-only GASP source exists & matches: M_Neutral_Walk_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "tier matches PoseSearch presence: M_Neutral_Walk_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source skeleton SK_UEFN_Mannequin + non-empty: M_Neutral_Walk_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source notifies subset of MotionTransfer stub plan: M_Neutral_Walk_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "staged extra hash matches manifest: M_Neutral_Run_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "read-only GASP source exists & matches: M_Neutral_Run_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "tier matches PoseSearch presence: M_Neutral_Run_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source skeleton SK_UEFN_Mannequin + non-empty: M_Neutral_Run_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source notifies subset of MotionTransfer stub plan: M_Neutral_Run_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "staged extra hash matches manifest: M_Neutral_Run_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "read-only GASP source exists & matches: M_Neutral_Run_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "tier matches PoseSearch presence: M_Neutral_Run_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source skeleton SK_UEFN_Mannequin + non-empty: M_Neutral_Run_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source notifies subset of MotionTransfer stub plan: M_Neutral_Run_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "staged extra hash matches manifest: M_Neutral_Run_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "read-only GASP source exists & matches: M_Neutral_Run_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "tier matches PoseSearch presence: M_Neutral_Run_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source skeleton SK_UEFN_Mannequin + non-empty: M_Neutral_Run_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source notifies subset of MotionTransfer stub plan: M_Neutral_Run_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "staged extra hash matches manifest: M_Neutral_Run_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "read-only GASP source exists & matches: M_Neutral_Run_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "tier matches PoseSearch presence: M_Neutral_Run_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source skeleton SK_UEFN_Mannequin + non-empty: M_Neutral_Run_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source notifies subset of MotionTransfer stub plan: M_Neutral_Run_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "staged extra hash matches manifest: M_Neutral_Sprint_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "read-only GASP source exists & matches: M_Neutral_Sprint_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "tier matches PoseSearch presence: M_Neutral_Sprint_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source skeleton SK_UEFN_Mannequin + non-empty: M_Neutral_Sprint_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source notifies subset of MotionTransfer stub plan: M_Neutral_Sprint_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "staged extra hash matches manifest: M_Neutral_Sprint_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "read-only GASP source exists & matches: M_Neutral_Sprint_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "tier matches PoseSearch presence: M_Neutral_Sprint_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source skeleton SK_UEFN_Mannequin + non-empty: M_Neutral_Sprint_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "assets",
+      "name": "extra source notifies subset of MotionTransfer stub plan: M_Neutral_Sprint_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "selection",
+      "name": "selection report ok and no problems",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "selection",
+      "name": "extra outputs naming matches MotionTransfer MT_<id> in same Anims folder",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "selection",
+      "name": "extra outputs disjoint from MotionTransfer outputs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "selection",
+      "name": "extra manifest target equals MotionTransfer target",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "selection",
+      "name": "extra manifest notify stubs covered by MotionTransfer plan",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "selection",
+      "name": "asset map roles reference only real MotionTransfer/extra clips",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "selection",
+      "name": "required ground roles have Tier A guarantee in real selection",
+      "pass": true,
+      "detail": {
+        "idle": [
+          "LookAtPOI_test_relaxed_idle_loop"
+        ],
+        "walk_f": [
+          "LookAtPOI_test_walk_loop"
+        ],
+        "run_f": [
+          "LookAtPOI_test_sprint_loop",
+          "M_Relaxed_Run_Loop_FL"
+        ],
+        "sprint_f": [
+          "LookAtPOI_test_sprint_loop",
+          "M_Neutral_Sprint_Loop_FL"
+        ],
+        "fall": [
+          "M_Relaxed_Jump_Loop_Fall"
+        ],
+        "crouch_idle": [
+          "LookAtPOI_test_crouch_loop"
+        ],
+        "crouch_walk": [
+          "M_Neutral_Crouch_Loop_FL"
+        ]
+      }
+    },
+    {
+      "category": "selection",
+      "name": "extra manifest accepted by real MotionTransfer offline functions + run_apply(manifest_path=...)",
+      "pass": true,
+      "detail": {
+        "tcfg_output_root": "/Game/Guard/MotionTransfer/Anims",
+        "selected": 10,
+        "run_apply_has_manifest_path": true
+      }
+    },
+    {
+      "category": "selection",
+      "name": "extra manifest staged_rel files all present under StagedContent with matching sha256",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "selection",
+      "name": "asset map uses real MT_* package paths only",
+      "pass": true,
+      "detail": 28
+    },
+    {
+      "category": "selection",
+      "name": "gait_plan self-tests pass (real manifests + labelled synthetic fixtures)",
+      "pass": true,
+      "detail": {
+        "passed": 160,
+        "total": 160
+      }
+    },
+    {
+      "category": "selection",
+      "name": "self-test report explicitly labels synthetic fixtures",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "baseline",
+      "name": "real LocomotionQA baseline run directory exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "baseline",
+      "name": "real baseline summary 93 checks all PASS",
+      "pass": true,
+      "detail": {
+        "count": 93,
+        "passed": 93
+      }
+    },
+    {
+      "category": "baseline",
+      "name": "analyzer parses real baseline metrics (jog_back slide 146.11, turn_90 drop 77.4)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "baseline",
+      "name": "analyzer quantifies real baseline crouch posture bug (pelvis drop < 10 cm)",
+      "pass": true,
+      "detail": 6.255
+    },
+    {
+      "category": "baseline",
+      "name": "analyzer correctly reports baseline has no HERO_GAIT ABP logs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "baseline",
+      "name": "real baseline analysis report saved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "baseline",
+      "name": "baseline metrics confirm known issues to improve (slide 146-394, turn oscillation >= 5 switches)",
+      "pass": true,
+      "detail": {
+        "turn90_switches": 6
+      }
+    },
+    {
+      "category": "baseline",
+      "name": "LocomotionQA jump baseline order uses single-node names (expected ABP companion note present)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "baseline",
+      "name": "baseline tool 93/93 is real and parser has ABP-aware note",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "qa_compat",
+      "name": "staged QA candidate reproducible from live baseline: locomotion_qa.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "qa_compat",
+      "name": "QA compat patch applies to live baseline yielding candidate: 01_locomotion_qa_abp.patch",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "qa_compat",
+      "name": "QA compat candidate compiles: locomotion_qa.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "qa_compat",
+      "name": "staged QA candidate reproducible from live baseline: qa_analysis.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "qa_compat",
+      "name": "QA compat patch applies to live baseline yielding candidate: 02_qa_analysis_abp.patch",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "qa_compat",
+      "name": "QA compat candidate compiles: qa_analysis.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "qa_compat",
+      "name": "patched LocomotionQA handles non-single-node AnimInstance in READY/snapshot/audit",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "qa_compat",
+      "name": "patched QA analysis uses ABP-aware checks while retaining legacy branch",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "qa_compat",
+      "name": "live Tools/LocomotionQA files remain untouched by this stage",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "installer",
+      "name": "source installer dry-run returns 0 and writes nothing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "category": "installer",
+      "name": "source installer apply installs candidate inl + new inl + docs/tools + optional QA compat (sandbox)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "category": "installer",
+      "name": "re-apply dry-run is idempotent (noop_identical)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "category": "installer",
+      "name": "source installer refuses conflict when live inl differs",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "category": "installer",
+      "name": "apply created a backup directory with ledger",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "installer",
+      "name": "source installer restore returns baseline bytes, removes created files, restores optional QA tools (sandbox)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "category": "installer",
+      "name": "extra-sources installer dry-run writes nothing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "category": "installer",
+      "name": "extra-sources apply installs all 10 staged files (sandbox)",
+      "pass": true,
+      "detail": {
+        "created": 10,
+        "stderr": ""
+      }
+    },
+    {
+      "category": "installer",
+      "name": "extra-sources re-apply is idempotent (installed 0)",
+      "pass": true,
+      "detail": "/Animations/Sprint/M_Neutral_Sprint_Loop_FR.uasset\",\n      \"sha256\": \"cf27c51010dc26b6e3452ab619f65e91c06c8afc752728609df87f35b608f69a\",\n      \"action\": \"noop_identical\"\n    }\n  ],\n  \"installed\": 0\n}\n"
+    },
+    {
+      "category": "installer",
+      "name": "extra-sources ledger exists under sandbox backup root",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "installer",
+      "name": "extra-sources restore removes created files (sandbox)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "category": "installer",
+      "name": "extra-sources installer refuses conflicting existing Content file",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "category": "coexist",
+      "name": "SkirtAudit patch targets do not overlap GaitStudio source/docs targets",
+      "pass": true,
+      "detail": {
+        "skirt": [
+          "Content/Data/threebody-hero-next.json",
+          "Tools/HeroNext/build_hero_next.py",
+          "Tools/HeroNext/review_hero_next.py",
+          "Tools/HeroNext/verify_hero_next.py",
+          "Tools/SkirtAudit/gait_probe.py",
+          "Tools/SkirtAudit/install_skirtaudit.py",
+          "Tools/SkirtAudit/uasset_cloth.py",
+          "Tools/SkirtAudit/verify_skirtaudit.py"
+        ]
+      }
+    },
+    {
+      "category": "coexist",
+      "name": "PortraitLight patch targets do not overlap GaitStudio source/docs targets",
+      "pass": true,
+      "detail": {
+        "light": [
+          "Content/Data/threebody-portrait-light.json",
+          "Source/ThreeBody/ThreeBodyPortraitLight.inl",
+          "Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+          "Tools/PortraitLight/analyze_screenshots.py",
+          "Tools/PortraitLight/build_portrait_light.py",
+          "Tools/PortraitLight/install_portrait_light.py",
+          "Tools/PortraitLight/portrait_metrics.py",
+          "Tools/PortraitLight/review_portrait_light.py",
+          "Tools/PortraitLight/simulate_lighting.py",
+          "Tools/PortraitLight/verify_portrait_light.py",
+          "docs/UE5/PORTRAIT_LIGHT.md"
+        ]
+      }
+    },
+    {
+      "category": "coexist",
+      "name": "GaitStudio touches no cloth/material/light config or file",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "coexist",
+      "name": "existing legacy 6-slot config remains untouched & legacy fallback path preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "runtime fallback/log token present: HERO_GAIT_FALLBACK",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "runtime fallback/log token present: HERO_GAIT_READY",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "runtime fallback/log token present: driver=abp",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "runtime fallback/log token present: reason=assets_missing",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "runtime fallback/log token present: Gait.Deactivate(Source)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "python",
+      "name": "all GaitStudio Python tools compile (in-memory, no pyc)",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

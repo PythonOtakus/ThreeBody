@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "files": {
+    "locomotion_qa.py": {
+      "baseline_sha256": "ec3632b00b427cf44a2208e667942ccac974661b31af36612dfab4d9b64e903b",
+      "candidate_sha256": "437bd15e4460202e05130e51ae659662b4d2bba64e121a370e69a8f1059fd1e7",
+      "bytes": 85148
+    },
+    "qa_analysis.py": {
+      "baseline_sha256": "019fdb4916e388bce28501bc0806e4a89038475b9bdbec460374c46eebdf236e",
+      "candidate_sha256": "0919960edf80224e8a0e98230cd36dc709dc92112c348f66a7eb5f689118533d",
+      "bytes": 86335
+    }
+  },
+  "patches": {
+    "01_locomotion_qa_abp.patch": {
+      "bytes": 3558
+    },
+    "02_qa_analysis_abp.patch": {
+      "bytes": 3751
+    }
+  }
+}

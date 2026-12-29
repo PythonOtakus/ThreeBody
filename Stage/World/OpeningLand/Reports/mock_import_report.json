@@ -1,0 +1,566 @@
+{
+  "mock": true,
+  "note": "offline mock of UE Python API; NOT a real UE run; no shader compilation",
+  "run1": {
+    "schema": 1,
+    "generator": "Stage/OpeningLand/Scripts/create_opening_land_assets_ue.py",
+    "status": "ok",
+    "own_root": "/Game/Chaoge/OpeningLand",
+    "textures": {
+      "T_OpeningLand_Footprint_Leader": {
+        "asset_path": "/Game/Chaoge/OpeningLand/Textures/T_OpeningLand_Footprint_Leader",
+        "source_png": "E:\\Projects\\ThreeBody\\Stage\\OpeningLand\\Textures\\T_OpeningLand_Footprint_Leader.png",
+        "status": "imported",
+        "compression": "TextureCompressionSettings.TC_MASKS",
+        "bytes_png": 45579
+      },
+      "T_OpeningLand_Footprint_Follower": {
+        "asset_path": "/Game/Chaoge/OpeningLand/Textures/T_OpeningLand_Footprint_Follower",
+        "source_png": "E:\\Projects\\ThreeBody\\Stage\\OpeningLand\\Textures\\T_OpeningLand_Footprint_Follower.png",
+        "status": "imported",
+        "compression": "TextureCompressionSettings.TC_MASKS",
+        "bytes_png": 51850
+      }
+    },
+    "materials": {
+      "terrain": {
+        "asset_path": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Terrain",
+        "object_path": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Terrain.M_OpeningLand_Terrain",
+        "status": "created",
+        "expression_count": 76,
+        "pin_resolution_fallbacks": 0,
+        "parameters": {
+          "textures": [
+            "T_Gravel_D_Far",
+            "T_Gravel_D_Near",
+            "T_Gravel_N_Far",
+            "T_Gravel_N_Near",
+            "T_Gravel_R_Far",
+            "T_Gravel_R_Near",
+            "T_Rock_D_Far",
+            "T_Rock_D_Near",
+            "T_Rock_N_Far",
+            "T_Rock_N_Near",
+            "T_Rock_R_Far",
+            "T_Rock_R_Near",
+            "T_Snow_D",
+            "T_Snow_N",
+            "T_Snow_R"
+          ],
+          "scalars": [
+            "AlbedoScale",
+            "MaxAlbedoLuma",
+            "MicroContrast",
+            "NormalStrength",
+            "RoughnessScale",
+            "SnowCoverage"
+          ],
+          "vectors": []
+        },
+        "uv_specs": {
+          "Gravel": {
+            "near_scale": 0.0022,
+            "near_rot": 24.0,
+            "far_scale": 0.00068,
+            "far_rot": -38.0,
+            "far_off": [
+              0.31,
+              0.57
+            ]
+          },
+          "Rock": {
+            "near_scale": 0.0034,
+            "near_rot": 67.0,
+            "far_scale": 0.00095,
+            "far_rot": -21.0,
+            "far_off": [
+              0.17,
+              0.43
+            ]
+          }
+        },
+        "scalar_defaults": {
+          "NormalStrength": 0.92,
+          "RoughnessScale": 1.0,
+          "MaxAlbedoLuma": 0.46,
+          "SnowCoverage": 0.55,
+          "AlbedoScale": 0.92,
+          "MicroContrast": 1.35
+        },
+        "far_weight": 0.38,
+        "texture_sources": "6 existing project 2K Gravel/Rock textures (12 samples) + 3 existing 1K Snow textures (3 samples); no new terrain textures"
+      },
+      "footprint_decal": {
+        "asset_path": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Footprint_Decal",
+        "object_path": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Footprint_Decal.M_OpeningLand_Footprint_Decal",
+        "status": "created",
+        "expression_count": 25,
+        "pin_resolution_fallbacks": 0,
+        "parameters": {
+          "textures": [
+            "DetailGravelD",
+            "FootprintStrip"
+          ],
+          "scalars": [
+            "DetailUVScale",
+            "MudOpacity",
+            "MudRoughness",
+            "TrailVOffset",
+            "TrailVScale"
+          ],
+          "vectors": [
+            "MudColor"
+          ]
+        },
+        "scalar_defaults": {
+          "TrailVOffset": 0.0,
+          "TrailVScale": 1.0,
+          "DetailUVScale": 8.0,
+          "MudOpacity": 0.46,
+          "MudRoughness": 0.9
+        },
+        "uv_convention": "TexCoord.x=along path (scaled/offset), TexCoord.y=across 0.84m band",
+        "blend_mode": "BLEND_Translucent + MD_DeferredDecal + BaseColor/Roughness outputs (UE 5.9 auto DBuffer Color/Roughness before base pass)",
+        "alpha_source": "FootprintStrip.R * MudOpacity"
+      }
+    },
+    "material_instances": [
+      {
+        "path": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Buff",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/DarkRuins/Materials/M_ChaogeDarkRuinsRock",
+        "scalars": {
+          "UVScale": 1.35,
+          "TintStrength": 0.46,
+          "Brightness": 0.92,
+          "NormalStrength": 1.0,
+          "RoughnessScale": 1.0
+        },
+        "vectors": {
+          "ZoneTint": [
+            0.84,
+            0.76,
+            0.64
+          ]
+        },
+        "textures": []
+      },
+      {
+        "path": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/DarkRuins/Materials/M_ChaogeDarkRuinsRock",
+        "scalars": {
+          "UVScale": 1.25,
+          "TintStrength": 0.44,
+          "Brightness": 0.88,
+          "NormalStrength": 1.0,
+          "RoughnessScale": 1.0
+        },
+        "vectors": {
+          "ZoneTint": [
+            0.65,
+            0.73,
+            0.83
+          ]
+        },
+        "textures": []
+      },
+      {
+        "path": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Dark",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/DarkRuins/Materials/M_ChaogeDarkRuinsRock",
+        "scalars": {
+          "UVScale": 1.15,
+          "TintStrength": 0.52,
+          "Brightness": 0.72,
+          "NormalStrength": 1.0,
+          "RoughnessScale": 1.0
+        },
+        "vectors": {
+          "ZoneTint": [
+            0.4,
+            0.41,
+            0.44
+          ]
+        },
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Icelandic_Rock_Assembly_tdbmcflda/MI_Icelandic_Rock_Assembly_tdbmcflda",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Icelandic_Rock_Plates_skxfS/MI_Icelandic_Rock_Plates_skxfS",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Buff",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Beach_Boulder_ukopeijs/MI_Beach_Boulder_ukopeijs",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Buff",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Beach_Boulder_ukopeess/MI_Beach_Boulder_ukopeess",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Beach_Boulder_uisjbbis/MI_Beach_Boulder_uisjbbis",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Buff",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Beach_Rock_wenobjws/MI_Beach_Rock_wenobjws",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Buff",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Nordic_Beach_Rock_uknnfet/MI_Nordic_Beach_Rock_uknnfet_01",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Quarry_Cliff_ubjuddqda/Smart/MI_ubjuddqda_Smart",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_venrdcgga/MI_Huge_Nordic_Coastal_Cliff_venrdcgga_01",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Footprint_Leader",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Footprint_Decal",
+        "scalars": {
+          "MudOpacity": 0.44,
+          "MudRoughness": 0.9
+        },
+        "vectors": {
+          "MudColor": [
+            0.074,
+            0.06,
+            0.049
+          ]
+        },
+        "textures": [
+          "/Game/Chaoge/OpeningLand/Textures/T_OpeningLand_Footprint_Leader.T_OpeningLand_Footprint_Leader"
+        ]
+      },
+      {
+        "path": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Footprint_Follower",
+        "status": "created_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Footprint_Decal",
+        "scalars": {
+          "MudOpacity": 0.38,
+          "MudRoughness": 0.92
+        },
+        "vectors": {
+          "MudColor": [
+            0.07,
+            0.066,
+            0.06
+          ]
+        },
+        "textures": [
+          "/Game/Chaoge/OpeningLand/Textures/T_OpeningLand_Footprint_Follower.T_OpeningLand_Footprint_Follower"
+        ]
+      }
+    ]
+  },
+  "run2": {
+    "schema": 1,
+    "generator": "Stage/OpeningLand/Scripts/create_opening_land_assets_ue.py",
+    "status": "ok",
+    "own_root": "/Game/Chaoge/OpeningLand",
+    "textures": {
+      "T_OpeningLand_Footprint_Leader": {
+        "asset_path": "/Game/Chaoge/OpeningLand/Textures/T_OpeningLand_Footprint_Leader",
+        "source_png": "E:\\Projects\\ThreeBody\\Stage\\OpeningLand\\Textures\\T_OpeningLand_Footprint_Leader.png",
+        "status": "reused_existing",
+        "compression": "TextureCompressionSettings.TC_MASKS",
+        "bytes_png": 45579
+      },
+      "T_OpeningLand_Footprint_Follower": {
+        "asset_path": "/Game/Chaoge/OpeningLand/Textures/T_OpeningLand_Footprint_Follower",
+        "source_png": "E:\\Projects\\ThreeBody\\Stage\\OpeningLand\\Textures\\T_OpeningLand_Footprint_Follower.png",
+        "status": "reused_existing",
+        "compression": "TextureCompressionSettings.TC_MASKS",
+        "bytes_png": 51850
+      }
+    },
+    "materials": {
+      "terrain": {
+        "asset_path": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Terrain",
+        "object_path": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Terrain.M_OpeningLand_Terrain",
+        "status": "reused_existing",
+        "expression_count": 76,
+        "parameters": {
+          "textures": [
+            "T_Gravel_D_Far",
+            "T_Gravel_D_Near",
+            "T_Gravel_N_Far",
+            "T_Gravel_N_Near",
+            "T_Gravel_R_Far",
+            "T_Gravel_R_Near",
+            "T_Rock_D_Far",
+            "T_Rock_D_Near",
+            "T_Rock_N_Far",
+            "T_Rock_N_Near",
+            "T_Rock_R_Far",
+            "T_Rock_R_Near",
+            "T_Snow_D",
+            "T_Snow_N",
+            "T_Snow_R"
+          ],
+          "scalars": [
+            "AlbedoScale",
+            "MaxAlbedoLuma",
+            "MicroContrast",
+            "NormalStrength",
+            "RoughnessScale",
+            "SnowCoverage"
+          ],
+          "vectors": []
+        }
+      },
+      "footprint_decal": {
+        "asset_path": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Footprint_Decal",
+        "object_path": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Footprint_Decal.M_OpeningLand_Footprint_Decal",
+        "status": "reused_existing",
+        "expression_count": 25,
+        "parameters": {
+          "textures": [
+            "DetailGravelD",
+            "FootprintStrip"
+          ],
+          "scalars": [
+            "DetailUVScale",
+            "MudOpacity",
+            "MudRoughness",
+            "TrailVOffset",
+            "TrailVScale"
+          ],
+          "vectors": [
+            "MudColor"
+          ]
+        }
+      }
+    },
+    "material_instances": [
+      {
+        "path": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Buff",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/DarkRuins/Materials/M_ChaogeDarkRuinsRock",
+        "scalars": {
+          "UVScale": 1.35,
+          "TintStrength": 0.46,
+          "Brightness": 0.92,
+          "NormalStrength": 1.0,
+          "RoughnessScale": 1.0
+        },
+        "vectors": {
+          "ZoneTint": [
+            0.84,
+            0.76,
+            0.64
+          ]
+        },
+        "textures": []
+      },
+      {
+        "path": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/DarkRuins/Materials/M_ChaogeDarkRuinsRock",
+        "scalars": {
+          "UVScale": 1.25,
+          "TintStrength": 0.44,
+          "Brightness": 0.88,
+          "NormalStrength": 1.0,
+          "RoughnessScale": 1.0
+        },
+        "vectors": {
+          "ZoneTint": [
+            0.65,
+            0.73,
+            0.83
+          ]
+        },
+        "textures": []
+      },
+      {
+        "path": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Dark",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/DarkRuins/Materials/M_ChaogeDarkRuinsRock",
+        "scalars": {
+          "UVScale": 1.15,
+          "TintStrength": 0.52,
+          "Brightness": 0.72,
+          "NormalStrength": 1.0,
+          "RoughnessScale": 1.0
+        },
+        "vectors": {
+          "ZoneTint": [
+            0.4,
+            0.41,
+            0.44
+          ]
+        },
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Icelandic_Rock_Assembly_tdbmcflda/MI_Icelandic_Rock_Assembly_tdbmcflda",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Icelandic_Rock_Plates_skxfS/MI_Icelandic_Rock_Plates_skxfS",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Buff",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Beach_Boulder_ukopeijs/MI_Beach_Boulder_ukopeijs",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Buff",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Beach_Boulder_ukopeess/MI_Beach_Boulder_ukopeess",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Beach_Boulder_uisjbbis/MI_Beach_Boulder_uisjbbis",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Buff",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Beach_Rock_wenobjws/MI_Beach_Rock_wenobjws",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Buff",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Nordic_Beach_Rock_uknnfet/MI_Nordic_Beach_Rock_uknnfet_01",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Quarry_Cliff_ubjuddqda/Smart/MI_ubjuddqda_Smart",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/MS/3D/Huge_Nordic_Coastal_Cliff_venrdcgga/MI_Huge_Nordic_Coastal_Cliff_venrdcgga_01",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Rock_Cold",
+        "scalars": {},
+        "vectors": {},
+        "textures": []
+      },
+      {
+        "path": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Footprint_Leader",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Footprint_Decal",
+        "scalars": {
+          "MudOpacity": 0.44,
+          "MudRoughness": 0.9
+        },
+        "vectors": {
+          "MudColor": [
+            0.074,
+            0.06,
+            0.049
+          ]
+        },
+        "textures": [
+          "/Game/Chaoge/OpeningLand/Textures/T_OpeningLand_Footprint_Leader.T_OpeningLand_Footprint_Leader"
+        ]
+      },
+      {
+        "path": "/Game/Chaoge/OpeningLand/Materials/MI_OpeningLand_Footprint_Follower",
+        "status": "updated_own_mi",
+        "parent": "/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Footprint_Decal",
+        "scalars": {
+          "MudOpacity": 0.38,
+          "MudRoughness": 0.92
+        },
+        "vectors": {
+          "MudColor": [
+            0.07,
+            0.066,
+            0.06
+          ]
+        },
+        "textures": [
+          "/Game/Chaoge/OpeningLand/Textures/T_OpeningLand_Footprint_Follower.T_OpeningLand_Footprint_Follower"
+        ]
+      }
+    ]
+  },
+  "checks": {
+    "run1_terrain_created": true,
+    "run1_decal_created": true,
+    "run2_idempotent": true,
+    "two_footprint_imports": true,
+    "tb0_terrain_exprs": 76,
+    "decal_exprs": 25,
+    "mi_count": 14,
+    "run2_mi_statuses": [
+      "updated_own_mi"
+    ],
+    "assets_after_run1": 19,
+    "assets_after_run2": 19
+  }
+}

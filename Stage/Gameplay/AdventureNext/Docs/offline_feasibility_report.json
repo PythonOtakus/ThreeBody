@@ -1,0 +1,890 @@
+{
+  "tool": "Stage/AdventureNext/Tools/verify_offline.py",
+  "scope": "offline static + data/terrain feasibility + logic/state-machine simulation; NOT a UE compile/PIE test",
+  "passed": 610,
+  "failed": 0,
+  "failures": [],
+  "sections": {
+    "baseline_and_boundaries": {
+      "overlay_files": [
+        "ThreeBodyAdventureNext.inl",
+        "ThreeBodyGameMode.cpp",
+        "ThreeBodyGameModeBox.inl"
+      ],
+      "changed_source": [
+        "ThreeBodyGameMode.cpp",
+        "ThreeBodyGameModeBox.inl"
+      ],
+      "new_files": [
+        "ThreeBodyAdventureNext.inl",
+        "Content/Data/threebody-adventure-next.json"
+      ]
+    },
+    "points": {
+      "c_pre_shade": {
+        "x": -281.0,
+        "z": 152.0,
+        "ground": 7.064,
+        "slope": 0.08,
+        "walkable": true,
+        "hot_q": 6.167,
+        "hot_depth": -18.936
+      },
+      "c_shade_old": {
+        "x": -295.0,
+        "z": 158.0,
+        "ground": 6.975,
+        "slope": 0.099,
+        "walkable": true,
+        "hot_q": 6.357,
+        "hot_depth": -19.025
+      },
+      "c_shade_new": {
+        "x": -303.0,
+        "z": 158.0,
+        "ground": 7.561,
+        "slope": 0.182,
+        "walkable": true,
+        "hot_q": 6.389,
+        "hot_depth": -18.439
+      },
+      "c_handoff": {
+        "x": -303.0,
+        "z": 158.0,
+        "ground": 7.561,
+        "slope": 0.182,
+        "walkable": true,
+        "hot_q": 6.389,
+        "hot_depth": -18.439
+      },
+      "upper_anchor_1": {
+        "x": -262.0,
+        "z": 73.0,
+        "ground": 24.498,
+        "slope": 0.311,
+        "walkable": true,
+        "hot_q": 4.414,
+        "hot_depth": -1.502
+      },
+      "upper_anchor_1_to": {
+        "x": -259.8,
+        "z": 71.7,
+        "ground": 25.178,
+        "slope": 0.307,
+        "walkable": true,
+        "hot_q": 4.376,
+        "hot_depth": -0.822
+      },
+      "upper_anchor_2": {
+        "x": -167.0,
+        "z": 16.0,
+        "ground": 29.501,
+        "slope": 0.208,
+        "walkable": true,
+        "hot_q": 2.782,
+        "hot_depth": 3.501
+      },
+      "upper_anchor_2_to": {
+        "x": -164.8,
+        "z": 17.4,
+        "ground": 29.432,
+        "slope": 0.209,
+        "walkable": true,
+        "hot_q": 2.789,
+        "hot_depth": 3.432
+      },
+      "lower_dry_checkpoint": {
+        "x": -117.0,
+        "z": 150.0,
+        "ground": 11.569,
+        "slope": 0.199,
+        "walkable": true,
+        "hot_q": 5.661,
+        "hot_depth": -14.431
+      },
+      "lower_kindling": {
+        "x": -115.0,
+        "z": 145.0,
+        "ground": 11.354,
+        "slope": 0.07,
+        "walkable": true,
+        "hot_q": 5.533,
+        "hot_depth": -14.646
+      },
+      "lower_exit": {
+        "x": -90.0,
+        "z": 84.0,
+        "ground": 13.379,
+        "slope": 0.265,
+        "walkable": true,
+        "hot_q": 3.972,
+        "hot_depth": -12.621
+      },
+      "ladder_foot": {
+        "x": -154.0,
+        "z": 114.0,
+        "ground": 11.082,
+        "slope": 0.039,
+        "walkable": true,
+        "hot_q": 4.861,
+        "hot_depth": -14.918
+      },
+      "ladder_top": {
+        "x": -157.0,
+        "z": 103.0,
+        "ground": 37.554,
+        "slope": 0.029,
+        "walkable": true,
+        "hot_q": 4.604,
+        "hot_depth": 11.554
+      },
+      "lake_shelf": {
+        "x": 32.0,
+        "z": -23.0,
+        "ground": 26.425,
+        "slope": 0.258,
+        "walkable": true,
+        "hot_q": 1.069,
+        "hot_depth": 0.425
+      },
+      "lake_follower": {
+        "x": 31.0,
+        "z": -22.0,
+        "ground": 26.975,
+        "slope": 0.431,
+        "walkable": true,
+        "hot_q": 1.096,
+        "hot_depth": 0.975
+      },
+      "lake_shallow": {
+        "x": 34.0,
+        "z": -26.0,
+        "ground": 25.766,
+        "slope": 0.122,
+        "walkable": true,
+        "hot_q": 0.991,
+        "hot_depth": -0.234
+      },
+      "f_alcove_1": {
+        "x": 416.0,
+        "z": -62.0,
+        "ground": 24.32,
+        "slope": 0.21,
+        "walkable": true,
+        "hot_q": 3.786,
+        "hot_depth": -1.68
+      },
+      "f_alcove_2": {
+        "x": 471.0,
+        "z": -106.0,
+        "ground": 22.768,
+        "slope": 0.128,
+        "walkable": true,
+        "hot_q": 4.929,
+        "hot_depth": -3.232
+      },
+      "patrol_low": {
+        "x": 492.0,
+        "z": 39.0,
+        "ground": 25.0,
+        "slope": 0.088,
+        "walkable": true,
+        "hot_q": 5.0,
+        "hot_depth": -1.0
+      },
+      "patrol_climb": {
+        "x": 611.0,
+        "z": 3.0,
+        "ground": 31.002,
+        "slope": 0.129,
+        "walkable": true,
+        "hot_q": 5.66,
+        "hot_depth": 5.002
+      },
+      "patrol_climb_to": {
+        "x": 613.8,
+        "z": 0.5,
+        "ground": 31.218,
+        "slope": 0.131,
+        "walkable": true,
+        "hot_q": 5.673,
+        "hot_depth": 5.218
+      }
+    },
+    "c_shade": {
+      "c_pre_shade": {
+        "x": -281.0,
+        "z": 152.0,
+        "ground": 7.064,
+        "slope": 0.08,
+        "walkable": true,
+        "hot_q": 6.167,
+        "hot_depth": -18.936
+      },
+      "c_shade_old": {
+        "x": -295.0,
+        "z": 158.0,
+        "ground": 6.975,
+        "slope": 0.099,
+        "walkable": true,
+        "hot_q": 6.357,
+        "hot_depth": -19.025
+      },
+      "c_shade_new": {
+        "x": -303.0,
+        "z": 158.0,
+        "ground": 7.561,
+        "slope": 0.182,
+        "walkable": true,
+        "hot_q": 6.389,
+        "hot_depth": -18.439
+      },
+      "c_handoff": {
+        "x": -303.0,
+        "z": 158.0,
+        "ground": 7.561,
+        "slope": 0.182,
+        "walkable": true,
+        "hot_q": 6.389,
+        "hot_depth": -18.439
+      },
+      "c_handoff_collision_free": true,
+      "old_blocked_heat": 3,
+      "new_blocked_new_sun": 3,
+      "old_blocked_new_sun": 3,
+      "new_blocked_heat": 0,
+      "old_new_distance_m": 8.0,
+      "walk_pre_to_old": {
+        "length_m": 15.23,
+        "max_slope": 0.099,
+        "blocked_samples": 0
+      },
+      "walk_old_to_new": {
+        "length_m": 8.0,
+        "max_slope": 0.182,
+        "blocked_samples": 0
+      },
+      "timing": {
+        "walk_speed_mps": 4.35,
+        "t_pre_to_old_s": 3.5,
+        "heat_at_old_arrival": 35.01,
+        "heat_after_old_shade": 3.01,
+        "overhead_wait_total_s": 4.5,
+        "t_old_to_new_s": 1.84,
+        "heat_at_new_arrival": 18.39,
+        "heat_after_new_shade": 0.0,
+        "aid_heat_scale": 0.75
+      }
+    },
+    "c_d_rift": {
+      "upper_anchor1_dist_gold_m": 0.0,
+      "upper_anchor2_dist_gold_m": 0.0,
+      "upper1_step_path": {
+        "length_m": 2.56,
+        "max_slope": 0.311,
+        "blocked_samples": 0
+      },
+      "upper2_step_path": {
+        "length_m": 2.61,
+        "max_slope": 0.209,
+        "blocked_samples": 0
+      },
+      "ice_zones": [
+        {
+          "zone": 0,
+          "x": -110.0,
+          "z": 133.0,
+          "ground": 11.72,
+          "slope": 0.115,
+          "dist_alt_lower_m": 0.07,
+          "walkable": true,
+          "cross_walk_s": 1.2,
+          "cross_carry_walk_s": 1.39,
+          "cross_sprint_cargo_s": 0.75
+        },
+        {
+          "zone": 1,
+          "x": -97.0,
+          "z": 101.0,
+          "ground": 11.929,
+          "slope": 0.09,
+          "dist_alt_lower_m": 0.03,
+          "walkable": true,
+          "cross_walk_s": 1.2,
+          "cross_carry_walk_s": 1.39,
+          "cross_sprint_cargo_s": 0.75
+        }
+      ],
+      "lower_dry_checkpoint": {
+        "x": -117.0,
+        "z": 150.0,
+        "ground": 11.569,
+        "slope": 0.199,
+        "walkable": true,
+        "hot_q": 5.661,
+        "hot_depth": -14.431
+      },
+      "lower_kindling": {
+        "x": -115.0,
+        "z": 145.0,
+        "ground": 11.354,
+        "slope": 0.07,
+        "walkable": true,
+        "hot_q": 5.533,
+        "hot_depth": -14.646
+      },
+      "lower_exit": {
+        "x": -90.0,
+        "z": 84.0,
+        "ground": 13.379,
+        "slope": 0.265,
+        "walkable": true,
+        "hot_q": 3.972,
+        "hot_depth": -12.621
+      },
+      "ladder_foot": {
+        "x": -154.0,
+        "z": 114.0,
+        "ground": 11.082,
+        "slope": 0.039,
+        "walkable": true,
+        "hot_q": 4.861,
+        "hot_depth": -14.918
+      },
+      "ladder_top": {
+        "x": -157.0,
+        "z": 103.0,
+        "ground": 37.554,
+        "slope": 0.029,
+        "walkable": true,
+        "hot_q": 4.604,
+        "hot_depth": 11.554
+      },
+      "ladder_level_diff_m": 26.47,
+      "ladder_traverse_seconds": 3.2,
+      "alt_lower_length_m": 345.39,
+      "gold_length_m": 1946.41
+    },
+    "d_e_lake": {
+      "shelf": {
+        "x": 32.0,
+        "z": -23.0,
+        "ground": 26.425,
+        "slope": 0.258,
+        "walkable": true,
+        "hot_q": 1.069,
+        "hot_depth": 0.425
+      },
+      "follower": {
+        "x": 31.0,
+        "z": -22.0,
+        "ground": 26.975,
+        "slope": 0.431,
+        "walkable": true,
+        "hot_q": 1.096,
+        "hot_depth": 0.975
+      },
+      "shallow": {
+        "x": 34.0,
+        "z": -26.0,
+        "ground": 25.766,
+        "slope": 0.122,
+        "walkable": true,
+        "hot_q": 0.991,
+        "hot_depth": -0.234
+      },
+      "shelf_above_water_m": 0.425,
+      "shallow_below_water_m": -0.234,
+      "shallow_q": 0.991,
+      "shelf_q": 1.069,
+      "shelf_to_shallow_m": 3.61,
+      "lake_zone_radius_m": 175.0,
+      "soak_seconds": 2.8,
+      "dist_D_to_lake_m": 128.76,
+      "dist_shelf_to_lake_m": 43.05,
+      "dist_E_to_lake_m": 189.45,
+      "lake_trigger_radius_m": 26.0,
+      "min_gold_south_to_shelf_m": 22.2,
+      "min_ridge_to_shelf_m": 99.76,
+      "evidence_trigger_point": [
+        15.58,
+        -2.92
+      ],
+      "trigger_to_shelf_shortest_m": 26.63,
+      "trigger_to_shelf_heat_walk": 71.2,
+      "trigger_to_shelf_heat_sprint": 38.2,
+      "detour_gold_to_shelf_segments": [
+        {
+          "length_m": 16.12,
+          "max_slope": 0.256,
+          "blocked_samples": 0
+        },
+        {
+          "length_m": 12.04,
+          "max_slope": 0.716,
+          "blocked_samples": 0
+        },
+        {
+          "length_m": 6.32,
+          "max_slope": 0.751,
+          "blocked_samples": 0
+        },
+        {
+          "length_m": 6.08,
+          "max_slope": 0.096,
+          "blocked_samples": 0
+        },
+        {
+          "length_m": 4.12,
+          "max_slope": 0.258,
+          "blocked_samples": 0
+        }
+      ],
+      "detour_shelf_to_shallow": {
+        "length_m": 3.61,
+        "max_slope": 0.258,
+        "blocked_samples": 0
+      },
+      "net_heat_open_per_s": -4.0,
+      "net_heat_cover_per_s": -11.0
+    },
+    "f_pendulum": {
+      "gates": [
+        {
+          "pendulum": 0,
+          "normal": [
+            0.0,
+            1.0
+          ],
+          "half_width_m": 2.6,
+          "range_m": 8.0
+        },
+        {
+          "pendulum": 2,
+          "normal": [
+            0.6,
+            0.8
+          ],
+          "half_width_m": 2.8,
+          "range_m": 8.0
+        }
+      ],
+      "pendulums": [
+        {
+          "index": 0,
+          "x": 416,
+          "z": -72,
+          "safe_window_s": 2.647,
+          "bob_radius": 1.4553,
+          "sweep_m": 3.411,
+          "omega": 0.784
+        },
+        {
+          "index": 2,
+          "x": 474,
+          "z": -102,
+          "safe_window_s": 2.671,
+          "bob_radius": 1.6216,
+          "sweep_m": 3.801,
+          "omega": 0.784
+        }
+      ],
+      "crossing_length_m": 10.0,
+      "crossing_sprint_cargo_s": 1.44,
+      "crossing_walk_carry_s": 2.67,
+      "f_alcove_1": {
+        "point": [
+          416.0,
+          -62.0
+        ],
+        "clearance_m": 8.54,
+        "nearest": 0,
+        "walkable": true
+      },
+      "f_alcove_2": {
+        "point": [
+          471.0,
+          -106.0
+        ],
+        "clearance_m": 2.38,
+        "nearest": 2,
+        "walkable": true
+      },
+      "gate1_neg": {
+        "point": [
+          416.0,
+          -77.0
+        ],
+        "walkable": true,
+        "clearance_m": 3.54
+      },
+      "gate1_pos": {
+        "point": [
+          416.0,
+          -67.0
+        ],
+        "walkable": true,
+        "clearance_m": 3.54
+      },
+      "gate2_neg": {
+        "point": [
+          471.0,
+          -106.0
+        ],
+        "walkable": true,
+        "clearance_m": 2.38
+      },
+      "gate2_pos": {
+        "point": [
+          477.0,
+          -98.0
+        ],
+        "walkable": true,
+        "clearance_m": 2.38
+      },
+      "gate1_cross": {
+        "length_m": 10.0,
+        "max_slope": 0.246,
+        "blocked_samples": 0
+      },
+      "gate2_cross": {
+        "length_m": 10.0,
+        "max_slope": 0.129,
+        "blocked_samples": 0
+      },
+      "spawn_to_alcove1": {
+        "length_m": 34.18,
+        "max_slope": 0.21,
+        "blocked_samples": 0
+      },
+      "alcove1_to_gate1_neg": {
+        "length_m": 15.0,
+        "max_slope": 0.246,
+        "blocked_samples": 0
+      },
+      "gate1_pos_to_gate2_neg": {
+        "length_m": 67.42,
+        "max_slope": 0.324,
+        "blocked_samples": 0
+      },
+      "gate2_pos_to_gold": {
+        "length_m": 46.39,
+        "max_slope": 0.216,
+        "blocked_samples": 0
+      },
+      "patrol_low": {
+        "x": 492.0,
+        "z": 39.0,
+        "ground": 25.0,
+        "slope": 0.088,
+        "walkable": true,
+        "hot_q": 5.0,
+        "hot_depth": -1.0
+      },
+      "patrol_climb": {
+        "x": 611.0,
+        "z": 3.0,
+        "ground": 31.002,
+        "slope": 0.129,
+        "walkable": true,
+        "hot_q": 5.66,
+        "hot_depth": 5.002
+      },
+      "patrol_climb_to": {
+        "x": 613.8,
+        "z": 0.5,
+        "ground": 31.218,
+        "slope": 0.131,
+        "walkable": true,
+        "hot_q": 5.673,
+        "hot_depth": 5.218
+      },
+      "patrol_route_length_m": 390.64,
+      "direct_crow_m": 232.59,
+      "retry_lock_seconds": {
+        "hit_cooldown": 1.15,
+        "fail_cooldown": 1.8,
+        "press_debounce": 0.3
+      }
+    },
+    "g_gate": {
+      "king": {
+        "x": 659.12,
+        "z": -142.7,
+        "ground": 37.622,
+        "walkable": true
+      },
+      "portal_out": {
+        "x": 661.17,
+        "z": -150.64,
+        "local": [
+          1.3,
+          -0.0
+        ],
+        "walkable": true
+      },
+      "g_spawn_to_king_m": 2.84,
+      "g_spawn_local": [
+        11.9,
+        1.52
+      ],
+      "guards": [
+        {
+          "id": "GuardGateL",
+          "role": "王宫洞门卫士·左",
+          "x_cm": 65674.88,
+          "y_cm": -15069.95,
+          "z_cm": 3788.0,
+          "yaw_deg": 92.48,
+          "mesh_yaw_offset_deg": -90.0,
+          "scale": 1.0,
+          "idle_phase": 0.0,
+          "idle_anim": "idle",
+          "surface": "wangong_portal_front_platform",
+          "clearance_m": {
+            "gold_route": 1.5,
+            "king_figure": 8.34,
+            "g_spawn": 6.2
+          }
+        },
+        {
+          "id": "GuardGateR",
+          "role": "王宫洞门卫士·右",
+          "x_cm": 66507.62,
+          "y_cm": -14854.95,
+          "z_cm": 3788.0,
+          "yaw_deg": 116.48,
+          "mesh_yaw_offset_deg": -90.0,
+          "scale": 1.0,
+          "idle_phase": 0.43,
+          "idle_anim": "idle",
+          "surface": "wangong_portal_front_platform",
+          "clearance_m": {
+            "gold_route": 5.99,
+            "king_figure": 8.34,
+            "g_spawn": 6.26
+          }
+        }
+      ],
+      "portal_out_forward_m": 1.3,
+      "guard_points": [
+        {
+          "id": "GuardGateL",
+          "walkable": true
+        },
+        {
+          "id": "GuardGateR",
+          "walkable": true
+        }
+      ]
+    },
+    "h_store": {
+      "plaza": {
+        "x": 512.0,
+        "z": -272.0,
+        "walkable": true
+      },
+      "follower_h": {
+        "x": 510,
+        "z": -281,
+        "ground": 17.03,
+        "walkable": true
+      },
+      "scroll_count": 10,
+      "revive_scrolls_required": 2
+    },
+    "dialogue_counts": {
+      "a_follow": 4,
+      "a_box_help": 2,
+      "b_fire_talk": 3,
+      "b_fire_lit": 4,
+      "c_before_shade": 2,
+      "c_arrive": 2,
+      "c_old_shade": 1,
+      "c_overhead": 2,
+      "c_new_shade": 1,
+      "c_fail_2": 1,
+      "c_fail_once": 1,
+      "c_handoff": 4,
+      "c_handoff_help": 1,
+      "c_handoff_done": 2,
+      "c_after_handoff": 2,
+      "c_upper_1": 1,
+      "c_upper_2": 1,
+      "c_upper_done": 1,
+      "c_lower_1": 1,
+      "c_lower_ice": 1,
+      "c_lower_kindling": 1,
+      "c_lower_done": 1,
+      "c_ladder_unlock": 1,
+      "c_ladder_done": 1,
+      "d_lake_talk": 1,
+      "d_lake_start": 2,
+      "d_lake_done": 2,
+      "d_lake_gate": 1,
+      "d_lake_retrieve": 1,
+      "e_observe_talk": 1,
+      "e_observe_1": 1,
+      "e_observe_2": 1,
+      "e_stars": 7,
+      "e_after": 1,
+      "f_intro": 2,
+      "f_rhythm_done": 1,
+      "f_cross_1": 1,
+      "f_cross_2": 1,
+      "f_passed": 1,
+      "f_patrol_low": 1,
+      "f_patrol_climb": 1,
+      "f_fail_aid": 1,
+      "g_outside": 1,
+      "g_inside_talk": 1,
+      "g_report": 3,
+      "g_report_done": 1,
+      "g_inside_intro": 2,
+      "g_prophecy_1": 2,
+      "g_prophecy_2": 2,
+      "g_prophecy_3": 2,
+      "g_prophecy_4": 2,
+      "g_prophecy_5": 2,
+      "g_prophecy_6": 2,
+      "g_prophecy_done": 1,
+      "g_exit": 1,
+      "h_shore": 1,
+      "h_inspect": 1,
+      "h_revive": 2,
+      "h_after_revive": 1,
+      "h_after_celebration": 1,
+      "h_celebrate": 2,
+      "h_final_1": 2,
+      "h_final_2": 4,
+      "h_final_3": 1,
+      "ending": 4
+    },
+    "offline_state_machine_event_simulation": {
+      "upper": {
+        "journals": 20,
+        "ending": true,
+        "soak_day": 8,
+        "delivered": 10,
+        "prophecy": 6,
+        "short": [
+          "A 木箱五步开箱 + 对话完成",
+          "A 与周文王同行（a_follow 4 轮）",
+          "B 三捆碎柴 + 三次打火点燃（B 火塘 C#/C++ 规则保留）",
+          "C 进入触发 Heat、检查点=缩影前",
+          "C 第一次热倒 → 复位缩影前",
+          "C 旧影 2s → 过顶等待（热>65 延后到 50）→ 新影 2s → 换影成功",
+          "C 岩脚 4 段对话并交接皮卷（负重 ×0.86）",
+          "C-D 上层：翻越 + 抓边上攀（E/空格）",
+          "D 触发避暑湖事件 Heat，检查点=干石架",
+          "D-E 干石架安置追随者/木箱皮卷 → 浅水避热 2.8s → 暴热退去",
+          "D-E 取回皮卷与木箱，解除湖区边界限制",
+          "E 两次观测 + 飞星/朝歌 7 句对话，转入短恒纪元",
+          "F 塔脚凹室听号子（4 秒一隙 / 8 秒一轮）",
+          "F 直接路：同步等待安全窗，斜向穿过两道真实巨摆线",
+          "G 殿前向门卫/纣王通报 3 段",
+          "G 俯身入殿 → 六段占卜（0.75s 冷却）→ 浸泡令下",
+          "G 按 C+E 原路退出矮门 → 洞外晴昼/解冻/追随者移至 H",
+          "H 十捆皮卷入仓（八日观察/S 解锁运卷道）→ 查看双结皮卷 → 复苏追随者",
+          "H 第八夜广场庆典（太阳未升起）",
+          "回 G 殿前 3 段复命 → 三颗飞星/脱水令/exit/长夜四十八年/137号文明"
+        ]
+      },
+      "lower": {
+        "journals": 20,
+        "ending": true,
+        "soak_day": 8,
+        "delivered": 10,
+        "prophecy": 6,
+        "short": [
+          "A 木箱五步开箱 + 对话完成",
+          "A 与周文王同行（a_follow 4 轮）",
+          "B 三捆碎柴 + 三次打火点燃（B 火塘 C#/C++ 规则保留）",
+          "C 进入触发 Heat、检查点=缩影前",
+          "C 第一次热倒 → 复位缩影前",
+          "C 旧影 2s → 过顶等待（热>65 延后到 50）→ 新影 2s → 换影成功",
+          "C 岩脚 4 段对话并交接皮卷（负重 ×0.86）",
+          "C-D 下层：薄冰冲刺/负重步行 + 绳梯解锁攀爬",
+          "D 触发避暑湖事件 Heat，检查点=干石架",
+          "D-E 干石架安置追随者/木箱皮卷 → 浅水避热 2.8s → 暴热退去",
+          "D-E 取回皮卷与木箱，解除湖区边界限制",
+          "E 两次观测 + 飞星/朝歌 7 句对话，转入短恒纪元",
+          "F 塔脚凹室听号子（4 秒一隙 / 8 秒一轮）",
+          "F 直接路：同步等待安全窗，斜向穿过两道真实巨摆线",
+          "G 殿前向门卫/纣王通报 3 段",
+          "G 俯身入殿 → 六段占卜（0.75s 冷却）→ 浸泡令下",
+          "G 按 C+E 原路退出矮门 → 洞外晴昼/解冻/追随者移至 H",
+          "H 十捆皮卷入仓（八日观察/S 解锁运卷道）→ 查看双结皮卷 → 复苏追随者",
+          "H 第八夜广场庆典（太阳未升起）",
+          "回 G 殿前 3 段复命 → 三颗飞星/脱水令/exit/长夜四十八年/137号文明"
+        ]
+      },
+      "lower_ice_only": {
+        "journals": 20,
+        "ending": true,
+        "soak_day": 8,
+        "delivered": 10,
+        "prophecy": 6,
+        "short": [
+          "A 木箱五步开箱 + 对话完成",
+          "A 与周文王同行（a_follow 4 轮）",
+          "B 三捆碎柴 + 三次打火点燃（B 火塘 C#/C++ 规则保留）",
+          "C 进入触发 Heat、检查点=缩影前",
+          "C 第一次热倒 → 复位缩影前",
+          "C 旧影 2s → 过顶等待（热>65 延后到 50）→ 新影 2s → 换影成功",
+          "C 岩脚 4 段对话并交接皮卷（负重 ×0.86）",
+          "C-D 下层：薄冰通过（未用绳梯）",
+          "D 触发避暑湖事件 Heat，检查点=干石架",
+          "D-E 干石架安置追随者/木箱皮卷 → 浅水避热 2.8s → 暴热退去",
+          "D-E 取回皮卷与木箱，解除湖区边界限制",
+          "E 两次观测 + 飞星/朝歌 7 句对话，转入短恒纪元",
+          "F 塔脚凹室听号子（4 秒一隙 / 8 秒一轮）",
+          "F 直接路：同步等待安全窗，斜向穿过两道真实巨摆线",
+          "G 殿前向门卫/纣王通报 3 段",
+          "G 俯身入殿 → 六段占卜（0.75s 冷却）→ 浸泡令下",
+          "G 按 C+E 原路退出矮门 → 洞外晴昼/解冻/追随者移至 H",
+          "H 十捆皮卷入仓（八日观察/S 解锁运卷道）→ 查看双结皮卷 → 复苏追随者",
+          "H 第八夜广场庆典（太阳未升起）",
+          "回 G 殿前 3 段复命 → 三颗飞星/脱水令/exit/长夜四十八年/137号文明"
+        ]
+      },
+      "patrol": {
+        "journals": 19,
+        "ending": true,
+        "soak_day": 8,
+        "delivered": 10,
+        "prophecy": 6,
+        "short": [
+          "A 木箱五步开箱 + 对话完成",
+          "A 与周文王同行（a_follow 4 轮）",
+          "B 三捆碎柴 + 三次打火点燃（B 火塘 C#/C++ 规则保留）",
+          "C 进入触发 Heat、检查点=缩影前",
+          "C 第一次热倒 → 复位缩影前",
+          "C 旧影 2s → 过顶等待（热>65 延后到 50）→ 新影 2s → 换影成功",
+          "C 岩脚 4 段对话并交接皮卷（负重 ×0.86）",
+          "D 触发避暑湖事件 Heat，检查点=干石架",
+          "D-E 干石架安置追随者/木箱皮卷 → 浅水避热 2.8s → 暴热退去",
+          "D-E 取回皮卷与木箱，解除湖区边界限制",
+          "E 两次观测 + 飞星/朝歌 7 句对话，转入短恒纪元",
+          "F 塔脚凹室听号子（4 秒一隙 / 8 秒一轮）",
+          "F 南侧巡道：C 低身过低洞 + E 攀检修台（号子记录奖励）",
+          "G 殿前向门卫/纣王通报 3 段",
+          "G 俯身入殿 → 六段占卜（0.75s 冷却）→ 浸泡令下",
+          "G 按 C+E 原路退出矮门 → 洞外晴昼/解冻/追随者移至 H",
+          "H 十捆皮卷入仓（八日观察/S 解锁运卷道）→ 查看双结皮卷 → 复苏追随者",
+          "H 第八夜广场庆典（太阳未升起）",
+          "回 G 殿前 3 段复命 → 三颗飞星/脱水令/exit/长夜四十八年/137号文明"
+        ]
+      },
+      "route_lengths_m": {
+        "gold_total": 1946.4,
+        "alt_lower": 345.4,
+        "alt_ridge": 541.1,
+        "alt_patrol": 390.6,
+        "ladder_unlock_path": 148.1,
+        "h_carry_round_trips_est": 596.0,
+        "g_to_h_along_gold": 206.4
+      }
+    }
+  }
+}

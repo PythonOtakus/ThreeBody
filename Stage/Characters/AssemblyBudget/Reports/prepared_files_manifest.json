@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-22 20:31:41",
+  "note": "Offline-prepared files only; no UE/MCP/build executed. This manifest does not include itself.",
+  "files": {
+    "preflight_host.py": {
+      "bytes": 12129,
+      "sha256": "f62d7361d097d3e0ddb4c48a80a7f523eb2872484b0b2682833374dfb8591207"
+    },
+    "README.md": {
+      "bytes": 45188,
+      "sha256": "d24b8971623ffc35a76d89f61f0ea27e18e1758694a06cc9a0b20b0213b9641c"
+    },
+    "Reports/host_preflight_readonly.json": {
+      "bytes": 3805,
+      "sha256": "aa552c6c37481e4e224b6fde8b0b08b248d6f355c8f3802ef7b3fcd6ec0dac75"
+    },
+    "Reports/rollback_drill.json": {
+      "bytes": 1957,
+      "sha256": "6eca062640b33e601d54196fc945945c6c92d57156f2ca9a5802ae8b2d84e115"
+    },
+    "Reports/syntax_check.json": {
+      "bytes": 1814,
+      "sha256": "69de01859c5714da34107d2a44da4d1c0bb3ff5d92e66047a4d4bcb8dc455fa9"
+    },
+    "rollback_assembly_budget.py": {
+      "bytes": 5291,
+      "sha256": "9616a5ea1576b309e3a277335313ceae9cbb6ec649126d47d0e588789343b18b"
+    },
+    "rollback_drill.py": {
+      "bytes": 4667,
+      "sha256": "692968129f3bdc611e8a488f679fe5c1ded556953230c3eeb9b150be7711b505"
+    },
+    "run_resident_script.py": {
+      "bytes": 4465,
+      "sha256": "44c0289afbb0d96ef443fba8b72855c5af2408bd3e56d3cc85bc06784cd52a8c"
+    },
+    "ue_build_wenwang_budget.py": {
+      "bytes": 26993,
+      "sha256": "456c8827b80af6f2595ab0007a48ce857e7b1ce1078c99ac9f2d66c6af6d4155"
+    },
+    "ue_prepare_budget_pipeline.py": {
+      "bytes": 23765,
+      "sha256": "7918e3da08767edd32c43ca388591af8cc402005794bb6a1a174c3a2171402d5"
+    },
+    "ue_probe_assembly_budget.py": {
+      "bytes": 14888,
+      "sha256": "e3b7ec0114b2d6c8ea47c086c45f6e311e0a5b1b85d18a4c58a0c64e72f16721"
+    },
+    "ue_verify_budget_assembly.py": {
+      "bytes": 23422,
+      "sha256": "e19c60c35b4133edb39cbf74e1776fa9c4db121b3d14792b797acd44cfcc97ef"
+    },
+    "ue_verify_budget_pipeline.py": {
+      "bytes": 10507,
+      "sha256": "f0c032724604bfc6718ef8d83a7685f6551e7436874621942e20d95eea493677"
+    }
+  }
+}

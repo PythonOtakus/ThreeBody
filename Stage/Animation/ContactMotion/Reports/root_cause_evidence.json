@@ -1,0 +1,964 @@
+{
+ "schema": 1,
+ "kind": "contact_motion_root_cause_evidence",
+ "generated_at": "2026-12-22T20:05:49",
+ "scope_note": "All data read from existing project assets/reports; no UE/editor/PIE operation in this stage.",
+ "capsule_and_visual_root": {
+  "source_file": "Source/ThreeBody/ThreeBodyCharacter.cpp",
+  "init_capsule_radius_cm": 34.0,
+  "init_capsule_half_height_cm": 88.0,
+  "movement_crouched_half_height_default_cm": 40.0,
+  "visual_root_relative_z_rule": "ThreeBodyHeroGuardPass.inl Update(): VisualRoot z = -Capsule->GetScaledCapsuleHalfHeight()",
+  "a_character_crouch_behavior": "bCrouchMaintainsBaseLocation=true default: capsule shrinks 88->40 and capsule center moves down 48cm, capsule bottom stays at ground; ACharacter::OnStartCrouch only offsets built-in Mesh, not project VisualRoot (VisualRoot updates every Tick).",
+  "pie_standing": {
+   "actor_z": 1158.8,
+   "caph": 88.0,
+   "ground_z": 1070.796,
+   "root_bone_z": 1070.796
+  },
+  "pie_crouched": {
+   "actor_z": 1110.8,
+   "caph": 40.0,
+   "ground_z": 1070.796,
+   "root_bone_z": 1070.796
+  },
+  "conclusion": "Capsule bottom/VisualRoot baseline is correct (root stays on ground); the 22.89cm pelvis and sunk legs come from animation/retarget pose, not a VisualRoot double offset.",
+  "capsule_fits_168cm_door": {
+   "standing_capsule_cm": 176.0,
+   "crouched_capsule_cm": 80.0,
+   "door_clearance_cm": 168.0,
+   "crouched_clearance_margin_cm": 88.0
+  }
+ },
+ "source_visual_transform": {
+  "source_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Quinn_Simple",
+  "body_mesh": "/Game/Guard/Characters/Guard/SK_Guard",
+  "source_relative_rotation_yaw_deg": -90.0,
+  "source_relative_scale": 1.0,
+  "body_relative_transform_to_source": "zero (Body attached to Source)",
+  "body_driver": "ABP_Guard AnimGraphNode_RetargetPoseFromMesh -> RTG_Guard (IK_SKM_Manny_Simple -> IK_Guard) -> SK_Guard",
+  "source_driver": "ABP_GuardGaitSource (duplicate of ABP_Unarmed; ControlRig FootIK alpha=0; DefaultSlot Montage for crouch)"
+ },
+ "ref_skeletons": {
+  "UEFN_Mannequin": {
+   "file": "Content/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.uasset",
+   "raw_bones": 91,
+   "final_bones": 93,
+   "ref_component_cm": {
+    "pelvis": [
+     0.0,
+     -0.707,
+     93.119
+    ],
+    "head": [
+     0.0,
+     -1.687,
+     152.034
+    ],
+    "thigh_l": [
+     7.75,
+     -0.81,
+     90.552
+    ],
+    "calf_l": [
+     12.208,
+     -1.0,
+     51.759
+    ],
+    "foot_l": [
+     15.261,
+     -4.418,
+     9.443
+    ],
+    "ball_l": [
+     15.799,
+     9.351,
+     3.141
+    ],
+    "hand_l": [
+     51.973,
+     4.088,
+     102.694
+    ]
+   }
+  },
+  "SK_Mannequin": {
+   "file": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.uasset",
+   "raw_bones": 161,
+   "final_bones": 161,
+   "ref_component_cm": {
+    "pelvis": [
+     -0.0,
+     2.281,
+     95.897
+    ],
+    "head": [
+     -0.0,
+     0.663,
+     162.575
+    ],
+    "thigh_l": [
+     9.969,
+     2.541,
+     93.543
+    ],
+    "calf_l": [
+     12.332,
+     2.596,
+     50.266
+    ],
+    "foot_l": [
+     14.088,
+     -0.994,
+     8.238
+    ],
+    "ball_l": [
+     15.778,
+     13.929,
+     0.751
+    ],
+    "hand_l": [
+     47.769,
+     15.699,
+     104.467
+    ]
+   }
+  },
+  "SKEL_Guard": {
+   "file": "Content/Guard/Characters/Guard/SKEL_Guard.uasset",
+   "raw_bones": 152,
+   "final_bones": 152,
+   "ref_component_cm": {
+    "pelvis": [
+     -0.0,
+     2.184,
+     105.23
+    ],
+    "head": [
+     -0.0,
+     0.052,
+     173.333
+    ],
+    "thigh_l": [
+     9.107,
+     2.205,
+     103.114
+    ],
+    "calf_l": [
+     13.546,
+     0.998,
+     58.316
+    ],
+    "foot_l": [
+     18.217,
+     -1.252,
+     9.792
+    ],
+    "ball_l": [
+     21.218,
+     13.569,
+     1.377
+    ],
+    "hand_l": [
+     50.273,
+     14.618,
+     109.554
+    ]
+   }
+  }
+ },
+ "retarget_guard": {
+  "file": "Content/Guard/Characters/Guard/RTG_Guard.uasset",
+  "ops": [
+   {
+    "type": "IKRetargetPelvisMotionOp",
+    "size": 877,
+    "RotationAlpha": 1.0,
+    "TranslationAlpha": 1.0,
+    "BlendToSourceTranslation": 0.0,
+    "ScaleHorizontal": 1.0,
+    "ScaleVertical": 1.0,
+    "enabled": true,
+    "name": "Pelvis Motion"
+   },
+   {
+    "type": "IKRetargetFKChainsOp",
+    "size": 7426,
+    "chain_count": 20,
+    "enabled": true,
+    "name": "Retarget FK Chains"
+   },
+   {
+    "type": "IKRetargetIKChainsOp",
+    "size": 2429,
+    "chain_count": 4,
+    "enabled": false,
+    "name": "Retarget IK Goals"
+   },
+   {
+    "type": "IKRetargetRunIKRigOp",
+    "size": 2002,
+    "enabled": true,
+    "name": "Run IK Rig"
+   },
+   {
+    "type": "IKRetargetRootMotionOp",
+    "size": 923,
+    "enabled": true,
+    "name": "Root Motion"
+   },
+   {
+    "type": "IKRetargetCurveRemapOp",
+    "size": 271,
+    "enabled": true,
+    "name": "Remap Curves"
+   }
+  ],
+  "refs": {
+   "Package": [
+    "/Game/Guard/Characters/Guard/IK_Guard",
+    "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple"
+   ]
+  }
+ },
+ "ik_guard_solver": {
+  "file": "Content/Guard/Characters/Guard/IK_Guard.uasset",
+  "bytes": 121735,
+  "root_bone": "pelvis",
+  "iterations": 20,
+  "subiterations": 0,
+  "MassMultiplier": 1.0,
+  "bAllowStretch": false,
+  "root_behavior": "EPBIKRootBehavior::Free",
+  "GlobalPullChainAlpha": 0.0,
+  "MaxAngle": 30.0,
+  "OverRelaxation": 1.3,
+  "AllGoalSettings_count": 4,
+  "AllBoneSettings_count": 9,
+  "solver_enabled": true
+ },
+ "ik_manny_simple_solver": {
+  "file": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple.uasset",
+  "bytes": 92794,
+  "root_bone": "pelvis",
+  "iterations": 20,
+  "subiterations": 0,
+  "MassMultiplier": 1.0,
+  "bAllowStretch": false,
+  "root_behavior": "EPBIKRootBehavior::Free",
+  "GlobalPullChainAlpha": 0.0,
+  "MaxAngle": 30.0,
+  "OverRelaxation": 1.3,
+  "AllGoalSettings_count": 4,
+  "AllBoneSettings_count": 9,
+  "solver_enabled": true
+ },
+ "pie_measurements": {
+  "idle_front": {
+   "source": "Saved/IdleRescue/20261222_1905/full/samples_idle_front.json",
+   "n": 25,
+   "actor_loc_first": [
+    -68800.0,
+    21200.0,
+    1158.8
+   ],
+   "caph": [
+    88.0
+   ],
+   "ground_z": 1070.796,
+   "terrain_z": 1068.617,
+   "crouched": [
+    false
+   ],
+   "root_world_z_first": 1070.796,
+   "root_minus_ground_first": 0.0,
+   "mean": {
+    "pelvis": 102.448,
+    "head": 170.114,
+    "foot_l": 9.614,
+    "foot_r": 9.869,
+    "ball_l": 0.74,
+    "ball_r": 0.753,
+    "calf_l": 57.686,
+    "calf_r": 55.147,
+    "hand_l": 94.914,
+    "hand_r": 94.354,
+    "knee_ext_l_deg": 156.558,
+    "knee_ext_r_deg": 158.749,
+    "speed2d": 0.0
+   },
+   "min": {
+    "pelvis": 102.286,
+    "head": 169.874,
+    "foot_l": 9.562,
+    "foot_r": 9.794,
+    "ball_l": 0.68,
+    "ball_r": 0.697,
+    "calf_l": 57.599,
+    "calf_r": 55.005,
+    "hand_l": 93.823,
+    "hand_r": 93.614
+   }
+  },
+  "crouch_idle": {
+   "source": "Saved/IdleRescue/20261222_1905/full/samples_crouch_idle.json",
+   "n": 12,
+   "actor_loc_first": [
+    -68800.0,
+    21200.0,
+    1110.8
+   ],
+   "caph": [
+    40.0
+   ],
+   "ground_z": 1070.796,
+   "terrain_z": 1068.617,
+   "crouched": [
+    true
+   ],
+   "root_world_z_first": 1070.796,
+   "root_minus_ground_first": 0.0,
+   "mean": {
+    "pelvis": 22.886,
+    "head": 89.184,
+    "foot_l": 23.221,
+    "foot_r": 29.836,
+    "ball_l": 11.466,
+    "ball_r": 13.93,
+    "calf_l": 18.278,
+    "calf_r": -7.306,
+    "hand_l": 40.268,
+    "hand_r": 41.22,
+    "knee_ext_l_deg": 5.75,
+    "knee_ext_r_deg": 23.88,
+    "speed2d": 0.0
+   },
+   "min": {
+    "pelvis": 21.454,
+    "head": 88.189,
+    "foot_l": 22.736,
+    "foot_r": 29.403,
+    "ball_l": 11.126,
+    "ball_r": 13.294,
+    "calf_l": 15.274,
+    "calf_r": -7.755,
+    "hand_l": 38.887,
+    "hand_r": 40.619
+   }
+  },
+  "stand_after_crouch": {
+   "source": "Saved/IdleRescue/20261222_1905/full/samples_stand_after_crouch.json",
+   "n": 26,
+   "actor_loc_first": [
+    -68800.0,
+    21200.0,
+    1158.8
+   ],
+   "caph": [
+    88.0
+   ],
+   "ground_z": 1070.797,
+   "terrain_z": 1068.617,
+   "crouched": [
+    false
+   ],
+   "root_world_z_first": 1070.797,
+   "root_minus_ground_first": 0.0,
+   "mean": {
+    "pelvis": 102.433,
+    "head": 170.014,
+    "foot_l": 9.581,
+    "foot_r": 9.874,
+    "ball_l": 0.724,
+    "ball_r": 0.761,
+    "calf_l": 57.672,
+    "calf_r": 55.141,
+    "hand_l": 94.073,
+    "hand_r": 94.366,
+    "knee_ext_l_deg": 156.634,
+    "knee_ext_r_deg": 158.821,
+    "speed2d": 0.0
+   },
+   "min": {
+    "pelvis": 102.228,
+    "head": 169.666,
+    "foot_l": 9.539,
+    "foot_r": 9.843,
+    "ball_l": 0.668,
+    "ball_r": 0.703,
+    "calf_l": 57.528,
+    "calf_r": 54.938,
+    "hand_l": 93.242,
+    "hand_r": 93.479
+   }
+  }
+ },
+ "animation_measurements": {
+  "official_source_crouch_idle_loop": {
+   "path": "Stage/Fab/MotionSample/Content/Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Crouch_Idle_Loop.uasset",
+   "frames": 300,
+   "length_sec": 10.0,
+   "root_motion_enabled": true,
+   "root_motion_lock": "ERootMotionRootLock::RefPose",
+   "samples": [
+    {
+     "frame": 0,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 43.206,
+     "head_z": 97.941,
+     "knee_ext_l_deg": 54.8,
+     "knee_ext_r_deg": 38.67,
+     "foot_l_z": 9.443,
+     "foot_r_z": 15.524,
+     "ball_l_z": 3.141,
+     "ball_r_z": 3.151,
+     "calf_l_z": 47.715,
+     "calf_r_z": 23.969,
+     "hand_l_z": 40.348,
+     "hand_r_z": 42.752
+    },
+    {
+     "frame": 150,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 43.789,
+     "head_z": 98.863,
+     "knee_ext_l_deg": 55.04,
+     "knee_ext_r_deg": 39.74,
+     "foot_l_z": 9.715,
+     "foot_r_z": 15.566,
+     "ball_l_z": 3.232,
+     "ball_r_z": 3.178,
+     "calf_l_z": 47.918,
+     "calf_r_z": 24.75,
+     "hand_l_z": 41.438,
+     "hand_r_z": 44.111
+    },
+    {
+     "frame": 300,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 43.206,
+     "head_z": 97.941,
+     "knee_ext_l_deg": 54.8,
+     "knee_ext_r_deg": 38.67,
+     "foot_l_z": 9.443,
+     "foot_r_z": 15.524,
+     "ball_l_z": 3.141,
+     "ball_r_z": 3.151,
+     "calf_l_z": 47.715,
+     "calf_r_z": 23.969,
+     "hand_l_z": 40.348,
+     "hand_r_z": 42.752
+    }
+   ]
+  },
+  "official_source_crouch_idle_break_v01": {
+   "path": "Stage/Fab/MotionSample/Content/Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Crouch_Idle_Break_v01.uasset",
+   "frames": 74,
+   "length_sec": 2.4667,
+   "root_motion_enabled": true,
+   "root_motion_lock": "ERootMotionRootLock::RefPose",
+   "samples": [
+    {
+     "frame": 0,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 43.206,
+     "head_z": 97.941,
+     "knee_ext_l_deg": 54.8,
+     "knee_ext_r_deg": 38.67,
+     "foot_l_z": 9.443,
+     "foot_r_z": 15.524,
+     "ball_l_z": 3.141,
+     "ball_r_z": 3.151,
+     "calf_l_z": 47.715,
+     "calf_r_z": 23.969,
+     "hand_l_z": 40.344,
+     "hand_r_z": 42.752
+    },
+    {
+     "frame": 37,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 42.965,
+     "head_z": 97.189,
+     "knee_ext_l_deg": 54.96,
+     "knee_ext_r_deg": 37.9,
+     "foot_l_z": 9.582,
+     "foot_r_z": 15.79,
+     "ball_l_z": 3.218,
+     "ball_r_z": 3.176,
+     "calf_l_z": 48.241,
+     "calf_r_z": 23.131,
+     "hand_l_z": 40.679,
+     "hand_r_z": 41.434
+    },
+    {
+     "frame": 74,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 43.206,
+     "head_z": 97.941,
+     "knee_ext_l_deg": 54.8,
+     "knee_ext_r_deg": 38.67,
+     "foot_l_z": 9.443,
+     "foot_r_z": 15.524,
+     "ball_l_z": 3.141,
+     "ball_r_z": 3.151,
+     "calf_l_z": 47.715,
+     "calf_r_z": 23.969,
+     "hand_l_z": 40.344,
+     "hand_r_z": 42.752
+    }
+   ]
+  },
+  "official_source_crouch_walk_loop_F": {
+   "path": "Stage/Fab/MotionSample/Content/Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_F.uasset",
+   "frames": 111,
+   "length_sec": 3.7,
+   "root_motion_enabled": true,
+   "root_motion_lock": "ERootMotionRootLock::RefPose",
+   "samples": [
+    {
+     "frame": 0,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 65.994,
+     "head_z": 99.173,
+     "knee_ext_l_deg": 126.91,
+     "knee_ext_r_deg": 96.89,
+     "foot_l_z": 10.42,
+     "foot_r_z": 13.373,
+     "ball_l_z": 11.868,
+     "ball_r_z": 2.769,
+     "calf_l_z": 50.604,
+     "calf_r_z": 29.063,
+     "hand_l_z": 53.473,
+     "hand_r_z": 54.266
+    },
+    {
+     "frame": 56,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 66.358,
+     "head_z": 99.114,
+     "knee_ext_l_deg": 122.77,
+     "knee_ext_r_deg": 99.57,
+     "foot_l_z": 9.566,
+     "foot_r_z": 16.041,
+     "ball_l_z": 9.102,
+     "ball_r_z": 3.028,
+     "calf_l_z": 50.898,
+     "calf_r_z": 28.144,
+     "hand_l_z": 55.669,
+     "hand_r_z": 52.407
+    },
+    {
+     "frame": 111,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 65.998,
+     "head_z": 99.178,
+     "knee_ext_l_deg": 126.95,
+     "knee_ext_r_deg": 96.93,
+     "foot_l_z": 10.42,
+     "foot_r_z": 13.373,
+     "ball_l_z": 11.868,
+     "ball_r_z": 2.769,
+     "calf_l_z": 50.598,
+     "calf_r_z": 29.062,
+     "hand_l_z": 53.477,
+     "hand_r_z": 54.27
+    }
+   ]
+  },
+  "official_source_stand_to_crouch": {
+   "path": "Stage/Fab/MotionSample/Content/Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Stand_to_Crouch.uasset",
+   "frames": 75,
+   "length_sec": 2.5,
+   "root_motion_enabled": true,
+   "root_motion_lock": "ERootMotionRootLock::RefPose",
+   "samples": [
+    {
+     "frame": 0,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 92.113,
+     "head_z": 150.441,
+     "knee_ext_l_deg": 163.97,
+     "knee_ext_r_deg": 162.01,
+     "foot_l_z": 9.43,
+     "foot_r_z": 9.429,
+     "ball_l_z": 3.157,
+     "ball_r_z": 3.157,
+     "calf_l_z": 51.588,
+     "calf_r_z": 50.695,
+     "hand_l_z": 85.178,
+     "hand_r_z": 84.39
+    },
+    {
+     "frame": 38,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 44.307,
+     "head_z": 99.218,
+     "knee_ext_l_deg": 57.89,
+     "knee_ext_r_deg": 39.39,
+     "foot_l_z": 9.346,
+     "foot_r_z": 15.542,
+     "ball_l_z": 3.199,
+     "ball_r_z": 3.29,
+     "calf_l_z": 48.18,
+     "calf_r_z": 25.369,
+     "hand_l_z": 42.333,
+     "hand_r_z": 43.494
+    },
+    {
+     "frame": 75,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 43.206,
+     "head_z": 97.941,
+     "knee_ext_l_deg": 54.8,
+     "knee_ext_r_deg": 38.67,
+     "foot_l_z": 9.443,
+     "foot_r_z": 15.524,
+     "ball_l_z": 3.141,
+     "ball_r_z": 3.151,
+     "calf_l_z": 47.715,
+     "calf_r_z": 23.969,
+     "hand_l_z": 40.348,
+     "hand_r_z": 42.752
+    }
+   ]
+  },
+  "official_source_crouch_to_stand": {
+   "path": "Stage/Fab/MotionSample/Content/Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Crouch_to_Stand.uasset",
+   "frames": 75,
+   "length_sec": 2.5,
+   "root_motion_enabled": true,
+   "root_motion_lock": "ERootMotionRootLock::RefPose",
+   "samples": [
+    {
+     "frame": 0,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 43.206,
+     "head_z": 97.941,
+     "knee_ext_l_deg": 54.8,
+     "knee_ext_r_deg": 38.67,
+     "foot_l_z": 9.443,
+     "foot_r_z": 15.524,
+     "ball_l_z": 3.141,
+     "ball_r_z": 3.151,
+     "calf_l_z": 47.715,
+     "calf_r_z": 23.969,
+     "hand_l_z": 40.348,
+     "hand_r_z": 42.752
+    },
+    {
+     "frame": 38,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 92.169,
+     "head_z": 150.074,
+     "knee_ext_l_deg": 162.31,
+     "knee_ext_r_deg": 159.52,
+     "foot_l_z": 9.739,
+     "foot_r_z": 9.867,
+     "ball_l_z": 3.241,
+     "ball_r_z": 3.201,
+     "calf_l_z": 51.674,
+     "calf_r_z": 50.74,
+     "hand_l_z": 86.608,
+     "hand_r_z": 85.061
+    },
+    {
+     "frame": 75,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 92.113,
+     "head_z": 150.441,
+     "knee_ext_l_deg": 163.97,
+     "knee_ext_r_deg": 162.01,
+     "foot_l_z": 9.43,
+     "foot_r_z": 9.429,
+     "ball_l_z": 3.157,
+     "ball_r_z": 3.157,
+     "calf_l_z": 51.588,
+     "calf_r_z": 50.695,
+     "hand_l_z": 85.178,
+     "hand_r_z": 84.39
+    }
+   ]
+  },
+  "official_source_crouch_stop_F_Lfoot": {
+   "path": "Stage/Fab/MotionSample/Content/Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Stop_F_Lfoot.uasset",
+   "frames": 150,
+   "length_sec": 5.0,
+   "root_motion_enabled": true,
+   "root_motion_lock": "ERootMotionRootLock::RefPose",
+   "samples": [
+    {
+     "frame": 0,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 72.174,
+     "head_z": 105.536,
+     "knee_ext_l_deg": 78.55,
+     "knee_ext_r_deg": 93.32,
+     "foot_l_z": 19.154,
+     "foot_r_z": 10.859,
+     "ball_l_z": 7.798,
+     "ball_r_z": 3.372,
+     "calf_l_z": 44.949,
+     "calf_r_z": 46.38,
+     "hand_l_z": 61.984,
+     "hand_r_z": 52.652
+    },
+    {
+     "frame": 75,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 43.561,
+     "head_z": 97.966,
+     "knee_ext_l_deg": 55.67,
+     "knee_ext_r_deg": 39.22,
+     "foot_l_z": 9.588,
+     "foot_r_z": 15.617,
+     "ball_l_z": 3.206,
+     "ball_r_z": 3.19,
+     "calf_l_z": 48.146,
+     "calf_r_z": 25.59,
+     "hand_l_z": 39.001,
+     "hand_r_z": 41.478
+    },
+    {
+     "frame": 150,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 43.206,
+     "head_z": 97.948,
+     "knee_ext_l_deg": 54.8,
+     "knee_ext_r_deg": 38.67,
+     "foot_l_z": 9.443,
+     "foot_r_z": 15.524,
+     "ball_l_z": 3.141,
+     "ball_r_z": 3.151,
+     "calf_l_z": 47.715,
+     "calf_r_z": 23.969,
+     "hand_l_z": 40.323,
+     "hand_r_z": 42.76
+    }
+   ]
+  },
+  "existing_MT_crouch_idle_break_v01": {
+   "path": "Content/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Idle_Break_v01.uasset",
+   "frames": 74,
+   "length_sec": 2.4667,
+   "root_motion_enabled": false,
+   "root_motion_lock": "ERootMotionRootLock::Zero",
+   "samples": [
+    {
+     "frame": 0,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 36.54,
+     "head_z": 100.37,
+     "knee_ext_l_deg": 23.26,
+     "knee_ext_r_deg": 18.71,
+     "foot_l_z": 18.71,
+     "foot_r_z": 30.199,
+     "ball_l_z": 8.489,
+     "ball_r_z": 13.596,
+     "calf_l_z": 36.621,
+     "calf_r_z": 12.301,
+     "hand_l_z": 41.802,
+     "hand_r_z": 44.189
+    },
+    {
+     "frame": 37,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 36.813,
+     "head_z": 100.192,
+     "knee_ext_l_deg": 23.93,
+     "knee_ext_r_deg": 18.09,
+     "foot_l_z": 18.681,
+     "foot_r_z": 30.343,
+     "ball_l_z": 8.621,
+     "ball_r_z": 13.672,
+     "calf_l_z": 37.624,
+     "calf_r_z": 11.778,
+     "hand_l_z": 42.346,
+     "hand_r_z": 42.934
+    },
+    {
+     "frame": 74,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 36.54,
+     "head_z": 100.37,
+     "knee_ext_l_deg": 23.26,
+     "knee_ext_r_deg": 18.71,
+     "foot_l_z": 18.71,
+     "foot_r_z": 30.199,
+     "ball_l_z": 8.489,
+     "ball_r_z": 13.596,
+     "calf_l_z": 36.621,
+     "calf_r_z": 12.301,
+     "hand_l_z": 41.802,
+     "hand_r_z": 44.189
+    }
+   ]
+  },
+  "existing_MT_crouch_walk_LookAtPOI": {
+   "path": "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop.uasset",
+   "frames": 111,
+   "length_sec": 3.7,
+   "root_motion_enabled": false,
+   "root_motion_lock": "ERootMotionRootLock::Zero",
+   "samples": [
+    {
+     "frame": 0,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 64.559,
+     "head_z": 105.992,
+     "knee_ext_l_deg": 90.14,
+     "knee_ext_r_deg": 78.72,
+     "foot_l_z": 8.836,
+     "foot_r_z": 27.426,
+     "ball_l_z": 9.32,
+     "ball_r_z": 12.306,
+     "calf_l_z": 49.205,
+     "calf_r_z": 22.192,
+     "hand_l_z": 56.81,
+     "hand_r_z": 55.674
+    },
+    {
+     "frame": 56,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 66.935,
+     "head_z": 105.639,
+     "knee_ext_l_deg": 83.33,
+     "knee_ext_r_deg": 91.29,
+     "foot_l_z": 10.844,
+     "foot_r_z": 30.555,
+     "ball_l_z": 8.561,
+     "ball_r_z": 14.488,
+     "calf_l_z": 46.898,
+     "calf_r_z": 25.034,
+     "hand_l_z": 58.204,
+     "hand_r_z": 53.465
+    },
+    {
+     "frame": 111,
+     "root_rel": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pelvis_z": 67.766,
+     "head_z": 104.882,
+     "knee_ext_l_deg": 83.68,
+     "knee_ext_r_deg": 98.42,
+     "foot_l_z": 10.255,
+     "foot_r_z": 27.112,
+     "ball_l_z": 9.438,
+     "ball_r_z": 11.657,
+     "calf_l_z": 45.569,
+     "calf_r_z": 26.842,
+     "hand_l_z": 55.371,
+     "hand_r_z": 55.678
+    }
+   ]
+  }
+ },
+ "root_cause_chain": [
+  "1) Official M_Neutral_Crouch_Idle_Loop is a legitimate deep crouch: pelvis 43.44cm, knees 55.0/39.0deg, foot 9.5/15.6cm, ball 3.17/3.18cm, calf_r 24.0cm, head 98.3cm, root=0.",
+  "2) Existing MT_M_Neutral_Crouch_Idle_Break_v01 (UEFN->SK_Mannequin via RTG_UEFN_to_Manny) is already distorted: pelvis 36.54cm (-6.9cm), knees 23.3/18.7deg, foot 18.7/30.2cm, ball 8.5/13.6cm, calf_r 12.3cm; feet lifted and knees folded.",
+  "3) Runtime Body (SK_Mannequin->SK_Guard via ABP_Guard+RTG_Guard) further collapses deep crouch: PIE pelvis 21.45cm (mean 22.89), knees 5.75/23.88deg, ball 11.13/13.31cm, foot 23.33/29.48cm, calf_r -7.50cm BELOW ground, head 88.19cm. Screenshot shows truncated/buried legs.",
+  "4) RTG_Guard Pelvis Motion is proportional scaling (SK_Guard/SK_Mannequin ref pelvis 105.23/95.897 = 1.0973), but Run IK Rig is enabled with IK_Guard FBIK: RootBone=pelvis, Iterations=20, RootBehavior=Free, effectors on ball_l/ball_r/hand_l/hand_r. A free solver root lets FBIK translate pelvis/spine/head down 12-18cm and fold legs into ground in extreme crouch.",
+  "5) Current CrouchIdle (22.89cm pelvis) vs CrouchWalk (PIE ~65.44cm pelvis) has ~42cm height gap; C++ uses Montage crossfades (0.28/0.30s) with no stand<->crouch transition clips; prior QA gate only checked pelvis<=70cm and drop>=25cm, so ground penetration passed.",
+  "6) Root motion: existing 33 MT clips are rootless (root track removed, lock ZERO, HasRootMotion=false); PickSequence rejects HasRootMotion clips. Official Crouch_Stop_F_Lfoot is preserve_root with +477.62cm/5s root displacement, incompatible with current rootless overlay/capsule stop (~0.13s), so it is rejected for direct integration."
+ ],
+ "crouch_gap_cm": {
+  "pie_crouch_idle_pelvis_cm": 22.886,
+  "mt_crouch_walk_pelvis_cm": 66.42,
+  "existing_pie_crouch_walk_pelvis_cm_from_GAIT_STUDIO_RESULT": 65.44,
+  "gap_vs_pie_crouch_idle_cm": 42.55
+ }
+}

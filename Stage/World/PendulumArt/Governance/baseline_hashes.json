@@ -1,0 +1,308 @@
+{
+  "schema": "pendulumart_baseline_v1",
+  "generated_local": "2026-12-22T19:08:27+08:00",
+  "note": "Read-only SHA-256 baseline of pre-existing inputs; Stage/PendulumArt is the only write root.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "exists": true,
+      "bytes": 1706,
+      "mtime_ns": 1797873073401198300,
+      "sha256": "434a3c7e92786083da2818bbb9281c727b99e7f5d0add4a31a4c247bbac0c568"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+      "exists": true,
+      "bytes": 79664,
+      "mtime_ns": 1797921880852370400,
+      "sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyWorldDirector.h",
+      "exists": true,
+      "bytes": 7767,
+      "mtime_ns": 1797873076695939600,
+      "sha256": "b68424af2ff46035fb1c1e985982f432f2e320983488dd7aa106af125961f9a4"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyTypes.h",
+      "exists": true,
+      "bytes": 806,
+      "mtime_ns": 1797873076569012200,
+      "sha256": "c46b17ac723386cbd93f18d0a30ff455ad5c6572de07efdb746ecca78e7948dc"
+    },
+    {
+      "path": "Source/ThreeBody/Generated/ThreeBodyWorldData.cpp",
+      "exists": true,
+      "bytes": 1506713,
+      "mtime_ns": 1797873074500686800,
+      "sha256": "d6742f77bdec9c36a958bc1265b9f4f9cbf8ff2e1da994db7fbe292b75916c1e"
+    },
+    {
+      "path": "Source/ThreeBody/Generated/ThreeBodyWorldData.h",
+      "exists": true,
+      "bytes": 6015,
+      "mtime_ns": 1797873074599630100,
+      "sha256": "cf11cf86a37dd24aff1bbd201cb22893b9ca952a2024042f8e5cc4dfe76bfea3"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyDarkRuinsPass01.inl",
+      "exists": true,
+      "bytes": 15073,
+      "mtime_ns": 1797882274375427500,
+      "sha256": "55962835c037ab579c4ee0cb7c722637b41f46405b98dcd1aa352ce091f62c16"
+    },
+    {
+      "path": "Content/Chaoge/Surface/Textures/T_Chaoge_Rock_D.uasset",
+      "exists": true,
+      "bytes": 3442019,
+      "mtime_ns": 1797840491733620200,
+      "sha256": "d5f1643020a5dc9870cd2ea710cf3fb8ba7f08ddecf0ecb064a6d7bf46ac772a"
+    },
+    {
+      "path": "Content/Chaoge/Surface/Textures/T_Chaoge_Rock_N.uasset",
+      "exists": true,
+      "bytes": 3313252,
+      "mtime_ns": 1797840492724944900,
+      "sha256": "ae5110ee906d8759ca92b28672160ff969510e9c1717d2e9486a53065918427f"
+    },
+    {
+      "path": "Content/Chaoge/Surface/Textures/T_Chaoge_Rock_R.uasset",
+      "exists": true,
+      "bytes": 2711292,
+      "mtime_ns": 1797840494074303400,
+      "sha256": "71d53f259e986e615cd96770ba5687ff4fafd437ad917da45f83f464d193c086"
+    },
+    {
+      "path": "Content/Chaoge/Surface/Textures/T_Chaoge_Gravel_D.uasset",
+      "exists": true,
+      "bytes": 4102383,
+      "mtime_ns": 1797840488689335900,
+      "sha256": "c11c1a506f1ecfbf3703f80c392261f002df23b48534a7205eba97eea2742078"
+    },
+    {
+      "path": "Content/Chaoge/Surface/Textures/T_Chaoge_Gravel_N.uasset",
+      "exists": true,
+      "bytes": 5316166,
+      "mtime_ns": 1797840489840402800,
+      "sha256": "211046110330da4d64cc102c4e7aa6cf8ab3974a53536dd3a0d9156f0b7c3530"
+    },
+    {
+      "path": "Content/Chaoge/Surface/Textures/T_Chaoge_Gravel_R.uasset",
+      "exists": true,
+      "bytes": 1736888,
+      "mtime_ns": 1797840490729557100,
+      "sha256": "5780312a86e82faac02b59f4c16263e0db7152213129e6fad491b9f1d1a7e063"
+    },
+    {
+      "path": "Stage/OpeningArt/Scripts/extract_meshes.py",
+      "exists": true,
+      "bytes": 16622,
+      "mtime_ns": 1797937470619282100,
+      "sha256": "dce8701d72df57314daa7dbf244f3cd9c48efea2c1015051b911fb7b4bc5240b"
+    },
+    {
+      "path": "Stage/OpeningArt/Scripts/extract_textures.py",
+      "exists": true,
+      "bytes": 15000,
+      "mtime_ns": 1797936618801747100,
+      "sha256": "ea7b63a9ad428f03e91f0140e515a56269f6f0596e09b2e55afc6a1ebb5d4ab1"
+    },
+    {
+      "path": "Stage/OpeningArt/Scripts/mesh_description.py",
+      "exists": true,
+      "bytes": 9964,
+      "mtime_ns": 1797936083992129400,
+      "sha256": "8dc7ca90fe7589014e2d223718670d0cf2ef520f30903ba33a0cb446c004fae6"
+    },
+    {
+      "path": "Stage/OpeningArt/Scripts/uasset_lite.py",
+      "exists": true,
+      "bytes": 16224,
+      "mtime_ns": 1797935268783703900,
+      "sha256": "6df4cc299aca94383fbf8a81e9fa9c826959d73024c08507d6d71cdb228f8f3e"
+    },
+    {
+      "path": "Stage/OpeningArt/Scripts/uasset_payload.py",
+      "exists": true,
+      "bytes": 9950,
+      "mtime_ns": 1797935980274083800,
+      "sha256": "a7d22b20b77762b8a18bbd43af30cb4178c4de5a0c6c33b3d307fa835714e301"
+    },
+    {
+      "path": "Stage/OpeningArt/Scripts/inspect_sm.py",
+      "exists": true,
+      "bytes": 4557,
+      "mtime_ns": 1797936109720806300,
+      "sha256": "8a7e49ca1f36e6b77864588d50d60cfaf9a6fba2cf32fbdc03a3e6d9dee5b0d7"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Beach_Boulder_ukopeijs/SM_Beach_Boulder_ukopeijs_01_N1.uasset",
+      "exists": true,
+      "bytes": 911834,
+      "mtime_ns": 1797880701739187400,
+      "sha256": "4715a563873e4ca6659192869f180ec8243b9c1bdba3ad6928b4e2b0bc22be7a"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Beach_Boulder_ukopeijs/T_Beach_Boulder_ukopeijs_D.uasset",
+      "exists": true,
+      "bytes": 2653768,
+      "mtime_ns": 1797880701788160500,
+      "sha256": "56855d486d7a97a8d8edf514182528143a1e2ad624288a79852978d3957b36e9"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Beach_Boulder_ukopeijs/T_Beach_Boulder_ukopeijs_N.uasset",
+      "exists": true,
+      "bytes": 58631311,
+      "mtime_ns": 1797880703963921000,
+      "sha256": "0d1ceef22f4b913a17eb23150417ce91979ef90f212c60722cefea76e4fb5117"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Beach_Boulder_ukopeijs/T_BeachBoulder_ukopeijs_DpRF.uasset",
+      "exists": true,
+      "bytes": 309629,
+      "mtime_ns": 1797880701750691700,
+      "sha256": "063335ba0940f9cda8f8e41cf456464f09f2b3062a0068fd407d1a67a3149e5f"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Beach_Boulder_ukopeess/SM_Beach_Boulder_ukopeess_01_N1.uasset",
+      "exists": true,
+      "bytes": 1027606,
+      "mtime_ns": 1797880699454587300,
+      "sha256": "96cff717d3fe70660a7bdac70781da8e08279c835c739bac39291c8069337a9b"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Worn_Wooden_Beam_tgmsdc0fa/SM_Worn_Wooden_Beam_tgmsdc0fa_01_N1.uasset",
+      "exists": true,
+      "bytes": 21653342,
+      "mtime_ns": 1797881275904592800,
+      "sha256": "884c9f397018c774814a87feedf8bb7dbde82f8d214e8c1b39b44c0fb7993993"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Worn_Wooden_Beam_tgmsdc0fa/T_Worn_Wooden_Beam_tgmsdc0fa_D.uasset",
+      "exists": true,
+      "bytes": 20637248,
+      "mtime_ns": 1797881276928155300,
+      "sha256": "11589c5467e5a3fac9c8d85c55d3c32ace7ddc8897c72ee76d065b5e28499959"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Worn_Wooden_Beam_tgmsdc0fa/T_Worn_Wooden_Beam_tgmsdc0fa_N.uasset",
+      "exists": true,
+      "bytes": 54203425,
+      "mtime_ns": 1797881278439947700,
+      "sha256": "6e537cae3c7e4480a5d128d8373a78934d94295c44de363345f8506d1d4ea03e"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Worn_Wooden_Beam_tgmsdc0fa/T_WornWoodenBeam_tgmsdc0fa_DpR.uasset",
+      "exists": true,
+      "bytes": 194637,
+      "mtime_ns": 1797881275912588000,
+      "sha256": "d542fc439e1e1052974345cab9157874bbba7d4412f2f0c59f7ae67af2db069a"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Pole_ueqfdi0ga/SM_Old_Wooden_Pole_ueqfdi0ga_01_N1.uasset",
+      "exists": true,
+      "bytes": 1664086,
+      "mtime_ns": 1797881123705619900,
+      "sha256": "c9d6dff4ed2363e4105e19a1b134b8f3c725fced29e4689b151d22015709875d"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Rope_Coil_vcsoddfs/SM_Rope_Coil_vcsoddfs_00_N1.uasset",
+      "exists": true,
+      "bytes": 79464494,
+      "mtime_ns": 1797881217488360100,
+      "sha256": "ed932230fefe37a685b3ff7e80575a3d265d2b12823ef4f4d906aad650946764"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tangled_Rope_vhnofbds/SM_Tangled_Rope_vhnofbds_00_N1.uasset",
+      "exists": true,
+      "bytes": 79839930,
+      "mtime_ns": 1797881236791639000,
+      "sha256": "47293a5555f680b1e29655276c970bba7230c2cf62adcdfd883ed4691b832801"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Limestone_Slab_ubxbadpda/T_Limestone_Slab_ubxbadpda_D.uasset",
+      "exists": true,
+      "bytes": 2550730,
+      "mtime_ns": 1797880814609912300,
+      "sha256": "07e95406a4d8b947ac362bb96d20e5151d96ba2b31bc81e9b0b1f6c7cb68a217"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Limestone_Slab_ubxbadpda/T_Limestone_Slab_ubxbadpda_N.uasset",
+      "exists": true,
+      "bytes": 56399289,
+      "mtime_ns": 1797880816042701000,
+      "sha256": "2f70cd007c54ca6bfd168f24136bf6018540da76790b4bd13cb0ebc0540bd529"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Limestone_Slab_ubxbadpda/T_LimestoneSlab_ubxbadpda_DpR.uasset",
+      "exists": true,
+      "bytes": 339452,
+      "mtime_ns": 1797880814530948700,
+      "sha256": "183107b7da011fccd0368f20afb085ac9612cfe2ddadfe19c270148f753dc756"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Modular_Ruins_Wall_vdcjbgo/T_Modular_Ruins_Wall_vdcjbgo_D.uasset",
+      "exists": true,
+      "bytes": 12302358,
+      "mtime_ns": 1797880913471588800,
+      "sha256": "3e925cfb848ac5e801c4be9990c1458756832348eb029119bbb40f618cf07a0a"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Modular_Ruins_Wall_vdcjbgo/T_Modular_Ruins_Wall_vdcjbgo_N.uasset",
+      "exists": true,
+      "bytes": 18345270,
+      "mtime_ns": 1797880914317632500,
+      "sha256": "597886f0b61a1d723a085b4fbf17fd160439d0f4a8ed23b15f742b8b46088287"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Stone_Structure_scnv2/T_Stone_Structure_scnv2_D.uasset",
+      "exists": true,
+      "bytes": 27088150,
+      "mtime_ns": 1797881240455210900,
+      "sha256": "f3a106e3c6ffae748d304aecea9d26b3f132ad6089588addbd4f03fcf0814f55"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Stone_Structure_scnv2/T_Stone_Structure_scnv2_N.uasset",
+      "exists": true,
+      "bytes": 46851283,
+      "mtime_ns": 1797881241729278400,
+      "sha256": "f8660cf43e231584c14ba3d6ebfe55d7125a9bddd27ecefefe395617b860ea87"
+    },
+    {
+      "path": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Stone_Structure_scnv2/T_StoneStructure_scnv2_DpR.uasset",
+      "exists": true,
+      "bytes": 283575,
+      "mtime_ns": 1797881240100560600,
+      "sha256": "6cac87e713fdac706e03abac1976897b2a7cc86d4cc95099387387c0fcb493e9"
+    },
+    {
+      "path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-wood051\\Wood051_1K-JPG_Color.jpg",
+      "exists": true,
+      "bytes": 871537,
+      "mtime_ns": 1796563119756354200,
+      "sha256": "f3c6c5456457e8d05c1fee4d2f186f41d0aea2b8a06859b69ce2934e11aa8798"
+    },
+    {
+      "path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-wood051\\Wood051_1K-JPG_NormalDX.jpg",
+      "exists": true,
+      "bytes": 1586919,
+      "mtime_ns": 1796563119760352600,
+      "sha256": "d7150fef4d516fecfb2e48eb956aa2c8e52dd40802910fb78c40674d8cd29f0e"
+    },
+    {
+      "path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-wood051\\Wood051_1K-JPG_Roughness.jpg",
+      "exists": true,
+      "bytes": 680793,
+      "mtime_ns": 1796563119764349600,
+      "sha256": "b5736b940d721b49922cb14eebd52fd34f134b7ef99331ecf28565ce40358098"
+    },
+    {
+      "path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-wood051\\Wood051_1K-JPG_Displacement.jpg",
+      "exists": true,
+      "bytes": 604880,
+      "mtime_ns": 1796563119757353700,
+      "sha256": "a852d76befbdb66cf17f1b4a18663f4b1fb2c0de03929a4c74752a688e23ff10"
+    }
+  ]
+}

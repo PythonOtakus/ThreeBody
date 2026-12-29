@@ -1,0 +1,1027 @@
+{
+  "action": "portrait_light_reference_metrics",
+  "images": [
+    {
+      "id": "hero_02_backlit",
+      "title": "Hero front near, backlit (current pre-patch state)",
+      "image": "Saved/ResidentReview/hero_armfix_20261222_081150/screenshots/02_idle_front_near.png",
+      "exists": true,
+      "bytes": 1414807,
+      "sha256": "a332ce262bd89f28137e478a0c21a78a176b96a4ccbe83dfc253b72f41b9f950",
+      "resolution": [
+        1280,
+        772
+      ],
+      "rois": {
+        "head": {
+          "roi": [
+            614,
+            346,
+            668,
+            402
+          ],
+          "pixels": 3024,
+          "luma_mean": 74.66,
+          "luma_p10": 4.43,
+          "luma_p50": 58.78,
+          "luma_p90": 154.61,
+          "luma_p99": 167.95,
+          "luma_min": 2.43,
+          "luma_max": 203.77,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0437,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            87.3,
+            72.3,
+            60.6
+          ],
+          "r_over_g": 1.207,
+          "r_over_b": 1.441
+        },
+        "torso_clothes": {
+          "roi": [
+            600,
+            414,
+            700,
+            560
+          ],
+          "pixels": 14600,
+          "luma_mean": 20.49,
+          "luma_p10": 2.0,
+          "luma_p50": 3.0,
+          "luma_p90": 71.57,
+          "luma_p99": 184.33,
+          "luma_min": 0.0,
+          "luma_max": 192.34,
+          "frac_le_2": 0.3132,
+          "frac_le_4": 0.625,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            23.0,
+            20.0,
+            17.9
+          ],
+          "r_over_g": 1.152,
+          "r_over_b": 1.288
+        },
+        "ground": {
+          "roi": [
+            900,
+            500,
+            1150,
+            620
+          ],
+          "pixels": 30000,
+          "luma_mean": 189.83,
+          "luma_p10": 183.26,
+          "luma_p50": 190.34,
+          "luma_p90": 196.33,
+          "luma_p99": 200.4,
+          "luma_min": 152.91,
+          "luma_max": 207.19,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            199.0,
+            188.3,
+            178.2
+          ],
+          "r_over_g": 1.057,
+          "r_over_b": 1.117
+        }
+      },
+      "dark_problem_expected": true
+    },
+    {
+      "id": "hero_05b_sunlit_control",
+      "title": "Hero front near, sunlit control (same camera spot, hero turned to sun)",
+      "image": "Saved/ResidentReview/hero_armfix_20261222_081150/screenshots/05b_idle_front_near_lit.png",
+      "exists": true,
+      "bytes": 1329979,
+      "sha256": "bd93a8fa4a654c6894eefb95d9e1bddcca8df594644c92fa696d8c1e7fcd47d4",
+      "resolution": [
+        1280,
+        772
+      ],
+      "rois": {
+        "head": {
+          "roi": [
+            614,
+            346,
+            668,
+            402
+          ],
+          "pixels": 3024,
+          "luma_mean": 121.31,
+          "luma_p10": 31.64,
+          "luma_p50": 131.17,
+          "luma_p90": 192.61,
+          "luma_p99": 207.94,
+          "luma_min": 4.34,
+          "luma_max": 219.64,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            142.7,
+            117.5,
+            95.8
+          ],
+          "r_over_g": 1.214,
+          "r_over_b": 1.49
+        },
+        "torso_clothes": {
+          "roi": [
+            600,
+            414,
+            700,
+            560
+          ],
+          "pixels": 14600,
+          "luma_mean": 69.33,
+          "luma_p10": 22.97,
+          "luma_p50": 64.02,
+          "luma_p90": 119.92,
+          "luma_p99": 200.12,
+          "luma_min": 0.07,
+          "luma_max": 231.18,
+          "frac_le_2": 0.0005,
+          "frac_le_4": 0.0009,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            85.5,
+            66.6,
+            49.0
+          ],
+          "r_over_g": 1.284,
+          "r_over_b": 1.746
+        },
+        "ground": {
+          "roi": [
+            900,
+            500,
+            1150,
+            620
+          ],
+          "pixels": 30000,
+          "luma_mean": 183.87,
+          "luma_p10": 166.4,
+          "luma_p50": 189.4,
+          "luma_p90": 196.34,
+          "luma_p99": 198.84,
+          "luma_min": 75.05,
+          "luma_max": 201.12,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            191.5,
+            182.6,
+            174.3
+          ],
+          "r_over_g": 1.049,
+          "r_over_b": 1.099
+        }
+      },
+      "dark_problem_expected": false
+    },
+    {
+      "id": "bo_08_closeup_upper",
+      "title": "Bo closeup upper body: lit half vs shadow half",
+      "image": "Saved/ResidentReview/bo_fit_20261222/final_run2_reentry_08_closeup_front_upper.png",
+      "exists": true,
+      "bytes": 1392644,
+      "sha256": "5b6f2e0851db7850ac0b9b89eb4ddea80fd306687c09174c44f272f5727d0937",
+      "resolution": [
+        1280,
+        772
+      ],
+      "rois": {
+        "face_lit": {
+          "roi": [
+            585,
+            135,
+            648,
+            262
+          ],
+          "pixels": 8001,
+          "luma_mean": 110.78,
+          "luma_p10": 42.88,
+          "luma_p50": 115.32,
+          "luma_p90": 170.97,
+          "luma_p99": 193.27,
+          "luma_min": 0.07,
+          "luma_max": 198.12,
+          "frac_le_2": 0.0021,
+          "frac_le_4": 0.0057,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            146.7,
+            103.8,
+            74.7
+          ],
+          "r_over_g": 1.414,
+          "r_over_b": 1.964
+        },
+        "face_shadow": {
+          "roi": [
+            656,
+            135,
+            706,
+            262
+          ],
+          "pixels": 6350,
+          "luma_mean": 8.55,
+          "luma_p10": 1.21,
+          "luma_p50": 2.5,
+          "luma_p90": 25.12,
+          "luma_p99": 92.03,
+          "luma_min": 0.21,
+          "luma_max": 130.71,
+          "frac_le_2": 0.2967,
+          "frac_le_4": 0.726,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            11.9,
+            7.6,
+            7.5
+          ],
+          "r_over_g": 1.562,
+          "r_over_b": 1.589
+        },
+        "torso_lit": {
+          "roi": [
+            505,
+            340,
+            660,
+            600
+          ],
+          "pixels": 40300,
+          "luma_mean": 113.26,
+          "luma_p10": 27.82,
+          "luma_p50": 120.18,
+          "luma_p90": 174.68,
+          "luma_p99": 193.41,
+          "luma_min": 0.0,
+          "luma_max": 207.56,
+          "frac_le_2": 0.0008,
+          "frac_le_4": 0.0123,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            143.3,
+            108.4,
+            73.2
+          ],
+          "r_over_g": 1.322,
+          "r_over_b": 1.956
+        },
+        "torso_shadow": {
+          "roi": [
+            715,
+            340,
+            870,
+            600
+          ],
+          "pixels": 40300,
+          "luma_mean": 15.28,
+          "luma_p10": 1.07,
+          "luma_p50": 3.29,
+          "luma_p90": 39.43,
+          "luma_p99": 143.4,
+          "luma_min": 0.0,
+          "luma_max": 180.69,
+          "frac_le_2": 0.3401,
+          "frac_le_4": 0.5365,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            17.2,
+            14.6,
+            16.0
+          ],
+          "r_over_g": 1.175,
+          "r_over_b": 1.074
+        },
+        "ground": {
+          "roi": [
+            1000,
+            480,
+            1220,
+            640
+          ],
+          "pixels": 35200,
+          "luma_mean": 173.83,
+          "luma_p10": 162.69,
+          "luma_p50": 173.69,
+          "luma_p90": 184.48,
+          "luma_p99": 191.05,
+          "luma_min": 143.62,
+          "luma_max": 198.4,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            182.3,
+            172.5,
+            162.6
+          ],
+          "r_over_g": 1.057,
+          "r_over_b": 1.121
+        }
+      },
+      "dark_problem_expected": true
+    },
+    {
+      "id": "guard_diag_exp00_baseline",
+      "title": "Guard right closeup baseline before diagnostic key light",
+      "image": "Saved/ResidentReview/guard_pass01_diag_20261222/exp00_baseline_R.png",
+      "exists": true,
+      "bytes": 775414,
+      "sha256": "674f10ebd39e18be007d5ff21d68064e5e8e941fee1a01b19d7353403bd82b91",
+      "resolution": [
+        1280,
+        772
+      ],
+      "rois": {
+        "face": {
+          "roi": [
+            535,
+            300,
+            755,
+            490
+          ],
+          "pixels": 41800,
+          "luma_mean": 15.5,
+          "luma_p10": 1.21,
+          "luma_p50": 9.73,
+          "luma_p90": 39.38,
+          "luma_p99": 52.02,
+          "luma_min": 0.0,
+          "luma_max": 65.03,
+          "frac_le_2": 0.1819,
+          "frac_le_4": 0.3073,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            24.9,
+            13.1,
+            11.5
+          ],
+          "r_over_g": 1.896,
+          "r_over_b": 2.161
+        },
+        "torso": {
+          "roi": [
+            360,
+            580,
+            910,
+            760
+          ],
+          "pixels": 99000,
+          "luma_mean": 9.89,
+          "luma_p10": 2.0,
+          "luma_p50": 5.36,
+          "luma_p90": 29.28,
+          "luma_p99": 44.29,
+          "luma_min": 0.0,
+          "luma_max": 74.56,
+          "frac_le_2": 0.1059,
+          "frac_le_4": 0.2641,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            9.8,
+            9.6,
+            13.4
+          ],
+          "r_over_g": 1.029,
+          "r_over_b": 0.736
+        },
+        "backdrop": {
+          "roi": [
+            80,
+            100,
+            300,
+            600
+          ],
+          "pixels": 110000,
+          "luma_mean": 1.71,
+          "luma_p10": 1.08,
+          "luma_p50": 2.08,
+          "luma_p90": 2.22,
+          "luma_p99": 2.29,
+          "luma_min": 1.0,
+          "luma_max": 3.01,
+          "frac_le_2": 0.4718,
+          "frac_le_4": 1.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            0.6,
+            1.6,
+            6.2
+          ],
+          "r_over_g": 0.392,
+          "r_over_b": 0.1
+        },
+        "sky": {
+          "roi": [
+            1000,
+            80,
+            1230,
+            280
+          ],
+          "pixels": 46000,
+          "luma_mean": 120.31,
+          "luma_p10": 68.76,
+          "luma_p50": 150.54,
+          "luma_p90": 158.9,
+          "luma_p99": 160.9,
+          "luma_min": 63.54,
+          "luma_max": 161.97,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            121.1,
+            119.7,
+            124.5
+          ],
+          "r_over_g": 1.012,
+          "r_over_b": 0.973
+        }
+      },
+      "dark_problem_expected": true
+    },
+    {
+      "id": "guard_diag_exp01_key_control",
+      "title": "Guard closeup with diagnostic 3000 soft key (control proving fill readability)",
+      "image": "Saved/ResidentReview/guard_pass01_diag_20261222/exp01_key3000.png",
+      "exists": true,
+      "bytes": 893206,
+      "sha256": "3ddbba230ba13e849459f309593c0ff560fcaacab02c3a6efc89397df4f034bf",
+      "resolution": [
+        1280,
+        772
+      ],
+      "rois": {
+        "face": {
+          "roi": [
+            535,
+            300,
+            755,
+            490
+          ],
+          "pixels": 41800,
+          "luma_mean": 105.55,
+          "luma_p10": 11.41,
+          "luma_p50": 111.39,
+          "luma_p90": 193.62,
+          "luma_p99": 207.36,
+          "luma_min": 2.35,
+          "luma_max": 212.02,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0069,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            133.8,
+            100.0,
+            77.6
+          ],
+          "r_over_g": 1.338,
+          "r_over_b": 1.724
+        },
+        "torso": {
+          "roi": [
+            360,
+            580,
+            910,
+            760
+          ],
+          "pixels": 99000,
+          "luma_mean": 49.3,
+          "luma_p10": 22.64,
+          "luma_p50": 35.56,
+          "luma_p90": 134.14,
+          "luma_p99": 157.91,
+          "luma_min": 2.14,
+          "luma_max": 165.98,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0006,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            53.5,
+            48.3,
+            47.2
+          ],
+          "r_over_g": 1.108,
+          "r_over_b": 1.133
+        },
+        "backdrop": {
+          "roi": [
+            80,
+            100,
+            300,
+            600
+          ],
+          "pixels": 110000,
+          "luma_mean": 1.76,
+          "luma_p10": 1.08,
+          "luma_p50": 2.08,
+          "luma_p90": 2.22,
+          "luma_p99": 2.29,
+          "luma_min": 1.0,
+          "luma_max": 3.01,
+          "frac_le_2": 0.4107,
+          "frac_le_4": 1.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            0.7,
+            1.6,
+            6.2
+          ],
+          "r_over_g": 0.434,
+          "r_over_b": 0.113
+        },
+        "sky": {
+          "roi": [
+            1000,
+            80,
+            1230,
+            280
+          ],
+          "pixels": 46000,
+          "luma_mean": 120.32,
+          "luma_p10": 68.76,
+          "luma_p50": 150.54,
+          "luma_p90": 158.9,
+          "luma_p99": 160.9,
+          "luma_min": 63.54,
+          "luma_max": 161.97,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            121.1,
+            119.7,
+            124.5
+          ],
+          "r_over_g": 1.012,
+          "r_over_b": 0.973
+        }
+      },
+      "dark_problem_expected": false
+    },
+    {
+      "id": "night_12_ending",
+      "title": "Night ending at G portal: hero back and guard silhouette",
+      "image": "Saved/AdventureNext/overnight_route_upper_v9_resumeFinal/12_long_night_ending.png",
+      "exists": true,
+      "bytes": 1202699,
+      "sha256": "7f286cfbb88aa672dcca0bb859d92e45fe76902fdcbc8ccc66eb4b7453ca396b",
+      "resolution": [
+        1280,
+        772
+      ],
+      "rois": {
+        "hero_back": {
+          "roi": [
+            515,
+            300,
+            630,
+            600
+          ],
+          "pixels": 34500,
+          "luma_mean": 21.59,
+          "luma_p10": 0.28,
+          "luma_p50": 12.13,
+          "luma_p90": 59.39,
+          "luma_p99": 73.51,
+          "luma_min": 0.0,
+          "luma_max": 119.24,
+          "frac_le_2": 0.2134,
+          "frac_le_4": 0.2822,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            28.7,
+            19.7,
+            19.3
+          ],
+          "r_over_g": 1.457,
+          "r_over_b": 1.492
+        },
+        "guard_left": {
+          "roi": [
+            20,
+            380,
+            165,
+            720
+          ],
+          "pixels": 49300,
+          "luma_mean": 29.39,
+          "luma_p10": 0.0,
+          "luma_p50": 4.42,
+          "luma_p90": 68.15,
+          "luma_p99": 190.41,
+          "luma_min": 0.0,
+          "luma_max": 235.34,
+          "frac_le_2": 0.4126,
+          "frac_le_4": 0.4842,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            38.0,
+            27.2,
+            25.8
+          ],
+          "r_over_g": 1.398,
+          "r_over_b": 1.476
+        },
+        "ground_mid": {
+          "roi": [
+            760,
+            420,
+            1000,
+            550
+          ],
+          "pixels": 31200,
+          "luma_mean": 55.58,
+          "luma_p10": 49.18,
+          "luma_p50": 55.67,
+          "luma_p90": 62.45,
+          "luma_p99": 67.73,
+          "luma_min": 29.96,
+          "luma_max": 74.73,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            72.9,
+            51.8,
+            42.4
+          ],
+          "r_over_g": 1.408,
+          "r_over_b": 1.717
+        },
+        "ground_far": {
+          "roi": [
+            1040,
+            180,
+            1230,
+            340
+          ],
+          "pixels": 30400,
+          "luma_mean": 41.0,
+          "luma_p10": 36.69,
+          "luma_p50": 40.98,
+          "luma_p90": 45.54,
+          "luma_p99": 48.33,
+          "luma_min": 30.55,
+          "luma_max": 51.26,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            50.1,
+            39.1,
+            33.2
+          ],
+          "r_over_g": 1.282,
+          "r_over_b": 1.511
+        }
+      },
+      "dark_problem_expected": true
+    },
+    {
+      "id": "fab_11_trio_day_control",
+      "title": "A/B trio day control: sunlit Wenwang/Bo readable against ground",
+      "image": "Saved/ResidentReview/fab_pass01_review_current/11_fire_bo_warm.png",
+      "exists": true,
+      "bytes": 1397822,
+      "sha256": "5734f6ee1907ab2b16c3a588b0885948c8360d7fc1e6ee55d3370b1cc56fe49c",
+      "resolution": [
+        1280,
+        772
+      ],
+      "rois": {
+        "wenwang": {
+          "roi": [
+            470,
+            320,
+            548,
+            465
+          ],
+          "pixels": 11310,
+          "luma_mean": 149.82,
+          "luma_p10": 56.18,
+          "luma_p50": 161.79,
+          "luma_p90": 206.61,
+          "luma_p99": 209.63,
+          "luma_min": 1.64,
+          "luma_max": 226.45,
+          "frac_le_2": 0.0001,
+          "frac_le_4": 0.0001,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            191.0,
+            144.2,
+            83.9
+          ],
+          "r_over_g": 1.324,
+          "r_over_b": 2.276
+        },
+        "bo_dress": {
+          "roi": [
+            735,
+            330,
+            855,
+            440
+          ],
+          "pixels": 13200,
+          "luma_mean": 115.51,
+          "luma_p10": 32.29,
+          "luma_p50": 125.72,
+          "luma_p90": 183.67,
+          "luma_p99": 197.51,
+          "luma_min": 0.07,
+          "luma_max": 204.98,
+          "frac_le_2": 0.0004,
+          "frac_le_4": 0.0006,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            150.5,
+            109.5,
+            71.9
+          ],
+          "r_over_g": 1.374,
+          "r_over_b": 2.093
+        },
+        "ground": {
+          "roi": [
+            80,
+            540,
+            380,
+            680
+          ],
+          "pixels": 42000,
+          "luma_mean": 88.15,
+          "luma_p10": 62.0,
+          "luma_p50": 89.29,
+          "luma_p90": 114.51,
+          "luma_p99": 124.0,
+          "luma_min": 0.0,
+          "luma_max": 212.75,
+          "frac_le_2": 0.0,
+          "frac_le_4": 0.0,
+          "frac_ge_245": 0.0,
+          "frac_ge_250": 0.0,
+          "mean_rgb": [
+            122.0,
+            81.7,
+            51.8
+          ],
+          "r_over_g": 1.493,
+          "r_over_b": 2.355
+        }
+      },
+      "dark_problem_expected": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "hero_02_backlit: torso_clothes.luma_p50 <= 8.0",
+      "pass": true,
+      "detail": {
+        "actual": 3.0,
+        "roi": "torso_clothes"
+      }
+    },
+    {
+      "name": "hero_02_backlit: torso_clothes.frac_le_4 >= 0.45",
+      "pass": true,
+      "detail": {
+        "actual": 0.625,
+        "roi": "torso_clothes"
+      }
+    },
+    {
+      "name": "hero_02_backlit: ground.frac_ge_245 <= 0.01",
+      "pass": true,
+      "detail": {
+        "actual": 0.0,
+        "roi": "ground"
+      }
+    },
+    {
+      "name": "hero_05b_sunlit_control: head.luma_p50 >= 100.0",
+      "pass": true,
+      "detail": {
+        "actual": 131.17,
+        "roi": "head"
+      }
+    },
+    {
+      "name": "hero_05b_sunlit_control: torso_clothes.luma_p50 >= 50.0",
+      "pass": true,
+      "detail": {
+        "actual": 64.02,
+        "roi": "torso_clothes"
+      }
+    },
+    {
+      "name": "hero_05b_sunlit_control: head.frac_ge_245 <= 0.005",
+      "pass": true,
+      "detail": {
+        "actual": 0.0,
+        "roi": "head"
+      }
+    },
+    {
+      "name": "hero_05b_sunlit_control: ground.frac_ge_245 <= 0.01",
+      "pass": true,
+      "detail": {
+        "actual": 0.0,
+        "roi": "ground"
+      }
+    },
+    {
+      "name": "bo_08_closeup_upper: face_lit.luma_p50 >= 90.0",
+      "pass": true,
+      "detail": {
+        "actual": 115.32,
+        "roi": "face_lit"
+      }
+    },
+    {
+      "name": "bo_08_closeup_upper: face_shadow.luma_p50 <= 6.0",
+      "pass": true,
+      "detail": {
+        "actual": 2.5,
+        "roi": "face_shadow"
+      }
+    },
+    {
+      "name": "bo_08_closeup_upper: face_shadow.frac_le_4 >= 0.6",
+      "pass": true,
+      "detail": {
+        "actual": 0.726,
+        "roi": "face_shadow"
+      }
+    },
+    {
+      "name": "bo_08_closeup_upper: torso_shadow.luma_p50 <= 6.0",
+      "pass": true,
+      "detail": {
+        "actual": 3.29,
+        "roi": "torso_shadow"
+      }
+    },
+    {
+      "name": "bo_08_closeup_upper: ground.frac_ge_245 <= 0.01",
+      "pass": true,
+      "detail": {
+        "actual": 0.0,
+        "roi": "ground"
+      }
+    },
+    {
+      "name": "guard_diag_exp00_baseline: face.luma_p50 <= 15.0",
+      "pass": true,
+      "detail": {
+        "actual": 9.73,
+        "roi": "face"
+      }
+    },
+    {
+      "name": "guard_diag_exp00_baseline: torso.luma_p50 <= 8.0",
+      "pass": true,
+      "detail": {
+        "actual": 5.36,
+        "roi": "torso"
+      }
+    },
+    {
+      "name": "guard_diag_exp00_baseline: backdrop.frac_le_4 >= 0.95",
+      "pass": true,
+      "detail": {
+        "actual": 1.0,
+        "roi": "backdrop"
+      }
+    },
+    {
+      "name": "guard_diag_exp01_key_control: face.luma_p50 >= 90.0",
+      "pass": true,
+      "detail": {
+        "actual": 111.39,
+        "roi": "face"
+      }
+    },
+    {
+      "name": "guard_diag_exp01_key_control: torso.luma_p50 >= 25.0",
+      "pass": true,
+      "detail": {
+        "actual": 35.56,
+        "roi": "torso"
+      }
+    },
+    {
+      "name": "guard_diag_exp01_key_control: face.frac_ge_245 <= 0.005",
+      "pass": true,
+      "detail": {
+        "actual": 0.0,
+        "roi": "face"
+      }
+    },
+    {
+      "name": "guard_diag_exp01_key_control: backdrop.frac_le_4 >= 0.95",
+      "pass": true,
+      "detail": {
+        "actual": 1.0,
+        "roi": "backdrop"
+      }
+    },
+    {
+      "name": "night_12_ending: hero_back.luma_p50 <= 20.0",
+      "pass": true,
+      "detail": {
+        "actual": 12.13,
+        "roi": "hero_back"
+      }
+    },
+    {
+      "name": "night_12_ending: hero_back.frac_le_4 >= 0.2",
+      "pass": true,
+      "detail": {
+        "actual": 0.2822,
+        "roi": "hero_back"
+      }
+    },
+    {
+      "name": "night_12_ending: guard_left.frac_le_4 >= 0.35",
+      "pass": true,
+      "detail": {
+        "actual": 0.4842,
+        "roi": "guard_left"
+      }
+    },
+    {
+      "name": "night_12_ending: ground_mid.luma_p50 >= 35.0",
+      "pass": true,
+      "detail": {
+        "actual": 55.67,
+        "roi": "ground_mid"
+      }
+    },
+    {
+      "name": "fab_11_trio_day_control: wenwang.luma_p50 >= 100.0",
+      "pass": true,
+      "detail": {
+        "actual": 161.79,
+        "roi": "wenwang"
+      }
+    },
+    {
+      "name": "fab_11_trio_day_control: bo_dress.luma_p50 >= 80.0",
+      "pass": true,
+      "detail": {
+        "actual": 125.72,
+        "roi": "bo_dress"
+      }
+    },
+    {
+      "name": "fab_11_trio_day_control: ground.frac_ge_245 <= 0.01",
+      "pass": true,
+      "detail": {
+        "actual": 0.0,
+        "roi": "ground"
+      }
+    }
+  ],
+  "expected_blue_sun_screenshot": null,
+  "note": "No real blue-sun screenshot exists in Saved/ResidentReview or Saved/AdventureNext at this stage; blue day is covered by simulate_lighting.py and the future PIE review scenario. All other entries are real captured PNGs.",
+  "passed": 26,
+  "failed": 0,
+  "ok": true
+}

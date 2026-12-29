@@ -1,0 +1,553 @@
+{
+  "tool": "BoGarmentFit/verify_garment_fit.py",
+  "verifiedAt": "2026-12-22 17:05:28",
+  "elapsedSeconds": 134.11,
+  "result": "PASS",
+  "passed": 32,
+  "failed": 0,
+  "scope": "Offline only; no UE launch/compile/PIE/MCP; real on-disk assets + headless Blender Cycles CPU; not a real-machine pass.",
+  "checks": [
+    {
+      "name": "baseline target hash matches recorded snapshot",
+      "ok": true,
+      "detail": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127"
+    },
+    {
+      "name": "all read-only control assets/docs unchanged vs baseline snapshot",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "project source currently baseline/installed-state (not modified by verifier)",
+      "ok": true,
+      "detail": "21c658dc5e05b222"
+    },
+    {
+      "name": "override file bytes/sha match manifest",
+      "ok": true,
+      "detail": "15736B sha=3a05de667e9dd557"
+    },
+    {
+      "name": "override file passes C++-mirror validation (header/FNV/order/slot/sum)",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "override record count matches changed vertices",
+      "ok": true,
+      "detail": "1308 records"
+    },
+    {
+      "name": "all weight sums == 255 after override",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "all weighted joint slots within existing 77 slots (no new bones/slots)",
+      "ok": true,
+      "detail": "77 slots unchanged"
+    },
+    {
+      "name": "all changed vertices restricted to existing robe skirt pieces",
+      "ok": true,
+      "detail": {
+        "Robe_Body": [
+          0,
+          2088
+        ],
+        "Robe_Fray_0": [
+          2088,
+          2096
+        ],
+        "Robe_Fray_15": [
+          2208,
+          2216
+        ],
+        "Robe_Patch_L": [
+          2424,
+          2466
+        ],
+        "Robe_Patch_Back": [
+          2510,
+          2552
+        ]
+      }
+    },
+    {
+      "name": "changed vertices below waist bound (<100cm)",
+      "ok": true,
+      "detail": "maxZ=97.50cm"
+    },
+    {
+      "name": "embedded ThreeBodyBoWardrobeData.inl untouched (geometry/triangles/joint layout source unchanged)",
+      "ok": true,
+      "detail": "96c943f0dd200f2d"
+    },
+    {
+      "name": "hem zone (z<40cm) leg-bone weight share >= 95% (baseline ~42%)",
+      "ok": true,
+      "detail": "baseline=59.0% fixed=100.0% fixed_usage={'calf_r': 51.5, 'calf_l': 47.4, 'thigh_r': 0.6, 'thigh_l': 0.5}"
+    },
+    {
+      "name": "knee zone (40-60cm) uses thigh+calf leg bones >= 95%",
+      "ok": true,
+      "detail": {
+        "calf_l": 27.6,
+        "calf_r": 25.1,
+        "thigh_r": 24.2,
+        "thigh_l": 23.0
+      }
+    },
+    {
+      "name": "thigh zone (60-84cm) uses thigh bones dominant",
+      "ok": true,
+      "detail": {
+        "thigh_l": 48.2,
+        "thigh_r": 47.6,
+        "pelvis": 2.6,
+        "calf_l": 0.8,
+        "calf_r": 0.7
+      }
+    },
+    {
+      "name": "waist zone (84-100cm) keeps pelvis/spine transition",
+      "ok": true,
+      "detail": {
+        "pelvis": 38.1,
+        "spine_01": 20.6,
+        "thigh_l": 20.4,
+        "thigh_r": 19.3,
+        "spine_02": 1.5,
+        "calf_l": 0.1,
+        "calf_r": 0.1
+      }
+    },
+    {
+      "name": "same-side leg follow share (|x|>8cm, z<84cm) >= 0.98 both sides",
+      "ok": true,
+      "detail": {
+        "left": [
+          0.4149,
+          0.9911
+        ],
+        "right": [
+          0.4181,
+          0.991
+        ]
+      }
+    },
+    {
+      "name": "malformed override files are rejected atomically (fallback to embedded baseline)",
+      "ok": true,
+      "detail": {
+        "truncated": [
+          true,
+          "size_mismatch"
+        ],
+        "bad_magic": [
+          true,
+          "bad_magic"
+        ],
+        "bad_hash": [
+          true,
+          "hash_mismatch"
+        ],
+        "bad_size": [
+          true,
+          "size_mismatch"
+        ],
+        "bad_weight_sum": [
+          true,
+          "bad_weight_sum:record=0"
+        ],
+        "bad_order": [
+          true,
+          "bad_vertex_order:record=0"
+        ]
+      }
+    },
+    {
+      "name": "standalone candidate = baseline + loader edits; matrix order preserved",
+      "ok": true,
+      "detail": "d1bbc725b1ba31d3"
+    },
+    {
+      "name": "patch01 is pure insertion (no baseline line removed)",
+      "ok": true,
+      "detail": "added=136"
+    },
+    {
+      "name": "patch01 added lines introduce no reflection/static state/layout/LBS/timing changes",
+      "ok": true,
+      "detail": {
+        "forbidden_hits": []
+      }
+    },
+    {
+      "name": "loader constants/path/magic match binary format",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "UE 5.9 headers provide FFileHelper::LoadFileToArray and FPaths::ProjectContentDir",
+      "ok": true,
+      "detail": "FileHelper.h/Paths.h"
+    },
+    {
+      "name": "candidate/merged candidates are bracket-balanced after stripping comments/strings",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "merged candidate retains CompanionFlow sameframe delegate + same-frame UpdateCloth",
+      "ok": true,
+      "detail": "ee1663ba8fe9c0b2"
+    },
+    {
+      "name": "BO_FIT_FINAL matrix order remains exactly once in merged candidate and loader block does not modify it",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "git apply replay: standalone, CompanionFlow02+ours (both orders), CompanionFlow combined+ours, patch02 all byte-exact",
+      "ok": true,
+      "detail": {
+        "d1_standalone_patch01": {
+          "check_rc": 0,
+          "apply_rc": 0,
+          "matches_candidate": true
+        },
+        "d2_cf02_then_ours01": {
+          "cf_rc": 0,
+          "matches_cf_candidate": true,
+          "ours_rc": 0,
+          "matches_merged_candidate": true
+        },
+        "d3_ours01_then_cf02": {
+          "ours_rc": 0,
+          "cf_rc": 0,
+          "matches_merged_candidate": true
+        },
+        "d4_cf_combined_then_ours01": {
+          "combined_rc": 0,
+          "ours_rc": 0,
+          "matches_merged_candidate": true,
+          "follower_matches_cf_candidate": true
+        },
+        "d5_patch02_on_cf_candidate": {
+          "apply_rc": 0,
+          "matches_merged_candidate": true
+        }
+      }
+    },
+    {
+      "name": "installer sandbox: dry-run, apply, idempotent, restore, CompanionFlow state, conflict refusal",
+      "ok": true,
+      "detail": {
+        "dryrun": {
+          "rc": 0,
+          "source_unchanged": true,
+          "data_absent": true
+        },
+        "apply_baseline": {
+          "rc": 0,
+          "ok": true,
+          "source_matches_standalone": true,
+          "data_matches_stage": true,
+          "backup_dir": "E:\\Projects\\ThreeBody\\Stage\\BoGarmentFit\\Reports\\sandbox_verify\\installer\\backups\\20261222_170315",
+          "backup_files_exist": true
+        },
+        "apply_again_idempotent": {
+          "rc": 0,
+          "alreadyInstalled": true,
+          "no_new_backup": true
+        },
+        "restore": {
+          "rc": 0,
+          "source_back_to_baseline": true,
+          "data_removed": true,
+          "entries": 2
+        },
+        "apply_on_companionflow": {
+          "rc": 0,
+          "ok": true,
+          "source_matches_merged": true,
+          "data_matches_stage": true
+        },
+        "restore_companionflow": {
+          "rc": 0,
+          "source_back_to_cf": true,
+          "data_removed": true
+        },
+        "conflict_refusal": {
+          "rc": 3,
+          "unchanged": true,
+          "no_new_backup": true,
+          "data_not_written": true
+        }
+      }
+    },
+    {
+      "name": "rest-pose LBS identity: body LOD1 + wardrobe baseline + wardrobe fixed < 1e-5 cm",
+      "ok": true,
+      "detail": {
+        "body": 4.263256414560601e-14,
+        "wdBase": 2.2737367544323206e-13,
+        "wdFixed": 2.2737367544323206e-13
+      }
+    },
+    {
+      "name": "ID-mask: front-view skirt-zone leg skin <=500px and <=15% of baseline for run/walk/blends",
+      "ok": true,
+      "detail": {
+        "spawn": {
+          "front_base": 1389,
+          "front_fixed": 0,
+          "skirt8_base": 4477,
+          "skirt8_fixed": 1034
+        },
+        "before_talk": {
+          "front_base": 1683,
+          "front_fixed": 0,
+          "skirt8_base": 5227,
+          "skirt8_fixed": 1022
+        },
+        "following_run_a": {
+          "front_base": 6064,
+          "front_fixed": 258,
+          "skirt8_base": 22545,
+          "skirt8_fixed": 2899
+        },
+        "following_run_b": {
+          "front_base": 5623,
+          "front_fixed": 9,
+          "skirt8_base": 23952,
+          "skirt8_fixed": 6253
+        },
+        "after_walk_moving": {
+          "front_base": 7649,
+          "front_fixed": 457,
+          "skirt8_base": 26087,
+          "skirt8_fixed": 4482
+        },
+        "blend_run_a_25": {
+          "front_base": 2410,
+          "front_fixed": 0,
+          "skirt8_base": 7964,
+          "skirt8_fixed": 1218
+        },
+        "blend_run_a_50": {
+          "front_base": 3264,
+          "front_fixed": 0,
+          "skirt8_base": 11368,
+          "skirt8_fixed": 1696
+        },
+        "blend_run_a_75": {
+          "front_base": 4792,
+          "front_fixed": 18,
+          "skirt8_base": 18208,
+          "skirt8_fixed": 3020
+        },
+        "blend_run_b_25": {
+          "front_base": 3215,
+          "front_fixed": 0,
+          "skirt8_base": 10195,
+          "skirt8_fixed": 900
+        },
+        "blend_run_b_50": {
+          "front_base": 4171,
+          "front_fixed": 0,
+          "skirt8_base": 14607,
+          "skirt8_fixed": 664
+        },
+        "blend_run_b_75": {
+          "front_base": 5516,
+          "front_fixed": 0,
+          "skirt8_base": 20796,
+          "skirt8_fixed": 1254
+        }
+      }
+    },
+    {
+      "name": "ID-mask: 8-view skirt-zone leg-skin total reduced >50% in every captured/blended pose",
+      "ok": true,
+      "detail": {
+        "spawn": {
+          "front_base": 1389,
+          "front_fixed": 0,
+          "skirt8_base": 4477,
+          "skirt8_fixed": 1034
+        },
+        "before_talk": {
+          "front_base": 1683,
+          "front_fixed": 0,
+          "skirt8_base": 5227,
+          "skirt8_fixed": 1022
+        },
+        "following_run_a": {
+          "front_base": 6064,
+          "front_fixed": 258,
+          "skirt8_base": 22545,
+          "skirt8_fixed": 2899
+        },
+        "following_run_b": {
+          "front_base": 5623,
+          "front_fixed": 9,
+          "skirt8_base": 23952,
+          "skirt8_fixed": 6253
+        },
+        "after_walk_moving": {
+          "front_base": 7649,
+          "front_fixed": 457,
+          "skirt8_base": 26087,
+          "skirt8_fixed": 4482
+        },
+        "blend_run_a_25": {
+          "front_base": 2410,
+          "front_fixed": 0,
+          "skirt8_base": 7964,
+          "skirt8_fixed": 1218
+        },
+        "blend_run_a_50": {
+          "front_base": 3264,
+          "front_fixed": 0,
+          "skirt8_base": 11368,
+          "skirt8_fixed": 1696
+        },
+        "blend_run_a_75": {
+          "front_base": 4792,
+          "front_fixed": 18,
+          "skirt8_base": 18208,
+          "skirt8_fixed": 3020
+        },
+        "blend_run_b_25": {
+          "front_base": 3215,
+          "front_fixed": 0,
+          "skirt8_base": 10195,
+          "skirt8_fixed": 900
+        },
+        "blend_run_b_50": {
+          "front_base": 4171,
+          "front_fixed": 0,
+          "skirt8_base": 14607,
+          "skirt8_fixed": 664
+        },
+        "blend_run_b_75": {
+          "front_base": 5516,
+          "front_fixed": 0,
+          "skirt8_base": 20796,
+          "skirt8_fixed": 1254
+        }
+      }
+    },
+    {
+      "name": "ID-mask: screenshot-matched run_b front bare thigh eliminated (baseline -> fixed)",
+      "ok": true,
+      "detail": {
+        "baseline_px": 5623,
+        "fixed_px": 9
+      }
+    },
+    {
+      "name": "ID-mask: idle/spawn front no longer exposes cloth-covered thigh (>=1000px -> 0)",
+      "ok": true,
+      "detail": {
+        "baseline_px": 1389,
+        "fixed_px": 0
+      }
+    }
+  ],
+  "weights": {
+    "hem_baseline": {
+      "pelvis": 30.8,
+      "thigh_r": 30.0,
+      "thigh_l": 29.0,
+      "spine_01": 10.3
+    },
+    "hem_fixed": {
+      "calf_r": 51.5,
+      "calf_l": 47.4,
+      "thigh_r": 0.6,
+      "thigh_l": 0.5
+    },
+    "knee_baseline": {
+      "pelvis": 42.8,
+      "thigh_l": 22.1,
+      "thigh_r": 20.9,
+      "spine_01": 14.3
+    },
+    "knee_fixed": {
+      "calf_l": 27.6,
+      "calf_r": 25.1,
+      "thigh_r": 24.2,
+      "thigh_l": 23.0
+    },
+    "thigh_baseline": {
+      "pelvis": 58.2,
+      "spine_01": 19.4,
+      "thigh_l": 10.3,
+      "thigh_r": 10.3,
+      "calf_l": 0.9,
+      "calf_r": 0.9
+    },
+    "thigh_fixed": {
+      "thigh_l": 48.2,
+      "thigh_r": 47.6,
+      "pelvis": 2.6,
+      "calf_l": 0.8,
+      "calf_r": 0.7
+    },
+    "waist_baseline": {
+      "pelvis": 64.5,
+      "spine_01": 31.4,
+      "spine_02": 1.6,
+      "thigh_r": 0.9,
+      "thigh_l": 0.9,
+      "calf_r": 0.4,
+      "calf_l": 0.4
+    },
+    "waist_fixed": {
+      "pelvis": 38.1,
+      "spine_01": 20.6,
+      "thigh_l": 20.4,
+      "thigh_r": 19.3,
+      "spine_02": 1.5,
+      "calf_l": 0.1,
+      "calf_r": 0.1
+    },
+    "sameSideFollow": {
+      "baseline": [
+        0.4149,
+        0.4181
+      ],
+      "fixed": [
+        0.9911,
+        0.991
+      ]
+    }
+  },
+  "artifacts": {
+    "dataFile": {
+      "stage": "Content/Chaoge/Wardrobe/BoGarmentFit/bo_garment_weights_v1.bin",
+      "target": "Content/Chaoge/Wardrobe/BoGarmentFit/bo_garment_weights_v1.bin",
+      "bytes": 15736,
+      "sha256": "3a05de667e9dd55735e4bf452235035b8b89329ec2746d246f8049e4016b5a19",
+      "records": 1308
+    },
+    "candidates": {
+      "standaloneSha256": "d1bbc725b1ba31d3aee95cee57e39723407b9ff6c2c23cf7a9285ea3f12f3dc8",
+      "withCompanionFlowSha256": "ee1663ba8fe9c0b279bc7fa59c6976ac911f33b7b176c93d34ed9ad3564d6960"
+    },
+    "patches": {
+      "patch01Sha256": "3602220933f68b3e9585b9e101c36c779082260daae0dc384958ac54b6d82f2f",
+      "patch02Sha256": "6467961b4c8b55048a5d5fed5b3687cc9d756af1381505d80c10f40da1ca6859"
+    }
+  },
+  "reports": [
+    "build_report.json",
+    "weight_override_manifest.json",
+    "patch_replay.json",
+    "installer_sandbox.json",
+    "garment_fit_metrics.json"
+  ]
+}

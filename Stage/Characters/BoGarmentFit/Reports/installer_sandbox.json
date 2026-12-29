@@ -1,0 +1,47 @@
+{
+  "tool": "BoGarmentFit/verify_garment_fit.py",
+  "result": {
+    "dryrun": {
+      "rc": 0,
+      "source_unchanged": true,
+      "data_absent": true
+    },
+    "apply_baseline": {
+      "rc": 0,
+      "ok": true,
+      "source_matches_standalone": true,
+      "data_matches_stage": true,
+      "backup_dir": "E:\\Projects\\ThreeBody\\Stage\\BoGarmentFit\\Reports\\sandbox_verify\\installer\\backups\\20261222_170315",
+      "backup_files_exist": true
+    },
+    "apply_again_idempotent": {
+      "rc": 0,
+      "alreadyInstalled": true,
+      "no_new_backup": true
+    },
+    "restore": {
+      "rc": 0,
+      "source_back_to_baseline": true,
+      "data_removed": true,
+      "entries": 2
+    },
+    "apply_on_companionflow": {
+      "rc": 0,
+      "ok": true,
+      "source_matches_merged": true,
+      "data_matches_stage": true
+    },
+    "restore_companionflow": {
+      "rc": 0,
+      "source_back_to_cf": true,
+      "data_removed": true
+    },
+    "conflict_refusal": {
+      "rc": 3,
+      "unchanged": true,
+      "no_new_backup": true,
+      "data_not_written": true
+    }
+  },
+  "allOk": true
+}

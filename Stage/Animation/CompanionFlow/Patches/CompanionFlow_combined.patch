@@ -1,0 +1,630 @@
+--- a/Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl
++++ b/Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl
+@@ -8,6 +8,9 @@
+ #include "ThreeBodyBoWardrobe.inl"
+ #include "UObject/UnrealType.h"
+ #include "GameFramework/Pawn.h"
++#include "Animation/AnimSequence.h"
++#include "Animation/BlendSpace.h"
++#include "Animation/AnimSingleNodeInstance.h"
+ 
+ namespace ThreeBodyFollower
+ {
+@@ -25,6 +28,37 @@
+ 		TEXT("/MetaHumanCharacter/Optional/Animation/TemplateAnimations/Technical_Loops/Idle/mhc_mh001_fmn_b_idle.mhc_mh001_fmn_b_idle");
+ 	inline const TCHAR* const BoWalkFallbackAnimPath =
+ 		TEXT("/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_F.AS_MH_Neutral_Walk_Loop_F");
++
++	// ===== Stage/CompanionFlow：MetaHuman 原生四向 Walk/Run 循环（与 Idle 同一 UEFNAnimPreset 动作集）=====
++	// 全部为引擎 MetaHumanCharacter 插件自带、metahuman_base_skel、30fps、原地循环（bEnableRootMotion=False）、
++	// 带 AuthoredSyncMarkers L/R（本库经 UE 现有 SkeletonRemapping 按骨名重定向到 Bo 独立骨架副本）。
++	inline const TCHAR* const BoWalkLoopBPath =
++		TEXT("/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_B.AS_MH_Neutral_Walk_Loop_B");
++	inline const TCHAR* const BoWalkLoopLRPath =
++		TEXT("/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_LR.AS_MH_Neutral_Walk_Loop_LR");
++	inline const TCHAR* const BoWalkLoopRLPath =
++		TEXT("/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_RL.AS_MH_Neutral_Walk_Loop_RL");
++	inline const TCHAR* const BoRunLoopBPath =
++		TEXT("/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_B.AS_MH_Neutral_Run_Loop_B");
++	inline const TCHAR* const BoRunLoopLRPath =
++		TEXT("/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_LR.AS_MH_Neutral_Run_Loop_LR");
++	inline const TCHAR* const BoRunLoopRLPath =
++		TEXT("/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_RL.AS_MH_Neutral_Run_Loop_RL");
++
++	// 步态混合参数（仅控制逻辑，不做任何手写姿态/几何计算；姿态与相位混合全部由 UE UBlendSpace 原生完成）。
++	// 样本坐标 = 该循环 PlayRate=1 时的自然平面速度（cm/s；前向 +X、右向 +Y）；在样本凸包内线性权重满足
++	// 加权自然速度 = 输入速度，故速度同步天然成立；仅超过 Run 自然速度的部分用 SingleNode PlayRate 线性补偿。
++	inline const float BoWalkNaturalSpeedCmS = 170.0f;
++	inline const float BoRunNaturalSpeedCmS = 420.0f;
++	inline const float BoLocoInputRangeScale = 1.25f;
++	inline const float BoLocoMaxInputScale = 1.35f;
++	inline const float BoLocoAccelCmS2 = 2600.0f;
++	inline const float BoLocoDecelCmS2 = 3200.0f;
++	inline const float BoLocoEpsSpeedCmS = 20.0f;
++	inline const float BoLocoFacingTurnDegPerSec = 540.0f;
++	inline const float BoLocoFacingEasePerSec = 20.0f;
++	inline const float BoLocoTargetWeightSpeedPerSec = 12.0f;
++	inline const float BoLocoRunPlayRateMax = 1.35f;
+ 
+ 	// ===== Stage/Wardrobe：Bo 正式服饰 + 带鞘青铜短剑接入 =====
+ 	// ThreeBodyBoWardrobe.inl 读取真实 Bo Body 的官方 metahuman_base_skel / 当前组件空间姿态做 4 骨 LBS；
+@@ -52,6 +86,15 @@
+ 		float LookYaw = 0.0f;
+ 		bool bLoggedWarm = false;
+ 		bool bLoggedCold = false;
++
++		// ---- 原生循环混合运行时（均为非反射临时状态；BlendSpace 强引用由 Body 的 AnimSingleNodeInstance::CurrentAsset 持有）----
++		TWeakObjectPtr<UBlendSpace> LocoBlendSpace;
++		FVector2D LocoInput = FVector2D::ZeroVector;
++		float LocoPlayRate = 1.0f;
++		float DisplayYawWorld = 0.0f;
++		bool bHasDisplayYaw = false;
++		int32 LastLocoLogBucket = -1;
++		bool bLocoNative = false;
+ 	};
+ 
+ 	inline TMap<TWeakObjectPtr<AThreeBodyWorldDirector>, FState>& StateMap()
+@@ -230,6 +273,144 @@
+ 		return FMath::Clamp(Speed / 420.0f, 0.85f, 1.35f);
+ 	}
+ 
++	/** 反射设置临时 UBlendSpace 的轴范围/网格（BlendParameters 为引擎 UPROPERTY；失败时保留 AddSample 自动扩张范围，不影响回退）。 */
++	inline bool TrySetBlendAxisRange(UBlendSpace* BlendSpace, int32 Axis, float MinValue, float MaxValue, int32 GridNum, const TCHAR* DisplayName)
++	{
++		if (!BlendSpace || Axis < 0 || Axis > 1) return false;
++		FStructProperty* Prop = FindFProperty<FStructProperty>(UBlendSpace::StaticClass(), FName(TEXT("BlendParameters")));
++		if (!Prop || Prop->ArrayDim <= Axis || !Prop->Struct || Prop->Struct->GetName() != TEXT("BlendParameter")) return false;
++		FBlendParameter* Params = Prop->ContainerPtrToValuePtr<FBlendParameter>(BlendSpace);
++		if (!Params) return false;
++		FBlendParameter& P = Params[Axis];
++		P.DisplayName = DisplayName ? FString(DisplayName) : FString();
++		P.Min = MinValue;
++		P.Max = MaxValue;
++		P.GridNum = FMath::Clamp(GridNum, 1, FBlendParameter::MaxGridNum);
++		P.bSnapToGrid = false;
++		P.bWrapInput = false;
++		return true;
++	}
++
++	/** 运行时创建一次性 UBlendSpace（RF_Transient，不落盘、不建资产、不增反射类型），仅采样引擎自带 MetaHuman 原生循环。 */
++	inline UBlendSpace* BuildBoLocoBlendSpace(USkeletalMeshComponent* Body, FString& OutLog)
++	{
++		OutLog.Reset();
++#if !WITH_EDITOR
++		// UE 5.9 的 UBlendSpace::AddSample 仅在编辑器构建可用；非编辑器构建安全回退旧单节点（常驻编辑器 PIE 走原生混合）。
++		OutLog = TEXT("native_blend_requires_editor_build");
++		return nullptr;
++#else
++		if (!Body)
++		{
++			OutLog = TEXT("native_blend_skip_no_body");
++			return nullptr;
++		}
++		UAnimSequence* Clips[9] = {
++			LoadUsableAnim(BoIdleAnimPath),
++			LoadUsableAnim(BoWalkFallbackAnimPath),
++			LoadUsableAnim(BoWalkLoopBPath),
++			LoadUsableAnim(BoWalkLoopLRPath),
++			LoadUsableAnim(BoWalkLoopRLPath),
++			LoadUsableAnim(BoRunAnimPath),
++			LoadUsableAnim(BoRunLoopBPath),
++			LoadUsableAnim(BoRunLoopLRPath),
++			LoadUsableAnim(BoRunLoopRLPath) };
++		const TCHAR* const Names[9] = {
++			TEXT("Idle"), TEXT("WalkF"), TEXT("WalkB"), TEXT("WalkL"), TEXT("WalkR"),
++			TEXT("RunF"), TEXT("RunB"), TEXT("RunL"), TEXT("RunR") };
++		for (int32 I = 0; I < 9; ++I)
++		{
++			if (!Clips[I] || !Clips[I]->GetSkeleton() || Clips[I]->GetPlayLength() <= 0.05f)
++			{
++				OutLog = FString::Printf(TEXT("native_blend_missing_clip=%s"), Names[I]);
++				return nullptr;
++			}
++			if (Clips[I]->HasRootMotion())
++			{
++				OutLog = FString::Printf(TEXT("native_blend_root_motion_clip=%s"), Names[I]);
++				return nullptr;
++			}
++			if (Clips[I]->GetSkeleton() != Clips[0]->GetSkeleton())
++			{
++				OutLog = FString::Printf(TEXT("native_blend_skeleton_mismatch_clip=%s"), Names[I]);
++				return nullptr;
++			}
++		}
++
++		UBlendSpace* BS = NewObject<UBlendSpace>(Body, NAME_None, RF_Transient);
++		if (!BS)
++		{
++			OutLog = TEXT("native_blend_new_object_failed");
++			return nullptr;
++		}
++		BS->SetSkeleton(Clips[0]->GetSkeleton());
++		const float W = BoWalkNaturalSpeedCmS;
++		const float R = BoRunNaturalSpeedCmS;
++		const float Extent = R * BoLocoInputRangeScale;
++		const bool bAxesSet = TrySetBlendAxisRange(BS, 0, -Extent, Extent, 8, TEXT("ForwardSpeedCmS"))
++			&& TrySetBlendAxisRange(BS, 1, -Extent, Extent, 8, TEXT("RightSpeedCmS"));
++		// 样本坐标 = 自然平面速度（前 +X / 后 -X / 右 +Y / 左 -Y）；LR 动作=向左，RL 动作=向右。
++		const FVector Samples[9] = {
++			FVector(0.0f, 0.0f, 0.0f),
++			FVector(W, 0.0f, 0.0f), FVector(-W, 0.0f, 0.0f), FVector(0.0f, -W, 0.0f), FVector(0.0f, W, 0.0f),
++			FVector(R, 0.0f, 0.0f), FVector(-R, 0.0f, 0.0f), FVector(0.0f, -R, 0.0f), FVector(0.0f, R, 0.0f) };
++		for (int32 I = 0; I < 9; ++I)
++		{
++			PRAGMA_DISABLE_DEPRECATION_WARNINGS
++			const int32 SampleIndex = BS->AddSample(Clips[I], Samples[I]);
++			PRAGMA_ENABLE_DEPRECATION_WARNINGS
++			if (SampleIndex == INDEX_NONE)
++			{
++				OutLog = FString::Printf(TEXT("native_blend_add_sample_failed=%s"), Names[I]);
++				return nullptr;
++			}
++		}
++		BS->TargetWeightInterpolationSpeedPerSec = BoLocoTargetWeightSpeedPerSec;
++		BS->bTargetWeightInterpolationEaseInOut = true;
++		BS->ResampleData();
++		if (BS->GetNumberOfBlendSamples() != 9 || !BS->IsRuntimeDataValidForSampleCount())
++		{
++			OutLog = FString::Printf(TEXT("native_blend_invalid_grid samples=%d valid=%d"),
++				BS->GetNumberOfBlendSamples(), BS->IsRuntimeDataValidForSampleCount() ? 1 : 0);
++			return nullptr;
++		}
++		OutLog = FString::Printf(TEXT("native=1 samples=%d axes_set=%d walk_cm_s=%.0f run_cm_s=%.0f extent=%.0f weight_speed=%.1f marker_sample=%d idle_len=%.2f walk_f_len=%.2f run_f_len=%.2f"),
++			BS->GetNumberOfBlendSamples(), bAxesSet ? 1 : 0, W, R, Extent, BoLocoTargetWeightSpeedPerSec,
++			BS->GetSampleIndexWithMarkers(), Clips[0]->GetPlayLength(), Clips[1]->GetPlayLength(), Clips[5]->GetPlayLength());
++		return BS;
++#endif
++	}
++
++	inline void ApplyBlendSpacePose(USkeletalMeshComponent* Comp, UBlendSpace* BlendSpace)
++	{
++		if (!Comp || !BlendSpace) return;
++		Comp->SetAnimationMode(EAnimationMode::AnimationSingleNode);
++		Comp->PlayAnimation(BlendSpace, true);
++		Comp->SetPlayRate(1.0f);
++		if (UAnimSingleNodeInstance* Single = Comp->GetSingleNodeInstance())
++		{
++			Single->SetBlendSpacePosition(FVector(0.0f, 0.0f, 0.0f));
++		}
++	}
++
++	inline const TCHAR* LocoDirName(const FVector2D& Input, float& OutSpeed)
++	{
++		OutSpeed = Input.Size();
++		if (OutSpeed < 40.0f) return TEXT("Idle");
++		if (FMath::Abs(Input.X) >= FMath::Abs(Input.Y))
++		{
++			return Input.X >= 0.0f ? TEXT("F") : TEXT("B");
++		}
++		return Input.Y >= 0.0f ? TEXT("R") : TEXT("L");
++	}
++
++	inline const TCHAR* LocoGaitName(float InputSpeed)
++	{
++		if (InputSpeed < 40.0f) return TEXT("idle");
++		if (InputSpeed < (BoWalkNaturalSpeedCmS + BoRunNaturalSpeedCmS) * 0.5f) return TEXT("walk");
++		return TEXT("run");
++	}
++
+ 	/** Stage/Wardrobe 服装接入实现：把长袍/短斗篷/兽皮/腰带/带鞘青铜短剑挂到真实 Bo Body 官方骨架。
+ 	 *  成功后隐藏 Bo 默认白 T 恤/短裤 Outfits（防领口/下摆/裤脚从长袍穿出）；失败保持默认服装可见并告警。
+ 	 *  绝不创建替身/假人，也不替换或改写 Bo 的 Body/Face/Skeleton 资产。 */
+@@ -424,7 +605,14 @@
+ 			MoveAnim = nullptr;
+ 		}
+ 
+-		if (IdleAnim)
++		// 优先原生循环混合（临时 UBlendSpace：Idle+Walk/Run 四向）；失败自动回退旧单节点 idle/run。
++		FString LocoLog;
++		UBlendSpace* LocoBlendSpace = BuildBoLocoBlendSpace(Body, LocoLog);
++		if (LocoBlendSpace)
++		{
++			ApplyBlendSpacePose(Body, LocoBlendSpace);
++		}
++		else if (IdleAnim)
+ 		{
+ 			ApplySingleNodePose(Body, IdleAnim, true, 1.0f, 0.0f);
+ 		}
+@@ -459,6 +647,13 @@
+ 		S.LookYaw = 0.0f;
+ 		S.bLoggedWarm = false;
+ 		S.bLoggedCold = false;
++		S.LocoBlendSpace = LocoBlendSpace;
++		S.bLocoNative = (LocoBlendSpace != nullptr);
++		S.LocoInput = FVector2D::ZeroVector;
++		S.LocoPlayRate = 1.0f;
++		S.DisplayYawWorld = Root->GetComponentRotation().Yaw;
++		S.bHasDisplayYaw = true;
++		S.LastLocoLogBucket = -1;
+ 
+ 		const USkeleton* IdleSkel = IdleAnim ? IdleAnim->GetSkeleton() : nullptr;
+ 		const USkeleton* BodySkel = BodyMesh ? BodyMesh->GetSkeleton() : nullptr;
+@@ -483,12 +678,20 @@
+ 				BodySkel ? *BodySkel->GetPathName() : TEXT("None"),
+ 				bSameSkel ? TEXT("direct") : TEXT("UE_skeleton_name_remap"));
+ 		}
++		if (LocoBlendSpace)
++		{
++			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyFollower: LOCO_BLEND %s"), *LocoLog);
++		}
++		else
++		{
++			UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyFollower: LOCO_FALLBACK legacy_single_node=on reason=%s"), *LocoLog);
++		}
+ 		UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyFollower: WARDROBE_HOOK %s"), *HookLog);
+ 		UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyFollower: HAIR_STYLE %s"), *HairLog);
+ 		return true;
+ 	}
+ 
+-	/** 每帧根据追随者根实际位移在 idle / run（或 walk）间切换；传送与静止保持 idle。 */
++	/** 每帧根据追随者根实际位移驱动动画：优先原生 BlendSpace（Idle/Walk/Run 四向 + 朝向平滑 + 步速同步），失败回退旧单节点。 */
+ 	inline void UpdateFollower(AThreeBodyWorldDirector* Director, float DeltaTime)
+ 	{
+ 		FState* S = FindState(Director);
+@@ -502,22 +705,57 @@
+ 		{
+ 			S->LastRootLoc = Loc;
+ 			S->bHasLastRootLoc = true;
++			S->DisplayYawWorld = Root->GetComponentRotation().Yaw;
++			S->bHasDisplayYaw = true;
+ 			return;
+ 		}
+-		const float Dist = FVector::Dist2D(Loc, S->LastRootLoc);
++		const FVector DeltaLoc = Loc - S->LastRootLoc;
++		const float Dist = DeltaLoc.Size2D();
+ 		S->LastRootLoc = Loc;
+ 		if (DeltaTime <= 0.0f)
+ 		{
+ 			return;
+ 		}
+-		S->ActTime += FMath::Clamp(DeltaTime, 0.0f, 0.1f);
++		const float Dt = FMath::Clamp(DeltaTime, 0.0f, 0.1f);
++		S->ActTime += Dt;
++
++		const FRotator RootRot = Root->GetComponentRotation();
++		UBlendSpace* LocoBS = S->bLocoNative ? S->LocoBlendSpace.Get() : nullptr;
++		UAnimSingleNodeInstance* SingleNode = LocoBS ? Body->GetSingleNodeInstance() : nullptr;
++		if (S->bLocoNative && (!LocoBS || !SingleNode))
++		{
++			// BlendSpace 弱引用失效（如组件/资产被重建）时安全退回旧单节点。
++			S->bLocoNative = false;
++			S->LocoBlendSpace.Reset();
++			LocoBS = nullptr;
++			SingleNode = nullptr;
++		}
++		const bool bNativeLoco = (LocoBS != nullptr && SingleNode != nullptr);
++		float FacingOffsetDeg = 0.0f;
+ 
+ 		// 远距传送 / 场景重置不触发跑步动画，避免一帧位移被误判为高速移动。
+ 		if (Dist > 300.0f)
+ 		{
+ 			S->MovingHold = 0.0f;
+ 			S->LookYaw = 0.0f;
+-			if (S->bMoving)
++			S->LocoInput = FVector2D::ZeroVector;
++			S->LocoPlayRate = 1.0f;
++			S->DisplayYawWorld = RootRot.Yaw;
++			S->bHasDisplayYaw = true;
++			if (bNativeLoco)
++			{
++				SingleNode->SetBlendSpacePosition(FVector::ZeroVector);
++				Body->SetPlayRate(1.0f);
++				const bool bWasMoving = S->bMoving;
++				S->bMoving = false;
++				S->MoveRate = 1.0f;
++				if (bWasMoving || S->LastLocoLogBucket != 0)
++				{
++					S->LastLocoLogBucket = 0;
++					UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyFollower: LOCO_STATE gait=idle dir=Idle moving=0 speed=0 input=(0,0) rate=1.00 facing_err=0.0 root_yaw=%.1f teleport_reset=1"), RootRot.Yaw);
++				}
++			}
++			else if (S->bMoving)
+ 			{
+ 				S->bMoving = false;
+ 				S->MoveRate = 1.0f;
+@@ -530,55 +768,144 @@
+ 		}
+ 
+ 		const float Speed = Dist / FMath::Max(DeltaTime, 0.0001f);
+-		if (Speed > 120.0f)
+-		{
+-			S->MovingHold = FMath::Min(S->MovingHold + DeltaTime, 0.5f);
++		if (bNativeLoco)
++		{
++			if (!S->bHasDisplayYaw)
++			{
++				S->DisplayYawWorld = RootRot.Yaw;
++				S->bHasDisplayYaw = true;
++			}
++			// 朝向平滑：Root yaw 由 GameMode 每帧直接写入（急转会瞬间跳变）；仅视觉层以有限角速度平滑追上，
++			// 不修改 Root 的位移/朝向，也不改 FollowOne/交互/碰撞逻辑。
++			const float DeltaYaw = FMath::UnwindDegrees(RootRot.Yaw - S->DisplayYawWorld);
++			const float MaxFaceStep = BoLocoFacingTurnDegPerSec * Dt;
++			const float EaseFaceStep = DeltaYaw * (1.0f - FMath::Exp(-BoLocoFacingEasePerSec * Dt));
++			S->DisplayYawWorld += FMath::Clamp(EaseFaceStep, -MaxFaceStep, MaxFaceStep);
++			if (FMath::Abs(S->DisplayYawWorld) > 36000.0f)
++			{
++				S->DisplayYawWorld = FMath::UnwindDegrees(S->DisplayYawWorld);
++			}
++			FacingOffsetDeg = FMath::UnwindDegrees(S->DisplayYawWorld - RootRot.Yaw);
++
++			// 根实际平面速度投影到当前显示朝向，得到四向 BlendSpace 输入（前 +X / 右 +Y）。
++			const float FaceRad = FMath::DegreesToRadians(S->DisplayYawWorld);
++			const FVector2D FaceFwd(FMath::Cos(FaceRad), FMath::Sin(FaceRad));
++			const FVector2D FaceRight(-FaceFwd.Y, FaceFwd.X);
++			const FVector2D VelWorld(DeltaLoc.X / DeltaTime, DeltaLoc.Y / DeltaTime);
++			FVector2D TargetInput(FVector2D::DotProduct(VelWorld, FaceFwd), FVector2D::DotProduct(VelWorld, FaceRight));
++			if (Speed < BoLocoEpsSpeedCmS)
++			{
++				TargetInput = FVector2D::ZeroVector;
++			}
++			else
++			{
++				const float MaxInput = BoRunNaturalSpeedCmS * BoLocoMaxInputScale;
++				if (TargetInput.SizeSquared() > MaxInput * MaxInput)
++				{
++					TargetInput = TargetInput.GetSafeNormal() * MaxInput;
++				}
++			}
++			// 速度斜坡（cm/s²）：让输入连续经过 Idle↔Walk↔Run 与四向循环，由 BlendSpace 原生权重插值完成混合。
++			const float CurMag = S->LocoInput.Size();
++			const float TgtMag = TargetInput.Size();
++			const bool bDecelerating = (TgtMag < CurMag - 1.0f) && (FVector2D::DotProduct(TargetInput, S->LocoInput) > 0.0f);
++			const float SlewRate = bDecelerating ? BoLocoDecelCmS2 : BoLocoAccelCmS2;
++			const FVector2D Diff = TargetInput - S->LocoInput;
++			const float DiffMag = Diff.Size();
++			const float MaxStep = SlewRate * Dt;
++			S->LocoInput = (DiffMag > MaxStep && DiffMag > UE_KINDA_SMALL_NUMBER) ? (S->LocoInput + Diff * (MaxStep / DiffMag)) : TargetInput;
++			const float InputSpeed = S->LocoInput.Size();
++			SingleNode->SetBlendSpacePosition(FVector(S->LocoInput.X, S->LocoInput.Y, 0.0f));
++			// 样本坐标=自然速度：输入在 Run 自然速度以内时加权足速=输入速度，PlayRate 保持 1；
++			// 超出 Run 样本外沿时线性补偿（跟随根速 435 / Run 420 ≈ 1.036）。
++			const float NewRate = FMath::Clamp(FMath::Max(1.0f, InputSpeed / FMath::Max(BoRunNaturalSpeedCmS, 1.0f)), 0.85f, BoLocoRunPlayRateMax);
++			if (FMath::Abs(NewRate - S->LocoPlayRate) > 0.005f)
++			{
++				S->LocoPlayRate = NewRate;
++				Body->SetPlayRate(NewRate);
++			}
++			S->MoveRate = NewRate;
++			const bool bWasMoving = S->bMoving;
++			S->bMoving = (Speed > 40.0f) || (InputSpeed > 30.0f);
++			if (S->bMoving)
++			{
++				S->MovingHold = FMath::Min(S->MovingHold + Dt, 0.5f);
++			}
++			else
++			{
++				S->MovingHold = FMath::Max(S->MovingHold - Dt * 2.0f, 0.0f);
++			}
++			// 状态切换日志：仅在步态/方向桶或 moving 变化时写入，供常驻 PIE 验收从日志读取真实切换顺序。
++			float BucketSpeed = 0.0f;
++			const TCHAR* DirName = LocoDirName(S->LocoInput, BucketSpeed);
++			const TCHAR* GaitName = LocoGaitName(BucketSpeed);
++			int32 DirId = 0;
++			if (InputSpeed >= 40.0f)
++			{
++				DirId = (FMath::Abs(S->LocoInput.X) >= FMath::Abs(S->LocoInput.Y)) ? ((S->LocoInput.X >= 0.0f) ? 1 : 2) : ((S->LocoInput.Y >= 0.0f) ? 3 : 4);
++			}
++			const int32 GaitId = (InputSpeed < 40.0f) ? 0 : (InputSpeed < (BoWalkNaturalSpeedCmS + BoRunNaturalSpeedCmS) * 0.5f ? 1 : 2);
++			const int32 Bucket = GaitId * 5 + DirId;
++			if (Bucket != S->LastLocoLogBucket || bWasMoving != S->bMoving)
++			{
++				S->LastLocoLogBucket = Bucket;
++				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyFollower: LOCO_STATE gait=%s dir=%s moving=%d speed=%.0f input=(%.0f,%.0f) rate=%.2f facing_err=%.1f root_yaw=%.1f"),
++					GaitName, DirName, S->bMoving ? 1 : 0, Speed, S->LocoInput.X, S->LocoInput.Y, NewRate, FacingOffsetDeg, RootRot.Yaw);
++			}
+ 		}
+ 		else
+ 		{
+-			S->MovingHold = FMath::Max(S->MovingHold - DeltaTime * 2.0f, 0.0f);
+-		}
+-		const bool bWantMove = S->MovingHold > 0.12f;
+-
+-		if (bWantMove && !S->bMoving)
+-		{
+-			if (UAnimSequence* Move = S->MoveAnim.Get())
++			// ---- 回退：原有单节点 idle/move 切换（仅 BlendSpace 构建/校验失败时使用）----
++			S->DisplayYawWorld = RootRot.Yaw;
++			S->bHasDisplayYaw = true;
++			if (Speed > 120.0f)
++			{
++				S->MovingHold = FMath::Min(S->MovingHold + DeltaTime, 0.5f);
++			}
++			else
++			{
++				S->MovingHold = FMath::Max(S->MovingHold - DeltaTime * 2.0f, 0.0f);
++			}
++			const bool bWantMove = S->MovingHold > 0.12f;
++
++			if (bWantMove && !S->bMoving)
++			{
++				if (UAnimSequence* Move = S->MoveAnim.Get())
++				{
++					const float Rate = DesiredMoveRate(*S, Speed);
++					S->bMoving = true;
++					S->MoveRate = Rate;
++					ApplySingleNodePose(Body, Move, true, Rate, 0.0f);
++					UE_LOG(LogThreeBody, Verbose, TEXT("ThreeBodyFollower: ANIM_SWITCH idle->move speed=%.0fcm/s rate=%.2f"), Speed, Rate);
++				}
++			}
++			else if (!bWantMove && S->bMoving)
++			{
++				if (UAnimSequence* Idle = S->IdleAnim.Get())
++				{
++					S->bMoving = false;
++					S->MoveRate = 1.0f;
++					ApplySingleNodePose(Body, Idle, true, 1.0f, 0.0f);
++					UE_LOG(LogThreeBody, Verbose, TEXT("ThreeBodyFollower: ANIM_SWITCH move->idle"));
++				}
++			}
++			else if (S->bMoving)
+ 			{
+ 				const float Rate = DesiredMoveRate(*S, Speed);
+-				S->bMoving = true;
+-				S->MoveRate = Rate;
+-				ApplySingleNodePose(Body, Move, true, Rate, 0.0f);
+-				UE_LOG(LogThreeBody, Verbose, TEXT("ThreeBodyFollower: ANIM_SWITCH idle->move speed=%.0fcm/s rate=%.2f"), Speed, Rate);
+-			}
+-		}
+-		else if (!bWantMove && S->bMoving)
+-		{
+-			if (UAnimSequence* Idle = S->IdleAnim.Get())
+-			{
+-				S->bMoving = false;
+-				S->MoveRate = 1.0f;
+-				ApplySingleNodePose(Body, Idle, true, 1.0f, 0.0f);
+-				UE_LOG(LogThreeBody, Verbose, TEXT("ThreeBodyFollower: ANIM_SWITCH move->idle"));
+-			}
+-		}
+-		else if (S->bMoving)
+-		{
+-			const float Rate = DesiredMoveRate(*S, Speed);
+-			if (FMath::Abs(Rate - S->MoveRate) > 0.08f)
+-			{
+-				S->MoveRate = Rate;
+-				Body->SetPlayRate(Rate);
+-			}
+-		}
+-
+-		// ---- 角色表现层（仍是真实 MetaHuman Bo + 官方 idle/run 动画，不替换网格/骨架）----
++				if (FMath::Abs(Rate - S->MoveRate) > 0.08f)
++				{
++					S->MoveRate = Rate;
++					Body->SetPlayRate(Rate);
++				}
++			}
++		}
++
++		// ---- 角色表现层（仍是真实 MetaHuman Bo + 官方原生动画，不替换网格/骨架；保留暖火/寒颤/注视/倾听姿态）----
+ 		AActor* BoActor = S->Actor.Get();
+ 		UWorld* World = Body->GetWorld();
+ 		if (BoActor && World)
+ 		{
+-			const float Dt = FMath::Clamp(DeltaTime, 0.0f, 0.1f);
+-			const FVector BoLoc = Root->GetComponentLocation();
+-			const FRotator RootRot = Root->GetComponentRotation();
++			const FVector BoLoc = Loc;
+ 			const bool bFireLit = Director && Director->IsFireLit(0);
+ 			const FVector FireLoc = Director ? Director->FireLocationCm(0) : FVector::ZeroVector;
+ 			const float DistFire = FVector::Dist2D(BoLoc, FireLoc);
+@@ -609,7 +936,8 @@
+ 				if (bHasLook)
+ 				{
+ 					const float TargetWorldYaw = FMath::RadiansToDegrees(FMath::Atan2(LookAt.Y - BoLoc.Y, LookAt.X - BoLoc.X));
+-					TargetLook = FMath::Clamp(FMath::UnwindDegrees(TargetWorldYaw - RootRot.Yaw), -58.0f, 58.0f);
++					const float LookRefYaw = S->bHasDisplayYaw ? S->DisplayYawWorld : RootRot.Yaw;
++					TargetLook = FMath::Clamp(FMath::UnwindDegrees(TargetWorldYaw - LookRefYaw), -58.0f, 58.0f);
+ 				}
+ 			}
+ 			S->LookYaw = FMath::FInterpTo(S->LookYaw, TargetLook, Dt, 3.0f);
+@@ -625,8 +953,9 @@
+ 				? 0.0f
+ 				: (-0.6f * Cold - 1.8f * S->WarmBlend + 0.35f * S->WarmBlend * FMath::Sin(T * 2.1f)
+ 					+ 0.12f * Cold * FMath::Sin(T * 11.0f));
+-			// BoActor 相对 Root 的基准为 Yaw=-90（Bo +Y 朝向 Root +X）。Lean 绕父空间 Y 轴向前俯身，Roll 绕 X 轴寒颤。
+-			const FQuat BaseYawQ(FVector::UpVector, FMath::DegreesToRadians(-90.0f + S->LookYaw + ShiverYaw));
++			// BoActor 相对 Root 的基准为 Yaw=-90（Bo +Y 朝向 Root +X）；FacingOffsetDeg 仅来自视觉朝向平滑（回退路径恒为 0）。
++			// Lean 绕父空间 Y 轴向前俯身，Roll 绕 X 轴寒颤（保留既有 Bo 姿态/暖火/寒颤/注视修复）。
++			const FQuat BaseYawQ(FVector::UpVector, FMath::DegreesToRadians(-90.0f + FacingOffsetDeg + S->LookYaw + ShiverYaw));
+ 			const FQuat LeanQ(FVector(0.0f, 1.0f, 0.0f), FMath::DegreesToRadians(-LeanDeg));
+ 			const FQuat RollQ(FVector(1.0f, 0.0f, 0.0f), FMath::DegreesToRadians(ShiverRoll));
+ 			BoActor->SetActorRelativeTransform(FTransform(RollQ * LeanQ * BaseYawQ, FVector(0.0f, 0.0f, BobZ), FVector(1.0f)));
+--- a/Source/ThreeBody/ThreeBodyBoWardrobe.inl
++++ b/Source/ThreeBody/ThreeBodyBoWardrobe.inl
+@@ -119,6 +119,7 @@
+ 			TArray<FMatrix> SkinM;         // per-update scratch buffer (reused, no per-tick allocation)
+ 
+ 			FTSTicker::FDelegateHandle TickerHandle;
++			FDelegateHandle BoneFinalizedHandle; // 原生骨骼最终化委托：同一帧姿态完成后刷新衣层（消除 CoreTicker 末帧刷新导致的一帧滞后）
+ 			float Accum = 0.0f;
+ 			float UpdateHz = 30.0f;
+ 			float ShellOffsetCm = DefaultShellOffsetCm;
+@@ -689,6 +690,16 @@
+ 						}
+ 						return true;
+ 					});
++				// 同一帧跟随：注册在真实 Body 骨骼最终化之后（SkeletalMeshComponent::FinalizeBoneTransform -> OnBoneTransformsFinalizedMC），
++				// 衣层使用与本帧渲染完全一致的组件空间骨姿态，不再被 CoreTicker 拖到帧末/下一帧。
++				BoneFinalizedHandle = InLeader->RegisterOnBoneTransformsFinalizedDelegate(
++					FOnBoneTransformsFinalizedMultiCast::FDelegate::CreateLambda([Weak = AsWeak()]()
++					{
++						if (TSharedPtr<FBoWardrobeRuntime> P = Weak.Pin())
++						{
++							P->OnBoneTransformsFinalized();
++						}
++					}));
+ 				bInitialized = true;
+ 				// Immediate first pose sync so the first rendered frame is already attached to the idle pose,
+ 				// never the bind/reference pose.
+@@ -700,10 +711,13 @@
+ 					MissingNames += ThreeBodyWardrobeData::JointNames[MissingSlots[S]];
+ 				}
+ 				const FString AppliedMaterialPath = Mat ? Mat->GetPathName() : FString(TEXT("None"));
+-				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyWardrobe: attached Bo wardrobe verts=%d tris=%d baseVerts=%d baseTris=%d extraVerts=%d extraTris=%d weatherVerts=%d swayVerts=%d joints=%d missingJoints=%d skeleton=%s refBones=%d shellMaxCm=%.2f clothVerts=%d rigidVerts=%d updateHz=%.1f material=%s fallbackMat=%d"),
++				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyWardrobe: attached Bo wardrobe verts=%d tris=%d baseVerts=%d baseTris=%d extraVerts=%d extraTris=%d weatherVerts=%d swayVerts=%d joints=%d missingJoints=%d skeleton=%s refBones=%d shellMaxCm=%.2f clothVerts=%d rigidVerts=%d updateHz=%.1f material=%s fallbackMat=%d update_mode=%s"),
+ 					TotalN, TotalTris, N, NT, ExtraVertexCount, ExtraTriCount, WeatherVertexCount, SwayVertexCount,
+ 					BoneIndex.Num(), MissingSlots.Num(), *SkeletonPath, RefBoneCount,
+-					ShellOffsetCm, ClothVertexCount, RigidVertexCount, UpdateHz, *AppliedMaterialPath, bUsingFallbackMaterial ? 1 : 0);
++					ShellOffsetCm, ClothVertexCount, RigidVertexCount, UpdateHz, *AppliedMaterialPath, bUsingFallbackMaterial ? 1 : 0,
++					BoneFinalizedHandle.IsValid() ? TEXT("bone_finalized") : TEXT("ticker_fallback"));
++				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyWardrobe: UPDATE_MODE bone_finalized=%d ticker_fallback=%d updateHz=%.1f"),
++					BoneFinalizedHandle.IsValid() ? 1 : 0, BoneFinalizedHandle.IsValid() ? 0 : 1, UpdateHz);
+ 				if (MissingSlots.Num() > 0)
+ 				{
+ 					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyWardrobe: %d wardrobe joint slots missing from Bo body skeleton; fallback=pelvis slots=%s"),
+@@ -736,6 +750,11 @@
+ 					return true;
+ 				}
+ 				AnimTime += FMath::Clamp(DeltaTime, 0.0f, 0.1f);
++				if (BoneFinalizedHandle.IsValid())
++				{
++					// 衣层由 OnBoneTransformsFinalized 每帧同帧刷新；Ticker 只负责推进 AnimTime 与生命周期/可见性检查。
++					return true;
++				}
+ 				if (bNeedsRefreshOnVisible)
+ 				{
+ 					bNeedsRefreshOnVisible = false;
+@@ -752,6 +771,22 @@
+ 				bForceUpdate = false;
+ 				UpdateCloth(AnimTime);
+ 				return true;
++			}
++
++			/** 真实 Body 本帧骨骼姿态最终化后的回调：与渲染用骨姿态同帧刷新衣层。 */
++			void OnBoneTransformsFinalized()
++			{
++				if (!bInitialized || bPaused || !bVisible) return;
++				USkeletalMeshComponent* L = Leader.Get();
++				if (!L || !L->IsVisible())
++				{
++					bNeedsRefreshOnVisible = true;
++					return;
++				}
++				bNeedsRefreshOnVisible = false;
++				bForceUpdate = false;
++				Accum = 0.0f;
++				UpdateCloth(AnimTime);
+ 			}
+ 
+ 			void UpdateCloth(float TimeSeconds)
+@@ -853,6 +888,20 @@
+ 
+ 			void Shutdown()
+ 			{
++				if (BoneFinalizedHandle.IsValid())
++				{
++					if (!IsEngineExitRequested())
++					{
++						if (USkeletalMeshComponent* L = Leader.Get())
++						{
++							if (IsValid(L))
++							{
++								L->UnregisterOnBoneTransformsFinalizedDelegate(BoneFinalizedHandle);
++							}
++						}
++					}
++					BoneFinalizedHandle.Reset();
++				}
+ 				if (UProceduralMeshComponent* P = Proc.Get())
+ 				{
+ 					if (!IsEngineExitRequested())

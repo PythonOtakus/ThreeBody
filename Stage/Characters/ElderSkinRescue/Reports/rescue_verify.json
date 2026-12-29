@@ -1,0 +1,177 @@
+{
+  "file": "E:\\Projects\\ThreeBody\\Stage\\ElderSkinRescue\\Deliver\\SK_Wenwang_ElderGarments_Rescue.fbx",
+  "bytes": 7096146,
+  "sha256": "a21cec8db8753187de9c814554f971d15985d1dd39862ba989458467a41ae1f4",
+  "object_counts": {
+    "NodeAttribute": 343,
+    "Geometry": 1,
+    "Model": 345,
+    "Pose": 1,
+    "AnimationStack": 1,
+    "AnimationLayer": 1,
+    "Deformer:Skin": 1,
+    "Deformer:Cluster": 103,
+    "Material": 6
+  },
+  "model_types": {
+    "Null": 1,
+    "Root": 1,
+    "LimbNode": 341,
+    "LodGroup": 1,
+    "Mesh": 1
+  },
+  "global_settings": {
+    "UpAxis": 2,
+    "UpAxisSign": 1,
+    "FrontAxis": 1,
+    "FrontAxisSign": -1,
+    "CoordAxis": 0,
+    "CoordAxisSign": 1,
+    "UnitScaleFactor": 1.0,
+    "OriginalUnitScaleFactor": 1.0
+  },
+  "skeleton_vs_template": {
+    "limb_count": 341,
+    "template_limb_count": 341,
+    "mismatches": [],
+    "mismatch_count": 0
+  },
+  "materials": {
+    "names": [
+      "M_Elder_Hemp",
+      "M_Elder_Leather",
+      "M_Elder_Rope",
+      "M_Elder_Bronze",
+      "M_Elder_FurPelt",
+      "M_Elder_Wood"
+    ],
+    "connected_to_mesh_model": {
+      "M_Elder_Hemp": "SK_Wenwang_ElderGarments_LOD0",
+      "M_Elder_Leather": "SK_Wenwang_ElderGarments_LOD0",
+      "M_Elder_Rope": "SK_Wenwang_ElderGarments_LOD0",
+      "M_Elder_Bronze": "SK_Wenwang_ElderGarments_LOD0",
+      "M_Elder_FurPelt": "SK_Wenwang_ElderGarments_LOD0",
+      "M_Elder_Wood": "SK_Wenwang_ElderGarments_LOD0"
+    }
+  },
+  "clusters": {
+    "count": 103,
+    "all_linked_skin": true,
+    "all_linked_bone": true,
+    "pose_nodes": 109,
+    "tl_equals_pose_exact": 103,
+    "max_tl_pose_err": 0.0,
+    "transform_is_inv_tl": 103,
+    "unweighted_verts": 0,
+    "max_influences": 4,
+    "weight_sum_min": 0.9999999999999998,
+    "weight_sum_max": 1.0000000000000002,
+    "root_weight_present": false,
+    "cluster_in_skin": 103,
+    "bone_names_sample": [
+      "ball_l",
+      "ball_r",
+      "bigtoe_01_l",
+      "bigtoe_01_r",
+      "bigtoe_02_l",
+      "bigtoe_02_r",
+      "calf_correctiveRoot_l",
+      "calf_correctiveRoot_r"
+    ]
+  },
+  "geometry": {
+    "verts": 87085,
+    "polys": 113711,
+    "loops": 370266,
+    "bounds_min": [
+      -53.8905,
+      -27.5382,
+      -0.9441
+    ],
+    "bounds_max": [
+      54.9719,
+      26.0516,
+      155.8775
+    ],
+    "layers": {
+      "LayerElementNormal": {
+        "map": "ByPolygonVertex",
+        "ref": "IndexToDirect",
+        "Normals": 261255,
+        "NormalsIndex": 370266
+      },
+      "LayerElementColor": {
+        "map": "ByPolygonVertex",
+        "ref": "IndexToDirect",
+        "Colors": 292768,
+        "ColorIndex": 370266
+      },
+      "LayerElementUV": {
+        "map": "ByPolygonVertex",
+        "ref": "IndexToDirect",
+        "UV": 174170,
+        "UVIndex": 370266
+      },
+      "LayerElementMaterial": {
+        "map": "ByPolygon",
+        "ref": "IndexToDirect",
+        "Materials": 113711
+      }
+    }
+  },
+  "geometry_payload_vs_elder_source": {
+    "vertices_equal": true,
+    "pvi_equal": true,
+    "uv_equal": true,
+    "colors_equal": true,
+    "materials_equal": true,
+    "normals_transformed_ok": true,
+    "ok": true
+  },
+  "dangling_connections": 0,
+  "bad_markers": {
+    "has_Wenwang_MetaHuman_Rig": false,
+    "has_LOD1": false,
+    "has_root_limb_extra": false
+  },
+  "definitions_counts_match": true,
+  "definitions": {
+    "GlobalSettings": [
+      1,
+      1
+    ],
+    "AnimationStack": [
+      1,
+      1
+    ],
+    "AnimationLayer": [
+      1,
+      1
+    ],
+    "Model": [
+      345,
+      345
+    ],
+    "NodeAttribute": [
+      343,
+      343
+    ],
+    "Geometry": [
+      1,
+      1
+    ],
+    "Material": [
+      6,
+      6
+    ],
+    "Deformer": [
+      104,
+      104
+    ],
+    "Pose": [
+      1,
+      1
+    ]
+  },
+  "ok": true
+}

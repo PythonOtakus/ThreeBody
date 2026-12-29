@@ -1,0 +1,246 @@
+{
+  "captured": "2026-12-22 20:16:12",
+  "note": "Read-only baseline of protected project files at start of integration-tool work; used to prove this task does not modify them.",
+  "files": [
+    {
+      "path": "Config/DefaultEngine.ini",
+      "bytes": 4150,
+      "sha256": "c3fe8532fc7de3c096950de3c6667e8fb307e21080a732f294fef6e7518aa873"
+    },
+    {
+      "path": "Config/DefaultGame.ini",
+      "bytes": 780,
+      "sha256": "1143af91eb4e826e48e6fa9391383de5075b8e58a8902e28aa997cf66ba2cb5d"
+    },
+    {
+      "path": "Config/DefaultInput.ini",
+      "bytes": 10191,
+      "sha256": "9ff123902c8d19fb2da6d250156af6f1414ccbd6f0c10efb743dfd1164b76930"
+    },
+    {
+      "path": "Config/DefaultUnrealSharp.ini",
+      "bytes": 358,
+      "sha256": "cf864742d6c43fa3bbd3b644bfb661e51d0d6ad0d80e27a4c19cdf14048b9f21"
+    },
+    {
+      "path": "Content/Guard/Characters/Guard/SK_Guard.uasset",
+      "bytes": 24373274,
+      "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3"
+    },
+    {
+      "path": "Content/Guard/Characters/Guard/SKEL_Guard.uasset",
+      "bytes": 53951,
+      "sha256": "d773b7d4b1347b3e70395e8c8b7d0d77261b9e6e567b0b06f43d1ac93e99762b"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBody.Build.cs",
+      "bytes": 672,
+      "sha256": "729d65d74d4b6e9ef86f6f0437c844edee3f57200896c2156656cf7ec727e3a1"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBody.cpp",
+      "bytes": 174,
+      "sha256": "b0a1e1dcd335aa5feebe5d604fb0c7bff782daddc58eae1f1661cc691a6346c8"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBody.h",
+      "bytes": 93,
+      "sha256": "f13e6ffc76030b924b776c3af1eff2a3dba6c9996ba98ff35dbe185bdba12bfe"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyAdventureNext.inl",
+      "bytes": 30057,
+      "sha256": "6029c16c73b5e00a4202ae85273d880eeeaaf669a91016240399b5a49f477299"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyBoWardrobe.inl",
+      "bytes": 39214,
+      "sha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyBoWardrobeData.inl",
+      "bytes": 912423,
+      "sha256": "96c943f0dd200f2d18e8ade56ea8843f3138f6e997f235acd2a821b1dd17b553"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyCharacter.cpp",
+      "bytes": 11951,
+      "sha256": "d9a0a6463bff4dad45b16052d3f2dca96a310b13758e5d9524dfd0464a947f4d"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyCharacter.h",
+      "bytes": 2753,
+      "sha256": "41b0cb43ba270f2edbd55bc5ebe01aed3fa9e27f3c5008e36694a628fb5c4d34"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyDarkRuinsPass01.inl",
+      "bytes": 15073,
+      "sha256": "55962835c037ab579c4ee0cb7c722637b41f46405b98dcd1aa352ce091f62c16"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyFabPass01.inl",
+      "bytes": 26416,
+      "sha256": "ef6fcb75ac4cabd0d921c04e2b8dc15f1f4b09df7405f7073eafdd32c53c708b"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyFireBridge.cpp",
+      "bytes": 19257,
+      "sha256": "6df98e059724409068731205645f4d5535a5cb55ba357346010c2c95660afc4b"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyFireBridge.h",
+      "bytes": 3342,
+      "sha256": "077f78da2ef500232f61d001152d008bd49095a9e0656bff54fab008b420456a"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyFireInteraction.cpp",
+      "bytes": 7351,
+      "sha256": "e22df36712d87bb7c7f79a1a0979834e9b1b5c01449a679cef6356f40895512c"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyFireInteraction.h",
+      "bytes": 2609,
+      "sha256": "5cfb4946e07abb1cf89cd4592b82c79e3c60ab780842ee17d908059e78c56874"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyFireLogic.cpp",
+      "bytes": 18295,
+      "sha256": "73a97fa7d5923c40d161a60499c853d39a7f0e8b1036c2e4a6ad7b67e208f7df"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyFireLogic.h",
+      "bytes": 6054,
+      "sha256": "3cde9a682c4c1f9c2ca2dce1896a20f9b509993d73b67a9e6dab1a96fb248b82"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyGameMode.cpp",
+      "bytes": 141285,
+      "sha256": "18a0dadf1281dcc632732b152996c94e84d1aedb469382bb56c853bbc6856411"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyGameMode.h",
+      "bytes": 8227,
+      "sha256": "60d4386d96729b18f851a2c022924ffdd2bcf1270e07857f8a9ca3dbe34a6bed"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyGameModeBox.inl",
+      "bytes": 48520,
+      "sha256": "84af61c4c0e7766f2ab440dc60a076eeb493d65b1709452076c71a4e6437b4b3"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyGuardPass01.inl",
+      "bytes": 59942,
+      "sha256": "ce8c595ec54158614c997f92488034beb0908eea7dce18114882b9ae8637be3b"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyHeroAppearance.cpp",
+      "bytes": 3868,
+      "sha256": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyHeroAppearance.h",
+      "bytes": 2552,
+      "sha256": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyHeroGait.inl",
+      "bytes": 25435,
+      "sha256": "1051f714fc129e6b12f0203f8b346af52a92a615ef82f34c7960d3a25ba4d1c6"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyHeroGuardPass.inl",
+      "bytes": 82609,
+      "sha256": "b3d6f6348a5595e429dd0685d13a4c9f7ce306e54b2b3899096d9bea45d52e7d"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyHUD.cpp",
+      "bytes": 57345,
+      "sha256": "9f6c67648d76ec774a3849b64284646ea9c129c9af095ec2affef8e0b4f50e32"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyHUD.h",
+      "bytes": 2415,
+      "sha256": "9e6962540a5e0221e1cd849b01ae2c4f50bc63cd90d2da907dfaa5aa9b191f70"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyHUDLook.inl",
+      "bytes": 119273,
+      "sha256": "b04b05a2cdde8ac77c04883568844ba792ed758674f530a17b4bdfd46ee8ff15"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyLandscape.cpp",
+      "bytes": 63907,
+      "sha256": "0749f97dbc42f7583939767a24ea882b8094dc28c785d2418b50225d9ebdfdc2"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyLandscape.h",
+      "bytes": 1619,
+      "sha256": "37cf2ce3f92f9460cd4865c9e4a25a6a274cbb513878a4fc43cbfefbfec67973"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyMath.h",
+      "bytes": 8267,
+      "sha256": "e7bc8ba2e97f1f2eed6e8637946bce95c2c1fd070fb33099a2a85bc94133c9ac"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyPlayerController.cpp",
+      "bytes": 7440,
+      "sha256": "2c613e077c87a9050ef5fff41dee560da4353388e3d849cdf304c423807aee08"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyPlayerController.h",
+      "bytes": 1481,
+      "sha256": "19ebed388f62079b47b9fc221a3ae94f70063c8dac530438198505bf34dfd603"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyPortraitLight.inl",
+      "bytes": 46456,
+      "sha256": "4c4dce84bfe8b0f484976c3c9527e55a0e0e677031558f98ccc89bacd8aa5c15"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyTypes.h",
+      "bytes": 806,
+      "sha256": "c46b17ac723386cbd93f18d0a30ff455ad5c6572de07efdb746ecca78e7948dc"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+      "bytes": 79664,
+      "sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyWorldDirector.h",
+      "bytes": 7767,
+      "sha256": "b68424af2ff46035fb1c1e985982f432f2e320983488dd7aa106af125961f9a4"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl",
+      "bytes": 25142,
+      "sha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51"
+    },
+    {
+      "path": "Source/ThreeBody/ThreeBodyWorldDirectorPrivate.inl",
+      "bytes": 113167,
+      "sha256": "d03afa409807905381217c0115efba7fa8b8335d9b0ebc2cdaa3a3f226eb07dd"
+    },
+    {
+      "path": "Stage/Wardrobe/Assets/Export/Bo_BronzeSword.glb",
+      "bytes": 2005868,
+      "sha256": "eb5238713e7de7d6e62e1cfd483cd2d365d877b1a5f05d49faa3a25655b12cab"
+    },
+    {
+      "path": "Stage/WenwangCast/Overlay/Source/ThreeBody/ThreeBodyWenwang.inl",
+      "bytes": 26820,
+      "sha256": "84fae313f2c2a70db16ebd580e9a8eadf59772d5b7573647b23b184edcb2d58b"
+    },
+    {
+      "path": "ThreeBody.uproject",
+      "bytes": 554,
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550"
+    },
+    {
+      "path": "Tools/OpenEditor.ps1",
+      "bytes": 9147,
+      "sha256": "297eb11d5dcb545c7a6aeeb7934b8c8869054b7caefaa8ed190853dab0b4423d"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "mode": "dry-run",
+  "time": "2026-12-22 21:58:41",
+  "patch": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Patches\\01_ThreeBodyWenwang.elder_garments.patch",
+  "patch_sha256": "9e8c7dd3eb85b08c8b3e73b517aff6a2a7107b91e99aaa67ecb5ffbc4e9d17b2",
+  "baseline_sha256": "84fae313f2c2a70db16ebd580e9a8eadf59772d5b7573647b23b184edcb2d58b",
+  "candidate_sha256": "5a9d60c478af7975d0dbee8c0151561e82b93431b586fa8e9ef4c507a9a13df6",
+  "overlay_sha256": "eedcd66f221cb6571fa36694f14aa4ccd14a099672a9a96f4764feb35b1ff6f2",
+  "target_wenwang_exists": true,
+  "target_new_exists": false,
+  "writes_to_source": 0,
+  "checks": [
+    {
+      "name": "wenwangcast_prerequisite",
+      "ok": true,
+      "detail": "ThreeBodyWenwang.inl present"
+    },
+    {
+      "name": "new_file_absent",
+      "ok": true,
+      "detail": "not installed yet"
+    },
+    {
+      "name": "git_apply_check_on_current_bytes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sandbox_apply_creates_new_file",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "ok": true,
+  "current_wenwang_sha256": "84fae313f2c2a70db16ebd580e9a8eadf59772d5b7573647b23b184edcb2d58b",
+  "exit_code": 0
+}

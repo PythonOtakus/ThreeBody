@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "updated": "2026-12-26",
+  "project": "ThreeBody",
+  "source": "Online Fab (FabToolset in UE 5.9 resident editor)",
+  "downloads": [
+    {
+      "title": "Megaplants: Ginkgo",
+      "listingId": "53f033c3-00ec-425b-b44e-65c04fdbd2b0",
+      "publisher": "Quixel / Fab",
+      "price": "free",
+      "assetFormat": "unreal-engine",
+      "engineVersion": "UE_5.8",
+      "installedTo": "Content/Megaplant_Library/Tree_Ginkgo",
+      "sizeMB": 144.0,
+      "license": "Fab Standard License (free listing; see https://www.fab.com/eula)",
+      "usedInScene": true,
+      "use": "197 skeletal trunks + Instances/Ginkgo_Branch_01..05 HISM foliage (8274 instances); box-garden framing clusters added around C/D/E/F/H."
+    },
+    {
+      "title": "Megaplants: Giant Bamboo",
+      "listingId": "73f94dc9-9642-4c44-9f8e-c37eebe3205c",
+      "publisher": "Quixel / Fab",
+      "price": "free",
+      "assetFormat": "unreal-engine",
+      "engineVersion": "UE_5.8",
+      "installedTo": "Content/Megaplant_Library/Tree_Giant_Bamboo",
+      "sizeMB": 109.4,
+      "license": "Fab Standard License (free listing; see https://www.fab.com/eula)",
+      "usedInScene": true,
+      "use": "162 skeletal trunks + Instances/Branch_Giant_Bamboo_01..07 HISM foliage (5184 instances); its Foliage CA texture is also reused with deep-green tint for Japanese Cypress branches."
+    },
+    {
+      "title": "Megaplants: Japanese Cypress",
+      "listingId": "0843f3cf-41c1-4980-b46a-3df5742ddaef",
+      "publisher": "Quixel / Fab",
+      "price": "free",
+      "assetFormat": "unreal-engine",
+      "engineVersion": "UE_5.8",
+      "installedTo": "Content/Megaplant_Library/Tree_Japanese_Cypress",
+      "sizeMB": 281.8,
+      "license": "Fab Standard License (free listing; see https://www.fab.com/eula)",
+      "usedInScene": true,
+      "use": "138 skeletal trunks + Instances/Tree_Japanese_Cypress_Branch_01..06 HISM foliage (6348 instances); own CA texture alpha is zero so bamboo CA is substituted."
+    },
+    {
+      "title": "Megaplants: Arroyo Willow",
+      "listingId": "e4d8b9dc-5ca8-4b44-8a89-a4ebbcaf163e",
+      "publisher": "Quixel / Fab",
+      "price": "free",
+      "assetFormat": "unreal-engine",
+      "engineVersion": "UE_5.8",
+      "installedTo": "Content/Megaplant_Library/Shrub_Arroyo_Willow",
+      "sizeMB": 210.0,
+      "license": "Fab Standard License (free listing; see https://www.fab.com/eula)",
+      "usedInScene": true,
+      "use": "41 lakeside willow shrubs + Instances/Branch_Arroyo_Willow_01..08 HISM foliage (1066 instances) around Hot Lake and Soak Lake."
+    },
+    {
+      "title": "Megaplants: Bracken Fern",
+      "listingId": "4d60e635-7a49-4f19-818c-d018046be39f",
+      "publisher": "Quixel / Fab",
+      "price": "free",
+      "assetFormat": "unreal-engine",
+      "engineVersion": "UE_5.8",
+      "installedTo": "Content/Megaplant_Library/Plant_Bracken_Fern",
+      "sizeMB": 208.2,
+      "license": "Fab Standard License (free listing; see https://www.fab.com/eula)",
+      "usedInScene": true,
+      "use": "182 understory ferns + Instances/Branch_Bracken_Fern_01..08 HISM fronds (2366 instances) under forest edges."
+    },
+    {
+      "title": "Megaplants: Common Bulrush",
+      "listingId": "764be2a2-72e0-4fb8-8108-532a4a3dc046",
+      "publisher": "Quixel / Fab",
+      "price": "free",
+      "assetFormat": "unreal-engine",
+      "engineVersion": "UE_5.8",
+      "installedTo": "Content/Megaplant_Library/Plant_Bulrush",
+      "sizeMB": 24.9,
+      "license": "Fab Standard License (free listing; see https://www.fab.com/eula)",
+      "usedInScene": true,
+      "use": "55 shoreline bulrush clumps + Instances/Common_Bulrush_Leaf_01..05 & Top_01..03 HISM (770 instances)."
+    },
+    {
+      "title": "Megaplants: Dry Common Reed",
+      "listingId": "00299cb6-8602-4736-8565-4b19b41f5686",
+      "publisher": "Quixel / Fab",
+      "price": "free",
+      "assetFormat": "unreal-engine",
+      "engineVersion": "UE_5.8",
+      "installedTo": "Content/Megaplant_Library/Plant_Dry_Common_Reeds",
+      "sizeMB": 138.7,
+      "license": "Fab Standard License (free listing; see https://www.fab.com/eula)",
+      "usedInScene": true,
+      "use": "17 golden dry-reed clumps + Instances/Leaf_Dry_Common_Reed_00..09 & Flower_01..02 HISM (289 instances)."
+    },
+    {
+      "title": "Megaplants: Japanese Knotweed",
+      "listingId": "0e591865-17f2-419d-8cd6-589809eed5df",
+      "publisher": "Quixel / Fab",
+      "price": "free",
+      "assetFormat": "unreal-engine",
+      "engineVersion": "UE_5.8",
+      "installedTo": "Content/Megaplant_Library/Shrub_Japanese_Knotweed",
+      "sizeMB": 379.4,
+      "license": "Fab Standard License (free listing; see https://www.fab.com/eula)",
+      "usedInScene": false,
+      "use": "Installed but NOT referenced in scene: first-time SkinnedAsset build of its 7 variants requested 4.6GB each and triggered editor OOM crash. Left imported for future use; code reference removed."
+    },
+    {
+      "title": "temperate Vegetation: optimized Grass Library",
+      "listingId": "8b68642e-35f4-438e-82b4-799fc2228303",
+      "publisher": "Project Nature / Fab",
+      "price": "free",
+      "assetFormat": "unreal-engine",
+      "engineVersion": "UE_5.4",
+      "installedTo": "Content/PN_GrassLibrary",
+      "sizeMB": 1091.2,
+      "license": "Fab Standard License (free listing; see https://www.fab.com/eula)",
+      "usedInScene": true,
+      "use": "18 low-poly photo-scanned grass clumps selected from 110 (50-478 tris each) placed as 351,438 HISM instances in 72 groups: 2 layers (route corridor 2.05-30m + A-H hub/route-edge carpet), 4 zone palettes (Lush/Frost/Golden/Wet), 4 runtime MIDs per mesh, wind + two-sided foliage preserved. ColorVariation reduced to 0.07-0.08 (master default 0.02) to avoid per-instance confetti."
+    }
+  ],
+  "notInstalled": [
+    {
+      "title": "Megaplants: Silver Birch",
+      "listingId": "94262633-61ed-4f4b-993e-dbc24af3e6ba",
+      "reason": "Not installed in this pass (Fab queue time); candidate for A/B frost-zone birch groves."
+    },
+    {
+      "title": "Megaplants: Black Alder",
+      "listingId": "9257b627-e37a-4112-82c7-4a99c1a8aec6",
+      "reason": "Not installed in this pass (Fab queue time); candidate for lakeside/wetland canopy."
+    },
+    {
+      "title": "temperate Vegetation: Meadow Flowers",
+      "listingId": "e648b1bd-11f6-4895-bd43-15e399c80297",
+      "reason": "Not installed in this pass; free candidate for wildflower accents in a later pass."
+    }
+  ],
+  "existingAssetsReused": [
+    {
+      "path": "Content/Iceland_Environment/Static_Meshes",
+      "use": "32 background snow-mountain StaticMeshComponents using clean SM_Mountain_02..09 meshes (8 variants) with MI_Iceland_Mountains_03/04, uniform scale 62-76, 28 ring + 4 corner fillers, cast shadow off. Broken meshes excluded after visual isolation: SM_Mountain_01 (floating ribbon shards), SM_Iceland_Plateus_01 (floating rock shards), SM_Iceland_Crest (visible white flat slab top), SM_Iceland_Mountain_02 (vertical spiky shards)."
+    },
+    {
+      "path": "Content/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassA-D",
+      "use": "OpeningArt::BuildDryGrass A-B dry grass clusters (230) still use MI_OpeningArt_Grass; the previous 26,000-instance Yanyun meadow was replaced by PN_GrassLibrary."
+    },
+    {
+      "path": "Content/MS/3D",
+      "use": "Existing RouteArt rock/cliff scans; giant outcrop density/height reduced in ThreeBodyRouteArt.inl::Populate."
+    }
+  ],
+  "projectGeneratedAssets": [
+    "Content/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_Yanyun.uasset (Stage/World/SurfaceNext/Scripts/import_yanyun_terrain_ue.py)",
+    "Content/Chaoge/Yanyun/Materials/M_Yanyun_Bark.uasset (Stage/World/Yanyun/Scripts/make_tree_materials_ue.py)",
+    "Content/Chaoge/Yanyun/Materials/M_Yanyun_Foliage.uasset (Stage/World/Yanyun/Scripts/make_tree_materials_ue.py)"
+  ]
+}

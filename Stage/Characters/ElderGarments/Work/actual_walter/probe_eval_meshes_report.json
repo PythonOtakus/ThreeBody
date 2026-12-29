@@ -1,0 +1,42 @@
+[
+  {
+    "name": "SKM_MHC_Wenwang_Candidate_BodyMesh_LOD1",
+    "evaluated_verts": 758,
+    "polys": 1478,
+    "bounds_min": [
+      -0.5155,
+      -0.2792,
+      0.0004
+    ],
+    "bounds_max": [
+      0.5155,
+      0.0662,
+      1.3808
+    ],
+    "dims": [
+      1.031,
+      0.3454,
+      1.3804
+    ]
+  },
+  {
+    "name": "SKM_MHC_Wenwang_Candidate_BodyMesh_LOD0",
+    "evaluated_verts": 2760,
+    "polys": 5468,
+    "bounds_min": [
+      -0.5134,
+      -0.2838,
+      -0.0003
+    ],
+    "bounds_max": [
+      0.5134,
+      0.0668,
+      1.367
+    ],
+    "dims": [
+      1.0268,
+      0.3506,
+      1.3673
+    ]
+  }
+]

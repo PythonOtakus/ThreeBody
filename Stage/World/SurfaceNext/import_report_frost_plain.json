@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "generated_at_utc": "2026-12-28T16:27:11Z",
+  "script": "Scripts/import_yanyun_terrain_ue.py",
+  "status": "ok",
+  "surface_next_dir": "E:\\Projects\\ThreeBody\\Stage\\World\\SurfaceNext",
+  "engine_version": "5.9.0-61469031+++UE5+Release-5.9",
+  "textures": {
+    "T_Chaoge_Gravel_D": {
+      "asset_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_D",
+      "object_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_D.T_Chaoge_Gravel_D",
+      "imported_or_saved_by_script": false,
+      "srgb": true,
+      "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+      "flip_green_channel": false
+    },
+    "T_Chaoge_Gravel_N": {
+      "asset_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_N",
+      "object_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_N.T_Chaoge_Gravel_N",
+      "imported_or_saved_by_script": false,
+      "srgb": false,
+      "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+      "flip_green_channel": false
+    },
+    "T_Chaoge_Gravel_R": {
+      "asset_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_R",
+      "object_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_R.T_Chaoge_Gravel_R",
+      "imported_or_saved_by_script": false,
+      "srgb": false,
+      "compression_settings": "<TextureCompressionSettings.TC_MASKS: 2>",
+      "flip_green_channel": false
+    },
+    "T_Chaoge_Rock_D": {
+      "asset_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_D",
+      "object_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_D.T_Chaoge_Rock_D",
+      "imported_or_saved_by_script": false,
+      "srgb": true,
+      "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+      "flip_green_channel": false
+    },
+    "T_Chaoge_Rock_N": {
+      "asset_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_N",
+      "object_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_N.T_Chaoge_Rock_N",
+      "imported_or_saved_by_script": false,
+      "srgb": false,
+      "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+      "flip_green_channel": false
+    },
+    "T_Chaoge_Rock_R": {
+      "asset_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_R",
+      "object_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_R.T_Chaoge_Rock_R",
+      "imported_or_saved_by_script": false,
+      "srgb": false,
+      "compression_settings": "<TextureCompressionSettings.TC_MASKS: 2>",
+      "flip_green_channel": false
+    }
+  },
+  "texture_policy": "existing PBR and PN assets read-only; one G8 route field",
+  "material": {
+    "asset_path": "/Game/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_FrostPlain",
+    "object_path": "/Game/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_FrostPlain.M_ChaogeTerrain_FrostPlain",
+    "status": "created",
+    "rebuilt": false,
+    "reused_existing": false,
+    "expression_count": 158,
+    "texture_samples": 14,
+    "noise_nodes": 3,
+    "custom_palette_nodes": 1,
+    "pin_resolution_fallbacks": 0,
+    "texture_parameters": [
+      "MeadowSoil",
+      "RouteDistance",
+      "T_Gravel_D_Far",
+      "T_Gravel_D_Near",
+      "T_Gravel_N_Far",
+      "T_Gravel_N_Near",
+      "T_Gravel_R_Far",
+      "T_Gravel_R_Near",
+      "T_Rock_D_Far",
+      "T_Rock_D_Near",
+      "T_Rock_N_Far",
+      "T_Rock_N_Near",
+      "T_Rock_R_Far",
+      "T_Rock_R_Near"
+    ],
+    "scalar_parameters": [
+      "MaxAlbedoLuma",
+      "NormalStrength",
+      "RoughnessScale",
+      "TrackOverlay"
+    ],
+    "vector_parameters": [],
+    "scalar_defaults": {
+      "NormalStrength": 0.36,
+      "RoughnessScale": 0.96,
+      "MaxAlbedoLuma": 0.42
+    },
+    "uv_specs": {
+      "Gravel": {
+        "near_scale": 0.0052,
+        "near_rotation_deg": 28.0,
+        "far_scale": 0.00085,
+        "far_rotation_deg": -34.0,
+        "far_offset": [
+          0.37,
+          0.61
+        ]
+      },
+      "Rock": {
+        "near_scale": 0.0027,
+        "near_rotation_deg": 17.0,
+        "far_scale": 0.00063,
+        "far_rotation_deg": -46.0,
+        "far_offset": [
+          0.19,
+          0.43
+        ]
+      }
+    },
+    "macro_far_weight": 0.28,
+    "noise_specs": {
+      "macro": {
+        "scale": 0.00026,
+        "function": "NOISEFUNCTION_GRADIENT_ALU",
+        "desc": "Macro world noise (~38 m)"
+      },
+      "mid": {
+        "scale": 0.00145,
+        "function": "NOISEFUNCTION_GRADIENT_ALU",
+        "desc": "Mid world noise (~6.9 m)"
+      },
+      "fine": {
+        "scale": 0.0105,
+        "function": "NOISEFUNCTION_VALUE_ALU",
+        "desc": "Fine world noise (~0.95 m) for ash/char flecks"
+      }
+    },
+    "roughness_clamp": [
+      0.3,
+      0.96
+    ],
+    "specular": 0.32,
+    "luma_cap_default": 0.42,
+    "vertex_color_channels": {
+      "R": "cold/frost/snow (0 warm soil .. 1 snow)",
+      "G": "rock weight (0 gravel .. 1 rock)",
+      "B": "scorch weight (0 none .. 1 scorched core)",
+      "A": "rock strata tone / burn ash tone",
+      "srgb_conversion": false
+    },
+    "luma_reference": {
+      "Gravel": 0.198,
+      "Rock": 0.345
+    }
+  },
+  "material_object_path": "/Game/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_FrostPlain.M_ChaogeTerrain_FrostPlain",
+  "existing_old_material_touched": false,
+  "existing_old_material_present": true
+}

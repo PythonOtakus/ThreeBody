@@ -1,0 +1,85 @@
+--- a/Source/ThreeBody/ThreeBodyGameModeBox.inl
++++ b/Source/ThreeBody/ThreeBodyGameModeBox.inl
+@@ -25,6 +25,7 @@
+ 
+ // AdventureNext：仅新增私有玩法规则 inl（无反射类型/无新全局静态析构），状态随下方 FState 一起创建与清理。
+ #include "ThreeBodyAdventureNext.inl"
++#include "ThreeBodyOpeningArt.inl"
+ 
+ namespace ThreeBodyBoxObs
+ {
+@@ -484,6 +485,20 @@
+ 		USceneComponent* Body = AddScene(Host, Root, FVector(0.0f, 0.0f, 6.0f), FRotator(-2.0f, 0.0f, 3.5f));
+ 		S->BodyRoot = Body;
+ 
++		// OpeningArt：扫描木箱外壳（_01 箱体×2 + _02 箱盖，裁正面门洞）；缺失时自动回退原程序外观。
++		UMaterialInterface* OpeningArtTrim = nullptr;
++		const bool bOpeningArtShell = ThreeBodyOpeningArt::AttachCrateShell(Host, Body, OpeningArtTrim);
++		if (bOpeningArtShell && OpeningArtTrim)
++		{
++			if (UMaterialInstanceDynamic* TrimMID = UMaterialInstanceDynamic::Create(OpeningArtTrim, Host))
++			{
++				A.WoodLight = TrimMID;
++				A.WoodMid = TrimMID;
++				A.WoodDark = TrimMID;
++				A.WoodEdge = TrimMID;
++			}
++		}
++
+ 		// 四脚、底板、背板、侧板、顶板
+ 		for (int32 Sx = -1; Sx <= 1; Sx += 2)
+ 		{
+@@ -496,21 +511,31 @@
+ 		AddBox(A, Host, Body, FVector(-25.5f, 0.0f, 52.5f), FVector(3.2f, 94.0f, 79.0f), A.WoodMid, false);
+ 		AddBox(A, Host, Body, FVector(0.0f, 45.25f, 52.5f), FVector(54.0f, 3.5f, 79.0f), A.WoodMid, true);
+ 		AddBox(A, Host, Body, FVector(0.0f, -45.25f, 52.5f), FVector(54.0f, 3.5f, 79.0f), A.WoodMid, true);
+-		AddBox(A, Host, Body, FVector(0.0f, 0.0f, 93.5f), FVector(58.0f, 98.0f, 5.0f), A.WoodDark, true);
+-
+-		// 顶板包带与黄铜角钉
+-		for (int32 Sy = -1; Sy <= 1; Sy += 2)
+-		{
+-			AddBox(A, Host, Body, FVector(0.0f, static_cast<float>(Sy) * 24.0f, 96.6f), FVector(57.0f, 6.5f, 2.2f), A.WoodEdge, false);
+-			AddBox(A, Host, Body, FVector(24.0f, static_cast<float>(Sy) * 43.0f, 96.8f), FVector(3.2f, 3.2f, 1.4f), A.Brass, false);
+-			AddBox(A, Host, Body, FVector(-24.0f, static_cast<float>(Sy) * 43.0f, 96.8f), FVector(3.2f, 3.2f, 1.4f), A.Brass, false);
++		// 顶板与顶沿包带：扫描木箱外壳启用时由原扫描箱盖替代，避免与箱盖穿插。
++		if (!bOpeningArtShell)
++		{
++			AddBox(A, Host, Body, FVector(0.0f, 0.0f, 93.5f), FVector(58.0f, 98.0f, 5.0f), A.WoodDark, true);
++
++			// 顶板包带与黄铜角钉
++			for (int32 Sy = -1; Sy <= 1; Sy += 2)
++			{
++				AddBox(A, Host, Body, FVector(0.0f, static_cast<float>(Sy) * 24.0f, 96.6f), FVector(57.0f, 6.5f, 2.2f), A.WoodEdge, false);
++				AddBox(A, Host, Body, FVector(24.0f, static_cast<float>(Sy) * 43.0f, 96.8f), FVector(3.2f, 3.2f, 1.4f), A.Brass, false);
++				AddBox(A, Host, Body, FVector(-24.0f, static_cast<float>(Sy) * 43.0f, 96.8f), FVector(3.2f, 3.2f, 1.4f), A.Brass, false);
++			}
+ 		}
+ 
+ 		// 内部暗腔背板、正面框柱、上下横梁、四道隔板、顶内梁
+ 		AddBox(A, Host, Body, FVector(-23.0f, 0.0f, 50.0f), FVector(1.3f, 84.0f, 76.0f), A.Cavity, false);
+-		AddBox(A, Host, Body, FVector(24.5f, 41.5f, 52.0f), FVector(5.0f, 9.0f, 82.0f), A.WoodLight, false);
+-		AddBox(A, Host, Body, FVector(24.5f, -41.5f, 52.0f), FVector(5.0f, 9.0f, 82.0f), A.WoodLight, false);
+-		AddBox(A, Host, Body, FVector(24.5f, 0.0f, 9.5f), FVector(5.0f, 83.0f, 5.0f), A.WoodLight, false);
++		// 前框柱/下横梁：扫描外壳启用时略加宽/加高，盖住正面门洞裁切边（门净空与位置不变）。
++		const float OpeningFrameColY = bOpeningArtShell ? 42.0f : 41.5f;
++		const float OpeningFrameColW = bOpeningArtShell ? 10.0f : 9.0f;
++		const float OpeningFrameBottomZ = bOpeningArtShell ? 8.1f : 9.5f;
++		const float OpeningFrameBottomH = bOpeningArtShell ? 10.2f : 5.0f;
++		const float OpeningFrameBottomW = bOpeningArtShell ? 94.0f : 83.0f;
++		AddBox(A, Host, Body, FVector(24.5f, OpeningFrameColY, 52.0f), FVector(5.0f, OpeningFrameColW, 82.0f), A.WoodLight, false);
++		AddBox(A, Host, Body, FVector(24.5f, -OpeningFrameColY, 52.0f), FVector(5.0f, OpeningFrameColW, 82.0f), A.WoodLight, false);
++		AddBox(A, Host, Body, FVector(24.5f, 0.0f, OpeningFrameBottomZ), FVector(5.0f, OpeningFrameBottomW, OpeningFrameBottomH), A.WoodLight, false);
+ 		AddBox(A, Host, Body, FVector(24.5f, 0.0f, 90.0f), FVector(5.0f, 83.0f, 5.0f), A.WoodLight, false);
+ 		AddBox(A, Host, Body, FVector(-0.5f, 0.0f, 26.6f), FVector(45.0f, 84.0f, 2.4f), A.WoodLight, false);
+ 		AddBox(A, Host, Body, FVector(-0.5f, 0.0f, 41.4f), FVector(45.0f, 84.0f, 2.4f), A.WoodLight, false);
+@@ -605,7 +630,9 @@
+ 
+ 		// 箱沿旧方位刻痕（记下第一次曙光后显示，第二次亮光时保留）
+ 		{
+-			UStaticMeshComponent* Mark = AddBox(A, Host, Root, FVector(20.0f, -32.0f, 96.75f), FVector(14.0f, 2.8f, 1.3f), A.MarkGlow, false);
++			// 扫描箱盖顶面约 99.6cm；启用扫描外壳时把方位刻痕抬到箱盖顶面，其余情况保持原 96.75cm。
++			const float OpeningMarkZ = bOpeningArtShell ? 100.1f : 96.75f;
++			UStaticMeshComponent* Mark = AddBox(A, Host, Root, FVector(20.0f, -32.0f, OpeningMarkZ), FVector(14.0f, 2.8f, 1.3f), A.MarkGlow, false);
+ 			S->MarkMesh = Mark;
+ 			if (Mark) Mark->SetVisibility(false);
+ 		}

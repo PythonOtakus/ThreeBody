@@ -1,0 +1,293 @@
+{
+  "schema": "pendulumart_quixel_texture_report_v1",
+  "stage": "PendulumArt",
+  "generator": "Scripts/extract_quixel_textures.py",
+  "generated_local": "2026-12-22T19:15:46+08:00",
+  "note": "Downsampled from original Quixel Megascans source payloads already ingested in Stage/Fab/DarkRuinsSample; no procedural texture generated.",
+  "textures": [
+    {
+      "out": "T_Pendulum_Stone_D",
+      "file": "SourceAssets/Textures/T_Pendulum_Stone_D.png",
+      "kind": "D",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Limestone_Slab_ubxbadpda/T_Limestone_Slab_ubxbadpda_D.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_JPEG",
+      "source_payload_method": 0,
+      "source_payload_raw": 2540087,
+      "source_payload_compressed": 2540151,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "jpeg_srgb",
+        "stats_mean": [
+          63.43,
+          44.13,
+          30.95
+        ]
+      },
+      "bytes": 5000281,
+      "sha256": "9aa7c90ad5a8465b10e551745c94c406942ac5cf981aec3e145acddce7becb7d",
+      "elapsed_s": 1.33,
+      "material": "M_PendulumStone",
+      "usage": "BaseColor (sRGB)"
+    },
+    {
+      "out": "T_Pendulum_Stone_N",
+      "file": "SourceAssets/Textures/T_Pendulum_Stone_N.png",
+      "kind": "N",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Limestone_Slab_ubxbadpda/T_Limestone_Slab_ubxbadpda_N.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 134217728,
+      "source_payload_compressed": 56390210,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_normal_vector_box_normalize",
+        "vector_mean": [
+          0.003800000064074993,
+          0.005100000184029341,
+          0.9692999720573425
+        ],
+        "z_mean": 0.9578,
+        "stats_mean": [
+          127.99,
+          128.15,
+          249.65
+        ]
+      },
+      "bytes": 6785023,
+      "sha256": "3285eaa28ca955055caeca3a9d5a3b26e5fb805016847af2788b368a3becfe71",
+      "elapsed_s": 5.33,
+      "material": "M_PendulumStone",
+      "usage": "Normal (Tangent, DirectX/Y- = UE)"
+    },
+    {
+      "out": "T_Pendulum_Stone_R",
+      "file": "SourceAssets/Textures/T_Pendulum_Stone_R.png",
+      "kind": "R_DPR",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Limestone_Slab_ubxbadpda/T_LimestoneSlab_ubxbadpda_DpR.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_JPEG",
+      "source_payload_method": 0,
+      "source_payload_raw": 331820,
+      "source_payload_compressed": 331884,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "L",
+      "decode": {
+        "mode": "dpr_jpeg_G_channel",
+        "g_min": 210,
+        "g_max": 255,
+        "g_mean": 233.1
+      },
+      "bytes": 1115416,
+      "sha256": "eaf108cd6e248da39ad4e5bbaf95eda5dd6b2a05a8ac2661cd866f366a1cc762",
+      "elapsed_s": 0.33,
+      "material": "M_PendulumStone",
+      "usage": "Roughness (linear G channel of DpR)"
+    },
+    {
+      "out": "T_Pendulum_Bob_D",
+      "file": "SourceAssets/Textures/T_Pendulum_Bob_D.png",
+      "kind": "D",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Beach_Boulder_ukopeijs/T_Beach_Boulder_ukopeijs_D.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_JPEG",
+      "source_payload_method": 0,
+      "source_payload_raw": 2641217,
+      "source_payload_compressed": 2641281,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "jpeg_srgb",
+        "stats_mean": [
+          59.5,
+          57.69,
+          51.12
+        ]
+      },
+      "bytes": 5235397,
+      "sha256": "ead56d45587f36ce3e165f33a3ab04978c602e7c31f9b6d3a23645e15d27e673",
+      "elapsed_s": 1.3,
+      "material": "M_PendulumBob",
+      "usage": "BaseColor (sRGB), native boulder UV0"
+    },
+    {
+      "out": "T_Pendulum_Bob_N",
+      "file": "SourceAssets/Textures/T_Pendulum_Bob_N.png",
+      "kind": "N",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Beach_Boulder_ukopeijs/T_Beach_Boulder_ukopeijs_N.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 134217728,
+      "source_payload_compressed": 58620766,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_normal_vector_box_normalize",
+        "vector_mean": [
+          0.006300000008195639,
+          0.00570000009611249,
+          0.9695000052452087
+        ],
+        "z_mean": 0.9579,
+        "stats_mean": [
+          128.3,
+          128.22,
+          249.66
+        ]
+      },
+      "bytes": 7269230,
+      "sha256": "40fa841908e3eadd1e212243ab88a0a8f7fd778a8892758c0ab3c5b00f07185b",
+      "elapsed_s": 5.07,
+      "material": "M_PendulumBob",
+      "usage": "Normal (Tangent, DirectX/Y- = UE), native boulder UV0"
+    },
+    {
+      "out": "T_Pendulum_Bob_R",
+      "file": "SourceAssets/Textures/T_Pendulum_Bob_R.png",
+      "kind": "R_DPR",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Beach_Boulder_ukopeijs/T_BeachBoulder_ukopeijs_DpRF.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_JPEG",
+      "source_payload_method": 0,
+      "source_payload_raw": 302472,
+      "source_payload_compressed": 302536,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "L",
+      "decode": {
+        "mode": "dpr_jpeg_G_channel",
+        "g_min": 212,
+        "g_max": 253,
+        "g_mean": 234.07
+      },
+      "bytes": 1204218,
+      "sha256": "32b10b3d257c049fab5ed9cac73cd87738027df6b8803cc3d33a769dc2987e25",
+      "elapsed_s": 0.38,
+      "material": "M_PendulumBob",
+      "usage": "Roughness (linear G channel of DpRF)"
+    },
+    {
+      "out": "T_Pendulum_RopeCoil_D",
+      "file": "SourceAssets/Textures/T_Pendulum_RopeCoil_D.png",
+      "kind": "D",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Rope_Coil_vcsoddfs/T_Rope_Coil_vcsoddfs_D.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 134217728,
+      "source_payload_compressed": 77988300,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_linear_to_srgb_box",
+        "linear_mean": [
+          0.08950000256299973,
+          0.07169999927282333,
+          0.04360000044107437
+        ],
+        "stats_mean": [
+          82.58,
+          74.0,
+          57.59
+        ]
+      },
+      "bytes": 6692504,
+      "sha256": "d77c32d8b9ae72ab992c4b16531c4a217a854d9f56f249eab7ec59baf31d3a20",
+      "elapsed_s": 7.31,
+      "material": "M_PendulumRopeCoil",
+      "usage": "BaseColor (sRGB), native coil UV0"
+    },
+    {
+      "out": "T_Pendulum_RopeCoil_N",
+      "file": "SourceAssets/Textures/T_Pendulum_RopeCoil_N.png",
+      "kind": "N",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Rope_Coil_vcsoddfs/T_Rope_Coil_vcsoddfs_N.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 134217728,
+      "source_payload_compressed": 66808193,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_normal_vector_box_normalize",
+        "vector_mean": [
+          0.008899999782443047,
+          0.008299999870359898,
+          0.978600025177002
+        ],
+        "z_mean": 0.9664,
+        "stats_mean": [
+          128.63,
+          128.56,
+          250.74
+        ]
+      },
+      "bytes": 8156085,
+      "sha256": "8b65bf8ccab222d4566812188df1334150d21eca3683e0a32627402e2af1b01f",
+      "elapsed_s": 7.7,
+      "material": "M_PendulumRopeCoil",
+      "usage": "Normal (Tangent DX), native coil UV0"
+    }
+  ],
+  "total_bytes": 41458154
+}

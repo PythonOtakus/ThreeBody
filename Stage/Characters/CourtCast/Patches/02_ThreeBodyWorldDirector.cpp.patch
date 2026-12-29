@@ -1,0 +1,52 @@
+diff --git a/Source/ThreeBody/ThreeBodyWorldDirector.cpp b/Source/ThreeBody/ThreeBodyWorldDirector.cpp
+--- a/Source/ThreeBody/ThreeBodyWorldDirector.cpp
++++ b/Source/ThreeBody/ThreeBodyWorldDirector.cpp
+@@ -39,6 +39,7 @@
+ #include "ThreeBodyWorldDirectorFollower.inl"
+ #include "ThreeBodyFabPass01.inl"
+ #include "ThreeBodyGuardPass01.inl"
++#include "ThreeBodyCourtCast.inl"
+ #include "ThreeBodyDarkRuinsPass01.inl"
+ #include "ThreeBodyPortraitLight.inl"
+ 
+@@ -120,6 +121,7 @@
+ 	bWorldBuilt = false;
+ 	ThreeBodyFabPass01::ResetDirector(this);
+ 	ThreeBodyGuardPass01::ResetDirector(this);
++	ThreeBodyCourtCast::ResetDirector(this);
+ 	ThreeBodyDarkRuinsPass01::ResetDirector(this);
+ 	ThreeBodyDirectorPrivate::ResetExtras(this);
+ 	ThreeBodyFollower::ResetFollower(this);
+@@ -1137,7 +1139,7 @@
+ 			const float DX = W.X - Wx, DZ = W.Z - Wz;
+ 			const float YawDeg = FMath::RadiansToDegrees(FMath::Atan2(DZ, DX));
+ 			USceneComponent* WorkerRoot = NewSceneChild(SceneRoot, FVector(Wx, Wz, GyW), FRotator(0.0f, YawDeg, 0.0f));
+-			BuildFigureParts(WorkerRoot, 4);
++			ThreeBodyCourtCast::AddRopeGuard(this, WorkerRoot, S, J);
+ 		}
+ 		const FVector Pulley(W.X, W.Z, W.Ground + 1.12f);
+ 		const FVector Hand(W.X + 0.34f, W.Z + 1.9f, ThreeBody::TerrainHeightM(W.X + 0.34f, W.Z + 1.9f) + 1.08f);
+@@ -1470,9 +1472,13 @@
+ 	const float KingYawDeg = FMath::RadiansToDegrees(FMath::Atan2(PortalNormalZ, PortalNormalX));
+ 	CreateFigure(EThreeBodyFigure::King, 2, FVector(KingX, KingZ, GyK), KingYawDeg);
+ 
+-	// 干仓甲士
++	// 干仓守兵：CourtCast 真实资产（保留 FigureRoots[3] 与肖像光标签语义；不动纣王/洞门既有守兵）
+ 	const float GyG = ThreeBody::TerrainHeightM(502.0f, -265.0f);
+-	CreateFigure(EThreeBodyFigure::Guard, 2, FVector(502.0f, -265.0f, GyG), JsYawToUeDeg(-2.3f));
++	USceneComponent* WarehouseRoot = NewSceneChild(SceneRoot, FVector(502.0f, -265.0f, GyG), FRotator(0.0f, JsYawToUeDeg(-2.3f), 0.0f));
++	if (FigureRoots.Num() < 4) FigureRoots.SetNum(4);
++	FigureRoots[3] = WarehouseRoot;
++	ThreeBodyPortraitLight::TagFigureRoot(WarehouseRoot, 3);
++	ThreeBodyCourtCast::AddWarehouseGuard(this, WarehouseRoot);
+ }
+ 
+ // ============================================================================
+@@ -1646,6 +1652,7 @@
+ 	ThreeBodyFollower::UpdateFollower(this, DeltaTime);
+ 	ThreeBodyFabPass01::Tick(this, Time, DeltaTime, FocusCm);
+ 	ThreeBodyGuardPass01::Tick(this, Time, DeltaTime, FocusCm);
++	ThreeBodyCourtCast::Tick(this, Time, DeltaTime, FocusCm);
+ 	ThreeBodyDarkRuinsPass01::Tick(this, Time, DeltaTime, FocusCm);
+ 	ThreeBodyPortraitLight::Tick(this, Time, DeltaTime, FocusCm);
+ 

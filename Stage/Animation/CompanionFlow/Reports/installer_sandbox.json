@@ -1,0 +1,47 @@
+{
+  "apply": {
+    "mode": "apply",
+    "root": "E:\\Projects\\ThreeBody\\Stage\\CompanionFlow\\Reports\\sandbox_installer\\root",
+    "backupDir": "E:\\Projects\\ThreeBody\\Stage\\CompanionFlow\\Reports\\sandbox_installer\\backups\\20261222_144005",
+    "writesPerformed": true,
+    "planned": [
+      {
+        "file": "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl",
+        "action": "copy_candidate",
+        "currentSha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51",
+        "baselineSha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51",
+        "candidateSha256": "35ce307a97362ce422edadc70271cb5616d93692dd14edc3b799149fc87fd14d",
+        "installedSha256": "35ce307a97362ce422edadc70271cb5616d93692dd14edc3b799149fc87fd14d",
+        "installedBytes": 40673,
+        "installedMatchesCandidate": true
+      }
+    ],
+    "manifest": {
+      "tool": "CompanionFlow/install_companionflow.py",
+      "createdAt": "2026-12-22T14:40:05",
+      "root": "E:\\Projects\\ThreeBody\\Stage\\CompanionFlow\\Reports\\sandbox_installer\\root",
+      "backupDir": "E:\\Projects\\ThreeBody\\Stage\\CompanionFlow\\Reports\\sandbox_installer\\backups\\20261222_144005",
+      "force": false,
+      "files": [
+        {
+          "file": "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl",
+          "existed": true,
+          "originalBytes": 25142,
+          "originalSha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51",
+          "candidateSha256": "35ce307a97362ce422edadc70271cb5616d93692dd14edc3b799149fc87fd14d"
+        }
+      ]
+    },
+    "ok": true
+  },
+  "conflict": {
+    "returncode": 3,
+    "refusedWithoutOverwrite": true
+  },
+  "restore": {
+    "returncode": 0,
+    "restoredOk": true
+  },
+  "temporaryRoot": "E:\\Projects\\ThreeBody\\Stage\\CompanionFlow\\Reports\\sandbox_installer\\root",
+  "cleaned": true
+}

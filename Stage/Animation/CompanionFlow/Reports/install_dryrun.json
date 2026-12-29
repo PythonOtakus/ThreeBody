@@ -1,0 +1,39 @@
+{
+  "mode": "dry-run",
+  "root": "E:\\Projects\\ThreeBody",
+  "writesPerformed": false,
+  "backupRoot": "E:\\Projects\\ThreeBody\\Stage\\CompanionFlow\\Backups",
+  "planned": [
+    {
+      "file": "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl",
+      "patch": "01_ThreeBodyWorldDirectorFollower.loco.patch",
+      "exists": true,
+      "currentBytes": 25142,
+      "currentSha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51",
+      "baselineSha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51",
+      "candidateSha256": "35ce307a97362ce422edadc70271cb5616d93692dd14edc3b799149fc87fd14d",
+      "matchesBaseline": true,
+      "alreadyCandidate": false,
+      "conflict": false,
+      "action": "copy_candidate_after_backup"
+    },
+    {
+      "file": "Source/ThreeBody/ThreeBodyBoWardrobe.inl",
+      "patch": "02_ThreeBodyBoWardrobe.sameframe.patch",
+      "exists": true,
+      "currentBytes": 39214,
+      "currentSha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127",
+      "baselineSha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127",
+      "candidateSha256": "ff9c34b4c82a410981d1d426cd942b2117dfc107da9434f92c628f7ece815558",
+      "matchesBaseline": true,
+      "alreadyCandidate": false,
+      "conflict": false,
+      "action": "copy_candidate_after_backup"
+    }
+  ],
+  "conflicts": [],
+  "skipWardrobe": false,
+  "ok": true,
+  "exitCodeOnApplyWithoutForce": 0,
+  "baselineSnapshotCreatedAt": "2026-12-22T14:32:55"
+}

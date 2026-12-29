@@ -1,0 +1,356 @@
+{
+  "schema": "palaceart_placement_v1",
+  "source_basis": {
+    "generated_data": "Source/ThreeBody/Generated/ThreeBodyWorldData.cpp/.h",
+    "director": "Source/ThreeBody/ThreeBodyWorldDirector.cpp::BuildPyramidAndGate (read-only reference)",
+    "caster_reference": "docs/UE5/CAST_REFERENCE.md",
+    "chapter8_local_only": "reference/三体(电子书)/第8章 三体、周文王、长夜(2).txt (read locally, never copied)",
+    "arrival_concept": "Web/docs/media/chaoge/arrival.png (visual reference only, never copied)"
+  },
+  "runtime_anchors_m": {
+    "portal_center_xz": [
+      661.5,
+      -151.9
+    ],
+    "pyramid_center_xz": [
+      676.0,
+      -208.0
+    ],
+    "pyramid_ground_z": 37.6,
+    "pyramid_apex_abs_z": 141.6,
+    "corner_radius_at_tier1_base_m": 57.943593,
+    "inward_xz": [
+      0.2502433691793722,
+      -0.968182966273295
+    ],
+    "lateral_xz": [
+      0.968182966273295,
+      0.2502433691793722
+    ],
+    "yaw_deg_ue_local_x_to_inward": -75.5081,
+    "yaw_rad": -1.3178647128858592
+  },
+  "local_frame": {
+    "origin_runtime_world_m": [
+      661.5,
+      -151.9,
+      37.6
+    ],
+    "origin_world_ue_cm": [
+      66150.0,
+      -15190.0,
+      3760.0
+    ],
+    "ue_local_axes": {
+      "+X": "inward (portal -> pyramid centre) = workspace inward",
+      "+Y": "lateral = runtime (LatX, LatZ) = (0.9683, 0.25)",
+      "+Z": "up"
+    },
+    "blender_to_ue_numeric": "identical local numeric values (metres -> centimetres x100); FBX export axis_forward=-Y, axis_up=Z, FBX_SCALE_UNITS, no space transform"
+  },
+  "actor_transform_ue": {
+    "location_cm": [
+      66150.0,
+      -15190.0,
+      3760.0
+    ],
+    "rotation_roll_pitch_yaw_deg": [
+      0.0,
+      0.0,
+      -75.5081
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "note": "All three mesh classes share this exact transform. LOD0 of each class occupies the same local origin."
+  },
+  "assets": {
+    "pyramid": {
+      "ue_path_suggestion": "/Game/Chaoge/PalaceArt/Meshes/SM_Palace_BlackPyramid",
+      "lods": {
+        "LOD0": "Exports/SM_Palace_BlackPyramid_LOD0.fbx",
+        "LOD1": "Exports/SM_Palace_BlackPyramid_LOD1.fbx",
+        "LOD2": "Exports/SM_Palace_BlackPyramid_LOD2.fbx",
+        "LOD3": "Exports/SM_Palace_BlackPyramid_LOD3.fbx"
+      }
+    },
+    "gate_tunnel": {
+      "ue_path_suggestion": "/Game/Chaoge/PalaceArt/Meshes/SM_Palace_GateTunnel",
+      "lods": {
+        "LOD0": "Exports/SM_Palace_GateTunnel_LOD0.fbx",
+        "LOD1": "Exports/SM_Palace_GateTunnel_LOD1.fbx",
+        "LOD2": "Exports/SM_Palace_GateTunnel_LOD2.fbx"
+      }
+    },
+    "gate_flanks": {
+      "ue_path_suggestion": "/Game/Chaoge/PalaceArt/Meshes/SM_Palace_GateFlanks",
+      "lods": {
+        "LOD0": "Exports/SM_Palace_GateFlanks_LOD0.fbx",
+        "LOD1": "Exports/SM_Palace_GateFlanks_LOD1.fbx",
+        "LOD2": "Exports/SM_Palace_GateFlanks_LOD2.fbx"
+      }
+    },
+    "collision": {
+      "pyramid": "Exports/Collision/SM_Palace_BlackPyramid_Col.fbx",
+      "gate_tunnel": "Exports/Collision/SM_Palace_GateTunnel_Col.fbx",
+      "recommended_setup": "Use Complex As Simple on the imported low-poly collision meshes; keep them non-rendering"
+    }
+  },
+  "tunnel_handoff": {
+    "junction_plane_local_x_m": 46.0,
+    "junction_floor_center_local_m": [
+      46.0,
+      0.0,
+      0.3
+    ],
+    "junction_world_m": [
+      673.0112,
+      -196.4364,
+      37.9
+    ],
+    "junction_world_ue_cm": [
+      67301.12,
+      -19643.64,
+      3790.0
+    ],
+    "clear_opening_at_junction_m": {
+      "width": 3.05,
+      "height": 2.35,
+      "floor_local_z": 0.3
+    },
+    "note": "Far end is open; attach the future palace-hall interior segment at local X=46.0. No geometry closes the opening; Preview_TunnelEnd_Black is render-only and excluded from every FBX."
+  },
+  "clearance_m_and_walkability": {
+    "threshold_floor_local_z": 0.3,
+    "portal_low_opening": {
+      "x_local": [
+        0.0,
+        1.34
+      ],
+      "lateral_y": [
+        -1.525,
+        1.525
+      ],
+      "z_local": [
+        0.3,
+        1.98
+      ],
+      "clear_width_m": 3.05,
+      "clear_height_m": 1.68
+    },
+    "inner_tunnel": {
+      "x_local": [
+        1.34,
+        46.3
+      ],
+      "half_width_to_z_2p10": 1.525,
+      "corbel_1": {
+        "z": [
+          2.1,
+          2.36
+        ],
+        "half_width": 1.425
+      },
+      "corbel_2": {
+        "z": [
+          2.36,
+          2.65
+        ],
+        "half_width": 1.325
+      },
+      "max_center_height_above_floor_m": 2.35
+    },
+    "steps_local_tops_z": {
+      "forecourt": 0.025,
+      "step2": 0.1,
+      "step1": 0.2,
+      "landing_threshold": 0.3,
+      "max_riser_m": 0.1
+    },
+    "nematic_clear_corridor_test": true,
+    "clear_test_violations": 0,
+    "clear_test_boxes_local_m": {
+      "portal_clear_zone": [
+        0.02,
+        1.28,
+        -1.5,
+        1.5,
+        0.305,
+        1.975
+      ],
+      "tunnel_low_zone": [
+        1.4,
+        45.85,
+        -1.48,
+        1.48,
+        0.305,
+        2.08
+      ],
+      "tunnel_high_zone": [
+        1.4,
+        45.85,
+        -1.28,
+        1.28,
+        2.08,
+        2.6
+      ],
+      "end_junction_zone": [
+        45.9,
+        46.2,
+        -1.5,
+        1.5,
+        0.305,
+        2.62
+      ]
+    },
+    "note": "Clearances verified against LOD0 placed block AABBs. Collision meshes preserve the same portal/tunnel envelope. Three.js/UE capsule radius should be <=0.45 m; low portal requires crouch (1.68 m clear height)."
+  },
+  "torch_light_sockets_suggested_only": {
+    "note": "Preview point-light coordinates used to light the offline renders; not exported geometry. Formal G-zone fires (ThreeBodyWorldData::Fires[14..16]) remain authoritative in project. Mount positions are on/facing the facade or tunnel walls, never inside the 3.05 m clear width below 2.05 m except a 0.10 m wall sconce margin.",
+    "exterior": [
+      {
+        "id": "Torch_Ext_L",
+        "preview_light_local_m": [
+          -1.45,
+          3.65,
+          1.8
+        ],
+        "suggested_mount_local_m": [
+          -0.76,
+          3.32,
+          1.72
+        ],
+        "facing": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "Torch_Ext_R",
+        "preview_light_local_m": [
+          -1.45,
+          -3.65,
+          1.8
+        ],
+        "suggested_mount_local_m": [
+          -0.76,
+          -3.32,
+          1.72
+        ],
+        "facing": [
+          -1,
+          0,
+          0
+        ]
+      }
+    ],
+    "interior": [
+      {
+        "id": "Torch_In_01",
+        "local_m": [
+          8.0,
+          1.35,
+          1.6
+        ],
+        "wall": "+Y"
+      },
+      {
+        "id": "Torch_In_02",
+        "local_m": [
+          16.0,
+          -1.35,
+          1.72
+        ],
+        "wall": "-Y"
+      },
+      {
+        "id": "Torch_In_03",
+        "local_m": [
+          24.0,
+          1.35,
+          1.72
+        ],
+        "wall": "+Y"
+      },
+      {
+        "id": "Torch_In_04",
+        "local_m": [
+          32.0,
+          -1.35,
+          1.72
+        ],
+        "wall": "-Y"
+      },
+      {
+        "id": "Torch_In_05",
+        "local_m": [
+          40.0,
+          1.35,
+          1.72
+        ],
+        "wall": "+Y"
+      }
+    ]
+  },
+  "lod_policy_suggestion": {
+    "pyramid": {
+      "screen_sizes": [
+        1.0,
+        0.3,
+        0.1,
+        0.025
+      ],
+      "cull_distance_cm": 200000,
+      "tris": [
+        135794,
+        36718,
+        17974,
+        2026
+      ]
+    },
+    "gate_tunnel": {
+      "screen_sizes": [
+        1.0,
+        0.22,
+        0.055
+      ],
+      "cull_distance_cm": 12000,
+      "tris": [
+        50844,
+        12316,
+        336
+      ],
+      "note": "load lazily only near G; LOD0 required within 14 m of the portal"
+    },
+    "gate_flanks": {
+      "screen_sizes": [
+        1.0,
+        0.22,
+        0.055
+      ],
+      "cull_distance_cm": 16000,
+      "tris": [
+        111353,
+        41791,
+        8443
+      ]
+    },
+    "totals_lod0_lod1_lod2_lod3": [
+      297991,
+      90825,
+      26753,
+      2026
+    ],
+    "note": "Screen sizes are starting points for UE LOD settings; verify on target hardware."
+  },
+  "dependency_and_workflow": {
+    "blender_source_scene": "Blender/Chaoge_PalaceArt.blend (editable, relative texture paths, render-only helpers in collection 90_RenderOnly_HiddenInExport)",
+    "formal_ue_workflow": "See Docs/UE_IMPORT_PLAN.md and Patches/README.md; nothing was merged or run in UE.",
+    "no_new_runtime_plugins": true,
+    "no_new_libraries": true,
+    "no_external_services_at_runtime": true
+  }
+}

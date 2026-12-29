@@ -1,0 +1,114 @@
+{
+  "time": "2026-12-22 21:18:43",
+  "stage": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments",
+  "ok": true,
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "name": "no_source_wenwang_elder_file_installed",
+      "ok": true,
+      "detail": "must stay uninstalled in this offline stage"
+    },
+    {
+      "name": "no_source_wenwang_file_created",
+      "ok": true,
+      "detail": "WenwangCast overlay not merged in this stage; installer dry-run should report prerequisite"
+    },
+    {
+      "name": "open_editor_uproject_config_untouched",
+      "ok": true,
+      "detail": "compared against protected_baseline.json"
+    },
+    {
+      "name": "source_assets_manifest_hashes",
+      "ok": true,
+      "detail": "sources=11 mismatches=[]"
+    },
+    {
+      "name": "texture_sets_complete",
+      "ok": true,
+      "detail": "6 sets x BC/N/N_GL/ORM OK"
+    },
+    {
+      "name": "python_syntax_all_tools",
+      "ok": true,
+      "detail": "all Tools/**/*.py compile"
+    },
+    {
+      "name": "cpp_inl_non_reflective_no_procmesh",
+      "ok": true,
+      "detail": "found=[]"
+    },
+    {
+      "name": "cpp_inl_uses_official_leaderpose",
+      "ok": true,
+      "detail": "formal USkeletalMeshComponent LeaderPose attach"
+    },
+    {
+      "name": "cpp_inl_asset_paths",
+      "ok": true,
+      "detail": "mesh path constant"
+    },
+    {
+      "name": "wenwang_candidate_hook_minimal",
+      "ok": true,
+      "detail": "1 attach + 2 detach hooks, optional SKIP fallback"
+    },
+    {
+      "name": "patch_exists",
+      "ok": true,
+      "detail": "9e8c7dd3eb85b08c8b3e73b517aff6a2a7107b91e99aaa67ecb5ffbc4e9d17b2"
+    },
+    {
+      "name": "patch_rollback_drill",
+      "ok": true,
+      "detail": "{'prereq_files_created': True, 'elder_file_created': True, 'hooks_present': True, 'candidate_wenwang_sha256': '5a9d60c478af7975d0dbee8c0151561e82b93431b586fa8e9ef4c507a9a13df6', 'rollback_byte_exact': True, 'rollback_new_files_removed': True, 'real_source_unchanged': True}"
+    },
+    {
+      "name": "ue_import_script_present",
+      "ok": true,
+      "detail": "prepared, not executed"
+    },
+    {
+      "name": "ue_readonly_export_script_present",
+      "ok": true,
+      "detail": "prepared, not executed"
+    },
+    {
+      "name": "ue_scripts_not_executed_here",
+      "ok": true,
+      "detail": "informational"
+    },
+    {
+      "name": "blend_deliverable",
+      "ok": true,
+      "detail": "11369443 bytes"
+    },
+    {
+      "name": "fbx_deliverable_binary",
+      "ok": true,
+      "detail": "6771180 bytes"
+    },
+    {
+      "name": "fbx_reimport_audit",
+      "ok": true,
+      "detail": "bones=342 verts=84109 tris=138488 mats=6 colors=['Col']"
+    },
+    {
+      "name": "build_report_parts",
+      "ok": true,
+      "detail": "parts=50 verts=84109 tris=138488"
+    },
+    {
+      "name": "preview_renders_required_views",
+      "ok": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "motion_validation_ok",
+      "ok": true,
+      "detail": "frames=36 ok=True"
+    }
+  ]
+}

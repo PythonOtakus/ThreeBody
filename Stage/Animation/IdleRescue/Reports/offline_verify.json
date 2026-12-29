@@ -1,0 +1,426 @@
+{
+  "schema": 1,
+  "tool": "Stage/IdleRescue/Tools/offline_verify_idle_rescue.py",
+  "utc": "2026-12-22T10:44:16Z",
+  "scope": "offline only; no UE/MCP/compile/PIE/git executed",
+  "ok": true,
+  "passed": 53,
+  "total": 53,
+  "failed": [],
+  "checks": [
+    {
+      "category": "syntax",
+      "name": "AST parse build_root_cause_report.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "syntax",
+      "name": "AST parse diagnose_idle_pose.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "syntax",
+      "name": "AST parse idle_rescue_lib.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "syntax",
+      "name": "AST parse make_patch.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "syntax",
+      "name": "AST parse offline_verify_idle_rescue.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "syntax",
+      "name": "AST parse run_ue_idle_rescue.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "syntax",
+      "name": "AST parse snapshot_inputs.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "syntax",
+      "name": "AST parse test_apply_with_mock.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "syntax",
+      "name": "AST parse ue_idle_rescue_apply.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "syntax",
+      "name": "AST parse verify_idle_metrics.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "syntax",
+      "name": "AST parse verify_idle_rescue_pie.py",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "tool_run",
+      "name": "make_patch.py exit 0",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "category": "tool_run",
+      "name": "diagnose_idle_pose.py exit 0",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "category": "tool_run",
+      "name": "verify_idle_metrics.py exit 0",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "category": "tool_run",
+      "name": "build_root_cause_report.py exit 0",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "category": "tool_run",
+      "name": "test_apply_with_mock.py exit 0",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "category": "thresholds",
+      "name": "baseline MM_Idle passes all idle gates",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "thresholds",
+      "name": "gaitstudio v1 fails half-squat gates",
+      "pass": true,
+      "detail": [
+        "pelvis_height",
+        "knee_ext_l",
+        "knee_ext_r",
+        "head_height",
+        "breathing_head",
+        "pelvis_stability"
+      ]
+    },
+    {
+      "category": "thresholds",
+      "name": "gaitstudio_v2 fails half-squat gates",
+      "pass": true,
+      "detail": [
+        "pelvis_height",
+        "knee_ext_l",
+        "knee_ext_r",
+        "ball_l_ground",
+        "ball_r_ground",
+        "ball_worst",
+        "foot_l_height",
+        "foot_r_height",
+        "head_height",
+        "breathing_head",
+        "pelvis_stability",
+        "foot_stability_r"
+      ]
+    },
+    {
+      "category": "thresholds",
+      "name": "verify_idle_metrics.py selftest ok",
+      "pass": true,
+      "detail": {
+        "passed": 11,
+        "total": 11
+      }
+    },
+    {
+      "category": "thresholds",
+      "name": "threshold keys complete",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "tool_run",
+      "name": "mock-unreal apply/rollback selftest ok (fake unreal, no real assets)",
+      "pass": true,
+      "detail": {
+        "passed": 20,
+        "total": 20
+      }
+    },
+    {
+      "category": "diagnosis",
+      "name": "root cause verdict present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "diagnosis",
+      "name": "motiontransfer idle clip stats captured",
+      "pass": true,
+      "detail": {
+        "n": 351,
+        "mean": 90.389,
+        "min": 89.426,
+        "max": 91.632,
+        "range": 2.206,
+        "stdev": 0.574
+      }
+    },
+    {
+      "category": "diagnosis",
+      "name": "all standing MT clips compressed (~88-91cm)",
+      "pass": true,
+      "detail": {
+        "LookAtPOI_test_relaxed_idle_loop": 90.389,
+        "M_Neutral_Stand_Idle_Break_v01": 89.888,
+        "LookAtPOI_test_relaxed_gesture_agree_v2": 90.597,
+        "LookAtPOI_test_relaxed_gesture_come_on_in": 90.748,
+        "LookAtPOI_test_relaxed_gesture_disagree_v2": 90.535,
+        "M_relaxed_ragdoll_shove_stand_F_A": 89.166,
+        "M_Neutral_avoid_idle_move_0_6m_F_Rfoot": 88.983,
+        "M_Neutral_avoid_idle_move_0_6m_B_Lfoot": 87.61,
+        "M_Neutral_avoid_idle_move_0_6m_LL_Lfoot": 87.948,
+        "M_Neutral_avoid_idle_move_0_6m_RR_Rfoot": 87.789
+      }
+    },
+    {
+      "category": "diagnosis",
+      "name": "root cause evidence files exist",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "diagnosis",
+      "name": "image evidence hashes current",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "patch",
+      "name": "runtime_tuning metadata patch applies cleanly in memory to prepare base",
+      "pass": true,
+      "detail": {
+        "base_sha256": "bc4ab3349cf82864223c88882e678c70fe7c5525f7506486ec9d1bd7bb2c5fc5",
+        "expected_sha256": "bcb6a256b4fde1dee78d89c5ad7fe96d9010ed919ded353e6be13532b4c9ecca"
+      }
+    },
+    {
+      "category": "patch",
+      "name": "patched runtime_tuning metadata selects MM_Idle",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "patch",
+      "name": "live runtime_tuning metadata state recorded",
+      "pass": true,
+      "detail": {
+        "live_patch_applies": true,
+        "live_already_mm_idle": false,
+        "live_sha256": "bc4ab3349cf82864223c88882e678c70fe7c5525f7506486ec9d1bd7bb2c5fc5"
+      }
+    },
+    {
+      "category": "patch",
+      "name": "manifest lists exactly the two GaitStudio assets",
+      "pass": true,
+      "detail": [
+        "/Game/Guard/GaitStudio/ABP_GuardGaitSource",
+        "/Game/Guard/GaitStudio/BS_GuardGaitStand"
+      ]
+    },
+    {
+      "category": "patch",
+      "name": "manifest readback expects native MM_Idle both places",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "editor apply script has no create/delete/override/PIE/process APIs",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "safety",
+      "name": "editor apply script targets only GaitStudio ABP/BS packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "editor apply script never writes Saved/GaitStudio or Source",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "run_ue_idle_rescue.py uses MCP only, no UE launch/process ops",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "safety",
+      "name": "verify_idle_rescue_pie.py uses MCP only, no UE launch/process ops",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "safety",
+      "name": "PIE verifier is read-only on assets (no save/compile/apply)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "safety",
+      "name": "PIE verifier refuses when PIE not running",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "live_unchanged",
+      "name": "Source/ThreeBody/ThreeBodyHeroGuardPass.inl matches stage-start hash",
+      "pass": true,
+      "detail": {
+        "current": "b3d6f6348a5595e429dd0685d13a4c9f7ce306e54b2b3899096d9bea45d52e7d",
+        "expected": "b3d6f6348a5595e429dd0685d13a4c9f7ce306e54b2b3899096d9bea45d52e7d"
+      }
+    },
+    {
+      "category": "live_unchanged",
+      "name": "Source/ThreeBody/ThreeBodyHeroGait.inl matches stage-start hash",
+      "pass": true,
+      "detail": {
+        "current": "1051f714fc129e6b12f0203f8b346af52a92a615ef82f34c7960d3a25ba4d1c6",
+        "expected": "1051f714fc129e6b12f0203f8b346af52a92a615ef82f34c7960d3a25ba4d1c6"
+      }
+    },
+    {
+      "category": "live_unchanged",
+      "name": "Content/Data/threebody-hero-next.json matches stage-start hash",
+      "pass": true,
+      "detail": {
+        "current": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114",
+        "expected": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114"
+      }
+    },
+    {
+      "category": "live_unchanged",
+      "name": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.uasset matches stage-start hash",
+      "pass": true,
+      "detail": {
+        "current": "6d51767e60a01a94c5df3efebbb93dea986789c6016a9b5ddd27f6fd680ab10f",
+        "expected": "6d51767e60a01a94c5df3efebbb93dea986789c6016a9b5ddd27f6fd680ab10f"
+      }
+    },
+    {
+      "category": "live_unchanged",
+      "name": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run.uasset matches stage-start hash",
+      "pass": true,
+      "detail": {
+        "current": "fe232a445602fa17cbc1b974f66078076abbc7b803cae404d3433873a7c85376",
+        "expected": "fe232a445602fa17cbc1b974f66078076abbc7b803cae404d3433873a7c85376"
+      }
+    },
+    {
+      "category": "live_unchanged",
+      "name": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.uasset matches stage-start hash",
+      "pass": true,
+      "detail": {
+        "current": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8",
+        "expected": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8"
+      }
+    },
+    {
+      "category": "live_unchanged",
+      "name": "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.uasset matches stage-start hash",
+      "pass": true,
+      "detail": {
+        "current": "029df1521bb78d5e0f68127eb7dea96d6bbef22a425ea52d60f0551fb809092e",
+        "expected": "029df1521bb78d5e0f68127eb7dea96d6bbef22a425ea52d60f0551fb809092e"
+      }
+    },
+    {
+      "category": "live_unchanged",
+      "name": "Content/Guard/Blueprints/ABP_Guard.uasset matches stage-start hash",
+      "pass": true,
+      "detail": {
+        "current": "dab03dc540f9b256db8a325554d6feffe8014b62f5aff1da0cc196dd1e14f8b9",
+        "expected": "dab03dc540f9b256db8a325554d6feffe8014b62f5aff1da0cc196dd1e14f8b9"
+      }
+    },
+    {
+      "category": "live_unchanged",
+      "name": "Content/Guard/Characters/Guard/SK_Guard.uasset matches stage-start hash",
+      "pass": true,
+      "detail": {
+        "current": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+        "expected": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3"
+      }
+    },
+    {
+      "category": "live_unchanged",
+      "name": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.uasset matches stage-start hash",
+      "pass": true,
+      "detail": {
+        "current": "7644ddbc21ff91caf4623b30d3e7ad88a2dedc6d042141f4761d9867f6fa68a4",
+        "expected": "7644ddbc21ff91caf4623b30d3e7ad88a2dedc6d042141f4761d9867f6fa68a4"
+      }
+    },
+    {
+      "category": "live_unchanged",
+      "name": "no non-volatile live input changed since prepare snapshot",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "category": "live_unchanged",
+      "name": "GaitStudio live asset state recorded (may change by owning session)",
+      "pass": true,
+      "detail": {
+        "diffs_vs_prepare_snapshot": {
+          "Tools/LocomotionQA/qa_analysis.py": {
+            "snapshot": "df918fe47448240b62bcf3f4c0b2c77130227cb6135c3e71bd14dd094db64d0c",
+            "current": "6c57f78f87d04802d26190216e1b6b5bb1f8e81a2235b719beacc92b494837ad"
+          }
+        },
+        "current_gait_assets": {
+          "ABP_GuardGaitSource.uasset": "6c451164dce506440e6dad72869c06e2ac57fdd781430cbc0e8cff22c57c9c89",
+          "BS_GuardGaitStand.uasset": "9760f3177b8e13efb93b9ae356916436fbd16862e464ca5e92785c3659778e9e"
+        }
+      }
+    },
+    {
+      "category": "deliverables",
+      "name": "Docs/IDLE_RESCUE.md exists",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "deliverables",
+      "name": "docs cover diagnosis, thresholds, apply/verify/rollback, honesty",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "inputs_snapshot": "Stage/IdleRescue/Baseline/prepare_snapshot.json"
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "threebody-pendulum-art-v1",
+  "enabled": true,
+  "content_root": "/Game/Chaoge/PendulumArt",
+  "assets": {
+    "bob": "/Game/Chaoge/PendulumArt/Meshes/SM_Pendulum_Bob.SM_Pendulum_Bob",
+    "towerA": "/Game/Chaoge/PendulumArt/Meshes/SM_Pendulum_TowerA.SM_Pendulum_TowerA",
+    "towerB": "/Game/Chaoge/PendulumArt/Meshes/SM_Pendulum_TowerB.SM_Pendulum_TowerB",
+    "lintel": "/Game/Chaoge/PendulumArt/Meshes/SM_Pendulum_Lintel.SM_Pendulum_Lintel",
+    "swingRig": "/Game/Chaoge/PendulumArt/Meshes/SM_Pendulum_SwingRig.SM_Pendulum_SwingRig",
+    "pulley": "/Game/Chaoge/PendulumArt/Meshes/SM_Pendulum_PulleyStand.SM_Pendulum_PulleyStand",
+    "anchor": "/Game/Chaoge/PendulumArt/Meshes/SM_Pendulum_RopeAnchor.SM_Pendulum_RopeAnchor",
+    "pullRopeShort": "/Game/Chaoge/PendulumArt/Meshes/SM_PullRope_Short.SM_PullRope_Short",
+    "pullRopeLong": "/Game/Chaoge/PendulumArt/Meshes/SM_PullRope_Long.SM_PullRope_Long"
+  },
+  "nominal": {
+    "height_m": 20.0,
+    "tower_height_m": 20.9,
+    "tower_x_factor": 0.28,
+    "lintel_bottom_m": 0.10,
+    "note": "All 13 pendulums in Generated data follow H/20 uniform scale of this nominal frame; bob Z=-0.922H, bob R=0.077H already in FPendulumDef."
+  },
+  "worker": {
+    "rope_exit_top_m": 1.343,
+    "pull_rope_short_m": 2.02,
+    "pull_rope_long_m": 2.71,
+    "note": "Stand local origin at station ground; sheave centre z=1.12m; dynamic pull rope leaves from sheave top exit (ground+1.343m) to Hand, then Hand to End; ground anchor at End terrain with eye z=1.02m."
+  },
+  "perf": {
+    "cull_tower_cm": 84000,
+    "cull_lintel_cm": 84000,
+    "cull_bob_cm": 54000,
+    "cull_swing_cm": 54000,
+    "cull_pulley_cm": 6500,
+    "cull_anchor_cm": 4500,
+    "cull_rope_cm": 4500,
+    "cast_shadow_tower": true,
+    "cast_shadow_lintel": true,
+    "cast_shadow_bob": true,
+    "cast_shadow_swing": false,
+    "cast_shadow_pulley": true,
+    "cast_shadow_anchor": false,
+    "cast_shadow_rope": false,
+    "note": "4GB VRAM low-spec profile: 13 pendulums + 7 stations; LOD0 tris ~2.3M if all unculled, bounded by cull distances + imported LODs."
+  },
+  "materials": {
+    "M_PendulumStone": { "normal": "DX", "textures": ["T_Pendulum_Stone_D.jpg", "T_Pendulum_Stone_N.jpg", "T_Pendulum_Stone_R.jpg"], "saturation": 0.72, "tint": [0.80, 0.84, 0.92], "normal_strength": 1.45, "rough_scale": 0.95, "rough_add": 0.03 },
+    "M_PendulumStoneWear": { "normal": "DX", "textures": ["T_Pendulum_Stone_D.jpg", "T_Pendulum_Stone_N.jpg", "T_Pendulum_Stone_R.jpg"], "saturation": 0.60, "tint": [0.52, 0.50, 0.50], "normal_strength": 1.10, "rough_scale": 0.95, "rough_add": 0.03 },
+    "M_PendulumBob": { "normal": "DX", "textures": ["T_Pendulum_Bob_D.png", "T_Pendulum_Bob_N.png", "T_Pendulum_Bob_R.png"], "saturation": 0.88, "tint": [1.06, 1.02, 0.97], "normal_strength": 1.30, "rough_scale": 0.92, "rough_add": 0.02 },
+    "M_PendulumRope": { "normal": "DX", "textures": ["T_Pendulum_Rope_D.jpg", "T_Pendulum_Rope_N.jpg", "T_Pendulum_Rope_R.jpg"], "saturation": 0.92, "tint": [1.45, 1.28, 1.06], "normal_strength": 1.50, "rough_scale": 0.88, "rough_add": 0.04 },
+    "M_PendulumWood": { "normal": "DX", "textures": ["T_Pendulum_Wood_D.jpg", "T_Pendulum_Wood_N.jpg", "T_Pendulum_Wood_R.jpg"], "saturation": 0.95, "tint": [1.62, 1.44, 1.26], "normal_strength": 1.25, "rough_scale": 0.92, "rough_add": 0.02 },
+    "M_PendulumIron": { "normal": "DX", "textures": ["T_Pendulum_Iron_D.jpg", "T_Pendulum_Iron_N.jpg", "T_Pendulum_Iron_R.jpg", "T_Pendulum_Iron_M.jpg"], "saturation": 0.70, "tint": [0.46, 0.43, 0.41], "normal_strength": 1.18, "rough_scale": 0.85, "rough_add": 0.05, "metal_tint": 0.80 },
+    "M_PendulumRopeCoil": { "normal": "DX", "textures": ["T_Pendulum_RopeCoil_D.png", "T_Pendulum_RopeCoil_N.png"], "saturation": 0.95, "tint": [1.16, 1.10, 1.00], "normal_strength": 1.30, "rough_const": 0.85 }
+  }
+}

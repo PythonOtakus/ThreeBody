@@ -1,0 +1,2332 @@
+{
+ "schema": 1,
+ "kind": "msr_selected_metrics",
+ "generated_at": "2026-12-22T19:06:26",
+ "note": "Metrics computed offline from official authoring channels; validated against resident-UE evidence in offline_vs_live_validation.json.",
+ "clips": [
+  {
+   "clip_id": "Stand_Idle_Relaxed",
+   "role": "stand_idle_relaxed_anchor",
+   "source_asset": "M_Relaxed_Stand_Idle_Loop",
+   "source_rel": "Idle/M_Relaxed_Stand_Idle_Loop",
+   "output_asset_name": "MSR_M_Relaxed_Stand_Idle_Loop",
+   "root_policy": "remove_root_zero_lock",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 10.0,
+    "frames": 300,
+    "keys": 301,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 92.15,
+     "height_min_cm": 92.074,
+     "height_max_cm": 92.291,
+     "height_first_cm": 92.113,
+     "height_last_cm": 92.113,
+     "xy_span_cm": [
+      3.393,
+      1.152
+     ],
+     "local_yaw_first": -138.46,
+     "local_yaw_mid": -138.46,
+     "local_yaw_last": -138.46,
+     "local_yaw_change_deg": 0.0,
+     "facing_yaw_first": 95.08,
+     "facing_yaw_mid": 95.08,
+     "facing_yaw_last": 95.08,
+     "facing_change_deg": 0.0,
+     "inplace_facing_yaw_first": 95.08,
+     "inplace_facing_yaw_last": 95.08,
+     "inplace_facing_change_deg": 0.0
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 9.446,
+      "height_min_cm": 9.136,
+      "height_max_cm": 9.747,
+      "contact_duty": 1.0,
+      "contact_source": "curve",
+      "height_first_cm": 9.43,
+      "height_last_cm": 9.43
+     },
+     "foot_r": {
+      "height_avg_cm": 9.461,
+      "height_min_cm": 9.267,
+      "height_max_cm": 9.731,
+      "contact_duty": 1.0,
+      "contact_source": "curve",
+      "height_first_cm": 9.429,
+      "height_last_cm": 9.429
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 0.0,
+     "pos_avg_cm": 0.0,
+     "rot_max_deg": 0.0,
+     "rot_avg_deg": 0.0,
+     "pelvis_pos_cm": 0.0
+    },
+    "curves": [
+     {
+      "name": "contact_l",
+      "keys": 602,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 602,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "contact_l",
+     "source_keys": 602,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 602,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Walk_Loop_F",
+   "role": "walk_forward",
+   "source_asset": "M_Relaxed_Walk_Loop_F",
+   "source_rel": "Walk/M_Relaxed_Walk_Loop_F",
+   "output_asset_name": "MSR_M_Relaxed_Walk_Loop_F",
+   "root_policy": "remove_root_zero_lock",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 4.1,
+    "frames": 123,
+    "keys": 124,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      676.5,
+      0.0
+     ],
+     "net_xy_cm": 676.5,
+     "path_xy_cm": 676.5,
+     "max_xy_cm": 676.5,
+     "avg_speed_cm_s": 165.0,
+     "max_speed_cm_s": 165.0,
+     "speed_first_last_cm_s": [
+      165.0,
+      165.0
+     ],
+     "travel_yaw_deg": 90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 89.153,
+     "height_min_cm": 84.445,
+     "height_max_cm": 94.649,
+     "height_first_cm": 84.788,
+     "height_last_cm": 84.788,
+     "xy_span_cm": [
+      10.834,
+      5.314
+     ],
+     "local_yaw_first": -17.76,
+     "local_yaw_mid": 12.09,
+     "local_yaw_last": -17.76,
+     "local_yaw_change_deg": 0.0,
+     "facing_yaw_first": 81.93,
+     "facing_yaw_mid": 81.92,
+     "facing_yaw_last": 81.93,
+     "facing_change_deg": 0.0,
+     "inplace_facing_yaw_first": 81.93,
+     "inplace_facing_yaw_last": 81.93,
+     "inplace_facing_change_deg": 0.0
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 15.182,
+      "height_min_cm": 9.384,
+      "height_max_cm": 29.121,
+      "contact_duty": 0.5403,
+      "contact_source": "curve",
+      "height_first_cm": 11.533,
+      "height_last_cm": 11.533
+     },
+     "foot_r": {
+      "height_avg_cm": 15.141,
+      "height_min_cm": 9.519,
+      "height_max_cm": 28.653,
+      "contact_duty": 0.5645,
+      "contact_source": "curve",
+      "height_first_cm": 14.599,
+      "height_last_cm": 14.599
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 0.0,
+     "pos_avg_cm": 0.0,
+     "rot_max_deg": 0.001,
+     "rot_avg_deg": 0.0,
+     "pelvis_pos_cm": 0.0
+    },
+    "curves": [
+     {
+      "name": "contact_l",
+      "keys": 248,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 248,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "movedata_speed",
+      "keys": 123,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "enable_warping",
+      "keys": 1,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "phase",
+      "keys": 10,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "contact_l",
+     "source_keys": 248,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 248,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "movedata_speed",
+     "source_keys": 123,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "enable_warping",
+     "source_keys": 1,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "phase",
+     "source_keys": 10,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Walk_Start_F_Lfoot",
+   "role": "walk_start_f_lfoot",
+   "source_asset": "M_Relaxed_Walk_Start_F_Lfoot",
+   "source_rel": "Walk/M_Relaxed_Walk_Start_F_Lfoot",
+   "output_asset_name": "MSR_M_Relaxed_Walk_Start_F_Lfoot",
+   "root_policy": "preserve_root",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 3.5,
+    "frames": 105,
+    "keys": 106,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      535.44,
+      0.0
+     ],
+     "net_xy_cm": 535.44,
+     "path_xy_cm": 535.44,
+     "max_xy_cm": 535.44,
+     "avg_speed_cm_s": 152.98,
+     "max_speed_cm_s": 167.89,
+     "speed_first_last_cm_s": [
+      0.63,
+      165.0
+     ],
+     "travel_yaw_deg": 90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 88.355,
+     "height_min_cm": 83.061,
+     "height_max_cm": 94.287,
+     "height_first_cm": 92.113,
+     "height_last_cm": 86.769,
+     "xy_span_cm": [
+      8.79,
+      9.714
+     ],
+     "local_yaw_first": -138.46,
+     "local_yaw_mid": 79.79,
+     "local_yaw_last": 19.2,
+     "local_yaw_change_deg": 157.66,
+     "facing_yaw_first": 95.08,
+     "facing_yaw_mid": 95.23,
+     "facing_yaw_last": 85.88,
+     "facing_change_deg": -9.2,
+     "inplace_facing_yaw_first": 95.08,
+     "inplace_facing_yaw_last": 85.88,
+     "inplace_facing_change_deg": -9.2
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 14.278,
+      "height_min_cm": 8.942,
+      "height_max_cm": 28.1,
+      "contact_duty": 0.4245,
+      "contact_source": "curve",
+      "height_first_cm": 9.43,
+      "height_last_cm": 10.939
+     },
+     "foot_r": {
+      "height_avg_cm": 13.897,
+      "height_min_cm": 8.666,
+      "height_max_cm": 28.026,
+      "contact_duty": 0.5283,
+      "contact_source": "curve",
+      "height_first_cm": 9.429,
+      "height_last_cm": 15.442
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 43.284,
+     "pos_avg_cm": 16.361,
+     "rot_max_deg": 67.446,
+     "rot_avg_deg": 27.109,
+     "pelvis_pos_cm": 6.963
+    },
+    "curves": [
+     {
+      "name": "contact_l",
+      "keys": 212,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 212,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "movedata_speed",
+      "keys": 103,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "enable_warping",
+      "keys": 2,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "phase",
+      "keys": 9,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "contact_l",
+     "source_keys": 212,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 212,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "movedata_speed",
+     "source_keys": 103,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "enable_warping",
+     "source_keys": 2,
+     "cubic": true,
+     "constant": false
+    },
+    {
+     "name": "phase",
+     "source_keys": 9,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Walk_Stop_F_Lfoot",
+   "role": "walk_stop_f_lfoot",
+   "source_asset": "M_Relaxed_Walk_Stop_F_Lfoot",
+   "source_rel": "Walk/M_Relaxed_Walk_Stop_F_Lfoot",
+   "output_asset_name": "MSR_M_Relaxed_Walk_Stop_F_Lfoot",
+   "root_policy": "preserve_root",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 3.7,
+    "frames": 111,
+    "keys": 112,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      244.742,
+      0.0
+     ],
+     "net_xy_cm": 244.742,
+     "path_xy_cm": 244.742,
+     "max_xy_cm": 244.742,
+     "avg_speed_cm_s": 66.15,
+     "max_speed_cm_s": 167.04,
+     "speed_first_last_cm_s": [
+      165.0,
+      0.0
+     ],
+     "travel_yaw_deg": 90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 91.169,
+     "height_min_cm": 84.884,
+     "height_max_cm": 93.853,
+     "height_first_cm": 89.888,
+     "height_last_cm": 92.113,
+     "xy_span_cm": [
+      12.006,
+      11.677
+     ],
+     "local_yaw_first": -43.78,
+     "local_yaw_mid": 30.9,
+     "local_yaw_last": -138.46,
+     "local_yaw_change_deg": -94.68,
+     "facing_yaw_first": 93.29,
+     "facing_yaw_mid": 98.5,
+     "facing_yaw_last": 95.08,
+     "facing_change_deg": 1.79,
+     "inplace_facing_yaw_first": 93.29,
+     "inplace_facing_yaw_last": 95.08,
+     "inplace_facing_change_deg": 1.79
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 12.308,
+      "height_min_cm": 9.398,
+      "height_max_cm": 28.1,
+      "contact_duty": 0.6429,
+      "contact_source": "curve",
+      "height_first_cm": 28.1,
+      "height_last_cm": 9.43
+     },
+     "foot_r": {
+      "height_avg_cm": 12.855,
+      "height_min_cm": 9.122,
+      "height_max_cm": 28.374,
+      "contact_duty": 0.6964,
+      "contact_source": "curve",
+      "height_first_cm": 9.772,
+      "height_last_cm": 9.429
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 46.047,
+     "pos_avg_cm": 8.245,
+     "rot_max_deg": 76.858,
+     "rot_avg_deg": 18.838,
+     "pelvis_pos_cm": 2.29
+    },
+    "curves": [
+     {
+      "name": "enable_turninplacesteering",
+      "keys": 2,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_l",
+      "keys": 173,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 205,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "movedata_speed",
+      "keys": 111,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "phase",
+      "keys": 7,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "steeringtargettime",
+      "keys": 1,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "enable_turninplacesteering",
+     "source_keys": 2,
+     "cubic": false,
+     "constant": true
+    },
+    {
+     "name": "contact_l",
+     "source_keys": 173,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 205,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "movedata_speed",
+     "source_keys": 111,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "phase",
+     "source_keys": 7,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "steeringtargettime",
+     "source_keys": 1,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Run_Loop_F",
+   "role": "run_forward",
+   "source_asset": "M_Relaxed_Run_Loop_F",
+   "source_rel": "Run/M_Relaxed_Run_Loop_F",
+   "output_asset_name": "MSR_M_Relaxed_Run_Loop_F",
+   "root_policy": "remove_root_zero_lock",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 2.9,
+    "frames": 87,
+    "keys": 88,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      1087.5,
+      0.0
+     ],
+     "net_xy_cm": 1087.5,
+     "path_xy_cm": 1087.5,
+     "max_xy_cm": 1087.5,
+     "avg_speed_cm_s": 375.0,
+     "max_speed_cm_s": 375.0,
+     "speed_first_last_cm_s": [
+      375.0,
+      375.0
+     ],
+     "travel_yaw_deg": 90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 88.578,
+     "height_min_cm": 83.007,
+     "height_max_cm": 94.788,
+     "height_first_cm": 88.078,
+     "height_last_cm": 88.08,
+     "xy_span_cm": [
+      5.072,
+      7.481
+     ],
+     "local_yaw_first": 93.38,
+     "local_yaw_mid": 94.61,
+     "local_yaw_last": 93.43,
+     "local_yaw_change_deg": 0.04,
+     "facing_yaw_first": 70.36,
+     "facing_yaw_mid": 66.84,
+     "facing_yaw_last": 70.35,
+     "facing_change_deg": -0.01,
+     "inplace_facing_yaw_first": 70.36,
+     "inplace_facing_yaw_last": 70.35,
+     "inplace_facing_change_deg": -0.01
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 26.064,
+      "height_min_cm": 9.256,
+      "height_max_cm": 53.087,
+      "contact_duty": 0.2386,
+      "contact_source": "curve",
+      "height_first_cm": 10.56,
+      "height_last_cm": 10.56
+     },
+     "foot_r": {
+      "height_avg_cm": 27.299,
+      "height_min_cm": 8.932,
+      "height_max_cm": 54.369,
+      "contact_duty": 0.2386,
+      "contact_source": "curve",
+      "height_first_cm": 47.339,
+      "height_last_cm": 47.339
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 0.028,
+     "pos_avg_cm": 0.011,
+     "rot_max_deg": 0.04,
+     "rot_avg_deg": 0.022,
+     "pelvis_pos_cm": 0.005
+    },
+    "curves": [
+     {
+      "name": "contact_l",
+      "keys": 176,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 176,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "movedata_speed",
+      "keys": 87,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "enable_warping",
+      "keys": 1,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "phase",
+      "keys": 10,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "contact_l",
+     "source_keys": 176,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 176,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "movedata_speed",
+     "source_keys": 87,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "enable_warping",
+     "source_keys": 1,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "phase",
+     "source_keys": 10,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Run_Start_F_Lfoot",
+   "role": "run_start_f_lfoot",
+   "source_asset": "M_Relaxed_Run_Start_F_Lfoot",
+   "source_rel": "Run/M_Relaxed_Run_Start_F_Lfoot",
+   "output_asset_name": "MSR_M_Relaxed_Run_Start_F_Lfoot",
+   "root_policy": "preserve_root",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 3.0,
+    "frames": 90,
+    "keys": 91,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      998.951,
+      0.0
+     ],
+     "net_xy_cm": 998.951,
+     "path_xy_cm": 998.951,
+     "max_xy_cm": 998.951,
+     "avg_speed_cm_s": 332.98,
+     "max_speed_cm_s": 380.05,
+     "speed_first_last_cm_s": [
+      0.28,
+      375.0
+     ],
+     "travel_yaw_deg": 90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 85.804,
+     "height_min_cm": 75.803,
+     "height_max_cm": 94.779,
+     "height_first_cm": 92.113,
+     "height_last_cm": 90.3,
+     "xy_span_cm": [
+      6.547,
+      27.267
+     ],
+     "local_yaw_first": -138.46,
+     "local_yaw_mid": 87.07,
+     "local_yaw_last": 89.56,
+     "local_yaw_change_deg": -131.98,
+     "facing_yaw_first": 95.08,
+     "facing_yaw_mid": 107.76,
+     "facing_yaw_last": 94.81,
+     "facing_change_deg": -0.27,
+     "inplace_facing_yaw_first": 95.08,
+     "inplace_facing_yaw_last": 94.81,
+     "inplace_facing_change_deg": -0.27
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 21.771,
+      "height_min_cm": 9.025,
+      "height_max_cm": 52.957,
+      "contact_duty": 0.3626,
+      "contact_source": "curve",
+      "height_first_cm": 9.43,
+      "height_last_cm": 46.728
+     },
+     "foot_r": {
+      "height_avg_cm": 23.019,
+      "height_min_cm": 8.929,
+      "height_max_cm": 54.837,
+      "contact_duty": 0.3626,
+      "contact_source": "curve",
+      "height_first_cm": 9.429,
+      "height_last_cm": 13.119
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 92.936,
+     "pos_avg_cm": 18.644,
+     "rot_max_deg": 140.357,
+     "rot_avg_deg": 50.727,
+     "pelvis_pos_cm": 5.923
+    },
+    "curves": [
+     {
+      "name": "contact_l",
+      "keys": 182,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 182,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "movedata_speed",
+      "keys": 90,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "enable_warping",
+      "keys": 2,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "phase",
+      "keys": 9,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "contact_l",
+     "source_keys": 182,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 182,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "movedata_speed",
+     "source_keys": 90,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "enable_warping",
+     "source_keys": 2,
+     "cubic": true,
+     "constant": false
+    },
+    {
+     "name": "phase",
+     "source_keys": 9,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Run_Stop_F_Lfoot",
+   "role": "run_stop_f_lfoot_hard_stop",
+   "source_asset": "M_Relaxed_Run_Stop_F_Lfoot",
+   "source_rel": "Run/M_Relaxed_Run_Stop_F_Lfoot",
+   "output_asset_name": "MSR_M_Relaxed_Run_Stop_F_Lfoot",
+   "root_policy": "preserve_root",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 3.833333,
+    "frames": 115,
+    "keys": 116,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      407.699,
+      0.0
+     ],
+     "net_xy_cm": 407.699,
+     "path_xy_cm": 407.699,
+     "max_xy_cm": 407.699,
+     "avg_speed_cm_s": 106.36,
+     "max_speed_cm_s": 375.0,
+     "speed_first_last_cm_s": [
+      375.0,
+      0.0
+     ],
+     "travel_yaw_deg": 90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 88.883,
+     "height_min_cm": 73.668,
+     "height_max_cm": 94.825,
+     "height_first_cm": 84.468,
+     "height_last_cm": 92.113,
+     "xy_span_cm": [
+      14.596,
+      12.745
+     ],
+     "local_yaw_first": 76.44,
+     "local_yaw_mid": -105.71,
+     "local_yaw_last": -138.46,
+     "local_yaw_change_deg": 145.1,
+     "facing_yaw_first": 102.74,
+     "facing_yaw_mid": 109.04,
+     "facing_yaw_last": 95.08,
+     "facing_change_deg": -7.66,
+     "inplace_facing_yaw_first": 102.74,
+     "inplace_facing_yaw_last": 95.08,
+     "inplace_facing_change_deg": -7.66
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 15.607,
+      "height_min_cm": 9.062,
+      "height_max_cm": 52.927,
+      "contact_duty": 0.5776,
+      "contact_source": "curve",
+      "height_first_cm": 52.927,
+      "height_last_cm": 9.386
+     },
+     "foot_r": {
+      "height_avg_cm": 14.989,
+      "height_min_cm": 9.035,
+      "height_max_cm": 54.408,
+      "contact_duty": 0.6638,
+      "contact_source": "curve",
+      "height_first_cm": 9.405,
+      "height_last_cm": 9.377
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 97.703,
+     "pos_avg_cm": 15.343,
+     "rot_max_deg": 116.212,
+     "rot_avg_deg": 45.205,
+     "pelvis_pos_cm": 12.941
+    },
+    "curves": [
+     {
+      "name": "enable_turninplacesteering",
+      "keys": 2,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_l",
+      "keys": 223,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 232,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "movedata_speed",
+      "keys": 115,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "steeringtargettime",
+      "keys": 1,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "enable_turninplacesteering",
+     "source_keys": 2,
+     "cubic": false,
+     "constant": true
+    },
+    {
+     "name": "contact_l",
+     "source_keys": 223,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 232,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "movedata_speed",
+     "source_keys": 115,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "steeringtargettime",
+     "source_keys": 1,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Run_Turn_L_090_Lfoot",
+   "role": "run_turn_l_090",
+   "source_asset": "M_Relaxed_Run_Turn_L_090_Lfoot",
+   "source_rel": "Run/M_Relaxed_Run_Turn_L_090_Lfoot",
+   "output_asset_name": "MSR_M_Relaxed_Run_Turn_L_090_Lfoot",
+   "root_policy": "preserve_root",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 3.933333,
+    "frames": 118,
+    "keys": 119,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      -444.16,
+      1056.952,
+      0.0
+     ],
+     "net_xy_cm": 1146.484,
+     "path_xy_cm": 1453.524,
+     "max_xy_cm": 1146.484,
+     "avg_speed_cm_s": 369.54,
+     "max_speed_cm_s": 383.32,
+     "speed_first_last_cm_s": [
+      375.0,
+      375.0
+     ],
+     "travel_yaw_deg": 112.79,
+     "yaw_first": 90.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": -90.0,
+     "yaw_abs_path_deg": 90.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 86.554,
+     "height_min_cm": 73.245,
+     "height_max_cm": 94.79,
+     "height_first_cm": 84.468,
+     "height_last_cm": 88.42,
+     "xy_span_cm": [
+      8.384,
+      16.309
+     ],
+     "local_yaw_first": 76.44,
+     "local_yaw_mid": 84.37,
+     "local_yaw_last": 82.64,
+     "local_yaw_change_deg": 6.19,
+     "facing_yaw_first": -167.26,
+     "facing_yaw_mid": 101.29,
+     "facing_yaw_last": 105.5,
+     "facing_change_deg": -87.23,
+     "inplace_facing_yaw_first": 102.74,
+     "inplace_facing_yaw_last": 105.5,
+     "inplace_facing_change_deg": 2.77
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 24.812,
+      "height_min_cm": 8.366,
+      "height_max_cm": 53.09,
+      "contact_duty": 0.2605,
+      "contact_source": "curve",
+      "height_first_cm": 53.09,
+      "height_last_cm": 50.044
+     },
+     "foot_r": {
+      "height_avg_cm": 25.338,
+      "height_min_cm": 8.593,
+      "height_max_cm": 54.589,
+      "contact_duty": 0.2689,
+      "contact_source": "curve",
+      "height_first_cm": 9.578,
+      "height_last_cm": 11.982
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 20.306,
+     "pos_avg_cm": 9.079,
+     "rot_max_deg": 39.376,
+     "rot_avg_deg": 13.065,
+     "pelvis_pos_cm": 4.061
+    },
+    "curves": [
+     {
+      "name": "disable_additiveleans",
+      "keys": 3,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_l",
+      "keys": 238,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 238,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "movedata_speed",
+      "keys": 114,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "enable_warping",
+      "keys": 2,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "phase",
+      "keys": 13,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "steeringtargettime",
+      "keys": 3,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "disable_additiveleans",
+     "source_keys": 3,
+     "cubic": true,
+     "constant": false
+    },
+    {
+     "name": "contact_l",
+     "source_keys": 238,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 238,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "movedata_speed",
+     "source_keys": 114,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "enable_warping",
+     "source_keys": 2,
+     "cubic": true,
+     "constant": false
+    },
+    {
+     "name": "phase",
+     "source_keys": 13,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "steeringtargettime",
+     "source_keys": 3,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Run_Pivot_F_B_Lfoot",
+   "role": "run_pivot_f_b",
+   "source_asset": "M_Relaxed_Run_Pivot_F_B_Lfoot",
+   "source_rel": "Run/M_Relaxed_Run_Pivot_F_B_Lfoot",
+   "output_asset_name": "MSR_M_Relaxed_Run_Pivot_F_B_Lfoot",
+   "root_policy": "preserve_root",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 3.9,
+    "frames": 117,
+    "keys": 118,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      -496.756,
+      0.0
+     ],
+     "net_xy_cm": 496.756,
+     "path_xy_cm": 1325.223,
+     "max_xy_cm": 496.756,
+     "avg_speed_cm_s": 339.8,
+     "max_speed_cm_s": 382.41,
+     "speed_first_last_cm_s": [
+      375.0,
+      375.0
+     ],
+     "travel_yaw_deg": -90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 85.099,
+     "height_min_cm": 66.762,
+     "height_max_cm": 94.715,
+     "height_first_cm": 86.927,
+     "height_last_cm": 92.508,
+     "xy_span_cm": [
+      14.635,
+      20.065
+     ],
+     "local_yaw_first": 80.95,
+     "local_yaw_mid": 178.96,
+     "local_yaw_last": -159.35,
+     "local_yaw_change_deg": 119.7,
+     "facing_yaw_first": 104.89,
+     "facing_yaw_mid": 101.86,
+     "facing_yaw_last": 98.62,
+     "facing_change_deg": -6.27,
+     "inplace_facing_yaw_first": 104.89,
+     "inplace_facing_yaw_last": 98.62,
+     "inplace_facing_change_deg": -6.27
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 19.397,
+      "height_min_cm": 8.993,
+      "height_max_cm": 52.927,
+      "contact_duty": 0.322,
+      "contact_source": "curve",
+      "height_first_cm": 51.697,
+      "height_last_cm": 14.495
+     },
+     "foot_r": {
+      "height_avg_cm": 19.036,
+      "height_min_cm": 9.319,
+      "height_max_cm": 54.408,
+      "contact_duty": 0.3729,
+      "contact_source": "curve",
+      "height_first_cm": 10.573,
+      "height_last_cm": 19.087
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 127.586,
+     "pos_avg_cm": 32.722,
+     "rot_max_deg": 135.466,
+     "rot_avg_deg": 65.851,
+     "pelvis_pos_cm": 15.388
+    },
+    "curves": [
+     {
+      "name": "contact_l",
+      "keys": 236,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 236,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "movedata_speed",
+      "keys": 117,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "enable_warping",
+      "keys": 5,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "phase",
+      "keys": 14,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "contact_l",
+     "source_keys": 236,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 236,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "movedata_speed",
+     "source_keys": 117,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "enable_warping",
+     "source_keys": 5,
+     "cubic": true,
+     "constant": false
+    },
+    {
+     "name": "phase",
+     "source_keys": 14,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Stand_Turn_090_L",
+   "role": "stand_turn_l_090",
+   "source_asset": "M_Relaxed_Stand_Turn_090_L",
+   "source_rel": "Idle/M_Relaxed_Stand_Turn_090_L",
+   "output_asset_name": "MSR_M_Relaxed_Stand_Turn_090_L",
+   "root_policy": "preserve_root",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 2.0,
+    "frames": 60,
+    "keys": 61,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": -90.0,
+     "yaw_last": -90.0,
+     "yaw_change_deg": -90.0,
+     "yaw_abs_path_deg": 90.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 92.138,
+     "height_min_cm": 91.558,
+     "height_max_cm": 92.977,
+     "height_first_cm": 92.113,
+     "height_last_cm": 92.113,
+     "xy_span_cm": [
+      9.474,
+      7.535
+     ],
+     "local_yaw_first": -138.46,
+     "local_yaw_mid": -153.96,
+     "local_yaw_last": -138.46,
+     "local_yaw_change_deg": 0.0,
+     "facing_yaw_first": 95.08,
+     "facing_yaw_mid": 0.57,
+     "facing_yaw_last": 5.08,
+     "facing_change_deg": -90.0,
+     "inplace_facing_yaw_first": 95.08,
+     "inplace_facing_yaw_last": 95.08,
+     "inplace_facing_change_deg": 0.0
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 9.802,
+      "height_min_cm": 9.41,
+      "height_max_cm": 12.89,
+      "contact_duty": 0.8361,
+      "contact_source": "curve",
+      "height_first_cm": 9.43,
+      "height_last_cm": 9.43
+     },
+     "foot_r": {
+      "height_avg_cm": 10.205,
+      "height_min_cm": 9.387,
+      "height_max_cm": 17.073,
+      "contact_duty": 0.8852,
+      "contact_source": "curve",
+      "height_first_cm": 9.429,
+      "height_last_cm": 9.429
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 0.0,
+     "pos_avg_cm": 0.0,
+     "rot_max_deg": 0.0,
+     "rot_avg_deg": 0.0,
+     "pelvis_pos_cm": 0.0
+    },
+    "curves": [
+     {
+      "name": "enable_turninplacesteering",
+      "keys": 2,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_l",
+      "keys": 122,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 122,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "steeringtargettime",
+      "keys": 1,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "enable_turninplacesteering",
+     "source_keys": 2,
+     "cubic": false,
+     "constant": true
+    },
+    {
+     "name": "contact_l",
+     "source_keys": 122,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 122,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "steeringtargettime",
+     "source_keys": 1,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Jump_Start",
+   "role": "jump_start",
+   "source_asset": "M_Relaxed_Jump_F_Start_Stand_Lfoot",
+   "source_rel": "Jump/M_Relaxed_Jump_F_Start_Stand_Lfoot",
+   "output_asset_name": "MSR_M_Relaxed_Jump_F_Start_Stand_Lfoot",
+   "root_policy": "remove_root_zero_lock",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 2.833333,
+    "frames": 85,
+    "keys": 86,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      -626.866
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": -626.866,
+     "z_max_cm": 103.3
+    },
+    "pelvis": {
+     "height_avg_cm": 78.726,
+     "height_min_cm": 55.639,
+     "height_max_cm": 97.978,
+     "height_first_cm": 92.113,
+     "height_last_cm": 90.979,
+     "xy_span_cm": [
+      6.867,
+      24.713
+     ],
+     "local_yaw_first": -138.46,
+     "local_yaw_mid": 69.44,
+     "local_yaw_last": 30.77,
+     "local_yaw_change_deg": 169.23,
+     "facing_yaw_first": 95.08,
+     "facing_yaw_mid": 98.73,
+     "facing_yaw_last": 90.1,
+     "facing_change_deg": -4.98,
+     "inplace_facing_yaw_first": 95.08,
+     "inplace_facing_yaw_last": 90.1,
+     "inplace_facing_change_deg": -4.98
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 13.909,
+      "height_min_cm": -15.013,
+      "height_max_cm": 30.297,
+      "contact_duty": 0.0465,
+      "contact_source": "height_min+2.5cm",
+      "height_first_cm": 9.43,
+      "height_last_cm": 16.959
+     },
+     "foot_r": {
+      "height_avg_cm": 17.41,
+      "height_min_cm": 3.018,
+      "height_max_cm": 45.283,
+      "contact_duty": 0.1047,
+      "contact_source": "height_min+2.5cm",
+      "height_first_cm": 9.429,
+      "height_last_cm": 15.495
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 64.635,
+     "pos_avg_cm": 30.888,
+     "rot_max_deg": 133.753,
+     "rot_avg_deg": 56.68,
+     "pelvis_pos_cm": 5.269
+    },
+    "curves": []
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": []
+  },
+  {
+   "clip_id": "Jump_Land_Core",
+   "role": "jump_land_stand_light_lfoot_contact_start",
+   "source_asset": "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+   "source_rel": "Jump/M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+   "output_asset_name": "MSR_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+   "root_policy": "remove_root_zero_lock",
+   "trim": {
+    "start_frame": 15,
+    "end_frame": 115,
+    "reason": "官方片段 f0..f14 为接触前0.5s空中下落(root Z 474cm->0,Y -168cm->0)，直接用于落地状态会先悬空/穿地；从官方真实接地点 f15(root XYZ=0)裁到f115(与 Relaxed Stand Idle 0.00cm一致)，保留真实冲击、缓冲、恢复全过程，输出100帧/101键/3.333s。"
+   },
+   "output_note": {
+    "trim_start_frame": 15,
+    "trim_end_frame": 115,
+    "output_frames": 100,
+    "output_keys": 101
+   },
+   "metrics": {
+    "length_sec": 3.833333,
+    "frames": 115,
+    "keys": 116,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      168.159,
+      -474.041
+     ],
+     "net_xy_cm": 168.159,
+     "path_xy_cm": 168.159,
+     "max_xy_cm": 168.159,
+     "avg_speed_cm_s": 43.87,
+     "max_speed_cm_s": 382.41,
+     "speed_first_last_cm_s": [
+      336.32,
+      0.0
+     ],
+     "travel_yaw_deg": 90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 474.041
+    },
+    "pelvis": {
+     "height_avg_cm": 89.26,
+     "height_min_cm": 64.595,
+     "height_max_cm": 96.542,
+     "height_first_cm": 82.711,
+     "height_last_cm": 92.113,
+     "xy_span_cm": [
+      7.653,
+      20.463
+     ],
+     "local_yaw_first": 66.91,
+     "local_yaw_mid": -112.76,
+     "local_yaw_last": -138.46,
+     "local_yaw_change_deg": 154.63,
+     "facing_yaw_first": 84.91,
+     "facing_yaw_mid": 97.41,
+     "facing_yaw_last": 95.08,
+     "facing_change_deg": 10.17,
+     "inplace_facing_yaw_first": 84.91,
+     "inplace_facing_yaw_last": 95.08,
+     "inplace_facing_change_deg": 10.17
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 11.348,
+      "height_min_cm": 9.31,
+      "height_max_cm": 44.692,
+      "contact_duty": 0.8707,
+      "contact_source": "height_min+2.5cm",
+      "height_first_cm": 44.692,
+      "height_last_cm": 9.43
+     },
+     "foot_r": {
+      "height_avg_cm": 12.088,
+      "height_min_cm": 9.243,
+      "height_max_cm": 33.306,
+      "contact_duty": 0.8017,
+      "contact_source": "height_min+2.5cm",
+      "height_first_cm": 29.724,
+      "height_last_cm": 9.429
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 55.556,
+     "pos_avg_cm": 29.812,
+     "rot_max_deg": 94.829,
+     "rot_avg_deg": 51.406,
+     "pelvis_pos_cm": 22.08
+    },
+    "curves": []
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": []
+  },
+  {
+   "clip_id": "Stand_to_Crouch",
+   "role": "stand_to_crouch",
+   "source_asset": "M_Relaxed_Transition_Stand_to_Crouch",
+   "source_rel": "Crouch/M_Relaxed_Transition_Stand_to_Crouch",
+   "output_asset_name": "MSR_M_Relaxed_Transition_Stand_to_Crouch",
+   "root_policy": "remove_root_zero_lock",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 2.5,
+    "frames": 75,
+    "keys": 76,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 51.218,
+     "height_min_cm": 41.162,
+     "height_max_cm": 92.113,
+     "height_first_cm": 92.113,
+     "height_last_cm": 43.206,
+     "xy_span_cm": [
+      4.751,
+      15.364
+     ],
+     "local_yaw_first": -138.46,
+     "local_yaw_mid": 161.18,
+     "local_yaw_last": 168.99,
+     "local_yaw_change_deg": -52.55,
+     "facing_yaw_first": 95.08,
+     "facing_yaw_mid": 113.47,
+     "facing_yaw_last": 114.56,
+     "facing_change_deg": 19.49,
+     "inplace_facing_yaw_first": 95.08,
+     "inplace_facing_yaw_last": 114.56,
+     "inplace_facing_change_deg": 19.49
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 9.679,
+      "height_min_cm": 9.332,
+      "height_max_cm": 12.258,
+      "contact_duty": 0.9605,
+      "contact_source": "curve",
+      "height_first_cm": 9.43,
+      "height_last_cm": 9.443
+     },
+     "foot_r": {
+      "height_avg_cm": 14.622,
+      "height_min_cm": 9.142,
+      "height_max_cm": 17.288,
+      "contact_duty": 0.9079,
+      "contact_source": "curve",
+      "height_first_cm": 9.429,
+      "height_last_cm": 15.524
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 52.579,
+     "pos_avg_cm": 37.848,
+     "rot_max_deg": 90.264,
+     "rot_avg_deg": 21.73,
+     "pelvis_pos_cm": 50.704
+    },
+    "curves": [
+     {
+      "name": "contact_l",
+      "keys": 152,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 152,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "contact_l",
+     "source_keys": 152,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 152,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Crouch_to_Stand",
+   "role": "crouch_to_stand",
+   "source_asset": "M_Relaxed_Transition_Crouch_to_Stand",
+   "source_rel": "Crouch/M_Relaxed_Transition_Crouch_to_Stand",
+   "output_asset_name": "MSR_M_Relaxed_Transition_Crouch_to_Stand",
+   "root_policy": "remove_root_zero_lock",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 2.5,
+    "frames": 75,
+    "keys": 76,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 86.593,
+     "height_min_cm": 43.206,
+     "height_max_cm": 92.291,
+     "height_first_cm": 43.206,
+     "height_last_cm": 92.113,
+     "xy_span_cm": [
+      9.316,
+      18.16
+     ],
+     "local_yaw_first": 168.99,
+     "local_yaw_mid": -136.04,
+     "local_yaw_last": -138.46,
+     "local_yaw_change_deg": 52.55,
+     "facing_yaw_first": 114.56,
+     "facing_yaw_mid": 98.02,
+     "facing_yaw_last": 95.08,
+     "facing_change_deg": -19.49,
+     "inplace_facing_yaw_first": 114.56,
+     "inplace_facing_yaw_last": 95.08,
+     "inplace_facing_change_deg": -19.49
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 9.905,
+      "height_min_cm": 9.32,
+      "height_max_cm": 14.056,
+      "contact_duty": 0.9474,
+      "contact_source": "curve",
+      "height_first_cm": 9.443,
+      "height_last_cm": 9.43
+     },
+     "foot_r": {
+      "height_avg_cm": 10.946,
+      "height_min_cm": 9.429,
+      "height_max_cm": 15.524,
+      "contact_duty": 0.9342,
+      "contact_source": "curve",
+      "height_first_cm": 15.524,
+      "height_last_cm": 9.429
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 52.579,
+     "pos_avg_cm": 37.848,
+     "rot_max_deg": 90.264,
+     "rot_avg_deg": 21.73,
+     "pelvis_pos_cm": 50.704
+    },
+    "curves": [
+     {
+      "name": "contact_l",
+      "keys": 152,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 152,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "contact_l",
+     "source_keys": 152,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 152,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Crouch_Stop_F_Lfoot",
+   "role": "crouch_stop_to_deep_idle",
+   "source_asset": "M_Neutral_Crouch_Stop_F_Lfoot",
+   "source_rel": "Crouch/M_Neutral_Crouch_Stop_F_Lfoot",
+   "output_asset_name": "MSR_M_Neutral_Crouch_Stop_F_Lfoot",
+   "root_policy": "preserve_root",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 5.0,
+    "frames": 150,
+    "keys": 151,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      477.621,
+      0.0
+     ],
+     "net_xy_cm": 477.621,
+     "path_xy_cm": 477.621,
+     "max_xy_cm": 477.621,
+     "avg_speed_cm_s": 95.52,
+     "max_speed_cm_s": 233.67,
+     "speed_first_last_cm_s": [
+      225.64,
+      0.0
+     ],
+     "travel_yaw_deg": 90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 53.417,
+     "height_min_cm": 43.127,
+     "height_max_cm": 74.25,
+     "height_first_cm": 72.174,
+     "height_last_cm": 43.206,
+     "xy_span_cm": [
+      11.693,
+      7.846
+     ],
+     "local_yaw_first": 118.61,
+     "local_yaw_mid": 165.59,
+     "local_yaw_last": 168.99,
+     "local_yaw_change_deg": 50.38,
+     "facing_yaw_first": 106.75,
+     "facing_yaw_mid": 113.62,
+     "facing_yaw_last": 114.56,
+     "facing_change_deg": 7.81,
+     "inplace_facing_yaw_first": 106.75,
+     "inplace_facing_yaw_last": 114.56,
+     "inplace_facing_change_deg": 7.81
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 11.67,
+      "height_min_cm": 9.223,
+      "height_max_cm": 24.293,
+      "contact_duty": 0.755,
+      "contact_source": "curve",
+      "height_first_cm": 19.154,
+      "height_last_cm": 9.443
+     },
+     "foot_r": {
+      "height_avg_cm": 15.261,
+      "height_min_cm": 9.504,
+      "height_max_cm": 25.036,
+      "contact_duty": 0.7682,
+      "contact_source": "curve",
+      "height_first_cm": 10.859,
+      "height_last_cm": 15.524
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 31.125,
+     "pos_avg_cm": 20.759,
+     "rot_max_deg": 65.666,
+     "rot_avg_deg": 34.977,
+     "pelvis_pos_cm": 29.971
+    },
+    "curves": [
+     {
+      "name": "contact_l",
+      "keys": 302,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 302,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "movedata_speed",
+      "keys": 150,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "contact_l",
+     "source_keys": 302,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 302,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "movedata_speed",
+     "source_keys": 150,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  },
+  {
+   "clip_id": "Crouch_Loop_F",
+   "role": "crouch_loop_forward_high",
+   "source_asset": "M_Neutral_Crouch_Loop_F",
+   "source_rel": "Crouch/M_Neutral_Crouch_Loop_F",
+   "output_asset_name": "MSR_M_Neutral_Crouch_Loop_F",
+   "root_policy": "remove_root_zero_lock",
+   "trim": null,
+   "output_note": null,
+   "metrics": {
+    "length_sec": 3.7,
+    "frames": 111,
+    "keys": 112,
+    "fps": 30.0,
+    "root_motion_enabled": true,
+    "force_root_lock": true,
+    "root_lock": "ERootMotionRootLock::RefPose",
+    "root_has_track_data": true,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      832.511,
+      0.0
+     ],
+     "net_xy_cm": 832.511,
+     "path_xy_cm": 832.511,
+     "max_xy_cm": 832.511,
+     "avg_speed_cm_s": 225.0,
+     "max_speed_cm_s": 225.01,
+     "speed_first_last_cm_s": [
+      225.0,
+      225.0
+     ],
+     "travel_yaw_deg": 90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 68.378,
+     "height_min_cm": 63.58,
+     "height_max_cm": 74.299,
+     "height_first_cm": 65.994,
+     "height_last_cm": 65.998,
+     "xy_span_cm": [
+      7.471,
+      9.612
+     ],
+     "local_yaw_first": 109.92,
+     "local_yaw_mid": 111.96,
+     "local_yaw_last": 109.92,
+     "local_yaw_change_deg": 0.0,
+     "facing_yaw_first": 104.82,
+     "facing_yaw_mid": 94.26,
+     "facing_yaw_last": 104.82,
+     "facing_change_deg": -0.0,
+     "inplace_facing_yaw_first": 104.82,
+     "inplace_facing_yaw_last": 104.82,
+     "inplace_facing_change_deg": -0.0
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 14.196,
+      "height_min_cm": 9.032,
+      "height_max_cm": 23.636,
+      "contact_duty": 0.4375,
+      "contact_source": "curve",
+      "height_first_cm": 10.42,
+      "height_last_cm": 10.42
+     },
+     "foot_r": {
+      "height_avg_cm": 13.852,
+      "height_min_cm": 9.015,
+      "height_max_cm": 24.375,
+      "contact_duty": 0.4911,
+      "contact_source": "curve",
+      "height_first_cm": 13.373,
+      "height_last_cm": 13.373
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 0.042,
+     "pos_avg_cm": 0.015,
+     "rot_max_deg": 0.04,
+     "rot_avg_deg": 0.006,
+     "pelvis_pos_cm": 0.016
+    },
+    "curves": [
+     {
+      "name": "contact_l",
+      "keys": 224,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "contact_r",
+      "keys": 224,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "movedata_speed",
+      "keys": 111,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "enable_warping",
+      "keys": 1,
+      "source": "legacy_float_curve"
+     },
+     {
+      "name": "phase",
+      "keys": 10,
+      "source": "legacy_float_curve"
+     }
+    ]
+   },
+   "root_flags": {
+    "enable_root_motion": true,
+    "force_root_lock": true,
+    "root_motion_root_lock": "ERootMotionRootLock::RefPose"
+   },
+   "curve_export_notes": [
+    {
+     "name": "contact_l",
+     "source_keys": 224,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "contact_r",
+     "source_keys": 224,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "movedata_speed",
+     "source_keys": 111,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "enable_warping",
+     "source_keys": 1,
+     "cubic": false,
+     "constant": false
+    },
+    {
+     "name": "phase",
+     "source_keys": 10,
+     "cubic": false,
+     "constant": false
+    }
+   ]
+  }
+ ]
+}

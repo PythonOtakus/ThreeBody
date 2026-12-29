@@ -1,0 +1,1852 @@
+{
+  "schema": 1,
+  "tool": "Stage/OpeningLand/Scripts/verify_offline.py",
+  "summary": {
+    "passed": 272,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "scope_note": "Offline checks only. No Unreal Editor launched, no C++ compiled, no PIE / real render performed. In-editor material compile + PIE opening visual acceptance remain for the integration session.",
+  "key_hashes": {
+    "baseline_cpp": "0749f97dbc42f7583939767a24ea882b8094dc28c785d2418b50225d9ebdfdc2",
+    "stage_cpp": "8b3d03c6e0a50de0d79d16152b933293db5b215804188e2cc1468c9a117991bd",
+    "patch": "ac3ce79ccce170ab3c386456b1b334a2d1a0a1b484fee9de36b042347120932c",
+    "inl": "789b8bbccced86243b1245567f9ecc48a75b8ee9352a48c3512acc20244208aa",
+    "layout_plan": "a299c9087d49fa296484a274f0e2038d95a493d0e3681fc01af20a9d9f63f732",
+    "assets_manifest": "0e231d6accbbff2633e988ae5f2188f6def3f798a09de7c46f5c37fb833ba109",
+    "leader_mask": "013b3b47e326bce7d0342e82a091085e79044db5c33b23b6a9401315828949a8",
+    "follower_mask": "f5396d0ee37f6cfb769141593bfc56b6000d6b4063f687ff2c91db278f3038db"
+  },
+  "layout": {
+    "schema": 1,
+    "prefix_len_m": 273.133,
+    "trail_s0_m": 10.0,
+    "trail_s1_m": 261.133,
+    "hero_rock_count": 39,
+    "pebble_count": 340,
+    "total_instances": 379,
+    "new_mesh_files": 9,
+    "new_mesh_bytes": 8602125,
+    "hero_asset_counts": {
+      "quarry_cliff": 1,
+      "cracked_cliff": 7,
+      "rock_a": 0,
+      "rock_b": 0,
+      "iceland_assembly": 8,
+      "iceland_plates": 8,
+      "boulder_a": 4,
+      "boulder_b": 5,
+      "boulder_c": 3,
+      "pebble_c": 0,
+      "pebble_d": 0,
+      "quarry_ridge": 2,
+      "coastal_cliff": 1
+    },
+    "pebble_asset_counts": {
+      "rock_a": 112,
+      "rock_b": 116,
+      "pebble_c": 66,
+      "pebble_d": 46
+    },
+    "pebble_apron_placed": 202,
+    "pebble_clusters": [
+      {
+        "kind": "route_side",
+        "S": 12.5,
+        "lat": 4.1,
+        "requested": 4,
+        "placed": 4
+      },
+      {
+        "kind": "route_side",
+        "S": 20.5,
+        "lat": 4.8,
+        "requested": 5,
+        "placed": 4
+      },
+      {
+        "kind": "route_side",
+        "S": 29.0,
+        "lat": 6.1,
+        "requested": 6,
+        "placed": 6
+      },
+      {
+        "kind": "route_side",
+        "S": 39.0,
+        "lat": -4.9,
+        "requested": 5,
+        "placed": 4
+      },
+      {
+        "kind": "route_side",
+        "S": 47.5,
+        "lat": 4.3,
+        "requested": 5,
+        "placed": 5
+      },
+      {
+        "kind": "route_side",
+        "S": 57.0,
+        "lat": 5.1,
+        "requested": 6,
+        "placed": 4
+      },
+      {
+        "kind": "route_side",
+        "S": 66.0,
+        "lat": -4.8,
+        "requested": 4,
+        "placed": 4
+      },
+      {
+        "kind": "route_side",
+        "S": 74.0,
+        "lat": 5.3,
+        "requested": 5,
+        "placed": 5
+      },
+      {
+        "kind": "route_side",
+        "S": 84.0,
+        "lat": -5.1,
+        "requested": 6,
+        "placed": 6
+      },
+      {
+        "kind": "route_side",
+        "S": 91.0,
+        "lat": 8.6,
+        "requested": 5,
+        "placed": 2
+      },
+      {
+        "kind": "route_side",
+        "S": 100.0,
+        "lat": -5.0,
+        "requested": 5,
+        "placed": 4
+      },
+      {
+        "kind": "route_side",
+        "S": 111.0,
+        "lat": 6.3,
+        "requested": 6,
+        "placed": 4
+      },
+      {
+        "kind": "route_side",
+        "S": 121.0,
+        "lat": 8.8,
+        "requested": 4,
+        "placed": 2
+      },
+      {
+        "kind": "route_side",
+        "S": 132.0,
+        "lat": -5.3,
+        "requested": 5,
+        "placed": 5
+      },
+      {
+        "kind": "route_side",
+        "S": 143.0,
+        "lat": 5.0,
+        "requested": 7,
+        "placed": 3
+      },
+      {
+        "kind": "route_side",
+        "S": 155.0,
+        "lat": 8.3,
+        "requested": 4,
+        "placed": 3
+      },
+      {
+        "kind": "route_side",
+        "S": 168.0,
+        "lat": -5.2,
+        "requested": 5,
+        "placed": 3
+      },
+      {
+        "kind": "route_side",
+        "S": 179.0,
+        "lat": 5.9,
+        "requested": 6,
+        "placed": 5
+      },
+      {
+        "kind": "route_side",
+        "S": 191.0,
+        "lat": 8.7,
+        "requested": 4,
+        "placed": 2
+      },
+      {
+        "kind": "route_side",
+        "S": 204.0,
+        "lat": -5.4,
+        "requested": 5,
+        "placed": 3
+      },
+      {
+        "kind": "route_side",
+        "S": 216.0,
+        "lat": 5.7,
+        "requested": 7,
+        "placed": 7
+      },
+      {
+        "kind": "route_side",
+        "S": 229.0,
+        "lat": 8.4,
+        "requested": 4,
+        "placed": 4
+      },
+      {
+        "kind": "route_side",
+        "S": 241.0,
+        "lat": -5.2,
+        "requested": 5,
+        "placed": 4
+      },
+      {
+        "kind": "route_side",
+        "S": 252.0,
+        "lat": 5.6,
+        "requested": 6,
+        "placed": 6
+      },
+      {
+        "kind": "wall_scree",
+        "S": 96.0,
+        "lat": 8.9,
+        "requested": 6,
+        "placed": 6
+      },
+      {
+        "kind": "wall_scree",
+        "S": 114.0,
+        "lat": 9.4,
+        "requested": 7,
+        "placed": 7
+      },
+      {
+        "kind": "wall_scree",
+        "S": 139.0,
+        "lat": 8.5,
+        "requested": 6,
+        "placed": 6
+      },
+      {
+        "kind": "wall_scree",
+        "S": 171.0,
+        "lat": 9.6,
+        "requested": 7,
+        "placed": 7
+      },
+      {
+        "kind": "wall_scree",
+        "S": 209.0,
+        "lat": 8.8,
+        "requested": 6,
+        "placed": 6
+      },
+      {
+        "kind": "wall_scree",
+        "S": 240.0,
+        "lat": 8.7,
+        "requested": 7,
+        "placed": 7
+      }
+    ],
+    "approx_lod0_tris_known_assets": 200033,
+    "approx_tris_note": "Only meshes with prior measured tri counts (quarry/cracked/rock_a/rock_b) are counted; new scans are <=2.6 MB N1 LOD packages and use HISM LODs.",
+    "min_route_gap_hero_m": 3.72,
+    "min_route_gap_pebble_m": 1.55,
+    "min_trail_gap_hero_m": 1.96,
+    "min_trail_gap_pebble_m": 1.75,
+    "left_side_empty_until_s_m": 58.0,
+    "footprint_decal": {
+      "trails": 2,
+      "segments": 4,
+      "decals": 8,
+      "band_width_m": 0.84,
+      "tile_length_m": 16.0,
+      "phase_m": {
+        "Leader": [
+          9.182,
+          13.726,
+          9.158,
+          6.836
+        ],
+        "Follower": [
+          13.062,
+          0.178,
+          0.244,
+          0.15
+        ]
+      },
+      "endpoint_ink_clearance_m": {
+        "Leader": [
+          0.1547,
+          0.1138,
+          0.1301,
+          0.2597
+        ],
+        "Follower": [
+          0.1351,
+          0.1376,
+          0.0724,
+          0.1664
+        ]
+      },
+      "stripes": [
+        "Leader 0.842 m",
+        "Follower 0.727 m"
+      ]
+    }
+  },
+  "wall_visible_centers": [
+    [
+      "wall_slab_low",
+      564,
+      130
+    ],
+    [
+      "wall_coastal_mid",
+      644,
+      84
+    ],
+    [
+      "wall_buttress_mid",
+      686,
+      99
+    ],
+    [
+      "wall_assembly_mid",
+      784,
+      97
+    ],
+    [
+      "wall_plates_high",
+      876,
+      101
+    ],
+    [
+      "wall_ridge_east",
+      707,
+      46
+    ],
+    [
+      "wall_slab_high",
+      872,
+      141
+    ],
+    [
+      "wall_dark_slit",
+      472,
+      133
+    ],
+    [
+      "wall_east_ridge",
+      924,
+      75
+    ],
+    [
+      "wall_east_assembly",
+      1050,
+      82
+    ],
+    [
+      "wall_east_plates",
+      1224,
+      112
+    ]
+  ],
+  "decals": [
+    {
+      "trail": "Leader",
+      "seg": 0,
+      "s0": 10.0,
+      "s1": 52.392747589718944,
+      "len": 42.392747589718944,
+      "lat": -2.7018719725033837,
+      "phase_m": 9.182,
+      "v_scale": 2.649546724357434,
+      "v_offset": 0.573875
+    },
+    {
+      "trail": "Leader",
+      "seg": 1,
+      "s0": 52.392747589718944,
+      "s1": 143.80937627400155,
+      "len": 91.41662868428261,
+      "lat": -2.8036055055640987,
+      "phase_m": 13.726,
+      "v_scale": 5.713539292767663,
+      "v_offset": 0.857875
+    },
+    {
+      "trail": "Leader",
+      "seg": 2,
+      "s0": 143.80937627400155,
+      "s1": 219.09549717287638,
+      "len": 75.28612089887483,
+      "lat": -2.8810098872353653,
+      "phase_m": 9.158,
+      "v_scale": 4.705382556179677,
+      "v_offset": 0.572375
+    },
+    {
+      "trail": "Leader",
+      "seg": 3,
+      "s0": 219.09549717287638,
+      "s1": 261.1325215173016,
+      "len": 42.03702434442522,
+      "lat": -2.6221185387590973,
+      "phase_m": 6.836,
+      "v_scale": 2.6273140215265762,
+      "v_offset": 0.42725
+    },
+    {
+      "trail": "Follower",
+      "seg": 0,
+      "s0": 10.0,
+      "s1": 52.392747589718944,
+      "len": 42.392747589718944,
+      "lat": -1.9608631179206923,
+      "phase_m": 13.062,
+      "v_scale": 2.649546724357434,
+      "v_offset": 0.816375
+    },
+    {
+      "trail": "Follower",
+      "seg": 1,
+      "s0": 52.392747589718944,
+      "s1": 143.80937627400155,
+      "len": 91.41662868428261,
+      "lat": -1.784968178466668,
+      "phase_m": 0.178,
+      "v_scale": 5.713539292767663,
+      "v_offset": 0.011125
+    },
+    {
+      "trail": "Follower",
+      "seg": 2,
+      "s0": 143.80937627400155,
+      "s1": 219.09549717287638,
+      "len": 75.28612089887483,
+      "lat": -1.7709955118603635,
+      "phase_m": 0.244,
+      "v_scale": 4.705382556179677,
+      "v_offset": 0.01525
+    },
+    {
+      "trail": "Follower",
+      "seg": 3,
+      "s0": 219.09549717287638,
+      "s1": 261.1325215173016,
+      "len": 42.03702434442522,
+      "lat": -1.9585432724598344,
+      "phase_m": 0.15,
+      "v_scale": 2.6273140215265762,
+      "v_offset": 0.009375
+    }
+  ],
+  "hism_groups": {
+    "hero": 21,
+    "pebble": 12
+  },
+  "baseline_screenshot_metrics": {
+    "screenshot": "Saved\\ResidentReview\\portrait_light_final\\screenshots\\01_default_spawn_hud_B_on.png",
+    "size": [
+      1280,
+      772
+    ],
+    "near_ground_roi_760_600_1230_730": {
+      "luma_mean": 0.596,
+      "luma_std": 0.089,
+      "grad_mean": 0.0109,
+      "laplacian_mean": 0.0216,
+      "saturation_mean": 0.1322
+    },
+    "mid_ground_roi_900_420_1230_560": {
+      "luma_mean": 0.733,
+      "luma_std": 0.0232,
+      "grad_mean": 0.0046,
+      "laplacian_mean": 0.0104,
+      "saturation_mean": 0.091
+    },
+    "wall_roi_760_110_900_170": {
+      "luma_mean": 0.7439,
+      "luma_std": 0.0243,
+      "grad_mean": 0.0038,
+      "laplacian_mean": 0.0069,
+      "saturation_mean": 0.1524
+    }
+  },
+  "checks": [
+    {
+      "name": "live ThreeBodyLandscape.cpp matches recorded baseline (untouched by this stage)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch exists and compact (<64 KiB)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "git apply --check passes against current live source",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch touches only ThreeBodyLandscape.cpp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch adds OpeningLand hooks/material paths",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch does not add/remove lines in/near BuildDryGrass",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch does not touch BuildScorchedEarth",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch adds no reflected declarations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unchanged function body: BuildDryGrass()",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unchanged function body: BuildScorchedEarth()",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unchanged function body: BuildLandscapeDetail()",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched ThreeBodyLandscape.cpp braces/parens/brackets balanced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OpeningLandRocks.inl braces balanced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "procedural rock symbol removed: AppendGravelRock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "procedural rock symbol removed: AppendBoulderRock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "procedural rock symbol removed: AppendOutcropRock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "procedural rock symbol removed: FRockSection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "procedural rock symbol removed: AddRockTri",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "procedural rock symbol removed: AlignedRockRotator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched source contains: Components/HierarchicalInstancedStaticMeshComponent.h",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched source contains: Components/DecalComponent.h",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched source contains: SetReceivesDecals(true);",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched source contains: NewOpeningRockHISM(",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched source contains: ComputeOpeningRockTransform(",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched source contains: UDecalComponent* Decal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched source contains: TrailVOffset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched source contains: TrailVScale",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched source contains: BuildDryGrass();",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patched source contains: BuildScorchedEarth();",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no reflected declarations added in patched cpp (pre-existing UCLASS line lives in header)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HISM material override in one helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HISM visual-only (no collision/physics/nav)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "BuildLandscapeDetail call order preserved (DryGrass then ScorchedEarth)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl is pure data (no reflected/UObject/array runtime state)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl has no static mutable state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl carries generated-by header",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no header / WorldDirector / GameMode changes in patch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new .inl not yet copied into live Source (stage-only delivery)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "layout terrain sha matches Content/Data/chaoge-terrain.bin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "terrain grid 513x257 loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "13 scan meshes in manifest (4 existing + 9 new)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "9 additive new meshes + 4 existing reused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh payload <= 12 MiB",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: quarry_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing project mesh present: quarry_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: cracked_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing project mesh present: cracked_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: rock_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing project mesh present: rock_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: rock_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing project mesh present: rock_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: iceland_assembly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh compact <=2 MiB: iceland_assembly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh package references relay MI path: iceland_assembly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in iceland_assembly (/Game/Materials/Custom)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in iceland_assembly (/Game/Smart/Materials)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in iceland_assembly (MSVTTextures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in iceland_assembly (VirtualTexture)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh destination absent before install: Content/MS/3D/Icelandic_Rock_Assembly_tdbmcflda/SM_Icelandic_Rock_Assembly_tdbmcflda_N1.uasset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: iceland_plates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh compact <=2 MiB: iceland_plates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh package references relay MI path: iceland_plates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in iceland_plates (/Game/Materials/Custom)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in iceland_plates (/Game/Smart/Materials)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in iceland_plates (MSVTTextures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in iceland_plates (VirtualTexture)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh destination absent before install: Content/MS/3D/Icelandic_Rock_Plates_skxfS/SM_Icelandic_Rock_Plates_skxfS_N1.uasset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: boulder_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh compact <=2 MiB: boulder_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh package references relay MI path: boulder_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_a (/Game/Materials/Custom)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_a (/Game/Smart/Materials)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_a (MSVTTextures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_a (VirtualTexture)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh destination absent before install: Content/MS/3D/Beach_Boulder_ukopeijs/SM_Beach_Boulder_ukopeijs_01_N1.uasset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: boulder_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh compact <=2 MiB: boulder_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh package references relay MI path: boulder_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_b (/Game/Materials/Custom)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_b (/Game/Smart/Materials)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_b (MSVTTextures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_b (VirtualTexture)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh destination absent before install: Content/MS/3D/Beach_Boulder_ukopeess/SM_Beach_Boulder_ukopeess_01_N1.uasset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: boulder_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh compact <=2 MiB: boulder_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh package references relay MI path: boulder_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_c (/Game/Materials/Custom)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_c (/Game/Smart/Materials)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_c (MSVTTextures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in boulder_c (VirtualTexture)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh destination absent before install: Content/MS/3D/Beach_Boulder_uisjbbis/SM_Beach_Boulder_uisjbbis_01_N1.uasset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: pebble_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh compact <=2 MiB: pebble_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh package references relay MI path: pebble_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in pebble_c (/Game/Materials/Custom)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in pebble_c (/Game/Smart/Materials)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in pebble_c (MSVTTextures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in pebble_c (VirtualTexture)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh destination absent before install: Content/MS/3D/Beach_Rock_wenobjws/SM_Beach_Rock_wenobjws_01_N1.uasset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: pebble_d",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh compact <=2 MiB: pebble_d",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh package references relay MI path: pebble_d",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in pebble_d (/Game/Materials/Custom)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in pebble_d (/Game/Smart/Materials)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in pebble_d (MSVTTextures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in pebble_d (VirtualTexture)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh destination absent before install: Content/MS/3D/Nordic_Beach_Rock_uknnfet/SM_Nordic_Beach_Rock_uknnfet_02_N1.uasset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: quarry_ridge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh compact <=2 MiB: quarry_ridge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh package references relay MI path: quarry_ridge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in quarry_ridge (/Game/Materials/Custom)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in quarry_ridge (/Game/Smart/Materials)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in quarry_ridge (MSVTTextures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in quarry_ridge (VirtualTexture)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh destination absent before install: Content/MS/3D/Quarry_Cliff_ubjuddqda/Smart/SM_ubjuddqda_Smart_00_N1.uasset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mesh source sha256: coastal_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh compact <=2 MiB: coastal_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh package references relay MI path: coastal_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in coastal_cliff (/Game/Materials/Custom)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in coastal_cliff (/Game/Smart/Materials)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in coastal_cliff (MSVTTextures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sample master/VT reference in coastal_cliff (VirtualTexture)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new mesh destination absent before install: Content/MS/3D/Huge_Nordic_Coastal_Cliff_venrdcgga/SM_Huge_Nordic_Coastal_Cliff_venrdcgga_03_N1.uasset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing project copy byte-identical to sample: quarry_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing project copy byte-identical to sample: cracked_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing project copy byte-identical to sample: rock_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing project copy byte-identical to sample: rock_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Icelandic assembly + plates selected as hero wind-eroded rock scans",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "huge Limestone/Rubble packages excluded (140-285 MB meshes / 60 MB normals)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no Limestone direct copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "relay default tones valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl path arrays present (13 mesh + 13 relay + tone/footprint MIs)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: quarry_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: quarry_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: cracked_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: cracked_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: rock_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: rock_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: rock_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: rock_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: iceland_assembly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: iceland_assembly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: iceland_plates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: iceland_plates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: boulder_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: boulder_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: boulder_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: boulder_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: boulder_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: boulder_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: pebble_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: pebble_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: pebble_d",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: pebble_d",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: quarry_ridge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: quarry_ridge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl mesh path matches manifest: coastal_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl relay path matches manifest: coastal_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl rock specs match plan/stats count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl pebble specs match plan/stats count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl rock table equals layout_plan.json (rounded)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl pebble table equals layout_plan.json (rounded)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 39 hero rocks satisfy clearance vs real world data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 340 scanned pebbles satisfy clearance vs real world data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero rock count bounded 12..48",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pebble instance count bounded 180..480 (non-uniform, not 3000)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "route hard clearance incl. MaxRadius-bound",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "footprint decal clearance incl. MaxRadius-bound",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero scan sizes bounded (no giant distorting meshes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pebbles small (0.05..0.32 m height)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HISM component groups bounded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pebbles use only 4 scan assets / 3 tone MIs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "left-of-path opening tableau (S<55, lat<0) has zero hero rocks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A foreground uses 4..8 scanned rocks, all on right side",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "at least 8 wall-face scanned rock centers project onto visible opening wall band",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wall-face outcrop set >=9 instances",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 9 hero scan assets are referenced by layout",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pebble tones valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal constants match C++ implementation (16m tile / 0.42m half-band / no overlap extension)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C++ reads per-segment texture phase GTrailPhaseM",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl GTrailPhaseM equals layout_plan phase table",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask PNG Leader is 512x2048 RGB",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask coverage Leader in 1..6% (>0.08)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask peak Leader >= 0.80",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask wraps cleanly at V tile seam: Leader",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask Leader lateral ink fits inside 0.84m decal band",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask Leader leaves clear transparent margin at band edges",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask PNG Follower is 512x2048 RGB",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask coverage Follower in 1..6% (>0.08)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask peak Follower >= 0.80",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask wraps cleanly at V tile seam: Follower",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask Follower lateral ink fits inside 0.84m decal band",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask Follower leaves clear transparent margin at band edges",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "leader/follower masks are distinct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask stride steps 19 vs 22 per 16m tile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "leader stride > follower stride (0.842m vs 0.727m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "footprint masks include scuffs/partials/variable intensity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "footprint masks include faded prints",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal cap lands in blank mask gap (Leader seg0, phase 9.182m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal band keeps clear of gold route band (Leader seg0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal cap lands in blank mask gap (Leader seg1, phase 13.726m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal band keeps clear of gold route band (Leader seg1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal cap lands in blank mask gap (Leader seg2, phase 9.158m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal band keeps clear of gold route band (Leader seg2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal cap lands in blank mask gap (Leader seg3, phase 6.836m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal band keeps clear of gold route band (Leader seg3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal cap lands in blank mask gap (Follower seg0, phase 13.062m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal band keeps clear of gold route band (Follower seg0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal cap lands in blank mask gap (Follower seg1, phase 0.178m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal band keeps clear of gold route band (Follower seg1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal cap lands in blank mask gap (Follower seg2, phase 0.244m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal band keeps clear of gold route band (Follower seg2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal cap lands in blank mask gap (Follower seg3, phase 0.150m)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal band keeps clear of gold route band (Follower seg3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal plan yields 8 Deferred Decals (2 trails x 4 segments)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "straight decal band + footprint ink follow curved trail within 0.84m (Leader)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phase plan reports >=0.06m endpoint clearance from ink (Leader)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "straight decal band + footprint ink follow curved trail within 0.84m (Follower)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phase plan reports >=0.06m endpoint clearance from ink (Follower)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal caps abut without overlap (Leader corner 0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal caps abut without overlap (Follower corner 0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal caps abut without overlap (Leader corner 1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal caps abut without overlap (Follower corner 1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal caps abut without overlap (Leader corner 2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal caps abut without overlap (Follower corner 2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mask along density 128 px/m (1 texel ~7.8 mm, footprint ~36 px long)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reference screenshot near-ground luma confirms washed-out baseline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "py_compile: generate_footprint_masks.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "py_compile: generate_layout.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "py_compile: preview_layout.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "py_compile: create_opening_land_assets_ue.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "py_compile: mock_ue_check.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "py_compile: install_opening_land.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "py_compile: verify_offline.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "py_compile: audit_opening_land_ue.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock UE API run + idempotent rerun passes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock runs 1 & 2 report status ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock: terrain + decal materials created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock: second run reuses materials, only 2 footprint textures imported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock: material graph sizes compact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock: 14 material instances (3 tone + 9 relay + 2 footprint)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "terrain material <=110 expressions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "terrain uses 12 existing 2K Gravel/Rock samples + 3 existing 1K Snow samples (no new terrain textures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "terrain scalar parameters match C++ overrides",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "decal parameters match C++ TrailVOffset/TrailVScale usage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates relay MI at mesh-referenced path: iceland_assembly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates relay MI at mesh-referenced path: iceland_plates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates relay MI at mesh-referenced path: boulder_a",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates relay MI at mesh-referenced path: boulder_b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates relay MI at mesh-referenced path: boulder_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates relay MI at mesh-referenced path: pebble_c",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates relay MI at mesh-referenced path: pebble_d",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates relay MI at mesh-referenced path: quarry_ridge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates relay MI at mesh-referenced path: coastal_cliff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates tone MI: Buff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates tone MI: Cold",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates tone MI: Dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates footprint MI: Leader",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mock creates footprint MI: Follower",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UE material script pulls no sample master/VT dependencies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "only GraphBuilder constructs texture samples",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "info normal sampler",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "terrain HLSL uses real snow PBR for patchy frost + luma cap; sampler follows each existing texture compression",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UE audit script is read-only (no save/set/delete)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "UE script creates assets only (no level/window/editor manipulation)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "installer default dry-run exits 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "installer dry-run wrote nothing to live Source/Content",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "installer dry-run reports 9 copy candidates + clean apply check",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no fake real-UE import_report.json present (mock kept separately in Reports/)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no DarkRuins sample master/VT folder copied into project: Custom",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no DarkRuins sample master/VT folder copied into project: MSPresets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no DarkRuins sample master/VT folder copied into project: Smart",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "pass": "SKIRT_AUDIT",
+  "created": "2026-12-22",
+  "note": "Baseline captured read-only from E:/Projects/ThreeBody before any merge. SkirtAudit is a data-only cloth switch fix (performance.disable_cloth false) + synchronized tools; Source/Tools-open/Config/Content-Guard are control invariants.",
+  "files": {
+    "Content/Data/threebody-hero-next.json": {
+      "sha256": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe",
+      "bytes": 9258
+    },
+    "Tools/HeroNext/build_hero_next.py": {
+      "sha256": "d4a692896899d61cff97da7257ce637fc9610f6569b949c3bf07cb708f043ae0",
+      "bytes": 13697
+    },
+    "Tools/HeroNext/verify_hero_next.py": {
+      "sha256": "3c4136d21449c902ef784d401aaf5b047ffda66d7264476152f77749d6524f20",
+      "bytes": 46475
+    },
+    "Tools/HeroNext/review_hero_next.py": {
+      "sha256": "4224f2a2e1c559008663afa1ec12ca894c0bb431743f832722f79155126583f6",
+      "bytes": 47053
+    },
+    "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": {
+      "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+      "bytes": 80875
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.cpp": {
+      "sha256": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122",
+      "bytes": 3868
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.h": {
+      "sha256": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c",
+      "bytes": 2552
+    },
+    "Source/ThreeBody/ThreeBodyCharacter.cpp": {
+      "sha256": "d9a0a6463bff4dad45b16052d3f2dca96a310b13758e5d9524dfd0464a947f4d",
+      "bytes": 11951
+    },
+    "Source/ThreeBody/ThreeBodyCharacter.h": {
+      "sha256": "41b0cb43ba270f2edbd55bc5ebe01aed3fa9e27f3c5008e36694a628fb5c4d34",
+      "bytes": 2753
+    }
+  },
+  "controls": {
+    "Source/ThreeBody/ThreeBodyGuardPass01.inl": {
+      "sha256": "ce8c595ec54158614c997f92488034beb0908eea7dce18114882b9ae8637be3b",
+      "bytes": 59942
+    },
+    "Content/Data/threebody-guard-pass01.json": {
+      "sha256": "e9ffa9cd0203ca4970ed9979f5e2b7f3f1ef403e6aacac76b71bb610d1dae9db",
+      "bytes": 9782
+    },
+    "Content/Guard/Characters/Guard/SK_Guard.uasset": {
+      "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+      "bytes": 24373274
+    },
+    "Content/Guard/Characters/Guard/PHYS_Guard.uasset": {
+      "sha256": "4e907fc7751d96877165cc9d2d97f07da491d2b091a45aa72830e409ec4a8ff4",
+      "bytes": 304024
+    },
+    "Content/Guard/Characters/Guard/SK_Guard_Head.uasset": {
+      "sha256": "9126e1e9acc1e0d77a7260ac627a0edd4d9af568d5c02d3a84b651a8251b93d9",
+      "bytes": 2565215
+    },
+    "Content/Guard/Materials/MI_Guard_Head.uasset": {
+      "sha256": "eeb82348c4dd79a881a74102d2e476b0cd8e4701ecedea3a59dc55d32b66ab50",
+      "bytes": 19743
+    },
+    "Content/Guard/Materials/MI_Guard_Hair.uasset": {
+      "sha256": "5256acd6b826dddce1a7086c1b7743590bca29260f8d9eb8132d80c907126bdb",
+      "bytes": 8214
+    },
+    "Content/Guard/Materials/MI_Guard_Face_Eyelashes.uasset": {
+      "sha256": "dc48c432ae6fba9fda7ba6a92963690855cdb1db383d9408d81d4c94fe20d8d7",
+      "bytes": 10122
+    },
+    "ThreeBody.uproject": {
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550",
+      "bytes": 554
+    },
+    "Tools/HeroNext/simulate_motion.py": {
+      "sha256": "b54915ce19c0241e0da5f819a8b0d56642c93a8f33f59a99f3b38e343717ebf6",
+      "bytes": 7653
+    },
+    "Tools/HeroNext/install_hero_next.py": {
+      "sha256": "64ae19ca7fa2c2f0850c74abef96deb98b479e8ee93cdf628abe6f6ca9651406",
+      "bytes": 9318
+    },
+    "Tools/OpenEditor.ps1": {
+      "sha256": "297eb11d5dcb545c7a6aeeb7934b8c8869054b7caefaa8ed190853dab0b4423d",
+      "bytes": 9147
+    },
+    "Tools/verify_ue_static.py": {
+      "sha256": "94fb7b9f7cb384c791fb5db04b46d83bb252e07420080a1408a4c0a521fa4c30",
+      "bytes": 33977
+    }
+  }
+}

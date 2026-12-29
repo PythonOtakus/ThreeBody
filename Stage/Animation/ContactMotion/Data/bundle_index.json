@@ -1,0 +1,815 @@
+{
+ "schema": 1,
+ "kind": "contact_motion_bundle_index",
+ "generated_at": "2026-12-22T20:06:53",
+ "stage": "ContactMotion",
+ "skeleton": {
+  "asset": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+  "file_sha256": "26aa510d87237584db9d6e27c382699f22d8ea2d0935dc0caa929faba70f2c70",
+  "final_bones": 93
+ },
+ "clips": [
+  {
+   "clip_id": "Crouch_Loop_F",
+   "msr_clip_id": "Crouch_Loop_F",
+   "role": "crouch_loop_forward_high",
+   "family": "Neutral",
+   "source_asset": "M_Neutral_Crouch_Loop_F",
+   "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_F",
+   "source_sha256": "d9e2f6383ae8942f9015831a33ceafe4dc5419908ec649b4d1749282da6dacc6",
+   "output_asset_name": "CM_M_Neutral_Crouch_Loop_F",
+   "output_package": "/Game/Guard/ContactMotion/Anims/CM_M_Neutral_Crouch_Loop_F",
+   "root_policy": "remove_root_zero_lock",
+   "bundle_file": "Data/bundles/MSR_M_Neutral_Crouch_Loop_F.json",
+   "bundle_sha256": "5ce02b53a829758bed58ed8479e20a567d0bbcb2726e778e206e2a96093b88d4",
+   "bundle_bytes": 1021795,
+   "source_timing": {
+    "length_sec": 3.7,
+    "frames": 111,
+    "keys": 112,
+    "fps": [
+     30,
+     1
+    ]
+   },
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "enable_warping",
+    "phase"
+   ],
+   "source_metrics": {
+    "length_sec": 3.7,
+    "frames": 111,
+    "keys": 112,
+    "fps": 30.0,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      832.511,
+      0.0
+     ],
+     "net_xy_cm": 832.511,
+     "path_xy_cm": 832.511,
+     "max_xy_cm": 832.511,
+     "avg_speed_cm_s": 225.0,
+     "max_speed_cm_s": 225.01,
+     "speed_first_last_cm_s": [
+      225.0,
+      225.0
+     ],
+     "travel_yaw_deg": 90.0,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 68.378,
+     "height_min_cm": 63.58,
+     "height_max_cm": 74.299,
+     "height_first_cm": 65.994,
+     "height_last_cm": 65.998,
+     "xy_span_cm": [
+      7.471,
+      9.612
+     ],
+     "local_yaw_first": 109.92,
+     "local_yaw_mid": 111.96,
+     "local_yaw_last": 109.92,
+     "local_yaw_change_deg": 0.0,
+     "facing_yaw_first": 104.82,
+     "facing_yaw_mid": 94.26,
+     "facing_yaw_last": 104.82,
+     "facing_change_deg": -0.0,
+     "inplace_facing_yaw_first": 104.82,
+     "inplace_facing_yaw_last": 104.82,
+     "inplace_facing_change_deg": -0.0
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 14.196,
+      "height_min_cm": 9.032,
+      "height_max_cm": 23.636,
+      "contact_duty": 0.4375,
+      "contact_source": "curve",
+      "height_first_cm": 10.42,
+      "height_last_cm": 10.42
+     },
+     "foot_r": {
+      "height_avg_cm": 13.852,
+      "height_min_cm": 9.015,
+      "height_max_cm": 24.375,
+      "contact_duty": 0.4911,
+      "contact_source": "curve",
+      "height_first_cm": 13.373,
+      "height_last_cm": 13.373
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 0.042,
+     "pos_avg_cm": 0.015,
+     "rot_max_deg": 0.04,
+     "rot_avg_deg": 0.006,
+     "pelvis_pos_cm": 0.016
+    },
+    "curves": [
+     "contact_l",
+     "contact_r",
+     "movedata_speed",
+     "enable_warping",
+     "phase"
+    ]
+   },
+   "expected_output_metrics": {
+    "length_sec": 3.7,
+    "frames": 111,
+    "keys": 112,
+    "fps": 30.0,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 68.378,
+     "height_min_cm": 63.58,
+     "height_max_cm": 74.299,
+     "height_first_cm": 65.994,
+     "height_last_cm": 65.998,
+     "xy_span_cm": [
+      7.471,
+      9.612
+     ],
+     "local_yaw_first": 109.92,
+     "local_yaw_mid": 111.96,
+     "local_yaw_last": 109.92,
+     "local_yaw_change_deg": 0.0,
+     "facing_yaw_first": 104.82,
+     "facing_yaw_mid": 94.26,
+     "facing_yaw_last": 104.82,
+     "facing_change_deg": -0.0,
+     "inplace_facing_yaw_first": 104.82,
+     "inplace_facing_yaw_last": 104.82,
+     "inplace_facing_change_deg": -0.0
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 14.196,
+      "height_min_cm": 9.032,
+      "height_max_cm": 23.636,
+      "contact_duty": 0.4375,
+      "contact_source": "curve",
+      "height_first_cm": 10.42,
+      "height_last_cm": 10.42
+     },
+     "foot_r": {
+      "height_avg_cm": 13.852,
+      "height_min_cm": 9.015,
+      "height_max_cm": 24.375,
+      "contact_duty": 0.4911,
+      "contact_source": "curve",
+      "height_first_cm": 13.373,
+      "height_last_cm": 13.373
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 0.042,
+     "pos_avg_cm": 0.015,
+     "rot_max_deg": 0.04,
+     "rot_avg_deg": 0.006,
+     "pelvis_pos_cm": 0.016
+    },
+    "curves": [
+     "contact_l",
+     "contact_r",
+     "movedata_speed",
+     "enable_warping",
+     "phase"
+    ]
+   },
+   "bundle_copy": "byte_identical_to_MotionSourceReview"
+  },
+  {
+   "clip_id": "Stand_to_Crouch",
+   "msr_clip_id": "Stand_to_Crouch",
+   "role": "stand_to_crouch",
+   "family": "Relaxed",
+   "source_asset": "M_Relaxed_Transition_Stand_to_Crouch",
+   "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Stand_to_Crouch",
+   "source_sha256": "64556cdde6293f4492cd1cfe5c43b38f9440e0db5294a988483883c945bdd4e5",
+   "output_asset_name": "CM_M_Relaxed_Transition_Stand_to_Crouch",
+   "output_package": "/Game/Guard/ContactMotion/Anims/CM_M_Relaxed_Transition_Stand_to_Crouch",
+   "root_policy": "remove_root_zero_lock",
+   "bundle_file": "Data/bundles/MSR_M_Relaxed_Transition_Stand_to_Crouch.json",
+   "bundle_sha256": "b5d6b67bda3c11197c0d83e324c8ce12e10aea7a82dc0ab3e906d21d0707c9a9",
+   "bundle_bytes": 684025,
+   "source_timing": {
+    "length_sec": 2.5,
+    "frames": 75,
+    "keys": 76,
+    "fps": [
+     30,
+     1
+    ]
+   },
+   "curves": [
+    "contact_l",
+    "contact_r"
+   ],
+   "source_metrics": {
+    "length_sec": 2.5,
+    "frames": 75,
+    "keys": 76,
+    "fps": 30.0,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 51.218,
+     "height_min_cm": 41.162,
+     "height_max_cm": 92.113,
+     "height_first_cm": 92.113,
+     "height_last_cm": 43.206,
+     "xy_span_cm": [
+      4.751,
+      15.364
+     ],
+     "local_yaw_first": -138.46,
+     "local_yaw_mid": 161.18,
+     "local_yaw_last": 168.99,
+     "local_yaw_change_deg": -52.55,
+     "facing_yaw_first": 95.08,
+     "facing_yaw_mid": 113.47,
+     "facing_yaw_last": 114.56,
+     "facing_change_deg": 19.49,
+     "inplace_facing_yaw_first": 95.08,
+     "inplace_facing_yaw_last": 114.56,
+     "inplace_facing_change_deg": 19.49
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 9.679,
+      "height_min_cm": 9.332,
+      "height_max_cm": 12.258,
+      "contact_duty": 0.9605,
+      "contact_source": "curve",
+      "height_first_cm": 9.43,
+      "height_last_cm": 9.443
+     },
+     "foot_r": {
+      "height_avg_cm": 14.622,
+      "height_min_cm": 9.142,
+      "height_max_cm": 17.288,
+      "contact_duty": 0.9079,
+      "contact_source": "curve",
+      "height_first_cm": 9.429,
+      "height_last_cm": 15.524
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 52.579,
+     "pos_avg_cm": 37.848,
+     "rot_max_deg": 90.264,
+     "rot_avg_deg": 21.73,
+     "pelvis_pos_cm": 50.704
+    },
+    "curves": [
+     "contact_l",
+     "contact_r"
+    ]
+   },
+   "expected_output_metrics": {
+    "length_sec": 2.5,
+    "frames": 75,
+    "keys": 76,
+    "fps": 30.0,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 51.218,
+     "height_min_cm": 41.162,
+     "height_max_cm": 92.113,
+     "height_first_cm": 92.113,
+     "height_last_cm": 43.206,
+     "xy_span_cm": [
+      4.751,
+      15.364
+     ],
+     "local_yaw_first": -138.46,
+     "local_yaw_mid": 161.18,
+     "local_yaw_last": 168.99,
+     "local_yaw_change_deg": -52.55,
+     "facing_yaw_first": 95.08,
+     "facing_yaw_mid": 113.47,
+     "facing_yaw_last": 114.56,
+     "facing_change_deg": 19.49,
+     "inplace_facing_yaw_first": 95.08,
+     "inplace_facing_yaw_last": 114.56,
+     "inplace_facing_change_deg": 19.49
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 9.679,
+      "height_min_cm": 9.332,
+      "height_max_cm": 12.258,
+      "contact_duty": 0.9605,
+      "contact_source": "curve",
+      "height_first_cm": 9.43,
+      "height_last_cm": 9.443
+     },
+     "foot_r": {
+      "height_avg_cm": 14.622,
+      "height_min_cm": 9.142,
+      "height_max_cm": 17.288,
+      "contact_duty": 0.9079,
+      "contact_source": "curve",
+      "height_first_cm": 9.429,
+      "height_last_cm": 15.524
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 52.579,
+     "pos_avg_cm": 37.848,
+     "rot_max_deg": 90.264,
+     "rot_avg_deg": 21.73,
+     "pelvis_pos_cm": 50.704
+    },
+    "curves": [
+     "contact_l",
+     "contact_r"
+    ]
+   },
+   "bundle_copy": "byte_identical_to_MotionSourceReview"
+  },
+  {
+   "clip_id": "Crouch_to_Stand",
+   "msr_clip_id": "Crouch_to_Stand",
+   "role": "crouch_to_stand",
+   "family": "Relaxed",
+   "source_asset": "M_Relaxed_Transition_Crouch_to_Stand",
+   "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Crouch_to_Stand",
+   "source_sha256": "675076a4601ee45711ccd6038ff44bef1d7863700cf220c41d25d9ff834b5720",
+   "output_asset_name": "CM_M_Relaxed_Transition_Crouch_to_Stand",
+   "output_package": "/Game/Guard/ContactMotion/Anims/CM_M_Relaxed_Transition_Crouch_to_Stand",
+   "root_policy": "remove_root_zero_lock",
+   "bundle_file": "Data/bundles/MSR_M_Relaxed_Transition_Crouch_to_Stand.json",
+   "bundle_sha256": "26cd4e58840f6aa729545f77839747edb1f348a33ff7c57c81ae8a8bf51404e0",
+   "bundle_bytes": 682459,
+   "source_timing": {
+    "length_sec": 2.5,
+    "frames": 75,
+    "keys": 76,
+    "fps": [
+     30,
+     1
+    ]
+   },
+   "curves": [
+    "contact_l",
+    "contact_r"
+   ],
+   "source_metrics": {
+    "length_sec": 2.5,
+    "frames": 75,
+    "keys": 76,
+    "fps": 30.0,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 86.593,
+     "height_min_cm": 43.206,
+     "height_max_cm": 92.291,
+     "height_first_cm": 43.206,
+     "height_last_cm": 92.113,
+     "xy_span_cm": [
+      9.316,
+      18.16
+     ],
+     "local_yaw_first": 168.99,
+     "local_yaw_mid": -136.04,
+     "local_yaw_last": -138.46,
+     "local_yaw_change_deg": 52.55,
+     "facing_yaw_first": 114.56,
+     "facing_yaw_mid": 98.02,
+     "facing_yaw_last": 95.08,
+     "facing_change_deg": -19.49,
+     "inplace_facing_yaw_first": 114.56,
+     "inplace_facing_yaw_last": 95.08,
+     "inplace_facing_change_deg": -19.49
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 9.905,
+      "height_min_cm": 9.32,
+      "height_max_cm": 14.056,
+      "contact_duty": 0.9474,
+      "contact_source": "curve",
+      "height_first_cm": 9.443,
+      "height_last_cm": 9.43
+     },
+     "foot_r": {
+      "height_avg_cm": 10.946,
+      "height_min_cm": 9.429,
+      "height_max_cm": 15.524,
+      "contact_duty": 0.9342,
+      "contact_source": "curve",
+      "height_first_cm": 15.524,
+      "height_last_cm": 9.429
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 52.579,
+     "pos_avg_cm": 37.848,
+     "rot_max_deg": 90.264,
+     "rot_avg_deg": 21.73,
+     "pelvis_pos_cm": 50.704
+    },
+    "curves": [
+     "contact_l",
+     "contact_r"
+    ]
+   },
+   "expected_output_metrics": {
+    "length_sec": 2.5,
+    "frames": 75,
+    "keys": 76,
+    "fps": 30.0,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 86.593,
+     "height_min_cm": 43.206,
+     "height_max_cm": 92.291,
+     "height_first_cm": 43.206,
+     "height_last_cm": 92.113,
+     "xy_span_cm": [
+      9.316,
+      18.16
+     ],
+     "local_yaw_first": 168.99,
+     "local_yaw_mid": -136.04,
+     "local_yaw_last": -138.46,
+     "local_yaw_change_deg": 52.55,
+     "facing_yaw_first": 114.56,
+     "facing_yaw_mid": 98.02,
+     "facing_yaw_last": 95.08,
+     "facing_change_deg": -19.49,
+     "inplace_facing_yaw_first": 114.56,
+     "inplace_facing_yaw_last": 95.08,
+     "inplace_facing_change_deg": -19.49
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 9.905,
+      "height_min_cm": 9.32,
+      "height_max_cm": 14.056,
+      "contact_duty": 0.9474,
+      "contact_source": "curve",
+      "height_first_cm": 9.443,
+      "height_last_cm": 9.43
+     },
+     "foot_r": {
+      "height_avg_cm": 10.946,
+      "height_min_cm": 9.429,
+      "height_max_cm": 15.524,
+      "contact_duty": 0.9342,
+      "contact_source": "curve",
+      "height_first_cm": 15.524,
+      "height_last_cm": 9.429
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 52.579,
+     "pos_avg_cm": 37.848,
+     "rot_max_deg": 90.264,
+     "rot_avg_deg": 21.73,
+     "pelvis_pos_cm": 50.704
+    },
+    "curves": [
+     "contact_l",
+     "contact_r"
+    ]
+   },
+   "bundle_copy": "byte_identical_to_MotionSourceReview"
+  },
+  {
+   "clip_id": "CM_Crouch_Idle_Loop",
+   "msr_clip_id": null,
+   "role": "crouch_idle_stationary_deep",
+   "family": "Neutral",
+   "source_asset": "M_Neutral_Crouch_Idle_Loop",
+   "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Crouch_Idle_Loop",
+   "source_sha256": "47b73a0e31b6d0375a3ae8db80e91d9a000055694ab329645ace79fa48395bf6",
+   "output_asset_name": "CM_M_Neutral_Crouch_Idle_Loop",
+   "output_package": "/Game/Guard/ContactMotion/Anims/CM_M_Neutral_Crouch_Idle_Loop",
+   "root_policy": "remove_root_zero_lock",
+   "bundle_file": "Data/bundles/CM_M_Neutral_Crouch_Idle_Loop.json",
+   "bundle_sha256": "a05f6430e3defe5cf28f75b9ed3a1f5270aa1a5d876844e2905144038f425c63",
+   "bundle_bytes": 2649028,
+   "source_timing": {
+    "length_sec": 10.0,
+    "frames": 300,
+    "keys": 301,
+    "fps": [
+     30,
+     1
+    ]
+   },
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed"
+   ],
+   "source_metrics": {
+    "length_sec": 10.0,
+    "frames": 300,
+    "keys": 301,
+    "fps": 30.0,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 43.441,
+     "height_min_cm": 43.205,
+     "height_max_cm": 43.831,
+     "height_first_cm": 43.206,
+     "height_last_cm": 43.206,
+     "xy_span_cm": [
+      1.057,
+      0.649
+     ],
+     "local_yaw_first": 168.99,
+     "local_yaw_mid": 166.23,
+     "local_yaw_last": 168.99,
+     "local_yaw_change_deg": 0.0,
+     "facing_yaw_first": 114.56,
+     "facing_yaw_mid": 114.75,
+     "facing_yaw_last": 114.56,
+     "facing_change_deg": 0.0,
+     "inplace_facing_yaw_first": 114.56,
+     "inplace_facing_yaw_last": 114.56,
+     "inplace_facing_change_deg": 0.0
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 9.541,
+      "height_min_cm": 9.363,
+      "height_max_cm": 9.84,
+      "contact_duty": 1.0,
+      "contact_source": "curve",
+      "height_first_cm": 9.443,
+      "height_last_cm": 9.443
+     },
+     "foot_r": {
+      "height_avg_cm": 15.553,
+      "height_min_cm": 15.42,
+      "height_max_cm": 15.615,
+      "contact_duty": 1.0,
+      "contact_source": "curve",
+      "height_first_cm": 15.524,
+      "height_last_cm": 15.524
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 0.0,
+     "pos_avg_cm": 0.0,
+     "rot_max_deg": 0.0,
+     "rot_avg_deg": 0.0,
+     "pelvis_pos_cm": 0.0
+    },
+    "curves": [
+     "contact_l",
+     "contact_r",
+     "movedata_speed"
+    ]
+   },
+   "expected_output_metrics": {
+    "length_sec": 10.0,
+    "frames": 300,
+    "keys": 301,
+    "fps": 30.0,
+    "root": {
+     "net_xyz_cm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "net_xy_cm": 0.0,
+     "path_xy_cm": 0.0,
+     "max_xy_cm": 0.0,
+     "avg_speed_cm_s": 0.0,
+     "max_speed_cm_s": 0.0,
+     "speed_first_last_cm_s": [
+      0.0,
+      0.0
+     ],
+     "travel_yaw_deg": null,
+     "yaw_first": 0.0,
+     "yaw_mid": 0.0,
+     "yaw_last": 0.0,
+     "yaw_change_deg": 0.0,
+     "yaw_abs_path_deg": 0.0,
+     "z_min_cm": 0.0,
+     "z_max_cm": 0.0
+    },
+    "pelvis": {
+     "height_avg_cm": 43.441,
+     "height_min_cm": 43.205,
+     "height_max_cm": 43.831,
+     "height_first_cm": 43.206,
+     "height_last_cm": 43.206,
+     "xy_span_cm": [
+      1.057,
+      0.649
+     ],
+     "local_yaw_first": 168.99,
+     "local_yaw_mid": 166.23,
+     "local_yaw_last": 168.99,
+     "local_yaw_change_deg": 0.0,
+     "facing_yaw_first": 114.56,
+     "facing_yaw_mid": 114.75,
+     "facing_yaw_last": 114.56,
+     "facing_change_deg": 0.0,
+     "inplace_facing_yaw_first": 114.56,
+     "inplace_facing_yaw_last": 114.56,
+     "inplace_facing_change_deg": 0.0
+    },
+    "feet": {
+     "foot_l": {
+      "height_avg_cm": 9.541,
+      "height_min_cm": 9.363,
+      "height_max_cm": 9.84,
+      "contact_duty": 1.0,
+      "contact_source": "curve",
+      "height_first_cm": 9.443,
+      "height_last_cm": 9.443
+     },
+     "foot_r": {
+      "height_avg_cm": 15.553,
+      "height_min_cm": 15.42,
+      "height_max_cm": 15.615,
+      "contact_duty": 1.0,
+      "contact_source": "curve",
+      "height_first_cm": 15.524,
+      "height_last_cm": 15.524
+     }
+    },
+    "loop_seam": {
+     "bones": 93,
+     "pos_max_cm": 0.0,
+     "pos_avg_cm": 0.0,
+     "rot_max_deg": 0.0,
+     "rot_avg_deg": 0.0,
+     "pelvis_pos_cm": 0.0
+    },
+    "curves": [
+     "contact_l",
+     "contact_r",
+     "movedata_speed"
+    ]
+   },
+   "bundle_copy": "extracted_from_official_source_uasset_readonly"
+  }
+ ],
+ "errors": [],
+ "ok": true
+}

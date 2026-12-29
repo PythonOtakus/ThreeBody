@@ -1,0 +1,3654 @@
+{
+  "schema": 1,
+  "kind": "stridephase_sync_marker_plan",
+  "generated_utc": "2026-12-22T09:25:09Z",
+  "generator": "Stage/StridePhase/Tools/StridePhase/stride_analyze.py",
+  "engine_target": {
+    "version": "5.9",
+    "animation_library_python_name": "unreal.AnimationLibrary (UAnimationBlueprintLibrary ScriptName=AnimationLibrary)",
+    "blendspace_marker_sync": "UBlendSpace::ValidateSampleData_Internal / bAllowMarkerBasedSync=true (default) / bShouldMatchSyncPhases=false (default)",
+    "track_hint": "first existing notify track returned by get_animation_notify_track_names (real MT_* currently ['1']); add a Sync track only if none exists"
+  },
+  "inputs": {
+    "repo_root": "E:\\Projects\\ThreeBody",
+    "base_evidence": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\raw_motion_evidence.json",
+    "base_evidence_sha256": "d5e448d3e14344b31782b7fd82275b84911b81b4570d515a7c4da445b98be468",
+    "corpus_sources": [
+      {
+        "path": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\raw_motion_evidence.json",
+        "kind": "evidence",
+        "clips_added": 20,
+        "override": true
+      }
+    ],
+    "asset_map": "E:\\Projects\\ThreeBody\\Stage\\GaitStudio\\Selection\\gait_asset_map.json",
+    "asset_map_sha256": "df96242b84c6f60679b3f646a92505af948fe8da9789975c84d2777ecdf3ee75",
+    "content_packages_scanned": 730,
+    "extra_evidence": [],
+    "extra_report_dirs": [],
+    "auto_scan_newer": false,
+    "user_role_overrides": {},
+    "input_issues": []
+  },
+  "constraints": {
+    "no_runtime_pose_system": true,
+    "no_source_or_engine_code_changes": true,
+    "source_assets_never_trimmed_in_place": true,
+    "mode_markers_inplace": "adds markers to existing MT_* (additive metadata; rollback removes markers and verifies curves/root flags unchanged)",
+    "mode_duplicate": "duplicates MT_* to /Game/Guard/StridePhase/Anims/MT_*_SP and only modifies the copies",
+    "mode_trim_duplicate": "duplicate + crop copy via UAnimDataController (experimental; verify+auto-delete on failure)"
+  },
+  "marker_names": {
+    "left": "L_Foot",
+    "right": "R_Foot"
+  },
+  "marker_targets": [
+    {
+      "clip_id": "LookAtPOI_test_crouch_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop",
+      "length_sec": 3.7,
+      "frames": 111,
+      "fps": 30.0,
+      "curves": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "cycles": 4,
+      "period_sec": 0.925,
+      "cadence_steps_per_min": 129.73,
+      "natural_speed_cm_s": 232.44,
+      "strike_source": {
+        "l": "geometry:ball_height_4cm+backward_0.2",
+        "r": "geometry:ball_height_4cm+backward_0.2"
+      },
+      "marker_pattern_ok": true,
+      "marker_count": 8,
+      "markers": [
+        {
+          "name": "R_Foot",
+          "time": 0.45,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.9167,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.3833,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.8167,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.2718,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.75,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 3.2167,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 3.6833,
+          "side": "l"
+        }
+      ],
+      "used_in_current_bs": false,
+      "used_in_recommended_bs": false
+    },
+    {
+      "clip_id": "LookAtPOI_test_sprint_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "length_sec": 2.0,
+      "frames": 60,
+      "fps": 30.0,
+      "curves": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "cycles": 4,
+      "period_sec": 0.5,
+      "cadence_steps_per_min": 240.0,
+      "natural_speed_cm_s": 723.14,
+      "strike_source": {
+        "l": "geometry:ball_height_4cm+backward_0.2",
+        "r": "geometry:ball_height_4cm+backward_0.2"
+      },
+      "marker_pattern_ok": true,
+      "marker_count": 8,
+      "markers": [
+        {
+          "name": "R_Foot",
+          "time": 0.2223,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.4757,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 0.7325,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.0051,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.2471,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.4716,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.7592,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.9694,
+          "side": "l"
+        }
+      ],
+      "used_in_current_bs": true,
+      "used_in_recommended_bs": true
+    },
+    {
+      "clip_id": "LookAtPOI_test_walk_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+      "length_sec": 4.1,
+      "frames": 123,
+      "fps": 30.0,
+      "curves": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "cycles": 4,
+      "period_sec": 1.025,
+      "cadence_steps_per_min": 117.07,
+      "natural_speed_cm_s": 170.45,
+      "strike_source": {
+        "l": "geometry:ball_height_4cm+backward_0.2",
+        "r": "geometry:ball_height_4cm+backward_0.2"
+      },
+      "marker_pattern_ok": true,
+      "marker_count": 8,
+      "markers": [
+        {
+          "name": "R_Foot",
+          "time": 0.4833,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.0034,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.5167,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.0167,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.5167,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 3.0028,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 3.5437,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 4.0833,
+          "side": "l"
+        }
+      ],
+      "used_in_current_bs": true,
+      "used_in_recommended_bs": true
+    },
+    {
+      "clip_id": "M_Relaxed_Run_Loop_BL",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BL",
+      "length_sec": 2.6,
+      "frames": 78,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "cycles": 4,
+      "period_sec": 0.65,
+      "cadence_steps_per_min": 184.62,
+      "natural_speed_cm_s": 387.39,
+      "strike_source": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "marker_pattern_ok": true,
+      "marker_count": 8,
+      "markers": [
+        {
+          "name": "L_Foot",
+          "time": 0.1122,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 0.4212,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.7788,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.0545,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.4545,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.7212,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.0455,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.3788,
+          "side": "r"
+        }
+      ],
+      "used_in_current_bs": false,
+      "used_in_recommended_bs": true
+    },
+    {
+      "clip_id": "M_Relaxed_Run_Loop_BR",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BR",
+      "length_sec": 2.6,
+      "frames": 78,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "cycles": 4,
+      "period_sec": 0.65,
+      "cadence_steps_per_min": 184.62,
+      "natural_speed_cm_s": 387.39,
+      "strike_source": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "marker_pattern_ok": true,
+      "marker_count": 8,
+      "markers": [
+        {
+          "name": "L_Foot",
+          "time": 0.1122,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 0.4212,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.7788,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.0545,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.4545,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.7212,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.0455,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.3788,
+          "side": "r"
+        }
+      ],
+      "used_in_current_bs": false,
+      "used_in_recommended_bs": true
+    },
+    {
+      "clip_id": "M_Relaxed_Run_Loop_FL",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+      "length_sec": 2.9,
+      "frames": 87,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "cycles": 4,
+      "period_sec": 0.725,
+      "cadence_steps_per_min": 165.52,
+      "natural_speed_cm_s": 387.39,
+      "strike_source": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "marker_pattern_ok": true,
+      "marker_count": 8,
+      "markers": [
+        {
+          "name": "L_Foot",
+          "time": 0.0455,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 0.3788,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.7545,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.1212,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.4455,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.8122,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.1878,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.5545,
+          "side": "r"
+        }
+      ],
+      "used_in_current_bs": true,
+      "used_in_recommended_bs": true
+    },
+    {
+      "clip_id": "M_Relaxed_Run_Loop_FR",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FR",
+      "length_sec": 2.9,
+      "frames": 87,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "cycles": 4,
+      "period_sec": 0.725,
+      "cadence_steps_per_min": 165.52,
+      "natural_speed_cm_s": 387.39,
+      "strike_source": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "marker_pattern_ok": true,
+      "marker_count": 8,
+      "markers": [
+        {
+          "name": "L_Foot",
+          "time": 0.0455,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 0.3788,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.7545,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.1212,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.4455,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.8122,
+          "side": "r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.1878,
+          "side": "l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.5545,
+          "side": "r"
+        }
+      ],
+      "used_in_current_bs": false,
+      "used_in_recommended_bs": true
+    }
+  ],
+  "unmarked_clips": [
+    {
+      "clip_id": "LookAtPOI_test_relaxed_gesture_agree_v2",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_agree_v2",
+      "motion_class": "stationary",
+      "reasons": [
+        "stationary_no_gait_strikes"
+      ]
+    },
+    {
+      "clip_id": "LookAtPOI_test_relaxed_gesture_come_on_in",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_come_on_in",
+      "motion_class": "stationary",
+      "reasons": [
+        "stationary_no_gait_strikes"
+      ]
+    },
+    {
+      "clip_id": "LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "motion_class": "stationary",
+      "reasons": [
+        "stationary_no_gait_strikes"
+      ]
+    },
+    {
+      "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "motion_class": "stationary",
+      "reasons": [
+        "stationary_no_gait_strikes"
+      ]
+    },
+    {
+      "clip_id": "M_Neutral_Slide_FootOut_Into_Lfoot",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Into_Lfoot",
+      "motion_class": "nonperiodic_motion",
+      "reasons": [
+        "nonperiodic_motion",
+        "unequal_or_insufficient_strikes(L=1,R=1)"
+      ]
+    },
+    {
+      "clip_id": "M_Neutral_Slide_FootOut_Loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Loop",
+      "motion_class": "nonperiodic_motion",
+      "reasons": [
+        "nonperiodic_motion"
+      ]
+    },
+    {
+      "clip_id": "M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "motion_class": "nonperiodic_motion",
+      "reasons": [
+        "nonperiodic_motion",
+        "unequal_or_insufficient_strikes(L=1,R=1)"
+      ]
+    },
+    {
+      "clip_id": "M_Neutral_Stand_Idle_Break_v01",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Stand_Idle_Break_v01",
+      "motion_class": "stationary",
+      "reasons": [
+        "stationary_no_gait_strikes"
+      ]
+    },
+    {
+      "clip_id": "M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "motion_class": "nonperiodic_motion",
+      "reasons": [
+        "nonperiodic_motion",
+        "unequal_or_insufficient_strikes(L=1,R=2)"
+      ]
+    },
+    {
+      "clip_id": "M_Relaxed_Jump_Loop_Fall",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall",
+      "motion_class": "stationary",
+      "reasons": [
+        "stationary_no_gait_strikes"
+      ]
+    },
+    {
+      "clip_id": "M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "motion_class": "nonperiodic_motion",
+      "reasons": [
+        "nonperiodic_motion",
+        "unequal_or_insufficient_strikes(L=1,R=1)"
+      ]
+    },
+    {
+      "clip_id": "M_interaction_bench_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_interaction_bench_idle_loop",
+      "motion_class": "stationary",
+      "reasons": [
+        "stationary_no_gait_strikes"
+      ]
+    },
+    {
+      "clip_id": "M_relaxed_ragdoll_shove_stand_F_A",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_relaxed_ragdoll_shove_stand_F_A",
+      "motion_class": "stationary",
+      "reasons": [
+        "stationary_no_gait_strikes"
+      ]
+    }
+  ],
+  "blendspace_current": {
+    "axes": [
+      {
+        "name": "Direction",
+        "min": -180.0,
+        "max": 180.0,
+        "grid": 8,
+        "snap": true
+      },
+      {
+        "name": "Speed",
+        "min": 0.0,
+        "max": 900.0,
+        "grid": 9,
+        "snap": false
+      }
+    ],
+    "rate_scale_clamp": [
+      0.75,
+      1.35
+    ],
+    "samples": [
+      {
+        "row": "idle",
+        "direction": -180.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": -180.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": -135.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": -135.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": -90.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": -90.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": -45.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": -45.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": 0.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": 0.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": 45.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": 45.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": 90.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": 90.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": 135.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": 135.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": 180.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": 180.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "walk",
+        "direction": -135.0,
+        "speed": 230.0,
+        "role_requested": "walk_bl",
+        "role_used": "walk_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "tier": "A",
+        "rate_scale": 1.3494,
+        "natural_speed_cm_s": 170.45,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": -135.0,
+          "anchor_speed_cm_s": 230.0,
+          "rate_scale": 1.3494,
+          "ankle": {
+            "world_vx": 163.9,
+            "world_vy": -361.83,
+            "along_cm_s": 371.75,
+            "lateral_cm_s": -139.96,
+            "residual_cm_s": 397.22
+          },
+          "ball": {
+            "world_vx": 164.44,
+            "world_vy": -378.33,
+            "along_cm_s": 383.79,
+            "lateral_cm_s": -151.24,
+            "residual_cm_s": 412.52
+          },
+          "clip_dir_alignment": -0.7071,
+          "clip_direction_error_deg": 135.0,
+          "clip_root_speed_cm_s": 170.45,
+          "anchored_cadence_steps_per_min": 157.97,
+          "anchored_cycle_sec": 0.7596,
+          "anchored_stride_cm": 174.71
+        }
+      },
+      {
+        "row": "walk",
+        "direction": -45.0,
+        "speed": 230.0,
+        "role_requested": "walk_fl",
+        "role_used": "walk_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "tier": "A",
+        "rate_scale": 1.3494,
+        "natural_speed_cm_s": 170.45,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": -45.0,
+          "anchor_speed_cm_s": 230.0,
+          "rate_scale": 1.3494,
+          "ankle": {
+            "world_vx": 163.9,
+            "world_vy": -36.56,
+            "along_cm_s": 90.04,
+            "lateral_cm_s": -141.75,
+            "residual_cm_s": 167.93
+          },
+          "ball": {
+            "world_vx": 164.44,
+            "world_vy": -53.06,
+            "along_cm_s": 78.76,
+            "lateral_cm_s": -153.79,
+            "residual_cm_s": 172.78
+          },
+          "clip_dir_alignment": 0.7071,
+          "clip_direction_error_deg": 45.0,
+          "clip_root_speed_cm_s": 170.45,
+          "anchored_cadence_steps_per_min": 157.97,
+          "anchored_cycle_sec": 0.7596,
+          "anchored_stride_cm": 174.71
+        }
+      },
+      {
+        "row": "walk",
+        "direction": 0.0,
+        "speed": 230.0,
+        "role_requested": "walk_f",
+        "role_used": "walk_f",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "tier": "A",
+        "rate_scale": 1.3494,
+        "natural_speed_cm_s": 170.45,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 0.0,
+          "anchor_speed_cm_s": 230.0,
+          "rate_scale": 1.3494,
+          "ankle": {
+            "world_vx": 1.27,
+            "world_vy": 30.8,
+            "along_cm_s": 30.8,
+            "lateral_cm_s": -1.27,
+            "residual_cm_s": 30.83
+          },
+          "ball": {
+            "world_vx": 1.8,
+            "world_vy": 14.31,
+            "along_cm_s": 14.31,
+            "lateral_cm_s": -1.8,
+            "residual_cm_s": 14.42
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 170.45,
+          "anchored_cadence_steps_per_min": 157.97,
+          "anchored_cycle_sec": 0.7596,
+          "anchored_stride_cm": 174.71
+        }
+      },
+      {
+        "row": "walk",
+        "direction": 45.0,
+        "speed": 230.0,
+        "role_requested": "walk_fr",
+        "role_used": "walk_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "tier": "A",
+        "rate_scale": 1.3494,
+        "natural_speed_cm_s": 170.45,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 45.0,
+          "anchor_speed_cm_s": 230.0,
+          "rate_scale": 1.3494,
+          "ankle": {
+            "world_vx": -161.37,
+            "world_vy": -36.56,
+            "along_cm_s": 88.25,
+            "lateral_cm_s": 139.96,
+            "residual_cm_s": 165.46
+          },
+          "ball": {
+            "world_vx": -160.83,
+            "world_vy": -53.06,
+            "along_cm_s": 76.21,
+            "lateral_cm_s": 151.24,
+            "residual_cm_s": 169.36
+          },
+          "clip_dir_alignment": 0.7071,
+          "clip_direction_error_deg": 45.0,
+          "clip_root_speed_cm_s": 170.45,
+          "anchored_cadence_steps_per_min": 157.97,
+          "anchored_cycle_sec": 0.7596,
+          "anchored_stride_cm": 174.71
+        }
+      },
+      {
+        "row": "walk",
+        "direction": 135.0,
+        "speed": 230.0,
+        "role_requested": "walk_br",
+        "role_used": "walk_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "tier": "A",
+        "rate_scale": 1.3494,
+        "natural_speed_cm_s": 170.45,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 135.0,
+          "anchor_speed_cm_s": 230.0,
+          "rate_scale": 1.3494,
+          "ankle": {
+            "world_vx": -161.37,
+            "world_vy": -361.83,
+            "along_cm_s": 369.96,
+            "lateral_cm_s": 141.75,
+            "residual_cm_s": 396.18
+          },
+          "ball": {
+            "world_vx": -160.83,
+            "world_vy": -378.33,
+            "along_cm_s": 381.24,
+            "lateral_cm_s": 153.79,
+            "residual_cm_s": 411.09
+          },
+          "clip_dir_alignment": -0.7071,
+          "clip_direction_error_deg": 135.0,
+          "clip_root_speed_cm_s": 170.45,
+          "anchored_cadence_steps_per_min": 157.97,
+          "anchored_cycle_sec": 0.7596,
+          "anchored_stride_cm": 174.71
+        }
+      },
+      {
+        "row": "run",
+        "direction": -135.0,
+        "speed": 435.0,
+        "role_requested": "run_bl",
+        "role_used": "run_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 0.75,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": true,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": -135.0,
+          "anchor_speed_cm_s": 435.0,
+          "rate_scale": 0.75,
+          "ankle": {
+            "world_vx": 324.24,
+            "world_vy": -744.58,
+            "along_cm_s": 755.77,
+            "lateral_cm_s": -297.23,
+            "residual_cm_s": 812.11
+          },
+          "ball": {
+            "world_vx": 319.0,
+            "world_vy": -795.7,
+            "along_cm_s": 788.21,
+            "lateral_cm_s": -337.08,
+            "residual_cm_s": 857.26
+          },
+          "clip_dir_alignment": -0.7071,
+          "clip_direction_error_deg": 135.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 180.0,
+          "anchored_cycle_sec": 0.6667,
+          "anchored_stride_cm": 290.0
+        }
+      },
+      {
+        "row": "run",
+        "direction": -45.0,
+        "speed": 435.0,
+        "role_requested": "run_fl",
+        "role_used": "run_fl",
+        "fallback_used": false,
+        "clip_id": "M_Relaxed_Run_Loop_FL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+        "tier": "A",
+        "rate_scale": 1.1229,
+        "natural_speed_cm_s": 387.39,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": -45.0,
+          "anchor_speed_cm_s": 435.0,
+          "rate_scale": 1.1229,
+          "ankle": {
+            "world_vx": 63.39,
+            "world_vy": 79.18,
+            "along_cm_s": 100.82,
+            "lateral_cm_s": 11.16,
+            "residual_cm_s": 101.43
+          },
+          "ball": {
+            "world_vx": 25.81,
+            "world_vy": 34.34,
+            "along_cm_s": 42.53,
+            "lateral_cm_s": 6.03,
+            "residual_cm_s": 42.96
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 387.39,
+          "anchored_cadence_steps_per_min": 185.86,
+          "anchored_cycle_sec": 0.6456,
+          "anchored_stride_cm": 280.86
+        }
+      },
+      {
+        "row": "run",
+        "direction": 0.0,
+        "speed": 435.0,
+        "role_requested": "run_f",
+        "role_used": "run_f",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 0.75,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": true,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 0.0,
+          "anchor_speed_cm_s": 435.0,
+          "rate_scale": 0.75,
+          "ankle": {
+            "world_vx": 16.64,
+            "world_vy": -1.99,
+            "along_cm_s": -1.99,
+            "lateral_cm_s": -16.64,
+            "residual_cm_s": 16.76
+          },
+          "ball": {
+            "world_vx": 11.41,
+            "world_vy": -53.11,
+            "along_cm_s": -53.11,
+            "lateral_cm_s": -11.41,
+            "residual_cm_s": 54.32
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 180.0,
+          "anchored_cycle_sec": 0.6667,
+          "anchored_stride_cm": 290.0
+        }
+      },
+      {
+        "row": "run",
+        "direction": 45.0,
+        "speed": 435.0,
+        "role_requested": "run_fr",
+        "role_used": "run_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 0.75,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": true,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 45.0,
+          "anchor_speed_cm_s": 435.0,
+          "rate_scale": 0.75,
+          "ankle": {
+            "world_vx": -290.95,
+            "world_vy": -129.39,
+            "along_cm_s": 114.23,
+            "lateral_cm_s": 297.23,
+            "residual_cm_s": 318.42
+          },
+          "ball": {
+            "world_vx": -296.18,
+            "world_vy": -180.52,
+            "along_cm_s": 81.79,
+            "lateral_cm_s": 337.08,
+            "residual_cm_s": 346.86
+          },
+          "clip_dir_alignment": 0.7071,
+          "clip_direction_error_deg": 45.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 180.0,
+          "anchored_cycle_sec": 0.6667,
+          "anchored_stride_cm": 290.0
+        }
+      },
+      {
+        "row": "run",
+        "direction": 135.0,
+        "speed": 435.0,
+        "role_requested": "run_br",
+        "role_used": "run_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 0.75,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": true,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 135.0,
+          "anchor_speed_cm_s": 435.0,
+          "rate_scale": 0.75,
+          "ankle": {
+            "world_vx": -290.95,
+            "world_vy": -744.58,
+            "along_cm_s": 732.23,
+            "lateral_cm_s": 320.77,
+            "residual_cm_s": 799.4
+          },
+          "ball": {
+            "world_vx": -296.18,
+            "world_vy": -795.7,
+            "along_cm_s": 772.08,
+            "lateral_cm_s": 353.21,
+            "residual_cm_s": 849.04
+          },
+          "clip_dir_alignment": -0.7071,
+          "clip_direction_error_deg": 135.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 180.0,
+          "anchored_cycle_sec": 0.6667,
+          "anchored_stride_cm": 290.0
+        }
+      },
+      {
+        "row": "sprint",
+        "direction": -45.0,
+        "speed": 810.0,
+        "role_requested": "sprint_fl",
+        "role_used": "sprint_fl",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 1.1201,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": -45.0,
+          "anchor_speed_cm_s": 810.0,
+          "rate_scale": 1.1201,
+          "ankle": {
+            "world_vx": 597.62,
+            "world_vy": -79.88,
+            "along_cm_s": 366.1,
+            "lateral_cm_s": -479.06,
+            "residual_cm_s": 602.93
+          },
+          "ball": {
+            "world_vx": 589.79,
+            "world_vy": -156.23,
+            "along_cm_s": 306.58,
+            "lateral_cm_s": -527.52,
+            "residual_cm_s": 610.13
+          },
+          "clip_dir_alignment": 0.7071,
+          "clip_direction_error_deg": 45.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 268.83,
+          "anchored_cycle_sec": 0.4464,
+          "anchored_stride_cm": 361.57
+        }
+      },
+      {
+        "row": "sprint",
+        "direction": 0.0,
+        "speed": 810.0,
+        "role_requested": "sprint_f",
+        "role_used": "sprint_f",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 1.1201,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 0.0,
+          "anchor_speed_cm_s": 810.0,
+          "rate_scale": 1.1201,
+          "ankle": {
+            "world_vx": 24.86,
+            "world_vy": 157.37,
+            "along_cm_s": 157.37,
+            "lateral_cm_s": -24.86,
+            "residual_cm_s": 159.32
+          },
+          "ball": {
+            "world_vx": 17.04,
+            "world_vy": 81.02,
+            "along_cm_s": 81.02,
+            "lateral_cm_s": -17.04,
+            "residual_cm_s": 82.79
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 268.83,
+          "anchored_cycle_sec": 0.4464,
+          "anchored_stride_cm": 361.57
+        }
+      },
+      {
+        "row": "sprint",
+        "direction": 45.0,
+        "speed": 810.0,
+        "role_requested": "sprint_fr",
+        "role_used": "sprint_fr",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 1.1201,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 45.0,
+          "anchor_speed_cm_s": 810.0,
+          "rate_scale": 1.1201,
+          "ankle": {
+            "world_vx": -547.9,
+            "world_vy": -79.88,
+            "along_cm_s": 330.94,
+            "lateral_cm_s": 443.9,
+            "residual_cm_s": 553.69
+          },
+          "ball": {
+            "world_vx": -555.72,
+            "world_vy": -156.23,
+            "along_cm_s": 282.48,
+            "lateral_cm_s": 503.42,
+            "residual_cm_s": 577.26
+          },
+          "clip_dir_alignment": 0.7071,
+          "clip_direction_error_deg": 45.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 268.83,
+          "anchored_cycle_sec": 0.4464,
+          "anchored_stride_cm": 361.57
+        }
+      }
+    ],
+    "problems": [],
+    "skipped_optional": [
+      {
+        "row": "walk",
+        "direction": -180.0,
+        "speed": 230.0,
+        "role": "walk_b",
+        "optional": true
+      },
+      {
+        "row": "walk",
+        "direction": 180.0,
+        "speed": 230.0,
+        "role": "walk_b",
+        "optional": true
+      },
+      {
+        "row": "run",
+        "direction": -180.0,
+        "speed": 435.0,
+        "role": "run_b",
+        "optional": true
+      },
+      {
+        "row": "run",
+        "direction": 180.0,
+        "speed": 435.0,
+        "role": "run_b",
+        "optional": true
+      }
+    ],
+    "used_roles": {
+      "idle": 9,
+      "walk_f": 5,
+      "run_f": 4,
+      "run_fl": 1,
+      "sprint_fl": 1,
+      "sprint_f": 1,
+      "sprint_fr": 1
+    },
+    "marker_validation": {
+      "sample_count": 22,
+      "marked_sample_count": 13,
+      "unmarked_sample_count": 9,
+      "expected_sample_index_with_markers": 9,
+      "marker_sync_will_activate": true,
+      "note": "UE5.9 ValidateSampleData_Internal requires every marked sample to share a cyclic marker-name pattern; unmarked samples (idle/fall) are ignored."
+    },
+    "summary": {
+      "sample_count": 22,
+      "moving_sample_count": 13,
+      "unique_clips": [
+        "LookAtPOI_test_sprint_loop",
+        "LookAtPOI_test_walk_loop",
+        "M_Relaxed_Run_Loop_FL"
+      ],
+      "used_roles": {
+        "idle": 9,
+        "walk_f": 5,
+        "run_f": 4,
+        "run_fl": 1,
+        "sprint_fl": 1,
+        "sprint_f": 1,
+        "sprint_fr": 1
+      },
+      "problems": [],
+      "skipped_optional": [
+        {
+          "row": "walk",
+          "direction": -180.0,
+          "speed": 230.0,
+          "role": "walk_b",
+          "optional": true
+        },
+        {
+          "row": "walk",
+          "direction": 180.0,
+          "speed": 230.0,
+          "role": "walk_b",
+          "optional": true
+        },
+        {
+          "row": "run",
+          "direction": -180.0,
+          "speed": 435.0,
+          "role": "run_b",
+          "optional": true
+        },
+        {
+          "row": "run",
+          "direction": 180.0,
+          "speed": 435.0,
+          "role": "run_b",
+          "optional": true
+        }
+      ],
+      "marker_validation": {
+        "sample_count": 22,
+        "marked_sample_count": 13,
+        "unmarked_sample_count": 9,
+        "expected_sample_index_with_markers": 9,
+        "marker_sync_will_activate": true,
+        "note": "UE5.9 ValidateSampleData_Internal requires every marked sample to share a cyclic marker-name pattern; unmarked samples (idle/fall) are ignored."
+      },
+      "mean_ball_residual_cm_s": 353.91,
+      "max_ball_residual_cm_s": 857.26,
+      "mean_ankle_residual_cm_s": 347.82,
+      "max_ankle_residual_cm_s": 812.11,
+      "mean_direction_error_deg": 58.85,
+      "max_direction_error_deg": 135.0,
+      "direction_mismatch_sample_count": 9,
+      "rate_clamped_sample_count": 4,
+      "fallback_sample_count": 7,
+      "direction_mismatch_samples": [
+        {
+          "row": "walk",
+          "dir": -135.0,
+          "speed": 230.0,
+          "role": "walk_bl",
+          "clip": "LookAtPOI_test_walk_loop",
+          "dir_err_deg": 135.0,
+          "ball_residual_cm_s": 412.52
+        },
+        {
+          "row": "walk",
+          "dir": -45.0,
+          "speed": 230.0,
+          "role": "walk_fl",
+          "clip": "LookAtPOI_test_walk_loop",
+          "dir_err_deg": 45.0,
+          "ball_residual_cm_s": 172.78
+        },
+        {
+          "row": "walk",
+          "dir": 45.0,
+          "speed": 230.0,
+          "role": "walk_fr",
+          "clip": "LookAtPOI_test_walk_loop",
+          "dir_err_deg": 45.0,
+          "ball_residual_cm_s": 169.36
+        },
+        {
+          "row": "walk",
+          "dir": 135.0,
+          "speed": 230.0,
+          "role": "walk_br",
+          "clip": "LookAtPOI_test_walk_loop",
+          "dir_err_deg": 135.0,
+          "ball_residual_cm_s": 411.09
+        },
+        {
+          "row": "run",
+          "dir": -135.0,
+          "speed": 435.0,
+          "role": "run_bl",
+          "clip": "LookAtPOI_test_sprint_loop",
+          "dir_err_deg": 135.0,
+          "ball_residual_cm_s": 857.26
+        },
+        {
+          "row": "run",
+          "dir": 45.0,
+          "speed": 435.0,
+          "role": "run_fr",
+          "clip": "LookAtPOI_test_sprint_loop",
+          "dir_err_deg": 45.0,
+          "ball_residual_cm_s": 346.86
+        },
+        {
+          "row": "run",
+          "dir": 135.0,
+          "speed": 435.0,
+          "role": "run_br",
+          "clip": "LookAtPOI_test_sprint_loop",
+          "dir_err_deg": 135.0,
+          "ball_residual_cm_s": 849.04
+        },
+        {
+          "row": "sprint",
+          "dir": -45.0,
+          "speed": 810.0,
+          "role": "sprint_fl",
+          "clip": "LookAtPOI_test_sprint_loop",
+          "dir_err_deg": 45.0,
+          "ball_residual_cm_s": 610.13
+        },
+        {
+          "row": "sprint",
+          "dir": 45.0,
+          "speed": 810.0,
+          "role": "sprint_fr",
+          "clip": "LookAtPOI_test_sprint_loop",
+          "dir_err_deg": 45.0,
+          "ball_residual_cm_s": 577.26
+        }
+      ],
+      "rate_clamped_samples": [
+        {
+          "row": "run",
+          "dir": -135.0,
+          "speed": 435.0,
+          "clip": "LookAtPOI_test_sprint_loop",
+          "natural_speed": 723.14,
+          "rate_scale": 0.75,
+          "ball_residual_cm_s": 857.26,
+          "ankle_residual_cm_s": 812.11
+        },
+        {
+          "row": "run",
+          "dir": 0.0,
+          "speed": 435.0,
+          "clip": "LookAtPOI_test_sprint_loop",
+          "natural_speed": 723.14,
+          "rate_scale": 0.75,
+          "ball_residual_cm_s": 54.32,
+          "ankle_residual_cm_s": 16.76
+        },
+        {
+          "row": "run",
+          "dir": 45.0,
+          "speed": 435.0,
+          "clip": "LookAtPOI_test_sprint_loop",
+          "natural_speed": 723.14,
+          "rate_scale": 0.75,
+          "ball_residual_cm_s": 346.86,
+          "ankle_residual_cm_s": 318.42
+        },
+        {
+          "row": "run",
+          "dir": 135.0,
+          "speed": 435.0,
+          "clip": "LookAtPOI_test_sprint_loop",
+          "natural_speed": 723.14,
+          "rate_scale": 0.75,
+          "ball_residual_cm_s": 849.04,
+          "ankle_residual_cm_s": 799.4
+        }
+      ],
+      "selected_roles": {
+        "idle": "LookAtPOI_test_relaxed_idle_loop",
+        "walk_f": "LookAtPOI_test_walk_loop",
+        "walk_fl": null,
+        "walk_fr": null,
+        "walk_bl": null,
+        "walk_br": null,
+        "walk_b": null,
+        "run_f": "LookAtPOI_test_sprint_loop",
+        "run_fl": "M_Relaxed_Run_Loop_FL",
+        "run_fr": null,
+        "run_bl": null,
+        "run_br": null,
+        "run_b": null,
+        "sprint_f": "LookAtPOI_test_sprint_loop",
+        "sprint_fl": "LookAtPOI_test_sprint_loop",
+        "sprint_fr": "LookAtPOI_test_sprint_loop",
+        "fall": "M_Relaxed_Jump_Loop_Fall",
+        "crouch_idle": "LookAtPOI_test_crouch_loop",
+        "crouch_walk": null,
+        "jump_start": null,
+        "land": null
+      },
+      "selection_problems": []
+    }
+  },
+  "blendspace_recommended": {
+    "axes": [
+      {
+        "name": "Direction",
+        "min": -180.0,
+        "max": 180.0,
+        "grid": 8,
+        "snap": true
+      },
+      {
+        "name": "Speed",
+        "min": 0.0,
+        "max": 900.0,
+        "grid": 9,
+        "snap": false
+      }
+    ],
+    "rate_scale_clamp": [
+      0.75,
+      1.35
+    ],
+    "role_overrides": {
+      "run_fr": [
+        "M_Relaxed_Run_Loop_FR"
+      ],
+      "run_bl": [
+        "M_Relaxed_Run_Loop_BL"
+      ],
+      "run_br": [
+        "M_Relaxed_Run_Loop_BR"
+      ],
+      "crouch_walk": [
+        "LookAtPOI_test_crouch_loop"
+      ],
+      "crouch_idle": []
+    },
+    "auto_overrides": [
+      {
+        "kind": "auto_role_override",
+        "role": "run_fr",
+        "clip_ids": [
+          "M_Relaxed_Run_Loop_FR"
+        ],
+        "reason": "prefer available clean diagonal run loop over missing staged candidate"
+      },
+      {
+        "kind": "auto_role_override",
+        "role": "run_bl",
+        "clip_ids": [
+          "M_Relaxed_Run_Loop_BL"
+        ],
+        "reason": "prefer available clean diagonal run loop over missing staged candidate"
+      },
+      {
+        "kind": "auto_role_override",
+        "role": "run_br",
+        "clip_ids": [
+          "M_Relaxed_Run_Loop_BR"
+        ],
+        "reason": "prefer available clean diagonal run loop over missing staged candidate"
+      },
+      {
+        "kind": "auto_role_override",
+        "role": "crouch_walk",
+        "clip_ids": [
+          "LookAtPOI_test_crouch_loop"
+        ],
+        "reason": "prefer available clean moving crouch loops; clean LookAtPOI crouch loop is the final fallback"
+      },
+      {
+        "kind": "auto_role_override",
+        "role": "crouch_idle",
+        "clip_ids": [],
+        "reason": "no stationary crouch idle in corpus; disable moving crouch loop as idle"
+      }
+    ],
+    "selected_roles": {
+      "idle": "LookAtPOI_test_relaxed_idle_loop",
+      "walk_f": "LookAtPOI_test_walk_loop",
+      "walk_fl": null,
+      "walk_fr": null,
+      "walk_bl": null,
+      "walk_br": null,
+      "walk_b": null,
+      "run_f": "LookAtPOI_test_sprint_loop",
+      "run_fl": "M_Relaxed_Run_Loop_FL",
+      "run_fr": "M_Relaxed_Run_Loop_FR",
+      "run_bl": "M_Relaxed_Run_Loop_BL",
+      "run_br": "M_Relaxed_Run_Loop_BR",
+      "run_b": null,
+      "sprint_f": "LookAtPOI_test_sprint_loop",
+      "sprint_fl": "LookAtPOI_test_sprint_loop",
+      "sprint_fr": "LookAtPOI_test_sprint_loop",
+      "fall": "M_Relaxed_Jump_Loop_Fall",
+      "crouch_idle": null,
+      "crouch_walk": "LookAtPOI_test_crouch_loop",
+      "jump_start": null,
+      "land": null
+    },
+    "selection_problems": [],
+    "samples": [
+      {
+        "row": "idle",
+        "direction": -180.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": -180.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": -135.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": -135.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": -90.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": -90.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": -45.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": -45.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": 0.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": 0.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": 45.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": 45.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": 90.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": 90.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": 135.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": 135.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "idle",
+        "direction": 180.0,
+        "speed": 0.0,
+        "role_requested": "idle",
+        "role_used": "idle",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "tier": "A",
+        "rate_scale": 1.0,
+        "natural_speed_cm_s": 0.0,
+        "natural_speed_source": "idle",
+        "rate_clamped": false,
+        "markers_planned": 0,
+        "marker_pattern_ok": false,
+        "is_marked_loop": false,
+        "slip": {
+          "direction_deg": 180.0,
+          "anchor_speed_cm_s": 0.0,
+          "rate_scale": 1.0,
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          },
+          "clip_direction_error_deg": 0.0
+        }
+      },
+      {
+        "row": "walk",
+        "direction": -135.0,
+        "speed": 230.0,
+        "role_requested": "walk_bl",
+        "role_used": "walk_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "tier": "A",
+        "rate_scale": 1.3494,
+        "natural_speed_cm_s": 170.45,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": -135.0,
+          "anchor_speed_cm_s": 230.0,
+          "rate_scale": 1.3494,
+          "ankle": {
+            "world_vx": 163.9,
+            "world_vy": -361.83,
+            "along_cm_s": 371.75,
+            "lateral_cm_s": -139.96,
+            "residual_cm_s": 397.22
+          },
+          "ball": {
+            "world_vx": 164.44,
+            "world_vy": -378.33,
+            "along_cm_s": 383.79,
+            "lateral_cm_s": -151.24,
+            "residual_cm_s": 412.52
+          },
+          "clip_dir_alignment": -0.7071,
+          "clip_direction_error_deg": 135.0,
+          "clip_root_speed_cm_s": 170.45,
+          "anchored_cadence_steps_per_min": 157.97,
+          "anchored_cycle_sec": 0.7596,
+          "anchored_stride_cm": 174.71
+        }
+      },
+      {
+        "row": "walk",
+        "direction": -45.0,
+        "speed": 230.0,
+        "role_requested": "walk_fl",
+        "role_used": "walk_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "tier": "A",
+        "rate_scale": 1.3494,
+        "natural_speed_cm_s": 170.45,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": -45.0,
+          "anchor_speed_cm_s": 230.0,
+          "rate_scale": 1.3494,
+          "ankle": {
+            "world_vx": 163.9,
+            "world_vy": -36.56,
+            "along_cm_s": 90.04,
+            "lateral_cm_s": -141.75,
+            "residual_cm_s": 167.93
+          },
+          "ball": {
+            "world_vx": 164.44,
+            "world_vy": -53.06,
+            "along_cm_s": 78.76,
+            "lateral_cm_s": -153.79,
+            "residual_cm_s": 172.78
+          },
+          "clip_dir_alignment": 0.7071,
+          "clip_direction_error_deg": 45.0,
+          "clip_root_speed_cm_s": 170.45,
+          "anchored_cadence_steps_per_min": 157.97,
+          "anchored_cycle_sec": 0.7596,
+          "anchored_stride_cm": 174.71
+        }
+      },
+      {
+        "row": "walk",
+        "direction": 0.0,
+        "speed": 230.0,
+        "role_requested": "walk_f",
+        "role_used": "walk_f",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "tier": "A",
+        "rate_scale": 1.3494,
+        "natural_speed_cm_s": 170.45,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 0.0,
+          "anchor_speed_cm_s": 230.0,
+          "rate_scale": 1.3494,
+          "ankle": {
+            "world_vx": 1.27,
+            "world_vy": 30.8,
+            "along_cm_s": 30.8,
+            "lateral_cm_s": -1.27,
+            "residual_cm_s": 30.83
+          },
+          "ball": {
+            "world_vx": 1.8,
+            "world_vy": 14.31,
+            "along_cm_s": 14.31,
+            "lateral_cm_s": -1.8,
+            "residual_cm_s": 14.42
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 170.45,
+          "anchored_cadence_steps_per_min": 157.97,
+          "anchored_cycle_sec": 0.7596,
+          "anchored_stride_cm": 174.71
+        }
+      },
+      {
+        "row": "walk",
+        "direction": 45.0,
+        "speed": 230.0,
+        "role_requested": "walk_fr",
+        "role_used": "walk_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "tier": "A",
+        "rate_scale": 1.3494,
+        "natural_speed_cm_s": 170.45,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 45.0,
+          "anchor_speed_cm_s": 230.0,
+          "rate_scale": 1.3494,
+          "ankle": {
+            "world_vx": -161.37,
+            "world_vy": -36.56,
+            "along_cm_s": 88.25,
+            "lateral_cm_s": 139.96,
+            "residual_cm_s": 165.46
+          },
+          "ball": {
+            "world_vx": -160.83,
+            "world_vy": -53.06,
+            "along_cm_s": 76.21,
+            "lateral_cm_s": 151.24,
+            "residual_cm_s": 169.36
+          },
+          "clip_dir_alignment": 0.7071,
+          "clip_direction_error_deg": 45.0,
+          "clip_root_speed_cm_s": 170.45,
+          "anchored_cadence_steps_per_min": 157.97,
+          "anchored_cycle_sec": 0.7596,
+          "anchored_stride_cm": 174.71
+        }
+      },
+      {
+        "row": "walk",
+        "direction": 135.0,
+        "speed": 230.0,
+        "role_requested": "walk_br",
+        "role_used": "walk_f",
+        "fallback_used": true,
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "tier": "A",
+        "rate_scale": 1.3494,
+        "natural_speed_cm_s": 170.45,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 135.0,
+          "anchor_speed_cm_s": 230.0,
+          "rate_scale": 1.3494,
+          "ankle": {
+            "world_vx": -161.37,
+            "world_vy": -361.83,
+            "along_cm_s": 369.96,
+            "lateral_cm_s": 141.75,
+            "residual_cm_s": 396.18
+          },
+          "ball": {
+            "world_vx": -160.83,
+            "world_vy": -378.33,
+            "along_cm_s": 381.24,
+            "lateral_cm_s": 153.79,
+            "residual_cm_s": 411.09
+          },
+          "clip_dir_alignment": -0.7071,
+          "clip_direction_error_deg": 135.0,
+          "clip_root_speed_cm_s": 170.45,
+          "anchored_cadence_steps_per_min": 157.97,
+          "anchored_cycle_sec": 0.7596,
+          "anchored_stride_cm": 174.71
+        }
+      },
+      {
+        "row": "run",
+        "direction": -135.0,
+        "speed": 435.0,
+        "role_requested": "run_bl",
+        "role_used": "run_bl",
+        "fallback_used": false,
+        "clip_id": "M_Relaxed_Run_Loop_BL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BL",
+        "tier": "",
+        "rate_scale": 1.1229,
+        "natural_speed_cm_s": 387.39,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": -135.0,
+          "anchor_speed_cm_s": 435.0,
+          "rate_scale": 1.1229,
+          "ankle": {
+            "world_vx": 15.86,
+            "world_vy": -24.37,
+            "along_cm_s": 28.45,
+            "lateral_cm_s": -6.01,
+            "residual_cm_s": 29.08
+          },
+          "ball": {
+            "world_vx": -3.93,
+            "world_vy": 1.5,
+            "along_cm_s": -3.84,
+            "lateral_cm_s": -1.72,
+            "residual_cm_s": 4.21
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 387.39,
+          "anchored_cadence_steps_per_min": 207.31,
+          "anchored_cycle_sec": 0.5789,
+          "anchored_stride_cm": 251.8
+        }
+      },
+      {
+        "row": "run",
+        "direction": -45.0,
+        "speed": 435.0,
+        "role_requested": "run_fl",
+        "role_used": "run_fl",
+        "fallback_used": false,
+        "clip_id": "M_Relaxed_Run_Loop_FL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+        "tier": "A",
+        "rate_scale": 1.1229,
+        "natural_speed_cm_s": 387.39,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": -45.0,
+          "anchor_speed_cm_s": 435.0,
+          "rate_scale": 1.1229,
+          "ankle": {
+            "world_vx": 63.39,
+            "world_vy": 79.18,
+            "along_cm_s": 100.82,
+            "lateral_cm_s": 11.16,
+            "residual_cm_s": 101.43
+          },
+          "ball": {
+            "world_vx": 25.81,
+            "world_vy": 34.34,
+            "along_cm_s": 42.53,
+            "lateral_cm_s": 6.03,
+            "residual_cm_s": 42.96
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 387.39,
+          "anchored_cadence_steps_per_min": 185.86,
+          "anchored_cycle_sec": 0.6456,
+          "anchored_stride_cm": 280.86
+        }
+      },
+      {
+        "row": "run",
+        "direction": 0.0,
+        "speed": 435.0,
+        "role_requested": "run_f",
+        "role_used": "run_f",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 0.75,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": true,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 0.0,
+          "anchor_speed_cm_s": 435.0,
+          "rate_scale": 0.75,
+          "ankle": {
+            "world_vx": 16.64,
+            "world_vy": -1.99,
+            "along_cm_s": -1.99,
+            "lateral_cm_s": -16.64,
+            "residual_cm_s": 16.76
+          },
+          "ball": {
+            "world_vx": 11.41,
+            "world_vy": -53.11,
+            "along_cm_s": -53.11,
+            "lateral_cm_s": -11.41,
+            "residual_cm_s": 54.32
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 180.0,
+          "anchored_cycle_sec": 0.6667,
+          "anchored_stride_cm": 290.0
+        }
+      },
+      {
+        "row": "run",
+        "direction": 45.0,
+        "speed": 435.0,
+        "role_requested": "run_fr",
+        "role_used": "run_fr",
+        "fallback_used": false,
+        "clip_id": "M_Relaxed_Run_Loop_FR",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FR",
+        "tier": "",
+        "rate_scale": 1.1229,
+        "natural_speed_cm_s": 387.39,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 45.0,
+          "anchor_speed_cm_s": 435.0,
+          "rate_scale": 1.1229,
+          "ankle": {
+            "world_vx": -67.5,
+            "world_vy": 78.25,
+            "along_cm_s": 103.06,
+            "lateral_cm_s": -7.6,
+            "residual_cm_s": 103.34
+          },
+          "ball": {
+            "world_vx": -28.62,
+            "world_vy": 34.32,
+            "along_cm_s": 44.5,
+            "lateral_cm_s": -4.03,
+            "residual_cm_s": 44.69
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 387.39,
+          "anchored_cadence_steps_per_min": 185.86,
+          "anchored_cycle_sec": 0.6456,
+          "anchored_stride_cm": 280.86
+        }
+      },
+      {
+        "row": "run",
+        "direction": 135.0,
+        "speed": 435.0,
+        "role_requested": "run_br",
+        "role_used": "run_br",
+        "fallback_used": false,
+        "clip_id": "M_Relaxed_Run_Loop_BR",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BR",
+        "tier": "",
+        "rate_scale": 1.1229,
+        "natural_speed_cm_s": 387.39,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 135.0,
+          "anchor_speed_cm_s": 435.0,
+          "rate_scale": 1.1229,
+          "ankle": {
+            "world_vx": -13.47,
+            "world_vy": -27.48,
+            "along_cm_s": 28.95,
+            "lateral_cm_s": 9.91,
+            "residual_cm_s": 30.6
+          },
+          "ball": {
+            "world_vx": 1.44,
+            "world_vy": 1.23,
+            "along_cm_s": -1.88,
+            "lateral_cm_s": 0.15,
+            "residual_cm_s": 1.89
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 387.39,
+          "anchored_cadence_steps_per_min": 207.31,
+          "anchored_cycle_sec": 0.5789,
+          "anchored_stride_cm": 251.8
+        }
+      },
+      {
+        "row": "sprint",
+        "direction": -45.0,
+        "speed": 810.0,
+        "role_requested": "sprint_fl",
+        "role_used": "sprint_fl",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 1.1201,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": -45.0,
+          "anchor_speed_cm_s": 810.0,
+          "rate_scale": 1.1201,
+          "ankle": {
+            "world_vx": 597.62,
+            "world_vy": -79.88,
+            "along_cm_s": 366.1,
+            "lateral_cm_s": -479.06,
+            "residual_cm_s": 602.93
+          },
+          "ball": {
+            "world_vx": 589.79,
+            "world_vy": -156.23,
+            "along_cm_s": 306.58,
+            "lateral_cm_s": -527.52,
+            "residual_cm_s": 610.13
+          },
+          "clip_dir_alignment": 0.7071,
+          "clip_direction_error_deg": 45.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 268.83,
+          "anchored_cycle_sec": 0.4464,
+          "anchored_stride_cm": 361.57
+        }
+      },
+      {
+        "row": "sprint",
+        "direction": 0.0,
+        "speed": 810.0,
+        "role_requested": "sprint_f",
+        "role_used": "sprint_f",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 1.1201,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 0.0,
+          "anchor_speed_cm_s": 810.0,
+          "rate_scale": 1.1201,
+          "ankle": {
+            "world_vx": 24.86,
+            "world_vy": 157.37,
+            "along_cm_s": 157.37,
+            "lateral_cm_s": -24.86,
+            "residual_cm_s": 159.32
+          },
+          "ball": {
+            "world_vx": 17.04,
+            "world_vy": 81.02,
+            "along_cm_s": 81.02,
+            "lateral_cm_s": -17.04,
+            "residual_cm_s": 82.79
+          },
+          "clip_dir_alignment": 1.0,
+          "clip_direction_error_deg": 0.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 268.83,
+          "anchored_cycle_sec": 0.4464,
+          "anchored_stride_cm": 361.57
+        }
+      },
+      {
+        "row": "sprint",
+        "direction": 45.0,
+        "speed": 810.0,
+        "role_requested": "sprint_fr",
+        "role_used": "sprint_fr",
+        "fallback_used": false,
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "tier": "A",
+        "rate_scale": 1.1201,
+        "natural_speed_cm_s": 723.14,
+        "natural_speed_source": "pre_root_speed_avg_cm_s",
+        "rate_clamped": false,
+        "markers_planned": 8,
+        "marker_pattern_ok": true,
+        "is_marked_loop": true,
+        "slip": {
+          "direction_deg": 45.0,
+          "anchor_speed_cm_s": 810.0,
+          "rate_scale": 1.1201,
+          "ankle": {
+            "world_vx": -547.9,
+            "world_vy": -79.88,
+            "along_cm_s": 330.94,
+            "lateral_cm_s": 443.9,
+            "residual_cm_s": 553.69
+          },
+          "ball": {
+            "world_vx": -555.72,
+            "world_vy": -156.23,
+            "along_cm_s": 282.48,
+            "lateral_cm_s": 503.42,
+            "residual_cm_s": 577.26
+          },
+          "clip_dir_alignment": 0.7071,
+          "clip_direction_error_deg": 45.0,
+          "clip_root_speed_cm_s": 723.14,
+          "anchored_cadence_steps_per_min": 268.83,
+          "anchored_cycle_sec": 0.4464,
+          "anchored_stride_cm": 361.57
+        }
+      }
+    ],
+    "problems": [],
+    "skipped_optional": [
+      {
+        "row": "walk",
+        "direction": -180.0,
+        "speed": 230.0,
+        "role": "walk_b",
+        "optional": true
+      },
+      {
+        "row": "walk",
+        "direction": 180.0,
+        "speed": 230.0,
+        "role": "walk_b",
+        "optional": true
+      },
+      {
+        "row": "run",
+        "direction": -180.0,
+        "speed": 435.0,
+        "role": "run_b",
+        "optional": true
+      },
+      {
+        "row": "run",
+        "direction": 180.0,
+        "speed": 435.0,
+        "role": "run_b",
+        "optional": true
+      }
+    ],
+    "used_roles": {
+      "idle": 9,
+      "walk_f": 5,
+      "run_bl": 1,
+      "run_fl": 1,
+      "run_f": 1,
+      "run_fr": 1,
+      "run_br": 1,
+      "sprint_fl": 1,
+      "sprint_f": 1,
+      "sprint_fr": 1
+    },
+    "marker_validation": {
+      "sample_count": 22,
+      "marked_sample_count": 13,
+      "unmarked_sample_count": 9,
+      "expected_sample_index_with_markers": 9,
+      "marker_sync_will_activate": true,
+      "note": "UE5.9 ValidateSampleData_Internal requires every marked sample to share a cyclic marker-name pattern; unmarked samples (idle/fall) are ignored."
+    },
+    "summary": {
+      "sample_count": 22,
+      "moving_sample_count": 13,
+      "unique_clips": [
+        "LookAtPOI_test_sprint_loop",
+        "LookAtPOI_test_walk_loop",
+        "M_Relaxed_Run_Loop_BL",
+        "M_Relaxed_Run_Loop_BR",
+        "M_Relaxed_Run_Loop_FL",
+        "M_Relaxed_Run_Loop_FR"
+      ],
+      "used_roles": {
+        "idle": 9,
+        "walk_f": 5,
+        "run_bl": 1,
+        "run_fl": 1,
+        "run_f": 1,
+        "run_fr": 1,
+        "run_br": 1,
+        "sprint_fl": 1,
+        "sprint_f": 1,
+        "sprint_fr": 1
+      },
+      "problems": [],
+      "skipped_optional": [
+        {
+          "row": "walk",
+          "direction": -180.0,
+          "speed": 230.0,
+          "role": "walk_b",
+          "optional": true
+        },
+        {
+          "row": "walk",
+          "direction": 180.0,
+          "speed": 230.0,
+          "role": "walk_b",
+          "optional": true
+        },
+        {
+          "row": "run",
+          "direction": -180.0,
+          "speed": 435.0,
+          "role": "run_b",
+          "optional": true
+        },
+        {
+          "row": "run",
+          "direction": 180.0,
+          "speed": 435.0,
+          "role": "run_b",
+          "optional": true
+        }
+      ],
+      "marker_validation": {
+        "sample_count": 22,
+        "marked_sample_count": 13,
+        "unmarked_sample_count": 9,
+        "expected_sample_index_with_markers": 9,
+        "marker_sync_will_activate": true,
+        "note": "UE5.9 ValidateSampleData_Internal requires every marked sample to share a cyclic marker-name pattern; unmarked samples (idle/fall) are ignored."
+      },
+      "mean_ball_residual_cm_s": 199.88,
+      "max_ball_residual_cm_s": 610.13,
+      "mean_ankle_residual_cm_s": 211.91,
+      "max_ankle_residual_cm_s": 602.93,
+      "mean_direction_error_deg": 34.62,
+      "max_direction_error_deg": 135.0,
+      "direction_mismatch_sample_count": 6,
+      "rate_clamped_sample_count": 1,
+      "fallback_sample_count": 4,
+      "direction_mismatch_samples": [
+        {
+          "row": "walk",
+          "dir": -135.0,
+          "speed": 230.0,
+          "role": "walk_bl",
+          "clip": "LookAtPOI_test_walk_loop",
+          "dir_err_deg": 135.0,
+          "ball_residual_cm_s": 412.52
+        },
+        {
+          "row": "walk",
+          "dir": -45.0,
+          "speed": 230.0,
+          "role": "walk_fl",
+          "clip": "LookAtPOI_test_walk_loop",
+          "dir_err_deg": 45.0,
+          "ball_residual_cm_s": 172.78
+        },
+        {
+          "row": "walk",
+          "dir": 45.0,
+          "speed": 230.0,
+          "role": "walk_fr",
+          "clip": "LookAtPOI_test_walk_loop",
+          "dir_err_deg": 45.0,
+          "ball_residual_cm_s": 169.36
+        },
+        {
+          "row": "walk",
+          "dir": 135.0,
+          "speed": 230.0,
+          "role": "walk_br",
+          "clip": "LookAtPOI_test_walk_loop",
+          "dir_err_deg": 135.0,
+          "ball_residual_cm_s": 411.09
+        },
+        {
+          "row": "sprint",
+          "dir": -45.0,
+          "speed": 810.0,
+          "role": "sprint_fl",
+          "clip": "LookAtPOI_test_sprint_loop",
+          "dir_err_deg": 45.0,
+          "ball_residual_cm_s": 610.13
+        },
+        {
+          "row": "sprint",
+          "dir": 45.0,
+          "speed": 810.0,
+          "role": "sprint_fr",
+          "clip": "LookAtPOI_test_sprint_loop",
+          "dir_err_deg": 45.0,
+          "ball_residual_cm_s": 577.26
+        }
+      ],
+      "rate_clamped_samples": [
+        {
+          "row": "run",
+          "dir": 0.0,
+          "speed": 435.0,
+          "clip": "LookAtPOI_test_sprint_loop",
+          "natural_speed": 723.14,
+          "rate_scale": 0.75,
+          "ball_residual_cm_s": 54.32,
+          "ankle_residual_cm_s": 16.76
+        }
+      ],
+      "selected_roles": {
+        "idle": "LookAtPOI_test_relaxed_idle_loop",
+        "walk_f": "LookAtPOI_test_walk_loop",
+        "walk_fl": null,
+        "walk_fr": null,
+        "walk_bl": null,
+        "walk_br": null,
+        "walk_b": null,
+        "run_f": "LookAtPOI_test_sprint_loop",
+        "run_fl": "M_Relaxed_Run_Loop_FL",
+        "run_fr": "M_Relaxed_Run_Loop_FR",
+        "run_bl": "M_Relaxed_Run_Loop_BL",
+        "run_br": "M_Relaxed_Run_Loop_BR",
+        "run_b": null,
+        "sprint_f": "LookAtPOI_test_sprint_loop",
+        "sprint_fl": "LookAtPOI_test_sprint_loop",
+        "sprint_fr": "LookAtPOI_test_sprint_loop",
+        "fall": "M_Relaxed_Jump_Loop_Fall",
+        "crouch_idle": null,
+        "crouch_walk": "LookAtPOI_test_crouch_loop",
+        "jump_start": null,
+        "land": null
+      },
+      "selection_problems": []
+    },
+    "duplicate_package_prefix": "/Game/Guard/StridePhase/Anims/",
+    "duplicate_suffix": "_SP",
+    "blendspace_target": "/Game/Guard/GaitStudio/BS_GuardGaitStand"
+  },
+  "optional_trim_plan": {
+    "mode": "none",
+    "target_cycles": null,
+    "clips": {}
+  },
+  "gait_adjustments_headline": {
+    "current_plan_mean_ball_residual_cm_s": 353.91,
+    "current_plan_max_ball_residual_cm_s": 857.26,
+    "recommended_plan_mean_ball_residual_cm_s": 199.88,
+    "recommended_plan_max_ball_residual_cm_s": 610.13,
+    "current_direction_mismatch_samples": 9,
+    "recommended_direction_mismatch_samples": 6
+  },
+  "pair_sync_summary": {
+    "current": {
+      "clip_pair_count": 3,
+      "neighbor_pair_count": 3,
+      "mean_phase_error_no_markers_deg": 20.84,
+      "mean_phase_error_marker_sync_deg": 7.99,
+      "mean_contact_disagreement_no_markers": 0.52,
+      "mean_contact_disagreement_marker_worst": 0.45,
+      "max_phase_error_no_markers_deg": 44.02,
+      "max_phase_error_marker_sync_deg": 32.68,
+      "neighbor_pairs": [
+        {
+          "clip_a": "LookAtPOI_test_sprint_loop",
+          "clip_b": "LookAtPOI_test_walk_loop",
+          "both_marked_loops": true,
+          "phase_no_markers": {
+            "mean_abs_deg": 9.14,
+            "rms_deg": 10.21,
+            "max_abs_deg": 15.86,
+            "mean_signed_deg": 1.45,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "phase_marker_sync_ab": {
+            "mean_abs_deg": 5.4,
+            "rms_deg": 8.46,
+            "max_abs_deg": 26.88,
+            "mean_signed_deg": 3.35,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "contact_disagreement_no_markers": {
+            "left": 0.35,
+            "right": 0.3583,
+            "any": 0.6833
+          },
+          "contact_disagreement_marker_ab": {
+            "left": 0.35,
+            "right": 0.3083,
+            "any": 0.65
+          },
+          "contact_disagreement_marker_ba": {
+            "left": 0.3333,
+            "right": 0.3333,
+            "any": 0.65
+          },
+          "marker_mapping_ab": true,
+          "marker_mapping_ba": true,
+          "marker_offsets": {
+            "ab": 0,
+            "ba": 0
+          },
+          "contact_disagreement_marker_worst": {
+            "left": 0.35,
+            "right": 0.3333,
+            "any": 0.65
+          },
+          "neighbor_pairs": [
+            {
+              "a": {
+                "dir": -135.0,
+                "speed": 230.0,
+                "role": "walk_bl"
+              },
+              "b": {
+                "dir": -135.0,
+                "speed": 435.0,
+                "role": "run_bl"
+              }
+            },
+            {
+              "a": {
+                "dir": -45.0,
+                "speed": 230.0,
+                "role": "walk_fl"
+              },
+              "b": {
+                "dir": 0.0,
+                "speed": 435.0,
+                "role": "run_f"
+              }
+            },
+            {
+              "a": {
+                "dir": 0.0,
+                "speed": 230.0,
+                "role": "walk_f"
+              },
+              "b": {
+                "dir": 0.0,
+                "speed": 435.0,
+                "role": "run_f"
+              }
+            },
+            {
+              "a": {
+                "dir": 0.0,
+                "speed": 230.0,
+                "role": "walk_f"
+              },
+              "b": {
+                "dir": 45.0,
+                "speed": 435.0,
+                "role": "run_fr"
+              }
+            },
+            {
+              "a": {
+                "dir": 45.0,
+                "speed": 230.0,
+                "role": "walk_fr"
+              },
+              "b": {
+                "dir": 0.0,
+                "speed": 435.0,
+                "role": "run_f"
+              }
+            },
+            {
+              "a": {
+                "dir": 45.0,
+                "speed": 230.0,
+                "role": "walk_fr"
+              },
+              "b": {
+                "dir": 45.0,
+                "speed": 435.0,
+                "role": "run_fr"
+              }
+            }
+          ],
+          "is_grid_neighbor": true
+        },
+        {
+          "clip_a": "LookAtPOI_test_sprint_loop",
+          "clip_b": "M_Relaxed_Run_Loop_FL",
+          "both_marked_loops": true,
+          "phase_no_markers": {
+            "mean_abs_deg": 24.91,
+            "rms_deg": 28.55,
+            "max_abs_deg": 44.02,
+            "mean_signed_deg": 24.42,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "phase_marker_sync_ab": {
+            "mean_abs_deg": 8.75,
+            "rms_deg": 11.57,
+            "max_abs_deg": 32.68,
+            "mean_signed_deg": 4.4,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "contact_disagreement_no_markers": {
+            "left": 0.1667,
+            "right": 0.1833,
+            "any": 0.35
+          },
+          "contact_disagreement_marker_ab": {
+            "left": 0.0667,
+            "right": 0.0917,
+            "any": 0.1583
+          },
+          "contact_disagreement_marker_ba": {
+            "left": 0.0583,
+            "right": 0.0917,
+            "any": 0.15
+          },
+          "marker_mapping_ab": true,
+          "marker_mapping_ba": true,
+          "marker_offsets": {
+            "ab": 1,
+            "ba": 1
+          },
+          "contact_disagreement_marker_worst": {
+            "left": 0.0667,
+            "right": 0.0917,
+            "any": 0.1583
+          },
+          "neighbor_pairs": [
+            {
+              "a": {
+                "dir": -45.0,
+                "speed": 435.0,
+                "role": "run_fl"
+              },
+              "b": {
+                "dir": 0.0,
+                "speed": 435.0,
+                "role": "run_f"
+              }
+            }
+          ],
+          "is_grid_neighbor": true
+        },
+        {
+          "clip_a": "LookAtPOI_test_walk_loop",
+          "clip_b": "M_Relaxed_Run_Loop_FL",
+          "both_marked_loops": true,
+          "phase_no_markers": {
+            "mean_abs_deg": 22.97,
+            "rms_deg": 23.76,
+            "max_abs_deg": 30.94,
+            "mean_signed_deg": 22.97,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "phase_marker_sync_ab": {
+            "mean_abs_deg": 3.32,
+            "rms_deg": 3.93,
+            "max_abs_deg": 8.46,
+            "mean_signed_deg": 1.18,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "contact_disagreement_no_markers": {
+            "left": 0.2833,
+            "right": 0.2417,
+            "any": 0.5167
+          },
+          "contact_disagreement_marker_ab": {
+            "left": 0.2833,
+            "right": 0.2417,
+            "any": 0.5167
+          },
+          "contact_disagreement_marker_ba": {
+            "left": 0.2917,
+            "right": 0.25,
+            "any": 0.5333
+          },
+          "marker_mapping_ab": true,
+          "marker_mapping_ba": true,
+          "marker_offsets": {
+            "ab": 1,
+            "ba": 1
+          },
+          "contact_disagreement_marker_worst": {
+            "left": 0.2917,
+            "right": 0.25,
+            "any": 0.5333
+          },
+          "neighbor_pairs": [
+            {
+              "a": {
+                "dir": -45.0,
+                "speed": 230.0,
+                "role": "walk_fl"
+              },
+              "b": {
+                "dir": -45.0,
+                "speed": 435.0,
+                "role": "run_fl"
+              }
+            },
+            {
+              "a": {
+                "dir": 0.0,
+                "speed": 230.0,
+                "role": "walk_f"
+              },
+              "b": {
+                "dir": -45.0,
+                "speed": 435.0,
+                "role": "run_fl"
+              }
+            }
+          ],
+          "is_grid_neighbor": true
+        }
+      ],
+      "pairs": null
+    },
+    "recommended": {
+      "clip_pair_count": 15,
+      "neighbor_pair_count": 7,
+      "mean_phase_error_no_markers_deg": 45.35,
+      "mean_phase_error_marker_sync_deg": 9.76,
+      "mean_contact_disagreement_no_markers": 0.48,
+      "mean_contact_disagreement_marker_worst": 0.24,
+      "max_phase_error_no_markers_deg": 100.98,
+      "max_phase_error_marker_sync_deg": 43.37,
+      "neighbor_pairs": [
+        {
+          "clip_a": "LookAtPOI_test_sprint_loop",
+          "clip_b": "LookAtPOI_test_walk_loop",
+          "both_marked_loops": true,
+          "phase_no_markers": {
+            "mean_abs_deg": 9.14,
+            "rms_deg": 10.21,
+            "max_abs_deg": 15.86,
+            "mean_signed_deg": 1.45,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "phase_marker_sync_ab": {
+            "mean_abs_deg": 5.4,
+            "rms_deg": 8.46,
+            "max_abs_deg": 26.88,
+            "mean_signed_deg": 3.35,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "contact_disagreement_no_markers": {
+            "left": 0.35,
+            "right": 0.3583,
+            "any": 0.6833
+          },
+          "contact_disagreement_marker_ab": {
+            "left": 0.35,
+            "right": 0.3083,
+            "any": 0.65
+          },
+          "contact_disagreement_marker_ba": {
+            "left": 0.3333,
+            "right": 0.3333,
+            "any": 0.65
+          },
+          "marker_mapping_ab": true,
+          "marker_mapping_ba": true,
+          "marker_offsets": {
+            "ab": 0,
+            "ba": 0
+          },
+          "contact_disagreement_marker_worst": {
+            "left": 0.35,
+            "right": 0.3333,
+            "any": 0.65
+          },
+          "neighbor_pairs": [
+            {
+              "a": {
+                "dir": -45.0,
+                "speed": 230.0,
+                "role": "walk_fl"
+              },
+              "b": {
+                "dir": 0.0,
+                "speed": 435.0,
+                "role": "run_f"
+              }
+            },
+            {
+              "a": {
+                "dir": 0.0,
+                "speed": 230.0,
+                "role": "walk_f"
+              },
+              "b": {
+                "dir": 0.0,
+                "speed": 435.0,
+                "role": "run_f"
+              }
+            },
+            {
+              "a": {
+                "dir": 45.0,
+                "speed": 230.0,
+                "role": "walk_fr"
+              },
+              "b": {
+                "dir": 0.0,
+                "speed": 435.0,
+                "role": "run_f"
+              }
+            }
+          ],
+          "is_grid_neighbor": true
+        },
+        {
+          "clip_a": "LookAtPOI_test_sprint_loop",
+          "clip_b": "M_Relaxed_Run_Loop_FL",
+          "both_marked_loops": true,
+          "phase_no_markers": {
+            "mean_abs_deg": 24.91,
+            "rms_deg": 28.55,
+            "max_abs_deg": 44.02,
+            "mean_signed_deg": 24.42,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "phase_marker_sync_ab": {
+            "mean_abs_deg": 8.75,
+            "rms_deg": 11.57,
+            "max_abs_deg": 32.68,
+            "mean_signed_deg": 4.4,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "contact_disagreement_no_markers": {
+            "left": 0.1667,
+            "right": 0.1833,
+            "any": 0.35
+          },
+          "contact_disagreement_marker_ab": {
+            "left": 0.0667,
+            "right": 0.0917,
+            "any": 0.1583
+          },
+          "contact_disagreement_marker_ba": {
+            "left": 0.0583,
+            "right": 0.0917,
+            "any": 0.15
+          },
+          "marker_mapping_ab": true,
+          "marker_mapping_ba": true,
+          "marker_offsets": {
+            "ab": 1,
+            "ba": 1
+          },
+          "contact_disagreement_marker_worst": {
+            "left": 0.0667,
+            "right": 0.0917,
+            "any": 0.1583
+          },
+          "neighbor_pairs": [
+            {
+              "a": {
+                "dir": -45.0,
+                "speed": 435.0,
+                "role": "run_fl"
+              },
+              "b": {
+                "dir": 0.0,
+                "speed": 435.0,
+                "role": "run_f"
+              }
+            }
+          ],
+          "is_grid_neighbor": true
+        },
+        {
+          "clip_a": "LookAtPOI_test_sprint_loop",
+          "clip_b": "M_Relaxed_Run_Loop_FR",
+          "both_marked_loops": true,
+          "phase_no_markers": {
+            "mean_abs_deg": 24.91,
+            "rms_deg": 28.55,
+            "max_abs_deg": 44.02,
+            "mean_signed_deg": 24.42,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "phase_marker_sync_ab": {
+            "mean_abs_deg": 8.75,
+            "rms_deg": 11.57,
+            "max_abs_deg": 32.68,
+            "mean_signed_deg": 4.4,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "contact_disagreement_no_markers": {
+            "left": 0.1667,
+            "right": 0.1833,
+            "any": 0.35
+          },
+          "contact_disagreement_marker_ab": {
+            "left": 0.0667,
+            "right": 0.0917,
+            "any": 0.1583
+          },
+          "contact_disagreement_marker_ba": {
+            "left": 0.0583,
+            "right": 0.0917,
+            "any": 0.15
+          },
+          "marker_mapping_ab": true,
+          "marker_mapping_ba": true,
+          "marker_offsets": {
+            "ab": 1,
+            "ba": 1
+          },
+          "contact_disagreement_marker_worst": {
+            "left": 0.0667,
+            "right": 0.0917,
+            "any": 0.1583
+          },
+          "neighbor_pairs": [
+            {
+              "a": {
+                "dir": 0.0,
+                "speed": 435.0,
+                "role": "run_f"
+              },
+              "b": {
+                "dir": 45.0,
+                "speed": 435.0,
+                "role": "run_fr"
+              }
+            }
+          ],
+          "is_grid_neighbor": true
+        },
+        {
+          "clip_a": "LookAtPOI_test_walk_loop",
+          "clip_b": "M_Relaxed_Run_Loop_BL",
+          "both_marked_loops": true,
+          "phase_no_markers": {
+            "mean_abs_deg": 80.61,
+            "rms_deg": 81.28,
+            "max_abs_deg": 100.98,
+            "mean_signed_deg": 80.61,
+            "frac_abs_gt_90deg": 0.242
+          },
+          "phase_marker_sync_ab": {
+            "mean_abs_deg": 8.02,
+            "rms_deg": 11.98,
+            "max_abs_deg": 34.55,
+            "mean_signed_deg": 8.02,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "contact_disagreement_no_markers": {
+            "left": 0.2917,
+            "right": 0.225,
+            "any": 0.5083
+          },
+          "contact_disagreement_marker_ab": {
+            "left": 0.2833,
+            "right": 0.25,
+            "any": 0.5167
+          },
+          "contact_disagreement_marker_ba": {
+            "left": 0.2667,
+            "right": 0.2667,
+            "any": 0.525
+          },
+          "marker_mapping_ab": true,
+          "marker_mapping_ba": true,
+          "marker_offsets": {
+            "ab": 1,
+            "ba": 1
+          },
+          "contact_disagreement_marker_worst": {
+            "left": 0.2833,
+            "right": 0.2667,
+            "any": 0.525
+          },
+          "neighbor_pairs": [
+            {
+              "a": {
+                "dir": -135.0,
+                "speed": 230.0,
+                "role": "walk_bl"
+              },
+              "b": {
+                "dir": -135.0,
+                "speed": 435.0,
+                "role": "run_bl"
+              }
+            }
+          ],
+          "is_grid_neighbor": true
+        },
+        {
+          "clip_a": "LookAtPOI_test_walk_loop",
+          "clip_b": "M_Relaxed_Run_Loop_BR",
+          "both_marked_loops": true,
+          "phase_no_markers": {
+            "mean_abs_deg": 80.61,
+            "rms_deg": 81.28,
+            "max_abs_deg": 100.98,
+            "mean_signed_deg": 80.61,
+            "frac_abs_gt_90deg": 0.242
+          },
+          "phase_marker_sync_ab": {
+            "mean_abs_deg": 8.02,
+            "rms_deg": 11.98,
+            "max_abs_deg": 34.55,
+            "mean_signed_deg": 8.02,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "contact_disagreement_no_markers": {
+            "left": 0.2917,
+            "right": 0.225,
+            "any": 0.5083
+          },
+          "contact_disagreement_marker_ab": {
+            "left": 0.2833,
+            "right": 0.25,
+            "any": 0.5167
+          },
+          "contact_disagreement_marker_ba": {
+            "left": 0.2667,
+            "right": 0.2667,
+            "any": 0.525
+          },
+          "marker_mapping_ab": true,
+          "marker_mapping_ba": true,
+          "marker_offsets": {
+            "ab": 1,
+            "ba": 1
+          },
+          "contact_disagreement_marker_worst": {
+            "left": 0.2833,
+            "right": 0.2667,
+            "any": 0.525
+          },
+          "neighbor_pairs": [
+            {
+              "a": {
+                "dir": 135.0,
+                "speed": 230.0,
+                "role": "walk_br"
+              },
+              "b": {
+                "dir": 135.0,
+                "speed": 435.0,
+                "role": "run_br"
+              }
+            }
+          ],
+          "is_grid_neighbor": true
+        },
+        {
+          "clip_a": "LookAtPOI_test_walk_loop",
+          "clip_b": "M_Relaxed_Run_Loop_FL",
+          "both_marked_loops": true,
+          "phase_no_markers": {
+            "mean_abs_deg": 22.97,
+            "rms_deg": 23.76,
+            "max_abs_deg": 30.94,
+            "mean_signed_deg": 22.97,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "phase_marker_sync_ab": {
+            "mean_abs_deg": 3.32,
+            "rms_deg": 3.93,
+            "max_abs_deg": 8.46,
+            "mean_signed_deg": 1.18,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "contact_disagreement_no_markers": {
+            "left": 0.2833,
+            "right": 0.2417,
+            "any": 0.5167
+          },
+          "contact_disagreement_marker_ab": {
+            "left": 0.2833,
+            "right": 0.2417,
+            "any": 0.5167
+          },
+          "contact_disagreement_marker_ba": {
+            "left": 0.2917,
+            "right": 0.25,
+            "any": 0.5333
+          },
+          "marker_mapping_ab": true,
+          "marker_mapping_ba": true,
+          "marker_offsets": {
+            "ab": 1,
+            "ba": 1
+          },
+          "contact_disagreement_marker_worst": {
+            "left": 0.2917,
+            "right": 0.25,
+            "any": 0.5333
+          },
+          "neighbor_pairs": [
+            {
+              "a": {
+                "dir": -45.0,
+                "speed": 230.0,
+                "role": "walk_fl"
+              },
+              "b": {
+                "dir": -45.0,
+                "speed": 435.0,
+                "role": "run_fl"
+              }
+            },
+            {
+              "a": {
+                "dir": 0.0,
+                "speed": 230.0,
+                "role": "walk_f"
+              },
+              "b": {
+                "dir": -45.0,
+                "speed": 435.0,
+                "role": "run_fl"
+              }
+            }
+          ],
+          "is_grid_neighbor": true
+        },
+        {
+          "clip_a": "LookAtPOI_test_walk_loop",
+          "clip_b": "M_Relaxed_Run_Loop_FR",
+          "both_marked_loops": true,
+          "phase_no_markers": {
+            "mean_abs_deg": 22.97,
+            "rms_deg": 23.76,
+            "max_abs_deg": 30.94,
+            "mean_signed_deg": 22.97,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "phase_marker_sync_ab": {
+            "mean_abs_deg": 3.32,
+            "rms_deg": 3.93,
+            "max_abs_deg": 8.46,
+            "mean_signed_deg": 1.18,
+            "frac_abs_gt_90deg": 0.0
+          },
+          "contact_disagreement_no_markers": {
+            "left": 0.2833,
+            "right": 0.2417,
+            "any": 0.5167
+          },
+          "contact_disagreement_marker_ab": {
+            "left": 0.2833,
+            "right": 0.2417,
+            "any": 0.5167
+          },
+          "contact_disagreement_marker_ba": {
+            "left": 0.2917,
+            "right": 0.25,
+            "any": 0.5333
+          },
+          "marker_mapping_ab": true,
+          "marker_mapping_ba": true,
+          "marker_offsets": {
+            "ab": 1,
+            "ba": 1
+          },
+          "contact_disagreement_marker_worst": {
+            "left": 0.2917,
+            "right": 0.25,
+            "any": 0.5333
+          },
+          "neighbor_pairs": [
+            {
+              "a": {
+                "dir": 0.0,
+                "speed": 230.0,
+                "role": "walk_f"
+              },
+              "b": {
+                "dir": 45.0,
+                "speed": 435.0,
+                "role": "run_fr"
+              }
+            },
+            {
+              "a": {
+                "dir": 45.0,
+                "speed": 230.0,
+                "role": "walk_fr"
+              },
+              "b": {
+                "dir": 45.0,
+                "speed": 435.0,
+                "role": "run_fr"
+              }
+            }
+          ],
+          "is_grid_neighbor": true
+        }
+      ],
+      "pairs": null
+    }
+  },
+  "rollback": {
+    "ledger_root": "Saved/StridePhase/Runs/<run_id>/ledger.json",
+    "backup_root": "Saved/StridePhase/Backups/<run_id>/",
+    "markers_inplace": "remove_all_animation_sync_markers on ledger targets, save, verify markers empty & curves/root flags unchanged; never delete MT_* assets",
+    "duplicate_or_trim": "delete only ledger-created /Game/Guard/StridePhase/* assets via EditorAssetLibrary.delete_asset; restore BS samples if rebound"
+  }
+}

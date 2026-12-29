@@ -1,0 +1,210 @@
+{
+  "tool": "BoGarmentFit/build_garment_fit.py",
+  "builtAt": "2026-12-22 16:49:20",
+  "elapsedSeconds": 3.19,
+  "projectRoot": "E:\\Projects\\ThreeBody",
+  "baseline": {
+    "rel": "Source/ThreeBody/ThreeBodyBoWardrobe.inl",
+    "bytes": 39214,
+    "sha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127"
+  },
+  "assets": {
+    "bodyMesh": "E:\\Projects\\ThreeBody\\Content\\Chaoge\\Cast\\MH_Bo_Optimized\\Bo_UE_Optimized_Low\\Body\\SKM_MHC_Bo_Candidate_BodyMesh.uasset",
+    "bodyLOD0Verts": 3310,
+    "bodyLOD0Tris": 5468,
+    "bodyLOD1Verts": 948,
+    "bodyLOD1Tris": 1478,
+    "bindPelvis": [
+      -0.0,
+      2.6259,
+      91.4817
+    ],
+    "bindHeadZ": 163.1358736524031,
+    "wardrobeVerts": 17986,
+    "wardrobeTris": 31695,
+    "jointSlots": 77,
+    "bodyAssetSha256": "e7f1dc5222eae9f8005de915c43e595458a367e9891a8d2e04e87ec6e9c06a95"
+  },
+  "blenderTransfer": {
+    "exe": "E:\\Blender\\blender.exe",
+    "sourceBones": [
+      "thigh_l",
+      "thigh_r",
+      "calf_l",
+      "calf_r",
+      "pelvis"
+    ],
+    "sourceVerts": 252,
+    "sourceTris": 416,
+    "sourceDroppedWeightMax": 0.411322,
+    "targetVerts": 2088,
+    "targetTris": 3994,
+    "vertMapping": "POLYINTERP_NEAREST",
+    "unassigned": 0,
+    "elapsedSeconds": 0.017,
+    "blenderVersion": "Blender 5.2.2 LTS"
+  },
+  "postprocess": {
+    "smoothIters": 2,
+    "smoothAlpha": 0.4,
+    "waistZLoCm": 84.0,
+    "waistZHiCm": 100.0,
+    "robePieces": [
+      "Robe_Body",
+      "Robe_Fray_0",
+      "Robe_Fray_1",
+      "Robe_Fray_2",
+      "Robe_Fray_3",
+      "Robe_Fray_4",
+      "Robe_Fray_5",
+      "Robe_Fray_6",
+      "Robe_Fray_7",
+      "Robe_Fray_8",
+      "Robe_Fray_9",
+      "Robe_Fray_10",
+      "Robe_Fray_11",
+      "Robe_Fray_12",
+      "Robe_Fray_13",
+      "Robe_Fray_14",
+      "Robe_Fray_15",
+      "Robe_Patch_L",
+      "Robe_Patch_L_Stitch",
+      "Robe_Patch_Back",
+      "Robe_Patch_Back_Stitch"
+    ],
+    "changedVertices": 1308,
+    "changedRobeBody": 1008,
+    "changedAccessories": 300,
+    "changedMaxZcm": 97.5,
+    "maxTop4WeightsPerVertex": 4
+  },
+  "weightStats": {
+    "baseline": {
+      "hem_z_lt_40": {
+        "verts": 284,
+        "joint_usage_pct": {
+          "pelvis": 30.76,
+          "thigh_r": 30.03,
+          "thigh_l": 28.96,
+          "spine_01": 10.25
+        }
+      },
+      "knee_zone_40_60": {
+        "verts": 148,
+        "joint_usage_pct": {
+          "pelvis": 42.78,
+          "thigh_l": 22.09,
+          "thigh_r": 20.87,
+          "spine_01": 14.26
+        }
+      },
+      "thigh_zone_60_84": {
+        "verts": 288,
+        "joint_usage_pct": {
+          "pelvis": 58.24,
+          "spine_01": 19.4,
+          "thigh_l": 10.32,
+          "thigh_r": 10.31,
+          "calf_l": 0.87,
+          "calf_r": 0.86
+        }
+      },
+      "waist_zone_84_100": {
+        "verts": 288,
+        "joint_usage_pct": {
+          "pelvis": 64.45,
+          "spine_01": 31.39,
+          "spine_02": 1.57,
+          "thigh_r": 0.9,
+          "thigh_l": 0.9,
+          "calf_r": 0.39,
+          "calf_l": 0.39
+        }
+      },
+      "side_follow_left_leg_share_x_gt_8": 0.4149,
+      "side_follow_right_leg_share_x_lt_-8": 0.4181,
+      "center_verts_abs_x_le_8": 153
+    },
+    "fixed": {
+      "hem_z_lt_40": {
+        "verts": 284,
+        "joint_usage_pct": {
+          "calf_r": 51.51,
+          "calf_l": 47.41,
+          "thigh_r": 0.59,
+          "thigh_l": 0.48,
+          "pelvis": 0.0,
+          "spine_01": 0.0,
+          "spine_02": 0.0
+        }
+      },
+      "knee_zone_40_60": {
+        "verts": 148,
+        "joint_usage_pct": {
+          "calf_l": 27.63,
+          "calf_r": 25.09,
+          "thigh_r": 24.24,
+          "thigh_l": 23.04,
+          "pelvis": 0.0,
+          "spine_01": 0.0
+        }
+      },
+      "thigh_zone_60_84": {
+        "verts": 288,
+        "joint_usage_pct": {
+          "thigh_l": 48.25,
+          "thigh_r": 47.64,
+          "pelvis": 2.62,
+          "calf_l": 0.75,
+          "calf_r": 0.74,
+          "spine_01": 0.0,
+          "spine_02": 0.0
+        }
+      },
+      "waist_zone_84_100": {
+        "verts": 288,
+        "joint_usage_pct": {
+          "pelvis": 38.05,
+          "spine_01": 20.59,
+          "thigh_l": 20.35,
+          "thigh_r": 19.28,
+          "spine_02": 1.47,
+          "calf_l": 0.13,
+          "calf_r": 0.12
+        }
+      },
+      "side_follow_left_leg_share_x_gt_8": 0.9911,
+      "side_follow_right_leg_share_x_lt_-8": 0.991,
+      "center_verts_abs_x_le_8": 153
+    }
+  },
+  "overrideFile": {
+    "stageRel": "Content/Chaoge/Wardrobe/BoGarmentFit/bo_garment_weights_v1.bin",
+    "targetRel": "Content/Chaoge/Wardrobe/BoGarmentFit/bo_garment_weights_v1.bin",
+    "format": "BOGFIT01",
+    "headerBytes": 40,
+    "recordBytes": 12,
+    "version": 1,
+    "numVerts": 17986,
+    "numTris": 31695,
+    "numJointSlots": 77,
+    "numRecords": 1308,
+    "reserved": 0,
+    "recordLayout": "u32 vertexIndex LE; u8 joints[4]; u8 weights[4] (sum=255); records sorted ascending",
+    "payloadFnv1a64": 7636393683986182149,
+    "fileBytes": 15736,
+    "fileSha256": "3a05de667e9dd55735e4bf452235035b8b89329ec2746d246f8049e4016b5a19",
+    "changedVertexCount": 1308,
+    "changedVertexMin": 0,
+    "changedVertexMax": 2595,
+    "changedMaxZcm": 97.5,
+    "sourceVertexDataSha256": "cf2217941733b62848a13383cd835a223da3e06e1e2a9c4ad600c1871b5e5f4c",
+    "sourceIndexDataSha256": "c59ccbe0e36bda6147bb423e0e0c600f82cd5824fcad6817040f7eef358416f5"
+  },
+  "candidates": {
+    "standaloneSha256": "d1bbc725b1ba31d3aee95cee57e39723407b9ff6c2c23cf7a9285ea3f12f3dc8",
+    "withCompanionFlowSha256": "ee1663ba8fe9c0b279bc7fa59c6976ac911f33b7b176c93d34ed9ad3564d6960",
+    "patch01Sha256": "3602220933f68b3e9585b9e101c36c779082260daae0dc384958ac54b6d82f2f",
+    "patch02Sha256": "6467961b4c8b55048a5d5fed5b3687cc9d756af1381505d80c10f40da1ca6859"
+  }
+}

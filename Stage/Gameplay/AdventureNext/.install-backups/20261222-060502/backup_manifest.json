@@ -1,0 +1,25 @@
+{
+  "timestamp": "20261222-060502",
+  "files": [
+    {
+      "dest": "Source/ThreeBody/ThreeBodyGameMode.cpp",
+      "existedBefore": true,
+      "sha256Before": "A2A2A3D4DDA8EF8AD3E778543934D836EB49589EFA7212D4B1310121DF742259"
+    },
+    {
+      "dest": "Source/ThreeBody/ThreeBodyGameModeBox.inl",
+      "existedBefore": true,
+      "sha256Before": "4360AD8C904D236C8F46AFF3EEFDBACAA27FC823B93575CBB57D0070C563A25A"
+    },
+    {
+      "dest": "Source/ThreeBody/ThreeBodyAdventureNext.inl",
+      "existedBefore": false,
+      "sha256Before": ""
+    },
+    {
+      "dest": "Content/Data/threebody-adventure-next.json",
+      "existedBefore": false,
+      "sha256Before": ""
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "rescue": {
+    "objects": [
+      [
+        "root",
+        "ARMATURE"
+      ],
+      [
+        "SK_Wenwang_ElderGarments_LOD0",
+        "MESH"
+      ],
+      [
+        "SK_Wenwang_ElderGarments_LodGroup",
+        "EMPTY"
+      ],
+      [
+        "SK_Wenwang_ElderGarments",
+        "EMPTY"
+      ]
+    ],
+    "armature": {
+      "name": "root",
+      "obj_matrix_world": [
+        [
+          0.009999999776482582,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.009999999776482582,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.009999999776482582,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bone_count": 341,
+      "roots": [
+        "pelvis"
+      ]
+    },
+    "meshes": [
+      {
+        "name": "SK_Wenwang_ElderGarments_LOD0",
+        "verts": 87085,
+        "polys": 113711,
+        "loops": 370266,
+        "modifiers": [
+          [
+            "ARMATURE",
+            "root"
+          ]
+        ],
+        "parent": "root",
+        "materials": [
+          "M_Elder_Hemp",
+          "M_Elder_Leather",
+          "M_Elder_Rope",
+          "M_Elder_Bronze",
+          "M_Elder_FurPelt",
+          "M_Elder_Wood"
+        ],
+        "vgroups": 103,
+        "zero_weight_verts": 0,
+        "max_influences": 4,
+        "weight_sum_min": 1.0,
+        "weight_sum_mean": 1.0,
+        "weight_sum_max": 1.0,
+        "bounds_raw_world_min": [
+          -0.5389,
+          -0.2754,
+          -0.0094
+        ],
+        "bounds_raw_world_max": [
+          0.5497,
+          0.2605,
+          1.5588
+        ],
+        "bounds_eval_world_min": [
+          -0.5389,
+          -0.2754,
+          -0.0094
+        ],
+        "bounds_eval_world_max": [
+          0.5497,
+          0.2605,
+          1.5588
+        ],
+        "raw_vs_eval_max_delta": 3.8e-07,
+        "uv_layers": {
+          "DiffuseUV": {
+            "loops": 370266,
+            "min": [
+              0.0,
+              -0.18
+            ],
+            "max": [
+              4.3747,
+              48.8475
+            ]
+          }
+        },
+        "color_attributes": {
+          "VertexColors": {
+            "domain": "CORNER",
+            "type": "BYTE_COLOR",
+            "len": 370266
+          }
+        },
+        "used_vgroups": 103,
+        "used_vgroups_top": [
+          [
+            "pelvis",
+            29606
+          ],
+          [
+            "spine_02",
+            23347
+          ],
+          [
+            "spine_05",
+            22818
+          ],
+          [
+            "spine_01",
+            18500
+          ],
+          [
+            "spine_04",
+            18210
+          ],
+          [
+            "spine_03",
+            15360
+          ],
+          [
+            "upperarm_twist_02_l",
+            11005
+          ],
+          [
+            "clavicle_r",
+            10568
+          ]
+        ]
+      }
+    ],
+    "mesh_local_bounds": [
+      [
+        -53.8905,
+        -27.5382,
+        -0.9441
+      ],
+      [
+        54.9719,
+        26.0516,
+        155.8775
+      ]
+    ]
+  },
+  "elder_current": {
+    "armature": {
+      "name": "Wenwang_MetaHuman_Rig",
+      "obj_matrix_world": [
+        [
+          -1.0,
+          -1.5099580252808664e-07,
+          0.0,
+          0.0
+        ],
+        [
+          1.5099580252808664e-07,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bone_count": 342,
+      "roots": [
+        "root"
+      ]
+    },
+    "mesh": {
+      "name": "SK_Wenwang_ElderGarments",
+      "verts": 87085,
+      "polys": 113711,
+      "loops": 370266,
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Wenwang_MetaHuman_Rig"
+        ]
+      ],
+      "parent": "Wenwang_MetaHuman_Rig",
+      "materials": [
+        "M_Elder_Hemp",
+        "M_Elder_Leather",
+        "M_Elder_Rope",
+        "M_Elder_Bronze",
+        "M_Elder_FurPelt",
+        "M_Elder_Wood"
+      ],
+      "vgroups": 103,
+      "zero_weight_verts": 0,
+      "max_influences": 4,
+      "weight_sum_min": 0.996078,
+      "weight_sum_mean": 1.000283,
+      "weight_sum_max": 1.007843,
+      "bounds_raw_world_min": [
+        -0.5389,
+        -0.2754,
+        -0.0094
+      ],
+      "bounds_raw_world_max": [
+        0.5497,
+        0.2605,
+        1.5588
+      ],
+      "bounds_eval_world_min": [
+        -0.5389,
+        -0.2754,
+        -0.0094
+      ],
+      "bounds_eval_world_max": [
+        0.5497,
+        0.2605,
+        1.5588
+      ],
+      "raw_vs_eval_max_delta": 6.1e-07,
+      "uv_layers": {
+        "UVMap": {
+          "loops": 370266,
+          "min": [
+            0.0,
+            -0.18
+          ],
+          "max": [
+            4.3747,
+            48.8475
+          ]
+        }
+      },
+      "color_attributes": {
+        "Col": {
+          "domain": "CORNER",
+          "type": "BYTE_COLOR",
+          "len": 370266
+        }
+      },
+      "used_vgroups": 103,
+      "used_vgroups_top": [
+        [
+          "pelvis",
+          29606
+        ],
+        [
+          "spine_02",
+          23347
+        ],
+        [
+          "spine_05",
+          22818
+        ],
+        [
+          "spine_01",
+          18500
+        ],
+        [
+          "spine_04",
+          18210
+        ],
+        [
+          "spine_03",
+          15360
+        ],
+        [
+          "upperarm_twist_02_l",
+          11005
+        ],
+        [
+          "clavicle_r",
+          10568
+        ]
+      ]
+    }
+  },
+  "rescue_vs_elder_source": {
+    "vertex_count_equal": true,
+    "polys_equal": true,
+    "topology_equal": true,
+    "world_bounds_match": true,
+    "world_vertex_max_delta": 0.0,
+    "bounds_rescue": [
+      [
+        -0.5389,
+        -0.2754,
+        -0.0094
+      ],
+      [
+        0.5497,
+        0.2605,
+        1.5588
+      ]
+    ],
+    "bounds_elder": [
+      [
+        -0.5389,
+        -0.2754,
+        -0.0094
+      ],
+      [
+        0.5497,
+        0.2605,
+        1.5588
+      ]
+    ]
+  },
+  "body": {
+    "armature": {
+      "name": "root",
+      "obj_matrix_world": [
+        [
+          0.009999999776482582,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.009999999776482582,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.009999999776482582,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "bone_count": 341,
+      "roots": [
+        "pelvis"
+      ]
+    }
+  },
+  "rescue_vs_body_skeleton": {
+    "rescue_bones": 341,
+    "body_bones": 341,
+    "common": 341,
+    "rescue_only": [],
+    "body_only": [],
+    "hierarchy_mismatches": [],
+    "max_world_pos_delta_m": 0.0,
+    "mean_world_pos_delta_m": 9e-08,
+    "max_world_rot_delta_deg": 0.00273,
+    "mean_world_rot_delta_deg": 5.8e-05
+  },
+  "ok": true
+}

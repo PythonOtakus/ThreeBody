@@ -1,0 +1,120 @@
+{
+  "source": "E:\\Projects\\ThreeBody\\Content\\Guard\\Characters\\Guard\\SK_Guard.uasset",
+  "source_bytes": 24373274,
+  "source_sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+  "package_ue5": 1017,
+  "index_buffer_offset": 16628800,
+  "total_vertices": 77632,
+  "total_indices": 376086,
+  "sections": [
+    {
+      "material_index": 0,
+      "material": "MI_Guard_Clo",
+      "num_vertices": 11218,
+      "num_triangles": 18966,
+      "base_index": 0,
+      "base_vertex": 0,
+      "bounds_min_cm": [
+        -37.68,
+        -24.547,
+        35.466
+      ],
+      "bounds_max_cm": [
+        37.658,
+        20.684,
+        119.997
+      ]
+    },
+    {
+      "material_index": 1,
+      "material": "MI_Guard_Misc",
+      "num_vertices": 2369,
+      "num_triangles": 4400,
+      "base_index": 56898,
+      "base_vertex": 11218,
+      "bounds_min_cm": [
+        -37.857,
+        -24.319,
+        35.529
+      ],
+      "bounds_max_cm": [
+        37.471,
+        20.46,
+        120.435
+      ]
+    },
+    {
+      "material_index": 2,
+      "material": "MI_Guard_Pants",
+      "num_vertices": 4740,
+      "num_triangles": 8266,
+      "base_index": 70098,
+      "base_vertex": 13587,
+      "bounds_min_cm": [
+        -25.066,
+        -11.174,
+        -0.078
+      ],
+      "bounds_max_cm": [
+        25.083,
+        21.955,
+        124.568
+      ]
+    },
+    {
+      "material_index": 3,
+      "material": "MI_Guard_Skirt",
+      "num_vertices": 15627,
+      "num_triangles": 27978,
+      "base_index": 94896,
+      "base_vertex": 18327,
+      "bounds_min_cm": [
+        -56.924,
+        -14.518,
+        94.497
+      ],
+      "bounds_max_cm": [
+        56.924,
+        27.922,
+        168.862
+      ]
+    },
+    {
+      "material_index": 4,
+      "material": "MI_Guard_Weapon",
+      "num_vertices": 29425,
+      "num_triangles": 42356,
+      "base_index": 178830,
+      "base_vertex": 33954,
+      "bounds_min_cm": [
+        -53.973,
+        -44.884,
+        75.359
+      ],
+      "bounds_max_cm": [
+        53.973,
+        43.332,
+        190.846
+      ]
+    },
+    {
+      "material_index": 5,
+      "material": "M_Transparent",
+      "num_vertices": 14253,
+      "num_triangles": 23396,
+      "base_index": 305898,
+      "base_vertex": 63379,
+      "bounds_min_cm": [
+        -20.305,
+        -14.875,
+        85.57
+      ],
+      "bounds_max_cm": [
+        19.811,
+        22.258,
+        162.759
+      ]
+    }
+  ],
+  "skeleton_bones": 152
+}

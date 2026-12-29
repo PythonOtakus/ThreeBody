@@ -1,0 +1,99 @@
+--- a/Source/ThreeBody/ThreeBodyBoWardrobe.inl
++++ b/Source/ThreeBody/ThreeBodyBoWardrobe.inl
+@@ -119,6 +119,7 @@
+ 			TArray<FMatrix> SkinM;         // per-update scratch buffer (reused, no per-tick allocation)
+ 
+ 			FTSTicker::FDelegateHandle TickerHandle;
++			FDelegateHandle BoneFinalizedHandle; // 原生骨骼最终化委托：同一帧姿态完成后刷新衣层（消除 CoreTicker 末帧刷新导致的一帧滞后）
+ 			float Accum = 0.0f;
+ 			float UpdateHz = 30.0f;
+ 			float ShellOffsetCm = DefaultShellOffsetCm;
+@@ -689,6 +690,16 @@
+ 						}
+ 						return true;
+ 					});
++				// 同一帧跟随：注册在真实 Body 骨骼最终化之后（SkeletalMeshComponent::FinalizeBoneTransform -> OnBoneTransformsFinalizedMC），
++				// 衣层使用与本帧渲染完全一致的组件空间骨姿态，不再被 CoreTicker 拖到帧末/下一帧。
++				BoneFinalizedHandle = InLeader->RegisterOnBoneTransformsFinalizedDelegate(
++					FOnBoneTransformsFinalizedMultiCast::FDelegate::CreateLambda([Weak = AsWeak()]()
++					{
++						if (TSharedPtr<FBoWardrobeRuntime> P = Weak.Pin())
++						{
++							P->OnBoneTransformsFinalized();
++						}
++					}));
+ 				bInitialized = true;
+ 				// Immediate first pose sync so the first rendered frame is already attached to the idle pose,
+ 				// never the bind/reference pose.
+@@ -700,10 +711,13 @@
+ 					MissingNames += ThreeBodyWardrobeData::JointNames[MissingSlots[S]];
+ 				}
+ 				const FString AppliedMaterialPath = Mat ? Mat->GetPathName() : FString(TEXT("None"));
+-				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyWardrobe: attached Bo wardrobe verts=%d tris=%d baseVerts=%d baseTris=%d extraVerts=%d extraTris=%d weatherVerts=%d swayVerts=%d joints=%d missingJoints=%d skeleton=%s refBones=%d shellMaxCm=%.2f clothVerts=%d rigidVerts=%d updateHz=%.1f material=%s fallbackMat=%d"),
++				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyWardrobe: attached Bo wardrobe verts=%d tris=%d baseVerts=%d baseTris=%d extraVerts=%d extraTris=%d weatherVerts=%d swayVerts=%d joints=%d missingJoints=%d skeleton=%s refBones=%d shellMaxCm=%.2f clothVerts=%d rigidVerts=%d updateHz=%.1f material=%s fallbackMat=%d update_mode=%s"),
+ 					TotalN, TotalTris, N, NT, ExtraVertexCount, ExtraTriCount, WeatherVertexCount, SwayVertexCount,
+ 					BoneIndex.Num(), MissingSlots.Num(), *SkeletonPath, RefBoneCount,
+-					ShellOffsetCm, ClothVertexCount, RigidVertexCount, UpdateHz, *AppliedMaterialPath, bUsingFallbackMaterial ? 1 : 0);
++					ShellOffsetCm, ClothVertexCount, RigidVertexCount, UpdateHz, *AppliedMaterialPath, bUsingFallbackMaterial ? 1 : 0,
++					BoneFinalizedHandle.IsValid() ? TEXT("bone_finalized") : TEXT("ticker_fallback"));
++				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyWardrobe: UPDATE_MODE bone_finalized=%d ticker_fallback=%d updateHz=%.1f"),
++					BoneFinalizedHandle.IsValid() ? 1 : 0, BoneFinalizedHandle.IsValid() ? 0 : 1, UpdateHz);
+ 				if (MissingSlots.Num() > 0)
+ 				{
+ 					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyWardrobe: %d wardrobe joint slots missing from Bo body skeleton; fallback=pelvis slots=%s"),
+@@ -736,6 +750,11 @@
+ 					return true;
+ 				}
+ 				AnimTime += FMath::Clamp(DeltaTime, 0.0f, 0.1f);
++				if (BoneFinalizedHandle.IsValid())
++				{
++					// 衣层由 OnBoneTransformsFinalized 每帧同帧刷新；Ticker 只负责推进 AnimTime 与生命周期/可见性检查。
++					return true;
++				}
+ 				if (bNeedsRefreshOnVisible)
+ 				{
+ 					bNeedsRefreshOnVisible = false;
+@@ -752,6 +771,22 @@
+ 				bForceUpdate = false;
+ 				UpdateCloth(AnimTime);
+ 				return true;
++			}
++
++			/** 真实 Body 本帧骨骼姿态最终化后的回调：与渲染用骨姿态同帧刷新衣层。 */
++			void OnBoneTransformsFinalized()
++			{
++				if (!bInitialized || bPaused || !bVisible) return;
++				USkeletalMeshComponent* L = Leader.Get();
++				if (!L || !L->IsVisible())
++				{
++					bNeedsRefreshOnVisible = true;
++					return;
++				}
++				bNeedsRefreshOnVisible = false;
++				bForceUpdate = false;
++				Accum = 0.0f;
++				UpdateCloth(AnimTime);
+ 			}
+ 
+ 			void UpdateCloth(float TimeSeconds)
+@@ -853,6 +888,20 @@
+ 
+ 			void Shutdown()
+ 			{
++				if (BoneFinalizedHandle.IsValid())
++				{
++					if (!IsEngineExitRequested())
++					{
++						if (USkeletalMeshComponent* L = Leader.Get())
++						{
++							if (IsValid(L))
++							{
++								L->UnregisterOnBoneTransformsFinalizedDelegate(BoneFinalizedHandle);
++							}
++						}
++					}
++					BoneFinalizedHandle.Reset();
++				}
+ 				if (UProceduralMeshComponent* P = Proc.Get())
+ 				{
+ 					if (!IsEngineExitRequested())

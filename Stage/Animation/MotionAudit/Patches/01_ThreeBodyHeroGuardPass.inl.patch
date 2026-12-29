@@ -1,0 +1,918 @@
+diff --git a/Source/ThreeBody/ThreeBodyHeroGuardPass.inl b/Source/ThreeBody/ThreeBodyHeroGuardPass.inl
+--- a/Source/ThreeBody/ThreeBodyHeroGuardPass.inl
++++ b/Source/ThreeBody/ThreeBodyHeroGuardPass.inl
+@@ -24,8 +24,11 @@
+ #include "TextureResource.h"
+ #include "Rendering/SkeletalMeshRenderData.h"
+ #include "Rendering/SkeletalMeshLODRenderData.h"
+ #include "Animation/AnimSequence.h"
++#include "Animation/AnimationAsset.h"
++#include "Animation/AnimSingleNodeInstance.h"
++#include "Animation/AnimMontage.h"
+ #include "Animation/AnimInstance.h"
+ #include "Animation/AnimTypes.h"
+ #include "AnimationRuntime.h"
+ #include "Components/SkeletalMeshComponent.h"
+@@ -66,8 +69,24 @@
+ 
+ 	FORCEINLINE float Damp(float Current, float Target, float Dt, float Rate)
+ 	{
+ 		return Current + (Target - Current) * (1.0f - FMath::Exp(-FMath::Max(0.0f, Rate) * FMath::Max(0.0f, Dt)));
++	}
++
++	FORCEINLINE float WrapDeg180(float AngleDeg)
++	{
++		float A = FMath::Fmod(AngleDeg + 180.0f, 360.0f);
++		if (A < 0.0f) A += 360.0f;
++		return A - 180.0f;
++	}
++
++	inline int32 ActionKindFromKey(const FString& Key)
++	{
++		if (Key == TEXT("pickup")) return 1;
++		if (Key == TEXT("strike")) return 2;
++		if (Key == TEXT("bow")) return 3;
++		if (Key == TEXT("cover")) return 4;
++		return 0;
+ 	}
+ 
+ 	FORCEINLINE FString NormalizeObjectPath(const FString& InPath)
+ 	{
+@@ -253,8 +272,67 @@
+ 		float ActionBlendIn = 0.14f;
+ 		float ActionBlendOut = 0.20f;
+ 	};
+ 
++	struct FActionAnimSpec
++	{
++		FString AnimPath;
++		FString Slot;
++		float BlendIn = 0.12f;
++		float BlendOut = 0.18f;
++		float PlayRate = 1.0f;
++	};
++
++	struct FNativeAbpConfig
++	{
++		FString AssetPath;
++		FString ClassPath;
++		FString ControlRigAssetPath;
++		FString ControlRigClassPath;
++		FString SlotName = TEXT("DefaultSlot");
++	};
++
++	struct FBlendSpaceConfig
++	{
++		FString AssetPath;
++		int32 DirectionAxis = 0;
++		int32 SpeedAxis = 1;
++		float DirectionMin = -180.0f;
++		float DirectionMax = 180.0f;
++		float SpeedMin = 0.0f;
++		float SpeedMax = 600.0f;
++		float DirectionDampRate = 14.0f;
++		float SpeedDampRate = 10.0f;
++	};
++
++	struct FMotionConfig
++	{
++		bool bLoaded = false;
++		FString SourcePath;
++		FString Driver = TEXT("legacy");
++		TArray<FString> Prefer;
++		FNativeAbpConfig NativeAbp;
++		FBlendSpaceConfig BlendSpace;
++		TMap<int32, TArray<FActionAnimSpec>> ActionCandidates;
++	};
++
++	enum class EMotionDriver : uint8
++	{
++		Legacy = 0,
++		SingleBlendSpace = 1,
++		NativeAbp = 2
++	};
++
++	inline const TCHAR* MotionDriverName(EMotionDriver D)
++	{
++		switch (D)
++		{
++		case EMotionDriver::NativeAbp: return TEXT("native_abp");
++		case EMotionDriver::SingleBlendSpace: return TEXT("single_node_blendspace");
++		default: return TEXT("legacy");
++		}
++	}
++
+ 	struct FPerfConfig
+ 	{
+ 		bool bAsyncLoad = true;
+ 		int32 BodyForcedLod = 2;
+@@ -298,8 +376,9 @@
+ 		bool bScrollCastShadow = true;
+ 		FPerfConfig Perf;
+ 		FExprConfig Expr;
+ 		FAnimConfig Anim;
++		FMotionConfig Motion;
+ 	};
+ 
+ 	inline void ReadScalars(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, TArray<FParamScalar>& Out)
+ 	{
+@@ -341,8 +420,134 @@
+ 		ReadStr(*Child, TEXT("base"), Out.Base);
+ 		ReadColor(*Child, TEXT("tint_color"), Out.Tint);
+ 		ReadInt(*Child, TEXT("tint_resolution"), Out.Resolution);
+ 		Out.Resolution = FMath::Clamp(Out.Resolution, 64, 2048);
++	}
++
++	inline void ReadStrArray(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, TArray<FString>& Out)
++	{
++		const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
++		if (!Obj.IsValid() || !Obj->TryGetArrayField(Key, Arr) || !Arr) return;
++		for (const TSharedPtr<FJsonValue>& V : *Arr)
++		{
++			if (!V.IsValid()) continue;
++			const FString S = V->AsString();
++			if (!S.IsEmpty()) Out.Add(S);
++		}
++	}
++
++	inline void LoadMotionConfig(FMotionConfig& Out)
++	{
++		Out = FMotionConfig();
++		const FString Path = FPaths::ProjectContentDir() / TEXT("Data/threebody-hero-motion.json");
++		Out.SourcePath = FPaths::ConvertRelativePathToFull(Path);
++		FString Text;
++		if (!FFileHelper::LoadFileToString(Text, *Path))
++		{
++			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_MOTION_CFG missing path=%s fallback=legacy"), *Out.SourcePath);
++			return;
++		}
++		TSharedPtr<FJsonObject> Root;
++		const TSharedRef<TJsonReader<TCHAR>> Reader = TJsonReaderFactory<TCHAR>::Create(Text);
++		if (!FJsonSerializer::Deserialize(Reader, Root) || !Root.IsValid())
++		{
++			UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MOTION_CFG parse_failed path=%s fallback=legacy"), *Out.SourcePath);
++			return;
++		}
++		FString Pass;
++		ReadStr(Root, TEXT("pass"), Pass);
++		if (Pass != TEXT("HERO_NEXT_MOTION"))
++		{
++			UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MOTION_CFG invalid_pass=%s expected=HERO_NEXT_MOTION fallback=legacy"), *Pass);
++			return;
++		}
++		ReadStr(Root, TEXT("driver"), Out.Driver);
++		if (Out.Driver.IsEmpty()) Out.Driver = TEXT("auto");
++		ReadStrArray(Root, TEXT("prefer"), Out.Prefer);
++		if (Out.Prefer.Num() == 0)
++		{
++			Out.Prefer.Add(TEXT("native_abp"));
++			Out.Prefer.Add(TEXT("single_node_blendspace"));
++			Out.Prefer.Add(TEXT("legacy"));
++		}
++		const TSharedPtr<FJsonObject>* Drivers = nullptr;
++		if (Root->TryGetObjectField(TEXT("drivers"), Drivers) && Drivers && Drivers->IsValid())
++		{
++			const TSharedPtr<FJsonObject>* Abp = nullptr;
++			if ((*Drivers)->TryGetObjectField(TEXT("native_abp"), Abp) && Abp && Abp->IsValid())
++			{
++				FNativeAbpConfig& A = Out.NativeAbp;
++				ReadStr(*Abp, TEXT("asset"), A.AssetPath);
++				ReadStr(*Abp, TEXT("class"), A.ClassPath);
++				ReadStr(*Abp, TEXT("control_rig_asset"), A.ControlRigAssetPath);
++				ReadStr(*Abp, TEXT("control_rig_class"), A.ControlRigClassPath);
++				ReadStr(*Abp, TEXT("slot"), A.SlotName);
++				if (A.SlotName.IsEmpty()) A.SlotName = TEXT("DefaultSlot");
++			}
++			const TSharedPtr<FJsonObject>* Bs = nullptr;
++			if ((*Drivers)->TryGetObjectField(TEXT("single_node_blendspace"), Bs) && Bs && Bs->IsValid())
++			{
++				FBlendSpaceConfig& B = Out.BlendSpace;
++				ReadStr(*Bs, TEXT("asset"), B.AssetPath);
++				ReadInt(*Bs, TEXT("direction_axis"), B.DirectionAxis);
++				ReadInt(*Bs, TEXT("speed_axis"), B.SpeedAxis);
++				if (B.DirectionAxis < 0 || B.DirectionAxis > 2) B.DirectionAxis = 0;
++				if (B.SpeedAxis < 0 || B.SpeedAxis > 2) B.SpeedAxis = 1;
++				if (B.DirectionAxis == B.SpeedAxis) { B.DirectionAxis = 0; B.SpeedAxis = 1; }
++				ReadNum(*Bs, TEXT("direction_min"), B.DirectionMin);
++				ReadNum(*Bs, TEXT("direction_max"), B.DirectionMax);
++				ReadNum(*Bs, TEXT("speed_min"), B.SpeedMin);
++				ReadNum(*Bs, TEXT("speed_max"), B.SpeedMax);
++				B.SpeedMax = FMath::Clamp(B.SpeedMax, 60.0f, 2000.0f);
++				B.SpeedMin = FMath::Clamp(B.SpeedMin, 0.0f, B.SpeedMax - 10.0f);
++				if (B.DirectionMax <= B.DirectionMin + 20.0f)
++				{
++					B.DirectionMin = -180.0f;
++					B.DirectionMax = 180.0f;
++				}
++			}
++		}
++		const TSharedPtr<FJsonObject>* InputObj = nullptr;
++		if (Root->TryGetObjectField(TEXT("input"), InputObj) && InputObj && InputObj->IsValid())
++		{
++			ReadNum(*InputObj, TEXT("direction_damp_rate"), Out.BlendSpace.DirectionDampRate);
++			ReadNum(*InputObj, TEXT("speed_damp_rate"), Out.BlendSpace.SpeedDampRate);
++			Out.BlendSpace.DirectionDampRate = FMath::Clamp(Out.BlendSpace.DirectionDampRate, 1.0f, 30.0f);
++			Out.BlendSpace.SpeedDampRate = FMath::Clamp(Out.BlendSpace.SpeedDampRate, 1.0f, 30.0f);
++		}
++		const TSharedPtr<FJsonObject>* Actions = nullptr;
++		if (Root->TryGetObjectField(TEXT("actions"), Actions) && Actions && Actions->IsValid())
++		{
++			for (const auto& Pair : (*Actions)->Values)
++			{
++				const FString KindKey(*Pair.Key);
++				const int32 Kind = ActionKindFromKey(KindKey);
++				if (Kind == 0 || !Pair.Value.IsValid()) continue;
++				const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
++				if (!Pair.Value->TryGetArray(Arr) || !Arr) continue;
++				for (const TSharedPtr<FJsonValue>& Val : *Arr)
++				{
++					const TSharedPtr<FJsonObject> Obj = Val.IsValid() ? Val->AsObject() : nullptr;
++					if (!Obj.IsValid()) continue;
++					FActionAnimSpec S;
++					ReadStr(Obj, TEXT("anim"), S.AnimPath);
++					if (S.AnimPath.IsEmpty()) continue;
++					ReadStr(Obj, TEXT("slot"), S.Slot);
++					if (S.Slot.IsEmpty()) S.Slot = Out.NativeAbp.SlotName;
++					ReadNum(Obj, TEXT("blend_in"), S.BlendIn);
++					ReadNum(Obj, TEXT("blend_out"), S.BlendOut);
++					ReadNum(Obj, TEXT("play_rate"), S.PlayRate);
++					S.BlendIn = FMath::Clamp(S.BlendIn, 0.02f, 0.6f);
++					S.BlendOut = FMath::Clamp(S.BlendOut, 0.02f, 0.8f);
++					S.PlayRate = FMath::Clamp(S.PlayRate, 0.25f, 2.0f);
++					Out.ActionCandidates.FindOrAdd(Kind).Add(MoveTemp(S));
++				}
++			}
++		}
++		Out.bLoaded = true;
++		UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_MOTION_CFG loaded path=%s driver=%s prefer=%d abp_asset=%d abp_class=%d cr_asset=%d bs=%d action_kinds=%d"),
++			*Out.SourcePath, *Out.Driver, Out.Prefer.Num(), Out.NativeAbp.AssetPath.IsEmpty() ? 0 : 1, Out.NativeAbp.ClassPath.IsEmpty() ? 0 : 1,
++			Out.NativeAbp.ControlRigAssetPath.IsEmpty() ? 0 : 1, Out.BlendSpace.AssetPath.IsEmpty() ? 0 : 1, Out.ActionCandidates.Num());
+ 	}
+ 
+ 	inline bool LoadConfig(FConfig& Out)
+ 	{
+@@ -606,8 +811,9 @@
+ 			if (A.BowDuration < 0.3f) A.BowDuration = 0.65f;
+ 			if (A.CoverDuration < 0.3f) A.CoverDuration = 0.55f;
+ 		}
+ 
++		LoadMotionConfig(Out.Motion);
+ 		const bool bCore = !Out.SourceMesh.IsEmpty() && !Out.BodyMesh.IsEmpty() && !Out.HeadMesh.IsEmpty()
+ 			&& !Out.AnimBlueprint.IsEmpty() && Out.Anims.Contains(TEXT("idle"))
+ 			&& Out.Anims.Contains(TEXT("walk")) && Out.Anims.Contains(TEXT("jog"))
+ 			&& Out.MaterialBases.Num() > 0;
+@@ -652,8 +858,20 @@
+ 		UObject* GroomAsset = nullptr;
+ 		UObject* BindingAsset = nullptr;
+ 	};
+ 
++	struct FActionAnimRuntime
++	{
++		int32 Kind = 0;
++		FString AnimPath;
++		FString SlotName;
++		float BlendIn = 0.12f;
++		float BlendOut = 0.18f;
++		float PlayRate = 1.0f;
++		UAnimSequence* Seq = nullptr;
++		UAnimMontage* Montage = nullptr;
++	};
++
+ 	struct FLoadedAssets
+ 	{
+ 		USkeletalMesh* SourceMesh = nullptr;
+ 		USkeletalMesh* BodyMesh = nullptr;
+@@ -662,8 +880,14 @@
+ 		UObject* AnimBlueprintAsset = nullptr;
+ 		TArray<FGroomLoaded> Grooms;
+ 		TMap<FString, UAnimSequence*> Anims;
+ 		TMap<FString, UMaterialInterface*> MaterialBases;
++		UObject* MotionAbpAsset = nullptr;
++		UClass* MotionAbpClass = nullptr;
++		UObject* MotionControlRigAsset = nullptr;
++		UClass* MotionControlRigClass = nullptr;
++		UAnimationAsset* MotionBlendSpace = nullptr;
++		TArray<FActionAnimRuntime> ActionAnims;
+ 	};
+ 
+ 	struct FGMSnapshot
+ 	{
+@@ -763,8 +987,25 @@
+ 		bool bLoggedCrouchState = false;
+ 		bool bLoggedCoverState = false;
+ 		bool bLoggedCarryState = false;
+ 
++		// 动作驱动（原生 ABP / 单节点 BlendSpace / 旧单节点回退）
++		EMotionDriver PendingDriver = EMotionDriver::Legacy;
++		EMotionDriver ActiveDriver = EMotionDriver::Legacy;
++		bool bBSActive = false;
++		float LastBSPhase = 0.0f;
++		float MotionDirectionDeg = 0.0f;
++		float MotionBlendSpeed = 0.0f;
++		bool bHasMotionDirection = false;
++		bool bActionSeqActive = false;
++		FString ActionSeqKey;
++		float ActionSeqRemaining = 0.0f;
++		UAnimMontage* ActiveActionMontage = nullptr;
++		int32 ActiveActionKind = 0;
++		int32 ActionCursor[5] = { 0, 0, 0, 0, 0 };
++		float LastActionTriggerSeconds = -1000.0f;
++		FString LastMotionKey;
++
+ 		// 表情
+ 		bool bMorphResolved = false;
+ 		FName MorphBlinkL;
+ 		FName MorphBlinkR;
+@@ -852,8 +1093,23 @@
+ 			for (const auto& Pair : Config.MaterialBases)
+ 			{
+ 				AddPath(Pair.Value);
+ 			}
++			if (Config.Motion.bLoaded)
++			{
++				AddPath(Config.Motion.NativeAbp.AssetPath);
++				AddPath(Config.Motion.NativeAbp.ClassPath);
++				AddPath(Config.Motion.NativeAbp.ControlRigAssetPath);
++				AddPath(Config.Motion.NativeAbp.ControlRigClassPath);
++				AddPath(Config.Motion.BlendSpace.AssetPath);
++				for (const auto& Pair : Config.Motion.ActionCandidates)
++				{
++					for (const FActionAnimSpec& Spec : Pair.Value)
++					{
++						AddPath(Spec.AnimPath);
++					}
++				}
++			}
+ 			LoadStartSeconds = Start;
+ 			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_LOAD_REQUEST async=%d targets=%d config=%s"),
+ 				Config.Perf.bAsyncLoad ? 1 : 0, Paths.Num(), *Config.SourcePath);
+ 			if (Config.Perf.bAsyncLoad)
+@@ -937,8 +1193,69 @@
+ 			{
+ 				UMaterialInterface* MI = LoadAsset<UMaterialInterface>(Pair.Value);
+ 				if (MI) Assets.MaterialBases.Add(Pair.Key, MI);
+ 				else UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MI_MISSING key=%s path=%s"), *Pair.Key, *Pair.Value);
++			}
++			if (Config.Motion.bLoaded)
++			{
++				Assets.MotionAbpAsset = LoadAsset<UObject>(Config.Motion.NativeAbp.AssetPath);
++				if (!Config.Motion.NativeAbp.ClassPath.IsEmpty())
++				{
++					Assets.MotionAbpClass = LoadClass<UAnimInstance>(nullptr, *NormalizeObjectPath(Config.Motion.NativeAbp.ClassPath));
++					if (Assets.MotionAbpClass) GCObjects.AddUnique(static_cast<UObject*>(Assets.MotionAbpClass));
++				}
++				Assets.MotionControlRigAsset = LoadAsset<UObject>(Config.Motion.NativeAbp.ControlRigAssetPath);
++				if (!Config.Motion.NativeAbp.ControlRigClassPath.IsEmpty())
++				{
++					Assets.MotionControlRigClass = LoadObject<UClass>(nullptr, *NormalizeObjectPath(Config.Motion.NativeAbp.ControlRigClassPath));
++					if (Assets.MotionControlRigClass) GCObjects.AddUnique(static_cast<UObject*>(Assets.MotionControlRigClass));
++				}
++				if (!Config.Motion.BlendSpace.AssetPath.IsEmpty())
++				{
++					UObject* BsObj = LoadAsset<UObject>(Config.Motion.BlendSpace.AssetPath);
++					if (BsObj && BsObj->IsA(UAnimationAsset::StaticClass()))
++					{
++						Assets.MotionBlendSpace = static_cast<UAnimationAsset*>(BsObj);
++					}
++					else
++					{
++						UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MOTION_BS_INVALID path=%s"), *Config.Motion.BlendSpace.AssetPath);
++					}
++				}
++				for (const auto& Pair : Config.Motion.ActionCandidates)
++				{
++					for (const FActionAnimSpec& Spec : Pair.Value)
++					{
++						UAnimSequence* Seq = LoadAsset<UAnimSequence>(Spec.AnimPath);
++						if (!Seq)
++						{
++							UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MOTION_ANIM_MISSING kind=%s path=%s"), ActionKindName(Pair.Key), *Spec.AnimPath);
++							continue;
++						}
++						FActionAnimRuntime Runtime;
++						Runtime.Kind = Pair.Key;
++						Runtime.AnimPath = Spec.AnimPath;
++						Runtime.SlotName = Spec.Slot;
++						Runtime.BlendIn = Spec.BlendIn;
++						Runtime.BlendOut = Spec.BlendOut;
++						Runtime.PlayRate = Spec.PlayRate;
++						Runtime.Seq = Seq;
++						if (!Spec.Slot.IsEmpty())
++						{
++							UAnimMontage* Montage = UAnimMontage::CreateSlotAnimationAsDynamicMontage(Seq, FName(*Spec.Slot), Spec.BlendIn, Spec.BlendOut, 1.0f, 1);
++							if (Montage)
++							{
++								GCObjects.AddUnique(static_cast<UObject*>(Montage));
++								Runtime.Montage = Montage;
++							}
++							else
++							{
++								UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MOTION_MONTAGE_FAIL kind=%s anim=%s slot=%s"), ActionKindName(Pair.Key), *Seq->GetPathName(), *Spec.Slot);
++							}
++						}
++						Assets.ActionAnims.Add(MoveTemp(Runtime));
++					}
++				}
+ 			}
+ 
+ 			const bool bBodyOk = Assets.BodyMesh && Assets.BodyMesh->GetRefSkeleton().GetRawBoneNum() >= 50
+ 				&& Assets.BodyMesh->GetRefSkeleton().FindBoneIndex(FName(TEXT("head"))) != INDEX_NONE;
+@@ -958,8 +1275,52 @@
+ 			{
+ 				UE_LOG(LogThreeBody, Error, TEXT("ThreeBodyHeroNext: HERO_LOAD_ERROR body_ok=%d head_ok=%d source_ok=%d abp_ok=%d"), bBodyOk ? 1 : 0, bHeadOk ? 1 : 0, bSourceOk ? 1 : 0, Assets.AnimBlueprintClass ? 1 : 0);
+ 				return;
+ 			}
++
++			// 解析动作驱动优先级：原生 ABP 状态机 -> 单节点原生 BlendSpace -> 旧单节点六序列回退。
++			PendingDriver = EMotionDriver::Legacy;
++			ActiveDriver = EMotionDriver::Legacy;
++			if (Config.Motion.bLoaded)
++			{
++				TArray<FString> Order;
++				if (Config.Motion.Driver == TEXT("auto")) Order = Config.Motion.Prefer;
++				else Order.Add(Config.Motion.Driver);
++				for (const FString& Want : Order)
++				{
++					if (Want == TEXT("native_abp"))
++					{
++						const bool bAbpOk = Assets.MotionAbpAsset != nullptr && Assets.MotionAbpClass != nullptr;
++						const bool bCrConfigured = !Config.Motion.NativeAbp.ControlRigAssetPath.IsEmpty() || !Config.Motion.NativeAbp.ControlRigClassPath.IsEmpty();
++						const bool bCrOk = !bCrConfigured || (Assets.MotionControlRigAsset != nullptr && Assets.MotionControlRigClass != nullptr);
++						if (bAbpOk && bCrOk)
++						{
++							PendingDriver = EMotionDriver::NativeAbp;
++							break;
++						}
++						UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MOTION_SKIP driver=native_abp abp=%d/%d cr=%d/%d"),
++							Assets.MotionAbpAsset ? 1 : 0, Assets.MotionAbpClass ? 1 : 0, Assets.MotionControlRigAsset ? 1 : 0, Assets.MotionControlRigClass ? 1 : 0);
++					}
++					else if (Want == TEXT("single_node_blendspace"))
++					{
++						if (Assets.MotionBlendSpace)
++						{
++							PendingDriver = EMotionDriver::SingleBlendSpace;
++							break;
++						}
++						UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MOTION_SKIP driver=single_node_blendspace missing_blendspace"));
++					}
++					else if (Want == TEXT("legacy"))
++					{
++						PendingDriver = EMotionDriver::Legacy;
++						break;
++					}
++				}
++			}
++			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_MOTION_CALIB pending_driver=%s cfg=%d prefer=%d abp_asset=%d abp_class=%d cr_asset=%d cr_class=%d bs=%d action_seqs=%d"),
++				MotionDriverName(PendingDriver), Config.Motion.bLoaded ? 1 : 0, Config.Motion.Prefer.Num(),
++				Assets.MotionAbpAsset ? 1 : 0, Assets.MotionAbpClass ? 1 : 0, Assets.MotionControlRigAsset ? 1 : 0,
++				Assets.MotionControlRigClass ? 1 : 0, Assets.MotionBlendSpace ? 1 : 0, Assets.ActionAnims.Num());
+ 
+ 			// 复用 GuardPass01 已验证的源网格原生单节点播放：不手工采样/混合姿态，不写组件空间姿态。
+ 			NaturalWalk = FMath::Clamp(Config.Anim.WalkFallback, Config.Anim.NaturalMin, Config.Anim.NaturalMax);
+ 			NaturalJog = FMath::Clamp(Config.Anim.JogFallback, Config.Anim.NaturalMin, Config.Anim.NaturalMax);
+@@ -1479,8 +1840,195 @@
+ 				if (N != NAME_None) ++Resolved;
+ 			}
+ 			bMorphResolved = Resolved > 0;
+ 			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_EXPR_SETUP resolved=%d/8 head_morphs=%d"), Resolved, Assets.HeadMesh->GetMorphTargets().Num());
++		}
++
++		// ---------------------------------------------------------------- 动作驱动（原生 ABP / 原生 BlendSpace / 序列）
++		void UpdateMotionInputs(float Dt)
++		{
++			if (!Owner) return;
++			const FVector Vel = Owner->GetVelocity();
++			const FVector Local = Owner->GetActorRotation().UnrotateVector(Vel);
++			const float Speed2D = FMath::Clamp(static_cast<float>(FMath::Sqrt(Local.X * Local.X + Local.Y * Local.Y)), 0.0f, 2000.0f);
++			const float RateS = Config.Motion.BlendSpace.SpeedDampRate;
++			const float RateD = Config.Motion.BlendSpace.DirectionDampRate;
++			MotionBlendSpeed = Damp(MotionBlendSpeed, Speed2D, Dt, RateS);
++			if (Speed2D > 8.0f)
++			{
++				const float TargetDir = FMath::RadiansToDegrees(FMath::Atan2(static_cast<float>(Local.Y), static_cast<float>(Local.X)));
++				if (!bHasMotionDirection)
++				{
++					bHasMotionDirection = true;
++					MotionDirectionDeg = WrapDeg180(TargetDir);
++				}
++				else
++				{
++					const float Delta = WrapDeg180(TargetDir - MotionDirectionDeg);
++					const float Alpha = 1.0f - FMath::Exp(-FMath::Max(0.0f, RateD) * FMath::Max(0.0f, Dt));
++					MotionDirectionDeg = WrapDeg180(MotionDirectionDeg + Delta * Alpha);
++				}
++			}
++		}
++
++		bool PlayBlendSpaceAsset(bool bRestorePhase, bool bLog)
++		{
++			if (!Source || !Assets.MotionBlendSpace || bDestroyed) return false;
++			if (bBSActive) return true;
++			Source->SetAnimationMode(EAnimationMode::AnimationSingleNode);
++			Source->PlayAnimation(Assets.MotionBlendSpace, true);
++			CurrentAnimKey = TEXT("bs");
++			CurrentAnimRate = 1.0f;
++			bBSActive = true;
++			const float Phase = FMath::Clamp(LastBSPhase, 0.0f, 0.999f);
++			if (bRestorePhase)
++			{
++				if (UAnimSingleNodeInstance* SN = Source->GetSingleNodeInstance())
++				{
++					SN->SetPosition(Phase, false);
++				}
++			}
++			if (bLog)
++			{
++				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ANIM key=bs driver=single_node_blendspace anim=%s loop=1 rate=1.00 length=0.00 phase=%.3f"),
++					*Assets.MotionBlendSpace->GetPathName(), bRestorePhase ? Phase : 0.0f);
++			}
++			return true;
++		}
++
++		void PushBlendSpaceInput()
++		{
++			if (!Source || !bBSActive) return;
++			UAnimSingleNodeInstance* SN = Source->GetSingleNodeInstance();
++			if (!SN) return;
++			const float Dir = FMath::Clamp(MotionDirectionDeg, Config.Motion.BlendSpace.DirectionMin, Config.Motion.BlendSpace.DirectionMax);
++			const float Spd = FMath::Clamp(MotionBlendSpeed, Config.Motion.BlendSpace.SpeedMin, Config.Motion.BlendSpace.SpeedMax);
++			FVector BlendInput(0.0, 0.0, 0.0);
++			BlendInput[Config.Motion.BlendSpace.DirectionAxis] = static_cast<double>(Dir);
++			BlendInput[Config.Motion.BlendSpace.SpeedAxis] = static_cast<double>(Spd);
++			SN->SetBlendSpacePosition(BlendInput);
++			float Rate = 1.0f;
++			if (MotionBlendSpeed > Config.Motion.BlendSpace.SpeedMax && Config.Motion.BlendSpace.SpeedMax > 1.0f)
++			{
++				Rate = FMath::Clamp(MotionBlendSpeed / Config.Motion.BlendSpace.SpeedMax, 1.0f, 1.5f);
++			}
++			if (!FMath::IsNearlyEqual(CurrentAnimRate, Rate, 0.005f))
++			{
++				CurrentAnimRate = Rate;
++				SN->SetPlayRate(Rate);
++			}
++			LastBSPhase = FMath::Clamp(SN->GetCurrentTime(), 0.0f, 0.999f);
++		}
++
++		float ComputeOverdriveRate() const
++		{
++			const float MaxSpd = Config.Motion.BlendSpace.SpeedMax;
++			if (MaxSpd <= 1.0f || MotionBlendSpeed <= MaxSpd) return 1.0f;
++			return FMath::Clamp(MotionBlendSpeed / MaxSpd, 1.0f, 1.5f);
++		}
++
++		FActionAnimRuntime* SelectActionRuntime(int32 Kind, int32& OutIndex, int32& OutTotal)
++		{
++			OutIndex = INDEX_NONE;
++			OutTotal = 0;
++			if (Kind <= 0) return nullptr;
++			for (const FActionAnimRuntime& R : Assets.ActionAnims)
++			{
++				if (R.Kind == Kind && R.Seq) ++OutTotal;
++			}
++			if (OutTotal <= 0) return nullptr;
++			const int32 Cursor = (Kind >= 0 && Kind < 5) ? ActionCursor[Kind] : 0;
++			const int32 Want = ((Cursor % OutTotal) + OutTotal) % OutTotal;
++			if (Kind >= 0 && Kind < 5) ActionCursor[Kind] = Want + 1;
++			int32 Seen = 0;
++			for (FActionAnimRuntime& R : Assets.ActionAnims)
++			{
++				if (R.Kind == Kind && R.Seq)
++				{
++					if (Seen == Want)
++					{
++						OutIndex = Seen;
++						return &R;
++					}
++					++Seen;
++				}
++			}
++			return nullptr;
++		}
++
++		void TriggerActionAnim(int32 Kind, const FString& Why, float Duration, bool bAirborne, bool bRepeat, float TimeSeconds)
++		{
++			if (Kind <= 0 || bDestroyed || ActiveDriver == EMotionDriver::Legacy) return;
++			int32 CandIndex = INDEX_NONE;
++			int32 CandTotal = 0;
++			FActionAnimRuntime* R = SelectActionRuntime(Kind, CandIndex, CandTotal);
++			if (!R || !Source) return;
++			const float Rate = FMath::Clamp(R->PlayRate, 0.25f, 2.0f);
++			const bool bRapid = bRepeat || (LastActionTriggerSeconds >= 0.0f && (TimeSeconds - LastActionTriggerSeconds) < FMath::Max(0.15f, Duration * 0.9f));
++			if (ActiveDriver == EMotionDriver::NativeAbp && R->Montage)
++			{
++				if (UAnimInstance* Anim = Source->GetAnimInstance())
++				{
++					if (ActiveActionMontage && Anim->Montage_IsPlaying(ActiveActionMontage))
++					{
++						Anim->Montage_Stop(FMath::Clamp(R->BlendOut, 0.02f, 0.5f), ActiveActionMontage);
++					}
++					const float Len = Anim->Montage_Play(R->Montage, Rate);
++					if (Len > 0.0f)
++					{
++						ActiveActionMontage = R->Montage;
++						ActiveActionKind = Kind;
++						LastActionTriggerSeconds = TimeSeconds;
++						UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ACTION_ANIM driver=native_abp kind=%s why=%s cand=%d/%d anim=%s slot=%s blend_in=%.2f blend_out=%.2f play_rate=%.2f repeat=%d rapid=%d montage_len=%.3f state_dur=%.2f"),
++							ActionKindName(Kind), *Why, CandIndex + 1, CandTotal, *R->AnimPath, *R->SlotName, R->BlendIn, R->BlendOut, Rate,
++							bRepeat ? 1 : 0, bRapid ? 1 : 0, Len, Duration);
++						return;
++					}
++				}
++				UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_ACTION_ANIM_FAIL driver=native_abp kind=%s anim=%s reason=montage_unavailable"), ActionKindName(Kind), *R->AnimPath);
++			}
++			if (ActiveDriver == EMotionDriver::SingleBlendSpace && !bAirborne)
++			{
++				if (bBSActive)
++				{
++					if (UAnimSingleNodeInstance* SN = Source->GetSingleNodeInstance())
++					{
++						LastBSPhase = FMath::Clamp(SN->GetCurrentTime(), 0.0f, 0.999f);
++					}
++				}
++				bBSActive = false;
++				Source->SetAnimationMode(EAnimationMode::AnimationSingleNode);
++				Source->PlayAnimation(R->Seq, false);
++				Source->SetPlayRate(Rate);
++				CurrentAnimKey = FString::Printf(TEXT("action_%s"), ActionKindName(Kind));
++				CurrentAnimRate = Rate;
++				bActionSeqActive = true;
++				ActionSeqKey = CurrentAnimKey;
++				ActionSeqRemaining = FMath::Max(0.05f, R->Seq->GetPlayLength() / Rate);
++				LastActionTriggerSeconds = TimeSeconds;
++				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ACTION_ANIM driver=single_node_blendspace kind=%s why=%s cand=%d/%d anim=%s slot=%s blend_in=%.2f blend_out=%.2f play_rate=%.2f repeat=%d rapid=%d seq_len=%.3f state_dur=%.2f phase_keep=%.3f"),
++					ActionKindName(Kind), *Why, CandIndex + 1, CandTotal, *R->AnimPath, *R->SlotName, R->BlendIn, R->BlendOut, Rate,
++					bRepeat ? 1 : 0, bRapid ? 1 : 0, R->Seq->GetPlayLength(), Duration, LastBSPhase);
++			}
++		}
++
++		void StopActionAnim(float BlendOut)
++		{
++			if (ActiveDriver == EMotionDriver::NativeAbp && Source && ActiveActionMontage)
++			{
++				if (UAnimInstance* Anim = Source->GetAnimInstance())
++				{
++					if (Anim->Montage_IsPlaying(ActiveActionMontage))
++					{
++						Anim->Montage_Stop(FMath::Clamp(BlendOut, 0.02f, 0.5f), ActiveActionMontage);
++					}
++				}
++			}
++			ActiveActionMontage = nullptr;
++			ActiveActionKind = 0;
++			bActionSeqActive = false;
++			ActionSeqKey.Reset();
++			ActionSeqRemaining = 0.0f;
+ 		}
+ 
+ 		void TryBuildVisuals(UThreeBodyHeroAppearance* App)
+ 		{
+@@ -1517,10 +2065,38 @@
+ 			Source->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+ 			Source->RegisterComponent();
+ 			Source->SetVisibility(false, false);
+ 			Source->SetHiddenInGame(true, false);
+-			Source->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+ 			PendingOwned.Add(Source);
++
++			ActiveDriver = EMotionDriver::Legacy;
++			bBSActive = false;
++			if (PendingDriver == EMotionDriver::NativeAbp && Assets.MotionAbpClass)
++			{
++				Source->SetAnimInstanceClass(Assets.MotionAbpClass);
++				UAnimInstance* MotionAnim = Source->GetAnimInstance();
++				if (MotionAnim && MotionAnim->IsA(Assets.MotionAbpClass))
++				{
++					ActiveDriver = EMotionDriver::NativeAbp;
++				}
++				else
++				{
++					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MOTION_FALLBACK driver=native_abp reason=anim_instance_unavailable"));
++				}
++			}
++			if (ActiveDriver != EMotionDriver::NativeAbp)
++			{
++				Source->SetAnimationMode(EAnimationMode::AnimationSingleNode);
++				if (PendingDriver == EMotionDriver::SingleBlendSpace && Assets.MotionBlendSpace)
++				{
++					ActiveDriver = EMotionDriver::SingleBlendSpace;
++				}
++				else
++				{
++					ActiveDriver = EMotionDriver::Legacy;
++				}
++			}
++			Source->GlobalAnimRateScale = 1.0f;
+ 
+ 			Body = NewObject<USkeletalMeshComponent>(Owner, FName(*ComponentName(TEXT("Body"))));
+ 			Body->SetMobility(EComponentMobility::Movable);
+ 			Body->SetupAttachment(Source);
+@@ -1630,12 +2206,41 @@
+ 			PendingOwned.Reset();
+ 			App->VisualRoot = VisualRoot;
+ 			bVisualBuilt = true;
+ 
+-			// 复用 GuardPass01 已验证的原生单节点路径：初始待机由源网格自身 tick 求值，ABP_Guard 重定向。
++			// 初始化动作驱动：原生 ABP 状态机 / 原生 BlendSpace / 旧单节点六序列。
+ 			CurrentAnimKey.Reset();
+ 			CurrentAnimRate = 1.0f;
+-			ApplyNativeAnimation(TEXT("idle"), 1.0f, true);
++			LastMotionKey.Reset();
++			LastBSPhase = 0.0f;
++			bBSActive = false;
++			bActionSeqActive = false;
++			bHasMotionDirection = false;
++			MotionDirectionDeg = 0.0f;
++			MotionBlendSpeed = 0.0f;
++			if (ActiveDriver == EMotionDriver::NativeAbp)
++			{
++				CurrentAnimKey = TEXT("idle");
++				LastMotionKey = TEXT("idle");
++				Source->GlobalAnimRateScale = 1.0f;
++				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ANIM key=idle driver=native_abp anim=%s loop=1 rate=1.00 length=0.00"),
++					Assets.MotionAbpAsset ? *Assets.MotionAbpAsset->GetPathName() : TEXT("None"));
++			}
++			else if (ActiveDriver == EMotionDriver::SingleBlendSpace && Assets.MotionBlendSpace)
++			{
++				LastMotionKey = TEXT("bs");
++				PlayBlendSpaceAsset(false, true);
++				PushBlendSpaceInput();
++			}
++			else
++			{
++				ActiveDriver = EMotionDriver::Legacy;
++				ApplyNativeAnimation(TEXT("idle"), 1.0f, true);
++			}
++			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_MOTION driver=%s pending=%s cfg=%d abp_asset=%d abp_class=%d cr_asset=%d bs=%d action_seqs=%d slot=%s"),
++				MotionDriverName(ActiveDriver), MotionDriverName(PendingDriver), Config.Motion.bLoaded ? 1 : 0,
++				Assets.MotionAbpAsset ? 1 : 0, Assets.MotionAbpClass ? 1 : 0, Assets.MotionControlRigAsset ? 1 : 0,
++				Assets.MotionBlendSpace ? 1 : 0, Assets.ActionAnims.Num(), *Config.Motion.NativeAbp.SlotName);
+ 			ApplyVisibility(App);
+ 
+ 			const double ElapsedMs = (FPlatformTime::Seconds() - Start) * 1000.0;
+ 			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_BUILD built_ms=%.1f prefix=%s root=%s source=%s source_visible=0 body=%s body_lods=%d body_forced=%d cloth_disabled=%d head=%s leader=%s head_morphs=%d grooms=%d groom_sim=%d variant=%s"),
+@@ -1708,10 +2313,29 @@
+ 			bWasAirborne = false; bGMInit = false; LastGM = FGMSnapshot();
+ 			LastStateKey.Reset();
+ 			bLastCrouched = false; bLastCovered = false; bLastCarrying = false;
+ 			bLoggedCrouchState = false; bLoggedCoverState = false; bLoggedCarryState = false;
++			StopActionAnim(0.05f);
+ 			CurrentAnimKey.Reset();
+ 			CurrentAnimRate = 1.0f;
++			LastMotionKey.Reset();
++			LastBSPhase = 0.0f;
++			bBSActive = false;
++			bHasMotionDirection = false;
++			MotionDirectionDeg = 0.0f;
++			MotionBlendSpeed = 0.0f;
++			ActionSeqKey.Reset();
++			ActionSeqRemaining = 0.0f;
++			LastActionTriggerSeconds = -1000.0f;
++			for (int32 I = 0; I < 5; ++I) ActionCursor[I] = 0;
++			if (Source)
++			{
++				Source->GlobalAnimRateScale = 1.0f;
++				if (ActiveDriver == EMotionDriver::SingleBlendSpace)
++				{
++					Source->SetAnimationMode(EAnimationMode::AnimationSingleNode);
++				}
++			}
+ 		}
+ 
+ 		// 复用 GuardPass01 已验证路径：源网格只做 UE 原生 AnimationSingleNode 播放既有 AnimSequence，
+ 		// 由源网格自身 tick 求值、ABP_Guard 重定向；不构造/复制/混合 FCompactPose，不写组件空间姿态。
+@@ -1771,8 +2395,9 @@
+ 				TryBuildVisuals(App);
+ 				if (!bVisualBuilt) return;
+ 			}
+ 			const float Dt = FMath::Clamp(DeltaSeconds, 0.0f, 0.05f);
++			if (ActiveDriver != EMotionDriver::Legacy) UpdateMotionInputs(Dt);
+ 
+ 			// 脚底根节点随胶囊半高调整：蹲伏时胶囊中心下移但脚底保持在地面。
+ 			if (VisualRoot)
+ 			{
+@@ -1870,8 +2495,11 @@
+ 					}
+ 					LastGM = Snap;
+ 					if (NewKind != 0)
+ 					{
++						const int32 PrevActionKind = ActionKind;
++						const float PrevActionTime = ActionTime;
++						const bool bRepeatTrigger = (PrevActionKind == NewKind) || (PrevActionKind != 0 && PrevActionTime > 0.05f);
+ 						ActionKind = NewKind;
+ 						ActionTime = 0.0f;
+ 						switch (NewKind)
+ 						{
+@@ -1880,8 +2508,9 @@
+ 						case 3: ActionDuration = Config.Anim.BowDuration; break;
+ 						default: ActionDuration = Config.Anim.CoverDuration; break;
+ 						}
+ 						UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ACTION kind=%s why=%s duration=%.2f"), ActionKindName(NewKind), *Why, ActionDuration);
++						TriggerActionAnim(NewKind, Why, ActionDuration, bAirborne, bRepeatTrigger, TimeSeconds);
+ 					}
+ 				}
+ 			}
+ 			else
+@@ -1927,9 +2556,83 @@
+ 			{
+ 				Key = TEXT("walk");
+ 				PlayRate = FMath::Clamp(AnimSpeed / FMath::Max(1.0f, NaturalWalk), Config.Anim.WalkRateMin, Config.Anim.WalkRateMax);
+ 			}
+-			ApplyNativeAnimation(Key, PlayRate, false);
++			if (ActiveDriver == EMotionDriver::NativeAbp)
++			{
++				if (Source)
++				{
++					const float Overdrive = ComputeOverdriveRate();
++					if (!FMath::IsNearlyEqual(Source->GlobalAnimRateScale, Overdrive, 0.005f))
++					{
++						Source->GlobalAnimRateScale = Overdrive;
++					}
++				}
++				if (Key != LastMotionKey)
++				{
++					LastMotionKey = Key;
++					CurrentAnimKey = Key;
++					UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ANIM key=%s driver=native_abp anim=%s loop=%d rate=1.00 length=0.00 overdrive=%.2f"),
++						*Key, Assets.MotionAbpAsset ? *Assets.MotionAbpAsset->GetPathName() : TEXT("None"),
++						(Key != TEXT("jump") && Key != TEXT("land")) ? 1 : 0, ComputeOverdriveRate());
++				}
++			}
++			else if (ActiveDriver == EMotionDriver::SingleBlendSpace)
++			{
++				if (AirMode != 0)
++				{
++					if (bActionSeqActive)
++					{
++						bActionSeqActive = false;
++						ActionSeqKey.Reset();
++						ActionSeqRemaining = 0.0f;
++					}
++					if (bBSActive)
++					{
++						if (Source)
++						{
++							if (UAnimSingleNodeInstance* SN = Source->GetSingleNodeInstance())
++							{
++								LastBSPhase = FMath::Clamp(SN->GetCurrentTime(), 0.0f, 0.999f);
++							}
++						}
++						bBSActive = false;
++					}
++					if (Key != LastMotionKey)
++					{
++						LastMotionKey = Key;
++						ApplyNativeAnimation(Key, PlayRate, true);
++					}
++				}
++				else if (bActionSeqActive)
++				{
++					ActionSeqRemaining -= Dt;
++					if (ActionSeqRemaining <= 0.0f)
++					{
++						bActionSeqActive = false;
++						ActionSeqKey.Reset();
++						ActionSeqRemaining = 0.0f;
++						bBSActive = false;
++						CurrentAnimKey.Reset();
++					}
++				}
++				else
++				{
++					if (!bBSActive)
++					{
++						if (PlayBlendSpaceAsset(true, true))
++						{
++							LastMotionKey = TEXT("bs");
++						}
++					}
++					PushBlendSpaceInput();
++				}
++			}
++			else
++			{
++				ApplyNativeAnimation(Key, PlayRate, false);
++				LastMotionKey = Key;
++			}
+ 
+ 			// 状态日志（供离线/实机探针验证动作切换）
+ 			if (Key != LastStateKey)
+ 			{
+@@ -1985,8 +2688,18 @@
+ 				LoadHandle.Reset();
+ 			}
+ 			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_RELEASE built=%d objects=%d async_handle=%d"),
+ 				bVisualBuilt ? 1 : 0, GCObjects.Num(), bHadHandle ? 1 : 0);
++			ActiveActionMontage = nullptr;
++			ActiveActionKind = 0;
++			bActionSeqActive = false;
++			bBSActive = false;
++			LastBSPhase = 0.0f;
++			LastMotionKey.Reset();
++			ActionSeqKey.Reset();
++			ActionSeqRemaining = 0.0f;
++			ActiveDriver = EMotionDriver::Legacy;
++			PendingDriver = EMotionDriver::Legacy;
+ 			GCObjects.Reset();
+ 			Assets = FLoadedAssets();
+ 			PendingOwned.Reset();
+ 			CurrentAnimKey.Reset();

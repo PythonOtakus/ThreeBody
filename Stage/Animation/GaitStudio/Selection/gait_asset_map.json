@@ -1,0 +1,1124 @@
+{
+  "schema": 1,
+  "name": "ThreeBody GaitStudio (GASP UEFN -> SK_Mannequin -> ABP_Guard) role map",
+  "source_abp_template": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed",
+  "source_abp_template_class": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed_C",
+  "source_blendspace_template": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run",
+  "target_skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin",
+  "source_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Quinn_Simple",
+  "source_mesh_fallback": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+  "output_dir": "/Game/Guard/GaitStudio",
+  "output_assets": {
+    "blendspace": "/Game/Guard/GaitStudio/BS_GuardGaitStand",
+    "anim_blueprint": "/Game/Guard/GaitStudio/ABP_GuardGaitSource",
+    "anim_blueprint_class": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource_C"
+  },
+  "abp_override_plan": {
+    "BS_Idle_Walk_Run": "BS_GuardGaitStand",
+    "MM_Idle": "role:idle",
+    "MM_Fall_Loop": "role:fall",
+    "MM_Jump": "NOT overridden (auto-rule Jump->Fall expects 0.87s clip; GASP jump start is 2.83s)",
+    "MM_Land": "NOT overridden (auto-rule Land->Locomotion expects 0.87s clip; GASP land is 3.83s)",
+    "DefaultSlot": "inherited; used by native dynamic montages for crouch idle/walk and optional jump/land overlays",
+    "CR_Mannequin_FootIK": "inherited; native FootIK ControlRig stays active on SK_Mannequin"
+  },
+  "blendspace": {
+    "axes": [
+      {
+        "name": "Direction",
+        "min": -180.0,
+        "max": 180.0,
+        "grid": 8,
+        "snap": true
+      },
+      {
+        "name": "Speed",
+        "min": 0.0,
+        "max": 900.0,
+        "grid": 9,
+        "snap": false
+      }
+    ],
+    "speed_anchors": {
+      "idle": 0.0,
+      "walk": 230.0,
+      "run": 435.0,
+      "sprint": 810.0
+    },
+    "sample_rows": [
+      {
+        "speed": 0.0,
+        "row": "idle",
+        "samples": [
+          {
+            "direction": -180.0,
+            "role": "idle"
+          },
+          {
+            "direction": -135.0,
+            "role": "idle"
+          },
+          {
+            "direction": -90.0,
+            "role": "idle"
+          },
+          {
+            "direction": -45.0,
+            "role": "idle"
+          },
+          {
+            "direction": 0.0,
+            "role": "idle"
+          },
+          {
+            "direction": 45.0,
+            "role": "idle"
+          },
+          {
+            "direction": 90.0,
+            "role": "idle"
+          },
+          {
+            "direction": 135.0,
+            "role": "idle"
+          },
+          {
+            "direction": 180.0,
+            "role": "idle"
+          }
+        ]
+      },
+      {
+        "speed": 230.0,
+        "row": "walk",
+        "samples": [
+          {
+            "direction": -135.0,
+            "role": "walk_bl",
+            "fallback_role": "walk_f"
+          },
+          {
+            "direction": -45.0,
+            "role": "walk_fl",
+            "fallback_role": "walk_f"
+          },
+          {
+            "direction": 0.0,
+            "role": "walk_f"
+          },
+          {
+            "direction": 45.0,
+            "role": "walk_fr",
+            "fallback_role": "walk_f"
+          },
+          {
+            "direction": 135.0,
+            "role": "walk_br",
+            "fallback_role": "walk_f"
+          },
+          {
+            "direction": -180.0,
+            "role": "walk_b",
+            "optional": true
+          },
+          {
+            "direction": 180.0,
+            "role": "walk_b",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "speed": 435.0,
+        "row": "run",
+        "samples": [
+          {
+            "direction": -135.0,
+            "role": "run_bl",
+            "fallback_role": "run_f"
+          },
+          {
+            "direction": -45.0,
+            "role": "run_fl",
+            "fallback_role": "run_f"
+          },
+          {
+            "direction": 0.0,
+            "role": "run_f"
+          },
+          {
+            "direction": 45.0,
+            "role": "run_fr",
+            "fallback_role": "run_f"
+          },
+          {
+            "direction": 135.0,
+            "role": "run_br",
+            "fallback_role": "run_f"
+          },
+          {
+            "direction": -180.0,
+            "role": "run_b",
+            "optional": true
+          },
+          {
+            "direction": 180.0,
+            "role": "run_b",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "speed": 810.0,
+        "row": "sprint",
+        "samples": [
+          {
+            "direction": -45.0,
+            "role": "sprint_fl",
+            "fallback_role": "sprint_f"
+          },
+          {
+            "direction": 0.0,
+            "role": "sprint_f"
+          },
+          {
+            "direction": 45.0,
+            "role": "sprint_fr",
+            "fallback_role": "sprint_f"
+          }
+        ]
+      }
+    ],
+    "rate_scale_clamp": [
+      0.75,
+      1.35
+    ],
+    "default_natural_speeds_cm_s": {
+      "idle": 0.0,
+      "walk": 175.0,
+      "run": 430.0,
+      "sprint": 650.0,
+      "crouch_walk": 185.0
+    }
+  },
+  "roles": {
+    "idle": [
+      {
+        "clip_id": "M_Relaxed_Stand_Idle_Loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Stand_Idle_Loop",
+        "output_asset_name": "MT_M_Relaxed_Stand_Idle_Loop",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": true,
+        "category": "idle",
+        "role": "idle_main",
+        "length_sec": 10.0,
+        "frames": 300,
+        "curves": [
+          "contact_l",
+          "contact_r"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      },
+      {
+        "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "output_asset_name": "MT_LookAtPOI_test_relaxed_idle_loop",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "idle",
+        "role": "idle_fallback",
+        "length_sec": 11.666667,
+        "frames": 350,
+        "curves": [
+          "disablefaceoverride",
+          "face__r_eye_v",
+          "face__r_eye_h",
+          "face__l_eye_v",
+          "face__l_eye_h"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 1
+      }
+    ],
+    "walk_f": [
+      {
+        "clip_id": "M_Relaxed_Walk_Loop_F",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_F",
+        "output_asset_name": "MT_M_Relaxed_Walk_Loop_F",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": true,
+        "category": "walk",
+        "role": "walk_main",
+        "length_sec": 4.1,
+        "frames": 123,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      },
+      {
+        "clip_id": "LookAtPOI_test_walk_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "output_asset_name": "MT_LookAtPOI_test_walk_loop",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "walk",
+        "role": "walk_fallback",
+        "length_sec": 4.1,
+        "frames": 123,
+        "curves": [
+          "face__r_eye_v",
+          "face__r_eye_h",
+          "face__l_eye_v",
+          "face__l_eye_h",
+          "DisableFaceOverride"
+        ],
+        "root_motion_source": "False",
+        "in_scope_default": "pilot",
+        "priority": 1
+      }
+    ],
+    "walk_fl": [
+      {
+        "clip_id": "M_Relaxed_Walk_Loop_FL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_FL",
+        "output_asset_name": "MT_M_Relaxed_Walk_Loop_FL",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "walk",
+        "role": "walk_diag_left",
+        "length_sec": 4.1,
+        "frames": 123,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      }
+    ],
+    "walk_fr": [
+      {
+        "clip_id": "M_Relaxed_Walk_Loop_FR",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_FR",
+        "output_asset_name": "MT_M_Relaxed_Walk_Loop_FR",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "walk",
+        "role": "walk_diag_right",
+        "length_sec": 4.1,
+        "frames": 123,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      }
+    ],
+    "walk_bl": [
+      {
+        "clip_id": "M_Neutral_Walk_Loop_BL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_BL",
+        "output_asset_name": "MT_M_Neutral_Walk_Loop_BL",
+        "source": "gaitstudio-extra",
+        "tier": "A",
+        "pilot": true,
+        "category": "walk",
+        "role": "walk_back_diag_left",
+        "length_sec": 4.033333,
+        "frames": 121,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "gaitstudio-extra",
+        "priority": 0
+      }
+    ],
+    "walk_br": [
+      {
+        "clip_id": "M_Neutral_Walk_Loop_BR",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_BR",
+        "output_asset_name": "MT_M_Neutral_Walk_Loop_BR",
+        "source": "gaitstudio-extra",
+        "tier": "A",
+        "pilot": true,
+        "category": "walk",
+        "role": "walk_back_diag_right",
+        "length_sec": 4.033333,
+        "frames": 121,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "gaitstudio-extra",
+        "priority": 0
+      }
+    ],
+    "walk_b": [
+      {
+        "clip_id": "M_Neutral_Walk_Loop_B",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_B",
+        "output_asset_name": "MT_M_Neutral_Walk_Loop_B",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": false,
+        "category": "walk",
+        "role": "walk_backward",
+        "length_sec": 4.033333,
+        "frames": 121,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "expansion",
+        "priority": 0
+      }
+    ],
+    "run_f": [
+      {
+        "clip_id": "M_Relaxed_Run_Loop_F",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F",
+        "output_asset_name": "MT_M_Relaxed_Run_Loop_F",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": true,
+        "category": "jog",
+        "role": "jog_main",
+        "length_sec": 2.9,
+        "frames": 87,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      },
+      {
+        "clip_id": "M_Neutral_Run_Loop_F",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_F",
+        "output_asset_name": "MT_M_Neutral_Run_Loop_F",
+        "source": "gaitstudio-extra",
+        "tier": "B",
+        "pilot": true,
+        "category": "run",
+        "role": "run_forward_alt",
+        "length_sec": 2.5,
+        "frames": 75,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "gaitstudio-extra",
+        "priority": 1
+      },
+      {
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "output_asset_name": "MT_LookAtPOI_test_sprint_loop",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "jog",
+        "role": "run_fallback",
+        "length_sec": 2.0,
+        "frames": 60,
+        "curves": [
+          "face__r_eye_v",
+          "face__r_eye_h",
+          "face__l_eye_v",
+          "face__l_eye_h",
+          "DisableFaceOverride"
+        ],
+        "root_motion_source": "False",
+        "in_scope_default": "pilot",
+        "priority": 2
+      },
+      {
+        "clip_id": "M_Relaxed_Run_Loop_FL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+        "output_asset_name": "MT_M_Relaxed_Run_Loop_FL",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "jog",
+        "role": "run_diag_left",
+        "length_sec": 2.9,
+        "frames": 87,
+        "curves": [
+          "contact_l",
+          "contact_r"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 3
+      }
+    ],
+    "run_fl": [
+      {
+        "clip_id": "M_Relaxed_Run_Loop_FL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+        "output_asset_name": "MT_M_Relaxed_Run_Loop_FL",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "jog",
+        "role": "run_diag_left",
+        "length_sec": 2.9,
+        "frames": 87,
+        "curves": [
+          "contact_l",
+          "contact_r"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      },
+      {
+        "clip_id": "M_Relaxed_Run_Loop_F",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F",
+        "output_asset_name": "MT_M_Relaxed_Run_Loop_F",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": true,
+        "category": "jog",
+        "role": "jog_main",
+        "length_sec": 2.9,
+        "frames": 87,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 1
+      }
+    ],
+    "run_fr": [
+      {
+        "clip_id": "M_Neutral_Run_Loop_FR",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_FR",
+        "output_asset_name": "MT_M_Neutral_Run_Loop_FR",
+        "source": "gaitstudio-extra",
+        "tier": "A",
+        "pilot": true,
+        "category": "run",
+        "role": "run_diag_right",
+        "length_sec": 2.5,
+        "frames": 75,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "gaitstudio-extra",
+        "priority": 0
+      },
+      {
+        "clip_id": "M_Relaxed_Run_Loop_F",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F",
+        "output_asset_name": "MT_M_Relaxed_Run_Loop_F",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": true,
+        "category": "jog",
+        "role": "jog_main",
+        "length_sec": 2.9,
+        "frames": 87,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 1
+      }
+    ],
+    "run_bl": [
+      {
+        "clip_id": "M_Neutral_Run_Loop_BL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_BL",
+        "output_asset_name": "MT_M_Neutral_Run_Loop_BL",
+        "source": "gaitstudio-extra",
+        "tier": "A",
+        "pilot": true,
+        "category": "run",
+        "role": "run_back_diag_left",
+        "length_sec": 2.566667,
+        "frames": 77,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "gaitstudio-extra",
+        "priority": 0
+      }
+    ],
+    "run_br": [
+      {
+        "clip_id": "M_Neutral_Run_Loop_BR",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_BR",
+        "output_asset_name": "MT_M_Neutral_Run_Loop_BR",
+        "source": "gaitstudio-extra",
+        "tier": "A",
+        "pilot": true,
+        "category": "run",
+        "role": "run_back_diag_right",
+        "length_sec": 2.566667,
+        "frames": 77,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "gaitstudio-extra",
+        "priority": 0
+      }
+    ],
+    "run_b": [
+      {
+        "clip_id": "M_Neutral_Run_Loop_B",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_B",
+        "output_asset_name": "MT_M_Neutral_Run_Loop_B",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": false,
+        "category": "jog",
+        "role": "run_backward",
+        "length_sec": 2.566667,
+        "frames": 77,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "expansion",
+        "priority": 0
+      }
+    ],
+    "sprint_f": [
+      {
+        "clip_id": "M_Relaxed_Sprint_Loop_F",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Sprint_Loop_F",
+        "output_asset_name": "MT_M_Relaxed_Sprint_Loop_F",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": false,
+        "category": "sprint",
+        "role": "sprint_main",
+        "length_sec": 2.266667,
+        "frames": 68,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "expansion",
+        "priority": 0
+      },
+      {
+        "clip_id": "M_Neutral_Sprint_Loop_F",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_F",
+        "output_asset_name": "MT_M_Neutral_Sprint_Loop_F",
+        "source": "gaitstudio-extra",
+        "tier": "B",
+        "pilot": true,
+        "category": "sprint",
+        "role": "sprint_forward_alt",
+        "length_sec": 2.0,
+        "frames": 60,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "gaitstudio-extra",
+        "priority": 1
+      },
+      {
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "output_asset_name": "MT_LookAtPOI_test_sprint_loop",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "jog",
+        "role": "run_fallback",
+        "length_sec": 2.0,
+        "frames": 60,
+        "curves": [
+          "face__r_eye_v",
+          "face__r_eye_h",
+          "face__l_eye_v",
+          "face__l_eye_h",
+          "DisableFaceOverride"
+        ],
+        "root_motion_source": "False",
+        "in_scope_default": "pilot",
+        "priority": 2
+      },
+      {
+        "clip_id": "M_Neutral_Sprint_Loop_FL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FL",
+        "output_asset_name": "MT_M_Neutral_Sprint_Loop_FL",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "sprint",
+        "role": "sprint_diag_left",
+        "length_sec": 2.0,
+        "frames": 60,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 3
+      }
+    ],
+    "sprint_fl": [
+      {
+        "clip_id": "M_Neutral_Sprint_Loop_FL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FL",
+        "output_asset_name": "MT_M_Neutral_Sprint_Loop_FL",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "sprint",
+        "role": "sprint_diag_left",
+        "length_sec": 2.0,
+        "frames": 60,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      },
+      {
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "output_asset_name": "MT_LookAtPOI_test_sprint_loop",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "jog",
+        "role": "run_fallback",
+        "length_sec": 2.0,
+        "frames": 60,
+        "curves": [
+          "face__r_eye_v",
+          "face__r_eye_h",
+          "face__l_eye_v",
+          "face__l_eye_h",
+          "DisableFaceOverride"
+        ],
+        "root_motion_source": "False",
+        "in_scope_default": "pilot",
+        "priority": 1
+      }
+    ],
+    "sprint_fr": [
+      {
+        "clip_id": "M_Neutral_Sprint_Loop_FR",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FR",
+        "output_asset_name": "MT_M_Neutral_Sprint_Loop_FR",
+        "source": "gaitstudio-extra",
+        "tier": "A",
+        "pilot": true,
+        "category": "sprint",
+        "role": "sprint_diag_right",
+        "length_sec": 2.0,
+        "frames": 60,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "gaitstudio-extra",
+        "priority": 0
+      },
+      {
+        "clip_id": "M_Relaxed_Sprint_Loop_F",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Sprint_Loop_F",
+        "output_asset_name": "MT_M_Relaxed_Sprint_Loop_F",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": false,
+        "category": "sprint",
+        "role": "sprint_main",
+        "length_sec": 2.266667,
+        "frames": 68,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "expansion",
+        "priority": 1
+      },
+      {
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "output_asset_name": "MT_LookAtPOI_test_sprint_loop",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "jog",
+        "role": "run_fallback",
+        "length_sec": 2.0,
+        "frames": 60,
+        "curves": [
+          "face__r_eye_v",
+          "face__r_eye_h",
+          "face__l_eye_v",
+          "face__l_eye_h",
+          "DisableFaceOverride"
+        ],
+        "root_motion_source": "False",
+        "in_scope_default": "pilot",
+        "priority": 2
+      }
+    ],
+    "fall": [
+      {
+        "clip_id": "M_Relaxed_Jump_Loop_Fall",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall",
+        "output_asset_name": "MT_M_Relaxed_Jump_Loop_Fall",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "fall",
+        "role": "fall_main",
+        "length_sec": 3.333333,
+        "frames": 100,
+        "curves": [],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      }
+    ],
+    "crouch_idle": [
+      {
+        "clip_id": "LookAtPOI_test_crouch_loop",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop",
+        "output_asset_name": "MT_LookAtPOI_test_crouch_loop",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "crouch",
+        "role": "crouch_idle",
+        "length_sec": 3.7,
+        "frames": 111,
+        "curves": [
+          "face__r_eye_v",
+          "face__r_eye_h",
+          "face__l_eye_v",
+          "face__l_eye_h",
+          "DisableFaceOverride"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      }
+    ],
+    "crouch_walk": [
+      {
+        "clip_id": "M_Neutral_Crouch_Loop_F",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Loop_F",
+        "output_asset_name": "MT_M_Neutral_Crouch_Loop_F",
+        "source": "gaitstudio-extra",
+        "tier": "B",
+        "pilot": true,
+        "category": "crouch",
+        "role": "crouch_walk_forward_main",
+        "length_sec": 3.7,
+        "frames": 111,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "gaitstudio-extra",
+        "priority": 0
+      },
+      {
+        "clip_id": "M_Relaxed_Crouch_Loop_F",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Crouch_Loop_F",
+        "output_asset_name": "MT_M_Relaxed_Crouch_Loop_F",
+        "source": "gaitstudio-extra",
+        "tier": "B",
+        "pilot": true,
+        "category": "crouch",
+        "role": "crouch_walk_forward_alt",
+        "length_sec": 4.133333,
+        "frames": 124,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "Phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "gaitstudio-extra",
+        "priority": 1
+      },
+      {
+        "clip_id": "M_Neutral_Crouch_Loop_FL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Loop_FL",
+        "output_asset_name": "MT_M_Neutral_Crouch_Loop_FL",
+        "source": "motiontransfer",
+        "tier": "A",
+        "pilot": true,
+        "category": "crouch",
+        "role": "crouch_walk_diag_left",
+        "length_sec": 3.8,
+        "frames": 114,
+        "curves": [
+          "contact_l",
+          "contact_r",
+          "movedata_speed",
+          "enable_warping",
+          "phase"
+        ],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 2
+      }
+    ],
+    "jump_start": [
+      {
+        "clip_id": "M_Relaxed_Jump_F_Start_Stand_Lfoot",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Start_Stand_Lfoot",
+        "output_asset_name": "MT_M_Relaxed_Jump_F_Start_Stand_Lfoot",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": true,
+        "category": "jump",
+        "role": "jump_main",
+        "length_sec": 2.833333,
+        "frames": 85,
+        "curves": [],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      }
+    ],
+    "land": [
+      {
+        "clip_id": "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+        "output_asset_name": "MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+        "source": "motiontransfer",
+        "tier": "B",
+        "pilot": true,
+        "category": "land",
+        "role": "land_main",
+        "length_sec": 3.833333,
+        "frames": 115,
+        "curves": [],
+        "root_motion_source": "True",
+        "in_scope_default": "pilot",
+        "priority": 0
+      }
+    ]
+  },
+  "coverage": {
+    "idle": {
+      "candidates": [
+        "M_Relaxed_Stand_Idle_Loop",
+        "LookAtPOI_test_relaxed_idle_loop"
+      ],
+      "tier_a": [
+        "LookAtPOI_test_relaxed_idle_loop"
+      ],
+      "tier_b": [
+        "M_Relaxed_Stand_Idle_Loop"
+      ],
+      "has_tier_a": true
+    },
+    "walk_f": {
+      "candidates": [
+        "M_Relaxed_Walk_Loop_F",
+        "LookAtPOI_test_walk_loop"
+      ],
+      "tier_a": [
+        "LookAtPOI_test_walk_loop"
+      ],
+      "tier_b": [
+        "M_Relaxed_Walk_Loop_F"
+      ],
+      "has_tier_a": true
+    },
+    "run_f": {
+      "candidates": [
+        "M_Relaxed_Run_Loop_F",
+        "M_Neutral_Run_Loop_F",
+        "LookAtPOI_test_sprint_loop",
+        "M_Relaxed_Run_Loop_FL"
+      ],
+      "tier_a": [
+        "LookAtPOI_test_sprint_loop",
+        "M_Relaxed_Run_Loop_FL"
+      ],
+      "tier_b": [
+        "M_Relaxed_Run_Loop_F",
+        "M_Neutral_Run_Loop_F"
+      ],
+      "has_tier_a": true
+    },
+    "sprint_f": {
+      "candidates": [
+        "M_Relaxed_Sprint_Loop_F",
+        "M_Neutral_Sprint_Loop_F",
+        "LookAtPOI_test_sprint_loop",
+        "M_Neutral_Sprint_Loop_FL"
+      ],
+      "tier_a": [
+        "LookAtPOI_test_sprint_loop",
+        "M_Neutral_Sprint_Loop_FL"
+      ],
+      "tier_b": [
+        "M_Relaxed_Sprint_Loop_F",
+        "M_Neutral_Sprint_Loop_F"
+      ],
+      "has_tier_a": true
+    },
+    "fall": {
+      "candidates": [
+        "M_Relaxed_Jump_Loop_Fall"
+      ],
+      "tier_a": [
+        "M_Relaxed_Jump_Loop_Fall"
+      ],
+      "tier_b": [],
+      "has_tier_a": true
+    },
+    "crouch_idle": {
+      "candidates": [
+        "LookAtPOI_test_crouch_loop"
+      ],
+      "tier_a": [
+        "LookAtPOI_test_crouch_loop"
+      ],
+      "tier_b": [],
+      "has_tier_a": true
+    },
+    "crouch_walk": {
+      "candidates": [
+        "M_Neutral_Crouch_Loop_F",
+        "M_Relaxed_Crouch_Loop_F",
+        "M_Neutral_Crouch_Loop_FL"
+      ],
+      "tier_a": [
+        "M_Neutral_Crouch_Loop_FL"
+      ],
+      "tier_b": [
+        "M_Neutral_Crouch_Loop_F",
+        "M_Relaxed_Crouch_Loop_F"
+      ],
+      "has_tier_a": true
+    },
+    "jump_start": {
+      "candidates": [
+        "M_Relaxed_Jump_F_Start_Stand_Lfoot"
+      ],
+      "tier_a": [],
+      "tier_b": [
+        "M_Relaxed_Jump_F_Start_Stand_Lfoot"
+      ],
+      "has_tier_a": false
+    },
+    "land": {
+      "candidates": [
+        "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot"
+      ],
+      "tier_a": [],
+      "tier_b": [
+        "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot"
+      ],
+      "has_tier_a": false
+    }
+  },
+  "extra_manifest": "Selection/gait_extra_manifest.json",
+  "problems": []
+}

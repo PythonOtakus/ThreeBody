@@ -1,0 +1,200 @@
+{
+  "schema": "palaceart_baseline_v1",
+  "created_local": "2026-12-22T18:48:00+08:00",
+  "project_root": "E:\\Projects\\ThreeBody",
+  "owned_write_root": "Stage/PalaceArt",
+  "palaceart_existed_before": false,
+  "protected_files_before": {
+    "docs/UE5/CAST_REFERENCE.md": {
+      "sha256": "bcd1054858e4dedd3a243d239fd5e1d66d8ac7cd086f628df7acb4ea8cd36199",
+      "bytes": 35998,
+      "mtime_ns": 1797857877129518200
+    },
+    "docs/UE5/DATA_FORMAT.md": {
+      "sha256": "c91269a7b5729008e79dfce0383737d2b446755120a8d432891df49a340890b0",
+      "bytes": 13393,
+      "mtime_ns": 1797873073616681600
+    },
+    "docs/UE5/DARK_RUINS_PASS01.md": {
+      "sha256": "db790f74270759fd618975de9d1a5c64f388ab48e77087d43597c362cd1a50af",
+      "bytes": 40503,
+      "mtime_ns": 1797885373403683500
+    },
+    "docs/UE5/DARK_RUINS_RETRY.md": {
+      "sha256": "aaa823c8a78cf8a69b1254114dcc3c572c9b35682f3d9f264e39dcd045dde3d9",
+      "bytes": 13767,
+      "mtime_ns": 1797882079435527500
+    },
+    "docs/UE5/FAB_INVENTORY.md": {
+      "sha256": "3d6ea58ed331bbcd740522a4aa95694fd132e930727a79dee51aecb27a2f00bf",
+      "bytes": 23374,
+      "mtime_ns": 1797865375788538700
+    },
+    "Source/ThreeBody/ThreeBodyWorldDirector.cpp": {
+      "sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887",
+      "bytes": 79664,
+      "mtime_ns": 1797921880852370400
+    },
+    "Source/ThreeBody/ThreeBodyWorldDirector.h": {
+      "sha256": "b68424af2ff46035fb1c1e985982f432f2e320983488dd7aa106af125961f9a4",
+      "bytes": 7767,
+      "mtime_ns": 1797873076695939600
+    },
+    "Source/ThreeBody/Generated/ThreeBodyWorldData.cpp": {
+      "sha256": "d6742f77bdec9c36a958bc1265b9f4f9cbf8ff2e1da994db7fbe292b75916c1e",
+      "bytes": 1506713,
+      "mtime_ns": 1797873074500686800
+    },
+    "Source/ThreeBody/Generated/ThreeBodyWorldData.h": {
+      "sha256": "cf11cf86a37dd24aff1bbd201cb22893b9ca952a2024042f8e5cc4dfe76bfea3",
+      "bytes": 6015,
+      "mtime_ns": 1797873074599630100
+    },
+    "Web/js/chaoge-data.js": {
+      "sha256": "bf250325404d81a365c74257cc6d834b956d443bc894e96f7deb71bc4efcea15",
+      "bytes": 32114,
+      "mtime_ns": 1797794394719995200
+    },
+    "AGENTS.md": {
+      "sha256": "434a3c7e92786083da2818bbb9281c727b99e7f5d0add4a31a4c247bbac0c568",
+      "bytes": 1706,
+      "mtime_ns": 1797873073401198300
+    },
+    "ThreeBody.uproject": {
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550",
+      "bytes": 554,
+      "mtime_ns": 1797873078363985100
+    },
+    "Tools/OpenEditor.ps1": {
+      "sha256": "297eb11d5dcb545c7a6aeeb7934b8c8869054b7caefaa8ed190853dab0b4423d",
+      "bytes": 9147,
+      "mtime_ns": 1797873079220495300
+    },
+    "Web/docs/朝歌之路-箱庭式动作冒险策划案.md": {
+      "sha256": "e40b1083e415c0a14cf0056a77674547aea3fd96df12b2c9aa607b8042eb9367",
+      "bytes": 44424,
+      "mtime_ns": 1797778401230223500
+    },
+    "Web/docs/朝歌地图-实现说明.md": {
+      "sha256": "1e8b56552539aa974d23c6a7feb85d4f303963b3a24e105d3cfd48560c7bee0d",
+      "bytes": 18979,
+      "mtime_ns": 1797791076190746400
+    }
+  },
+  "fab_dark_ruins_snapshot": {
+    "exists": true,
+    "files": 13803,
+    "bytes": 27339661007,
+    "uproject_sha256": "e99f221b1260586d662d3ead05218b3972f3d6bb414f6cfd6560bd275074598c"
+  },
+  "input_dirs_snapshot": {
+    "Stage/Surface": {
+      ".": {
+        "dirs": [
+          "Docs",
+          "Patches",
+          "Scripts",
+          "Textures"
+        ],
+        "files": [
+          [
+            "CREDITS.md",
+            6321
+          ],
+          [
+            "README.md",
+            23416
+          ],
+          [
+            "VALIDATION.md",
+            6809
+          ],
+          [
+            "import_report.json",
+            8546
+          ],
+          [
+            "manifest.json",
+            9925
+          ]
+        ]
+      },
+      "Docs": {
+        "dirs": [],
+        "files": [
+          [
+            "zone_preview_sim.jpg",
+            242828
+          ]
+        ]
+      },
+      "Patches": {
+        "dirs": [],
+        "files": [
+          [
+            "ChaogeLandscape_SurfacePBR.patch",
+            4778
+          ]
+        ]
+      },
+      "Scripts": {
+        "dirs": [],
+        "files": [
+          [
+            "check_package.py",
+            10996
+          ],
+          [
+            "fetch_polyhaven.py",
+            14777
+          ],
+          [
+            "import_surface_ue.py",
+            36334
+          ]
+        ]
+      },
+      "Textures": {
+        "dirs": [],
+        "files": [
+          [
+            "rock_boulder_dry_diff_2k.jpg",
+            3437626
+          ],
+          [
+            "rock_boulder_dry_nor_dx_2k.jpg",
+            3308534
+          ],
+          [
+            "rock_boulder_dry_rough_2k.jpg",
+            2706723
+          ],
+          [
+            "sandy_gravel_02_diff_2k.jpg",
+            4097984
+          ],
+          [
+            "sandy_gravel_02_nor_dx_2k.jpg",
+            5311442
+          ],
+          [
+            "sandy_gravel_02_rough_2k.jpg",
+            1732319
+          ]
+        ]
+      }
+    },
+    "Stage/Fab_TopLevel": {
+      "entries": [
+        "Content",
+        "DarkRuinsSample",
+        "FAB_IMPORT_MANIFEST.md",
+        "FabStaging.uproject",
+        "MotionSample",
+        "MotionSampleAudit",
+        "fab_library_cached_assets.json"
+      ]
+    }
+  },
+  "existing_work_policy": "No existing file outside Stage/PalaceArt is modified, deleted, renamed or moved."
+}

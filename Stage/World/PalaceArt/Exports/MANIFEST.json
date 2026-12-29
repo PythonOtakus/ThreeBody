@@ -1,0 +1,748 @@
+{
+  "schema": "palaceart_manifest_v1",
+  "generated_local": "2026-12-22T20:56:54+08:00",
+  "root": "Stage/PalaceArt",
+  "project": "E:/Projects/ThreeBody",
+  "no_main_project_modifications": true,
+  "ue_mcp_or_gui_touched": false,
+  "summary": {
+    "deliverable_files": 107,
+    "deliverable_bytes": 318613364,
+    "categories": {
+      "Blender": {
+        "files": 1,
+        "bytes": 94156766
+      },
+      "root": {
+        "files": 3,
+        "bytes": 20370
+      },
+      "Docs": {
+        "files": 5,
+        "bytes": 40469
+      },
+      "Exports": {
+        "files": 15,
+        "bytes": 13132174
+      },
+      "Exports/Previews": {
+        "files": 5,
+        "bytes": 6637223
+      },
+      "Exports/Textures/Bronze": {
+        "files": 6,
+        "bytes": 5761075
+      },
+      "Exports/Textures/Scans": {
+        "files": 30,
+        "bytes": 53522134
+      },
+      "Exports/Textures/Stone": {
+        "files": 25,
+        "bytes": 145112878
+      },
+      "Exports/Textures/texture_manifest.json": {
+        "files": 1,
+        "bytes": 17590
+      },
+      "Governance": {
+        "files": 3,
+        "bytes": 6250
+      },
+      "Patches": {
+        "files": 3,
+        "bytes": 10938
+      },
+      "Scripts": {
+        "files": 8,
+        "bytes": 159515
+      },
+      "Source": {
+        "files": 2,
+        "bytes": 35982
+      }
+    },
+    "primary_assets": [
+      "SM_Palace_BlackPyramid_LOD0..3.fbx",
+      "SM_Palace_GateTunnel_LOD0..2.fbx",
+      "SM_Palace_GateFlanks_LOD0..2.fbx",
+      "Collision/SM_Palace_BlackPyramid_Col.fbx",
+      "Collision/SM_Palace_GateTunnel_Col.fbx",
+      "Chaoge_PalaceArt.blend"
+    ],
+    "verify_pass": true,
+    "lod_totals": {
+      "LOD0": 297991,
+      "LOD1": 90825,
+      "LOD2": 26753,
+      "LOD3_pyramid_only": 2026
+    },
+    "placement_transform_ue": {
+      "location_cm": [
+        66150.0,
+        -15190.0,
+        3760.0
+      ],
+      "rotation_roll_pitch_yaw_deg": [
+        0.0,
+        0.0,
+        -75.5081
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "note": "All three mesh classes share this exact transform. LOD0 of each class occupies the same local origin."
+    }
+  },
+  "excluded_from_manifest": [
+    "Build/** (logs, test-render iterations, dry-run scratch)",
+    "Source/ambientCG/** and Source/PolyHaven/** raw downloads (see Source/metadata/sources_manifest.json for hashes)",
+    "Governance/OWNED_ROOT.json self-reference note"
+  ],
+  "files": [
+    {
+      "path": "Blender/Chaoge_PalaceArt.blend",
+      "category": "Blender",
+      "bytes": 94156766,
+      "sha256": "b03de8df3749befb9f2655f70c5c263a604d6141ce940635608a3b0facd509f7"
+    },
+    {
+      "path": "CREDITS.md",
+      "category": "root",
+      "bytes": 5627,
+      "sha256": "bdf1ac134f5b04280db5e21ff82596bd26dfa2ae4e16a4f82c7533d09655f193"
+    },
+    {
+      "path": "Docs/ALIGNMENT.md",
+      "category": "Docs",
+      "bytes": 7330,
+      "sha256": "697b6106a8472da911395f07ceb83e2d216a3d7a318f3019f8a8d76f7827005b"
+    },
+    {
+      "path": "Docs/MATERIALS_UV_SPEC.md",
+      "category": "Docs",
+      "bytes": 7829,
+      "sha256": "8bb53dd6faf8840598e1a5c2878eead2a521edc2885e053fbd7e62452f774e8e"
+    },
+    {
+      "path": "Docs/RENDERS_AND_QA.md",
+      "category": "Docs",
+      "bytes": 9312,
+      "sha256": "321bebe1ddf5bd1714518e80cf1ac8f9817a1d592eb1464d12ebf5204797bfbf"
+    },
+    {
+      "path": "Docs/ROLLBACK.md",
+      "category": "Docs",
+      "bytes": 3845,
+      "sha256": "107b031ea7af13a99d7c8878f83c6a5e866a8bb39665313235fb1062eefbe416"
+    },
+    {
+      "path": "Docs/UE_IMPORT_PLAN.md",
+      "category": "Docs",
+      "bytes": 12153,
+      "sha256": "595cac0a0ef45240338dba09c0a870347719180117d4c21ccc2ead197c3e278b"
+    },
+    {
+      "path": "Exports/alignment_check.json",
+      "category": "Exports",
+      "bytes": 2351,
+      "sha256": "de14f64b9e595354557bec7e6cc66883f4b25fce216e6a05b52f7c56557502cb"
+    },
+    {
+      "path": "Exports/ASSET_USAGE.json",
+      "category": "Exports",
+      "bytes": 12295,
+      "sha256": "cefe0318338ee467239b2efed1e71696c61e340185b858218d48ca1755032380"
+    },
+    {
+      "path": "Exports/Collision/SM_Palace_BlackPyramid_Col.fbx",
+      "category": "Exports",
+      "bytes": 22748,
+      "sha256": "cad66067fc158ecc6562207f54ed44918671a81e9b726e96cb57fe76295052ee"
+    },
+    {
+      "path": "Exports/Collision/SM_Palace_GateTunnel_Col.fbx",
+      "category": "Exports",
+      "bytes": 28188,
+      "sha256": "ddc0f9cb1d02a5352866732ae372b23dfe68b92408ceee79dd5d63b743e826a3"
+    },
+    {
+      "path": "Exports/placement.json",
+      "category": "Exports",
+      "bytes": 8984,
+      "sha256": "32cc3c24a8a0caf6b2f6cce3238e2a96d58311dabb8f62863c01523bfc3c519b"
+    },
+    {
+      "path": "Exports/Previews/01_day_side_3q.png",
+      "category": "Exports/Previews",
+      "bytes": 1420855,
+      "sha256": "44def2236e7a7ef9c342c791b9b537949c2497e0348459d6004c9e830392ef0b"
+    },
+    {
+      "path": "Exports/Previews/02_night_side_3q.png",
+      "category": "Exports/Previews",
+      "bytes": 1363893,
+      "sha256": "3941bd97d4ecb44a4bdacb55bc494de33a73c6ec69db9374d127356ba605daf2"
+    },
+    {
+      "path": "Exports/Previews/03_portal_close_dusk.png",
+      "category": "Exports/Previews",
+      "bytes": 1724069,
+      "sha256": "1f9892c9d8f90769b71fcb5346d1b8265828cca3da68c64d38fd9abff82efe7d"
+    },
+    {
+      "path": "Exports/Previews/04_tunnel_interior.png",
+      "category": "Exports/Previews",
+      "bytes": 2095915,
+      "sha256": "40953a32057cefb85447cbdf9290788816572d22e924f0b5197d64151b1e6ad8"
+    },
+    {
+      "path": "Exports/Previews/Sky_Night_Equirect.png",
+      "category": "Exports/Previews",
+      "bytes": 32491,
+      "sha256": "1805abcad3aa8fabd94ee75938be2198adb244bc07e06d5532136f87c3fe2de1"
+    },
+    {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD0.fbx",
+      "category": "Exports",
+      "bytes": 3993804,
+      "sha256": "95da9979789e4d37442f27a31aa87b6d0512ba9ad3ed917daffea7aa7400810d"
+    },
+    {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD1.fbx",
+      "category": "Exports",
+      "bytes": 996300,
+      "sha256": "8959ed3eb581f235f90ed064807e37042beb5e396c557ecfcea1199a4fc632dd"
+    },
+    {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD2.fbx",
+      "category": "Exports",
+      "bytes": 492972,
+      "sha256": "99cd6faf911741c37717fa64f78c5132c8f7c84b15519a434d3bf3b51128016e"
+    },
+    {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD3.fbx",
+      "category": "Exports",
+      "bytes": 66876,
+      "sha256": "3a016a14da727352b4ab27bdd63be457fbe220c4aa636b0c35c601848ff32e3a"
+    },
+    {
+      "path": "Exports/SM_Palace_GateFlanks_LOD0.fbx",
+      "category": "Exports",
+      "bytes": 3951548,
+      "sha256": "13922c8f42f00bc6d244e49584d786ed86a9bfa208acdf0d5606a62e37571b25"
+    },
+    {
+      "path": "Exports/SM_Palace_GateFlanks_LOD1.fbx",
+      "category": "Exports",
+      "bytes": 1558908,
+      "sha256": "1dfdda68d8f82790fe03991e76fbdcf9a51f320f2fb34ac3dd262660bf076acc"
+    },
+    {
+      "path": "Exports/SM_Palace_GateFlanks_LOD2.fbx",
+      "category": "Exports",
+      "bytes": 381228,
+      "sha256": "b6f334b94fee1e26f218b252ac3355aecd70fa49e96d121d375ec6a9fc3b7900"
+    },
+    {
+      "path": "Exports/SM_Palace_GateTunnel_LOD0.fbx",
+      "category": "Exports",
+      "bytes": 1217276,
+      "sha256": "c0802dfe9c70aeb26c60676e9ccc6819e8df25442bda6a7ccd4b756a088abd62"
+    },
+    {
+      "path": "Exports/SM_Palace_GateTunnel_LOD1.fbx",
+      "category": "Exports",
+      "bytes": 356460,
+      "sha256": "dbb59f0e8ff51c19aaef5d9764e2727bf38fb08ca9802574ccc7af4785655971"
+    },
+    {
+      "path": "Exports/SM_Palace_GateTunnel_LOD2.fbx",
+      "category": "Exports",
+      "bytes": 42236,
+      "sha256": "527f5e8cb47565999d57ce08155095f3cd914b9d69ba923c1f0b4a507d2d5960"
+    },
+    {
+      "path": "Exports/Textures/Bronze/T_Palace_Bronze_AO.png",
+      "category": "Exports/Textures/Bronze",
+      "bytes": 331485,
+      "sha256": "7524e13eff9a7215ad02d48f179abd1009b3775b8e9bb9ff1ea987b01a82bce2"
+    },
+    {
+      "path": "Exports/Textures/Bronze/T_Palace_Bronze_BC.png",
+      "category": "Exports/Textures/Bronze",
+      "bytes": 837477,
+      "sha256": "fb63146dbb50b76acc672be4bbd099a8f1e3e937608cf6c28ff8467daf1f3878"
+    },
+    {
+      "path": "Exports/Textures/Bronze/T_Palace_Bronze_M.png",
+      "category": "Exports/Textures/Bronze",
+      "bytes": 432057,
+      "sha256": "11732a9d6b34b5b6ffb70c51da5fdace1f2fb30e391e525628af950eae3e7ccc"
+    },
+    {
+      "path": "Exports/Textures/Bronze/T_Palace_Bronze_N_DX.png",
+      "category": "Exports/Textures/Bronze",
+      "bytes": 1836925,
+      "sha256": "bcd4e9ba7554f814fecf8fa838b372b595e6562794a7e4fdff9db2776253cdae"
+    },
+    {
+      "path": "Exports/Textures/Bronze/T_Palace_Bronze_N_GL.png",
+      "category": "Exports/Textures/Bronze",
+      "bytes": 1836925,
+      "sha256": "8f07575207eec0f56b701a840560df1bd3c0e120bab8ce5f22338084b9be5fd6"
+    },
+    {
+      "path": "Exports/Textures/Bronze/T_Palace_Bronze_R.png",
+      "category": "Exports/Textures/Bronze",
+      "bytes": 486206,
+      "sha256": "b1554142c720602c30c1ef4ce75e853c3de7f52530a6c7835910f0b144edd4ba"
+    },
+    {
+      "path": "Exports/Textures/Scans/namaqualand_boulder_04/T_Scan_namaqualand_boulder_04_AO.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 1051663,
+      "sha256": "8973f0e21c640a60aca3ecd6f13cf06d578074a28890b760abd6894bfd4004be"
+    },
+    {
+      "path": "Exports/Textures/Scans/namaqualand_boulder_04/T_Scan_namaqualand_boulder_04_BC.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 1626499,
+      "sha256": "95cd827a73e27274e7da3b1c833d5910f6eb5b0a30cb385b827325215446b1da"
+    },
+    {
+      "path": "Exports/Textures/Scans/namaqualand_boulder_04/T_Scan_namaqualand_boulder_04_N_DX.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 2573632,
+      "sha256": "d9208abc5d26dc87ee05f5e50eb2b4405cae2cee7343170150354a3e5f547479"
+    },
+    {
+      "path": "Exports/Textures/Scans/namaqualand_boulder_04/T_Scan_namaqualand_boulder_04_N_GL.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 2649237,
+      "sha256": "ba4efa4e12ac6541dd974257138251b8b3a769af29681185c0805ea0d8b76772"
+    },
+    {
+      "path": "Exports/Textures/Scans/namaqualand_boulder_04/T_Scan_namaqualand_boulder_04_R.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 977742,
+      "sha256": "735298718f1cfb23ed4d8495fda2c2257545c1eee4936796cc84e1f27f8c8e3b"
+    },
+    {
+      "path": "Exports/Textures/Scans/namaqualand_cliff_01/T_Scan_namaqualand_cliff_01_AO.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 1145261,
+      "sha256": "083ac076eb3d6260f3d14d1320eeb818b65c1721e05bac7b8eb526badfe72420"
+    },
+    {
+      "path": "Exports/Textures/Scans/namaqualand_cliff_01/T_Scan_namaqualand_cliff_01_BC.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 1203133,
+      "sha256": "fe3ac3a97cb5ff079feaef0cafbe449f2e7e45ffc0beff820112a4cc126db49d"
+    },
+    {
+      "path": "Exports/Textures/Scans/namaqualand_cliff_01/T_Scan_namaqualand_cliff_01_N_DX.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 3241886,
+      "sha256": "54216d36767007d1f3345134cdb6b9937e2fd726418abfca655a44f3f1326578"
+    },
+    {
+      "path": "Exports/Textures/Scans/namaqualand_cliff_01/T_Scan_namaqualand_cliff_01_N_GL.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 3402088,
+      "sha256": "ec34175e73d689ac044e3657f87c27e514168c10a4d53276027c8073882a8f05"
+    },
+    {
+      "path": "Exports/Textures/Scans/namaqualand_cliff_01/T_Scan_namaqualand_cliff_01_R.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 898896,
+      "sha256": "4885732207dc967c4fda8e49c5e2fc63c2ebac2d24f158eb4c93fe15b6c6f028"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_07/T_Scan_rock_07_AO.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 539365,
+      "sha256": "05be3fd5197c32fc92243c6b3c52072cdf0ece3dcdc76078b9406f6f5c9162ae"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_07/T_Scan_rock_07_BC.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 1019883,
+      "sha256": "ae051150d7cac410f66e415c1034828ebfadcfd286238b525311149927d0a4a9"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_07/T_Scan_rock_07_N_DX.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 2257545,
+      "sha256": "7067155e67caf4ab133115b12e7fbe8fcc2e495b6fd5294e8e2b05c134553158"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_07/T_Scan_rock_07_N_GL.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 2350409,
+      "sha256": "48b3dd308ca76ba44bbf6e96de53e3ea52f69a94b7b853d261af3b21b708bcdd"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_07/T_Scan_rock_07_R.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 259826,
+      "sha256": "4672a9ff97ead14a950b439e2e8f99804300a0bb82b0da8b10bf0d6a588a983c"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_09/T_Scan_rock_09_AO.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 556032,
+      "sha256": "e44a1e861d559d34f524c98f8e36bca8c1dd1b62673b01b16dc293b03e477774"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_09/T_Scan_rock_09_BC.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 950449,
+      "sha256": "4df5358678d1789f9d82ce357c88277a145af374d0966fa012c34e426e514246"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_09/T_Scan_rock_09_N_DX.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 2008133,
+      "sha256": "5281ce7ec0b3a0b277c6e53fc671445f793286e54a43c9152422dfbf1dd39635"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_09/T_Scan_rock_09_N_GL.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 2090557,
+      "sha256": "0b8a55946551609fe46218bd470ee49efa1c81157e8c8bc785387265d520ea48"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_09/T_Scan_rock_09_R.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 260838,
+      "sha256": "c93f1d73d6ce9e1d32124087c583cb8684afafb5508bdc7b1252b260904a082a"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_face_01/T_Scan_rock_face_01_AO.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 1219256,
+      "sha256": "d6157691757f5cc804d158699a0db1a83c283110b4f4ff494dcdbf4a4bbbd595"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_face_01/T_Scan_rock_face_01_BC.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 1502729,
+      "sha256": "dbb0fd482def465a3a652b5e3e5b2c52cb2a52f088dfffb024f545d25a243df4"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_face_01/T_Scan_rock_face_01_N_DX.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 3667333,
+      "sha256": "49e20547826ff199f42d94f3ae7f6306e592d547a26e93613506d8886100095b"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_face_01/T_Scan_rock_face_01_N_GL.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 3707610,
+      "sha256": "aaee08dc0e2bed03bf34e9b61dab98fe71821833ef46aa200fef036dbfdf0034"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_face_01/T_Scan_rock_face_01_R.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 985368,
+      "sha256": "e8dd464c7648f1edc18c77cffaf43d951e15978cae76faccb00fa4a476fd4bef"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_face_02/T_Scan_rock_face_02_AO.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 1372449,
+      "sha256": "b2ee57e45e94ab0d66ff40994be3b89d7ed96115b5efc1d0560608413de43ae2"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_face_02/T_Scan_rock_face_02_BC.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 1638958,
+      "sha256": "dc80d4106533f7928e92b38153ad84df70fe7cb897370e96221f5c082955b4ef"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_face_02/T_Scan_rock_face_02_N_DX.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 3545693,
+      "sha256": "e519b45c5b447f8b6ab2455685e082c38f2a176069433ab6d0ebaa9652428e6f"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_face_02/T_Scan_rock_face_02_N_GL.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 3617347,
+      "sha256": "a62d7fb82b20def457d647b451eb9f01207a18c9f5a9f93bff4666d4aca8bf7c"
+    },
+    {
+      "path": "Exports/Textures/Scans/rock_face_02/T_Scan_rock_face_02_R.jpg",
+      "category": "Exports/Textures/Scans",
+      "bytes": 1202317,
+      "sha256": "42b6a74dc543a7daf3d560b5298906f228df9ff9c0ae0e8cfcf3729d8804eafa"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Basalt_AO.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 2009173,
+      "sha256": "d07813319f42183c797f347bf0497384cee4bddd838cce9caaa3d58c857f7edb"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Basalt_BC.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 8378413,
+      "sha256": "552315353ab442f95e86a47af199c24adab1caa33dd64426665d23312e6ff2ae"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Basalt_H.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 5908428,
+      "sha256": "f7c1dc39538c745410921f258707c31c744d95c58bac660d7c894dbfc28f2e8a"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Basalt_N_DX.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 10417460,
+      "sha256": "cbb547d97759015380e64a671c19ca6cd3d3c1d73764815bdf03a9f1ad2f5e5a"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Basalt_N_GL.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 10417413,
+      "sha256": "a786735ddc7ead3ed140f15a6ac030be1fa2bf7279b812b821ba8470ed0ba7ae"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Basalt_R.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 2300897,
+      "sha256": "0977e0e3889ee424be3dd33a68f0fafb3b3d987307ba2638b5985ddac940567f"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Core_BC.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 7254294,
+      "sha256": "17ac936071a9c0c43d00f34373f39c56784f892b40de20ef6de65282f3ae9d43"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Floor_AO.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 2902226,
+      "sha256": "c56193cfcb08cb5cecae17bc5d97da309f57401d06ac06b59de294e0e04b67b2"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Floor_BC.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 8021728,
+      "sha256": "f9060e186519dc6dffd303475031ea67227c9004af1b8c416e163552779fdae9"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Floor_H.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 6544677,
+      "sha256": "1886c06732d9ea3dc31324ae6ea13c5030dca49526866cf3112e8862c04110a1"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Floor_N_DX.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 8353515,
+      "sha256": "156b084d735fb967803b02c8bd67b8b00a8ca17fed719c9cb8dd31159e76b8a2"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Floor_N_GL.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 8360705,
+      "sha256": "36cb7e9b936c26dcf81cf6c1a146cbd30dfb6758d43477725ef9e6216aec9fdb"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Floor_R.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 724049,
+      "sha256": "6a826758caf1cacfd084b6273cb4c4bc0b29ba17aaf06c85eb58b0a056551545"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Outcrop_AO.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 2134905,
+      "sha256": "11ef6416c72bd8b19d9aab317695fbfeaf5e6bec0c2ca997b96b2660c090ef69"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Outcrop_BC.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 5008453,
+      "sha256": "51a6522084b00bbb0636725a841edfd76bfbed4cf6b9a716fb6feaa3b2f4123c"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Outcrop_H.jpg",
+      "category": "Exports/Textures/Stone",
+      "bytes": 884989,
+      "sha256": "eef750977dd5af54bf77ff867619692da586cda1737a4bbe45984def1ba63c7b"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Outcrop_N_DX.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 6864853,
+      "sha256": "0f00e1900a419ae4b5d1e7442f232f6c5905f669b845f2ffbd4387e0a1cb430c"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Outcrop_N_GL.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 6866346,
+      "sha256": "8cb0eabb4a49ef13683a4163bef775b54c65a0aa4623512c37bebd33503a6700"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Outcrop_R.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 2705096,
+      "sha256": "611da7ddfb10963227603013492d4bc5c4db5756d0086460d0afe79078c32755"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Tunnel_AO.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 1982794,
+      "sha256": "c8b0aef994f8fc266502f524a995f67cb444fa3a57c334a87b5873314652b4da"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Tunnel_BC.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 8056645,
+      "sha256": "2cb7ad42e8ed21ee8d948b05ac41a804b4ce8907904b4eb56ec3d631d2376b09"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Tunnel_H.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 5784361,
+      "sha256": "31944507c614958f5cbb5a5a173dcd834f31c5f5f7708e84b714008d52777efe"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Tunnel_N_DX.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 10470513,
+      "sha256": "05201e7e9c8c6909bd52bf7bc916bf8db0de87d3bf90b5e25492585ea44d64be"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Tunnel_N_GL.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 10470449,
+      "sha256": "27d2800cbac7d34fba12482a85ae19a6d1c7fdfa80be1194f077aef36799679a"
+    },
+    {
+      "path": "Exports/Textures/Stone/T_Palace_Tunnel_R.png",
+      "category": "Exports/Textures/Stone",
+      "bytes": 2290496,
+      "sha256": "84c7e380a27a8ced803522e2b6641bd7f6c658f10deac494da1d9e47a48de9ff"
+    },
+    {
+      "path": "Exports/Textures/texture_manifest.json",
+      "category": "Exports/Textures/texture_manifest.json",
+      "bytes": 17590,
+      "sha256": "899aeb03d86ab6e45af72e36a48bc484d76ec2de51a8a356c21b99be61dbcdc3"
+    },
+    {
+      "path": "fab_candidates.md",
+      "category": "root",
+      "bytes": 6616,
+      "sha256": "772f097c9e409c9e7a58c2a0dec67ac1385851da22af7597cd4798c07454eb36"
+    },
+    {
+      "path": "Governance/baseline_hashes.json",
+      "category": "Governance",
+      "bytes": 5708,
+      "sha256": "8f17dfb85514e202ec23db040669a71d8501ddc7547c67a4963d3277a16c6c36"
+    },
+    {
+      "path": "Governance/OWNED_ROOT.json",
+      "category": "Governance",
+      "bytes": 212,
+      "sha256": "aeb785118acc4dc36a6d29665519677b739aace111d61d2d021a21ccfd939af8"
+    },
+    {
+      "path": "Governance/rollback_drill_report.json",
+      "category": "Governance",
+      "bytes": 330,
+      "sha256": "a3e89b392aa0b0c97f73dd6d809662b7c3c1adbb91cde4e14ec5dfe4b1448197"
+    },
+    {
+      "path": "Patches/01_ThreeBodyPalaceArt.inl",
+      "category": "Patches",
+      "bytes": 5989,
+      "sha256": "1cf25d088dae524e99916397e4199f06ba2dc56d92286b7ac052ca69e5bb6557"
+    },
+    {
+      "path": "Patches/02_ThreeBodyWorldDirector.cpp.patch",
+      "category": "Patches",
+      "bytes": 1208,
+      "sha256": "1ca7b299697107869c2326c2e4d786adffd25c8f4d8261ebc6b612cc3e367c9f"
+    },
+    {
+      "path": "Patches/README.md",
+      "category": "Patches",
+      "bytes": 3741,
+      "sha256": "5fa0b2f0bdbfb03719d8a8db5e1d3dc37f50f9e87b8a749ac63ba7f6e6f954d2"
+    },
+    {
+      "path": "README.md",
+      "category": "root",
+      "bytes": 8127,
+      "sha256": "e83e1d8fd82a0ae4abe328a1f52b5374ffd3ac4c209c2bbb3dad802239611f2e"
+    },
+    {
+      "path": "Scripts/blender_build_palace.py",
+      "category": "Scripts",
+      "bytes": 98167,
+      "sha256": "f894a8ef725b3f0f2f7ab9c7364f08d0cf42e06fcf6753de663f3f2ca2e782f8"
+    },
+    {
+      "path": "Scripts/blender_render_previews.py",
+      "category": "Scripts",
+      "bytes": 11675,
+      "sha256": "a2d89cfdd4457de0277380dca0d84d464cbcf56334fa5ac80eb2cd55399f20d6"
+    },
+    {
+      "path": "Scripts/build_docs_and_verify.py",
+      "category": "Scripts",
+      "bytes": 16816,
+      "sha256": "89b17a9e71fcafc538f123bbb6a8f99d92afe472896354837f44f937c0d1182b"
+    },
+    {
+      "path": "Scripts/fetch_cc0_sources.py",
+      "category": "Scripts",
+      "bytes": 7325,
+      "sha256": "ae31261a7fad24b9fbdeb4c8143209298d8f8dc26913c3995e8cbe1e9a0b42a8"
+    },
+    {
+      "path": "Scripts/make_manifest.py",
+      "category": "Scripts",
+      "bytes": 3738,
+      "sha256": "d8ee2b0e3aafb2b023c521376677ad16f42de5b4014c062f6c7c725b47acfa13"
+    },
+    {
+      "path": "Scripts/make_preview_sky.py",
+      "category": "Scripts",
+      "bytes": 1983,
+      "sha256": "b45e50f4171254b8aeac655eb1560eded329fba32729d58539cccee84d420798"
+    },
+    {
+      "path": "Scripts/prepare_textures.py",
+      "category": "Scripts",
+      "bytes": 13608,
+      "sha256": "a15ff7fa259c6300c11a61eeda97b7e8d7b7d79fd98373a5259c39f8b809f68d"
+    },
+    {
+      "path": "Scripts/rollback_palaceart.py",
+      "category": "Scripts",
+      "bytes": 6203,
+      "sha256": "b91ae9a45ba617aac4ad770086abb8924cbf7699b1c57a609f349780f4ed06ad"
+    },
+    {
+      "path": "Source/metadata/bronze_generation.json",
+      "category": "Source",
+      "bytes": 1146,
+      "sha256": "c0e89c488b2164cf4558b81bd87b4dc344fae1411aeaa32a64ffe7b2a667ebb9"
+    },
+    {
+      "path": "Source/metadata/sources_manifest.json",
+      "category": "Source",
+      "bytes": 34836,
+      "sha256": "f76aa27576d4d1f8938a1d6ec2842af7c4a041407174c037ac7b9c2367707896"
+    }
+  ]
+}

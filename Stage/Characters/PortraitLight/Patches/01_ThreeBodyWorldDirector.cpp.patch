@@ -1,0 +1,43 @@
+diff --git a/Source/ThreeBody/ThreeBodyWorldDirector.cpp b/Source/ThreeBody/ThreeBodyWorldDirector.cpp
+--- a/Source/ThreeBody/ThreeBodyWorldDirector.cpp
++++ b/Source/ThreeBody/ThreeBodyWorldDirector.cpp
+@@ -40,6 +40,7 @@
+ #include "ThreeBodyFabPass01.inl"
+ #include "ThreeBodyGuardPass01.inl"
+ #include "ThreeBodyDarkRuinsPass01.inl"
++#include "ThreeBodyPortraitLight.inl"
+ 
+ namespace
+ {
+@@ -122,6 +123,7 @@
+ 	ThreeBodyDarkRuinsPass01::ResetDirector(this);
+ 	ThreeBodyDirectorPrivate::ResetExtras(this);
+ 	ThreeBodyFollower::ResetFollower(this);
++	ThreeBodyPortraitLight::ResetDirector(this);
+ 	SetActorLocation(FVector::ZeroVector);
+ 	EnsureEngineAssets();
+ 	if (!SceneRoot || !CubeMesh || !SphereMesh || !CylinderMesh || !ConeMesh)
+@@ -145,6 +147,7 @@
+ 	ThreeBodyFabPass01::Build(this);
+ 	ThreeBodyGuardPass01::Build(this);
+ 	ThreeBodyDarkRuinsPass01::Build(this);
++	ThreeBodyPortraitLight::Build(this);
+ 	ApplySky(EThreeBodySky::Dusk);
+ 	bWorldBuilt = true;
+ 
+@@ -1341,6 +1344,7 @@
+ 	}
+ 	if (FigureRoots.Num() < 4) FigureRoots.SetNum(4);
+ 	FigureRoots[static_cast<int32>(Which)] = Root;
++	ThreeBodyPortraitLight::TagFigureRoot(Root, static_cast<int32>(Which));
+ 	return Root;
+ }
+ 
+@@ -1643,6 +1647,7 @@
+ 	ThreeBodyFabPass01::Tick(this, Time, DeltaTime, FocusCm);
+ 	ThreeBodyGuardPass01::Tick(this, Time, DeltaTime, FocusCm);
+ 	ThreeBodyDarkRuinsPass01::Tick(this, Time, DeltaTime, FocusCm);
++	ThreeBodyPortraitLight::Tick(this, Time, DeltaTime, FocusCm);
+ 
+ 	// 巨摆：13 座共用同一相位 angle = sin(t * 0.784) * 0.197；同时记录前后两帧球心用于扫掠碰撞
+ 	const float AngleRad = ThreeBody::PendulumAngle(Time);

@@ -1,0 +1,1008 @@
+{
+  "fbx": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Work\\actual_walter\\SKM_MHC_Wenwang_Candidate_BodyMesh_READONLY.fbx",
+  "exists": true,
+  "objects": [
+    {
+      "name": "root",
+      "type": "ARMATURE",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dims": [
+        1.037139892578125,
+        0.5047848224639893,
+        1.638169527053833
+      ]
+    },
+    {
+      "name": "SKM_MHC_Wenwang_Candidate_BodyMesh_LOD1",
+      "type": "MESH",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dims": [
+        1.0309603214263916,
+        0.3454374372959137,
+        1.380395770072937
+      ]
+    },
+    {
+      "name": "SKM_MHC_Wenwang_Candidate_BodyMesh_LOD0",
+      "type": "MESH",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dims": [
+        1.0268220901489258,
+        0.35056740045547485,
+        1.3673107624053955
+      ]
+    },
+    {
+      "name": "SKM_MHC_Wenwang_Candidate_BodyMesh_LodGroup",
+      "type": "EMPTY",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dims": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SKM_MHC_Wenwang_Candidate_BodyMesh",
+      "type": "EMPTY",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "scale": [
+        0.009999999776482582,
+        0.009999999776482582,
+        0.009999999776482582
+      ],
+      "dims": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "armature": {
+    "name": "root",
+    "bones": 341,
+    "matrix_world": [
+      [
+        0.009999999776482582,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.009999999776482582,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.009999999776482582,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "bone_names": [
+      "pelvis",
+      "spine_01",
+      "spine_02",
+      "spine_03",
+      "spine_04",
+      "spine_05",
+      "neck_01",
+      "neck_02",
+      "head",
+      "clavicle_l",
+      "upperarm_l",
+      "upperarm_correctiveRoot_l",
+      "upperarm_bck_l",
+      "upperarm_fwd_l",
+      "upperarm_in_l",
+      "upperarm_out_l",
+      "lowerarm_l",
+      "hand_l",
+      "pinky_metacarpal_l",
+      "pinky_01_l",
+      "pinky_02_l",
+      "pinky_03_l",
+      "pinky_03_bulge_l",
+      "pinky_03_half_l",
+      "pinky_03_in_l",
+      "pinky_02_dip_l",
+      "pinky_02_bulge_l",
+      "pinky_02_side_out_l",
+      "pinky_02_side_inn_l",
+      "pinky_02_half_l",
+      "pinky_02_in_l",
+      "pinky_02_pip_l",
+      "pinky_01_palmMid_l",
+      "pinky_01_bulge_l",
+      "pinky_01_side_out_l",
+      "pinky_01_side_inn_l",
+      "pinky_01_half_l",
+      "pinky_01_mcp_l",
+      "pinky_01_palm_l",
+      "pinky_metacarpal_slide_l",
+      "ring_metacarpal_l",
+      "ring_01_l",
+      "ring_02_l",
+      "ring_03_l",
+      "ring_03_bulge_l",
+      "ring_03_half_l",
+      "ring_02_dip_l",
+      "ring_03_in_l",
+      "ring_02_bulge_l",
+      "ring_02_side_out_l",
+      "ring_02_side_inn_l",
+      "ring_02_half_l",
+      "ring_02_in_l",
+      "ring_02_pip_l",
+      "ring_01_palmMid_l",
+      "ring_01_bulge_l",
+      "ring_01_side_out_l",
+      "ring_01_side_inn_l",
+      "ring_01_half_l",
+      "ring_01_mcp_l",
+      "ring_01_palm_l",
+      "ring_metacarpal_slide_l",
+      "thumb_01_l",
+      "thumb_02_l",
+      "thumb_03_l",
+      "thumb_03_bulge_l",
+      "thumb_03_side_out_l",
+      "thumb_03_side_inn_l",
+      "thumb_03_half_l",
+      "thumb_03_pip_l",
+      "thumb_03_in_l",
+      "thumb_02_bulge_l",
+      "thumb_02_side_out_l",
+      "thumb_02_side_inn_l",
+      "thumb_02_half_l",
+      "thumb_02_in_l",
+      "thumb_02_mcp_l",
+      "thumb_01_side_out_l",
+      "thumb_01_side_inn_l",
+      "middle_metacarpal_l",
+      "middle_01_l",
+      "middle_02_l",
+      "middle_03_l",
+      "middle_03_bulge_l",
+      "middle_03_half_l",
+      "middle_03_in_l",
+      "middle_02_dip_l",
+      "middle_02_bulge_l",
+      "middle_02_side_out_l",
+      "middle_02_side_inn_l",
+      "middle_02_half_l",
+      "middle_02_pip_l",
+      "middle_02_in_l",
+      "middle_01_palmMid_l",
+      "middle_01_bulge_l",
+      "middle_01_side_out_l",
+      "middle_01_side_inn_l",
+      "middle_01_half_l",
+      "middle_01_mcp_l",
+      "middle_01_palm_l",
+      "middle_metacarpal_slide_l",
+      "index_metacarpal_l",
+      "index_01_l",
+      "index_02_l",
+      "index_03_l",
+      "index_03_bulge_l",
+      "index_03_half_l",
+      "index_02_dip_l",
+      "index_03_in_l",
+      "index_02_bulge_l",
+      "index_02_side_out_l",
+      "index_02_side_inn_l",
+      "index_02_half_l",
+      "index_02_in_l",
+      "index_02_pip_l",
+      "index_01_palmMid_l",
+      "index_01_bulge_l",
+      "index_01_side_out_l",
+      "index_01_side_inn_l",
+      "index_01_half_l",
+      "index_01_mcp_l",
+      "index_01_palm_l",
+      "index_metacarpal_slide_l",
+      "wrist_inner_l",
+      "wrist_outer_l",
+      "lowerarm_twist_02_l",
+      "lowerarm_twist_01_l",
+      "lowerarm_correctiveRoot_l",
+      "lowerarm_in_l",
+      "lowerarm_out_l",
+      "lowerarm_fwd_l",
+      "lowerarm_bck_l",
+      "upperarm_twist_01_l",
+      "upperarm_twistCor_01_l",
+      "upperarm_twist_02_l",
+      "upperarm_tricep_l",
+      "upperarm_bicep_l",
+      "upperarm_twistCor_02_l",
+      "clavicle_out_l",
+      "clavicle_scap_l",
+      "clavicle_r",
+      "upperarm_r",
+      "upperarm_correctiveRoot_r",
+      "upperarm_bck_r",
+      "upperarm_in_r",
+      "upperarm_fwd_r",
+      "upperarm_out_r",
+      "lowerarm_r",
+      "hand_r",
+      "pinky_metacarpal_r",
+      "pinky_01_r",
+      "pinky_02_r",
+      "pinky_03_r",
+      "pinky_03_bulge_r",
+      "pinky_03_half_r",
+      "pinky_03_in_r",
+      "pinky_02_dip_r",
+      "pinky_02_bulge_r",
+      "pinky_02_side_out_r",
+      "pinky_02_side_inn_r",
+      "pinky_02_half_r",
+      "pinky_02_in_r",
+      "pinky_02_pip_r",
+      "pinky_01_palmMid_r",
+      "pinky_01_bulge_r",
+      "pinky_01_side_out_r",
+      "pinky_01_side_inn_r",
+      "pinky_01_half_r",
+      "pinky_01_mcp_r",
+      "pinky_01_palm_r",
+      "pinky_metacarpal_slide_r",
+      "ring_metacarpal_r",
+      "ring_01_r",
+      "ring_02_r",
+      "ring_03_r",
+      "ring_03_bulge_r",
+      "ring_03_half_r",
+      "ring_02_dip_r",
+      "ring_03_in_r",
+      "ring_02_bulge_r",
+      "ring_02_side_out_r",
+      "ring_02_side_inn_r",
+      "ring_02_half_r",
+      "ring_02_in_r",
+      "ring_02_pip_r",
+      "ring_01_palmMid_r",
+      "ring_01_bulge_r",
+      "ring_01_side_out_r",
+      "ring_01_side_inn_r",
+      "ring_01_half_r",
+      "ring_01_mcp_r",
+      "ring_01_palm_r",
+      "ring_metacarpal_slide_r",
+      "thumb_01_r",
+      "thumb_02_r",
+      "thumb_03_r",
+      "thumb_03_bulge_r",
+      "thumb_03_side_out_r",
+      "thumb_03_side_inn_r",
+      "thumb_03_half_r",
+      "thumb_03_pip_r",
+      "thumb_03_in_r",
+      "thumb_02_bulge_r",
+      "thumb_02_side_out_r",
+      "thumb_02_side_inn_r",
+      "thumb_02_half_r",
+      "thumb_02_in_r",
+      "thumb_02_mcp_r",
+      "thumb_01_side_out_r",
+      "thumb_01_side_inn_r",
+      "middle_metacarpal_r",
+      "middle_01_r",
+      "middle_02_r",
+      "middle_03_r",
+      "middle_03_bulge_r",
+      "middle_03_half_r",
+      "middle_03_in_r",
+      "middle_02_dip_r",
+      "middle_02_bulge_r",
+      "middle_02_side_out_r",
+      "middle_02_side_inn_r",
+      "middle_02_half_r",
+      "middle_02_pip_r",
+      "middle_02_in_r",
+      "middle_01_palmMid_r",
+      "middle_01_bulge_r",
+      "middle_01_side_out_r",
+      "middle_01_side_inn_r",
+      "middle_01_half_r",
+      "middle_01_mcp_r",
+      "middle_01_palm_r",
+      "middle_metacarpal_slide_r",
+      "index_metacarpal_r",
+      "index_01_r",
+      "index_02_r",
+      "index_03_r",
+      "index_03_bulge_r",
+      "index_03_half_r",
+      "index_02_dip_r",
+      "index_03_in_r",
+      "index_02_bulge_r",
+      "index_02_side_out_r",
+      "index_02_side_inn_r",
+      "index_02_half_r",
+      "index_02_in_r",
+      "index_02_pip_r",
+      "index_01_palmMid_r",
+      "index_01_bulge_r",
+      "index_01_side_out_r",
+      "index_01_side_inn_r",
+      "index_01_half_r",
+      "index_01_mcp_r",
+      "index_01_palm_r",
+      "index_metacarpal_slide_r",
+      "wrist_inner_r",
+      "wrist_outer_r",
+      "lowerarm_twist_02_r",
+      "lowerarm_twist_01_r",
+      "lowerarm_correctiveRoot_r",
+      "lowerarm_out_r",
+      "lowerarm_in_r",
+      "lowerarm_fwd_r",
+      "lowerarm_bck_r",
+      "upperarm_twist_01_r",
+      "upperarm_twistCor_01_r",
+      "upperarm_twist_02_r",
+      "upperarm_tricep_r",
+      "upperarm_bicep_r",
+      "upperarm_twistCor_02_r",
+      "clavicle_out_r",
+      "clavicle_scap_r",
+      "clavicle_pec_r",
+      "spine_04_latissimus_l",
+      "spine_04_latissimus_r",
+      "clavicle_pec_l",
+      "thigh_r",
+      "calf_r",
+      "foot_r",
+      "ball_r",
+      "littletoe_01_r",
+      "littletoe_02_r",
+      "ringtoe_01_r",
+      "ringtoe_02_r",
+      "middletoe_01_r",
+      "middletoe_02_r",
+      "bigtoe_01_r",
+      "bigtoe_02_r",
+      "indextoe_01_r",
+      "indextoe_02_r",
+      "ankle_bck_r",
+      "ankle_fwd_r",
+      "calf_twist_02_r",
+      "calf_twistCor_02_r",
+      "calf_twist_01_r",
+      "calf_correctiveRoot_r",
+      "calf_kneeBack_r",
+      "calf_knee_r",
+      "thigh_twist_01_r",
+      "thigh_twistCor_01_r",
+      "thigh_twist_02_r",
+      "thigh_twistCor_02_r",
+      "thigh_correctiveRoot_r",
+      "thigh_fwd_r",
+      "thigh_bck_r",
+      "thigh_out_r",
+      "thigh_in_r",
+      "thigh_bck_lwr_r",
+      "thigh_fwd_lwr_r",
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "ball_l",
+      "indextoe_01_l",
+      "indextoe_02_l",
+      "bigtoe_01_l",
+      "bigtoe_02_l",
+      "littletoe_01_l",
+      "littletoe_02_l",
+      "middletoe_01_l",
+      "middletoe_02_l",
+      "ringtoe_01_l",
+      "ringtoe_02_l",
+      "ankle_bck_l",
+      "ankle_fwd_l",
+      "calf_twist_02_l",
+      "calf_twistCor_02_l",
+      "calf_twist_01_l",
+      "calf_correctiveRoot_l",
+      "calf_kneeBack_l",
+      "calf_knee_l",
+      "thigh_twist_01_l",
+      "thigh_twistCor_01_l",
+      "thigh_twist_02_l",
+      "thigh_twistCor_02_l",
+      "thigh_correctiveRoot_l",
+      "thigh_bck_l",
+      "thigh_fwd_l",
+      "thigh_out_l",
+      "thigh_bck_lwr_l",
+      "thigh_in_l",
+      "thigh_fwd_lwr_l"
+    ]
+  },
+  "bone_world_sample": {
+    "pelvis": {
+      "pos": [
+        -0.00012144090578658506,
+        -0.02497272938489914,
+        0.9464130401611328
+      ],
+      "parent": null,
+      "rot": [
+        [
+          -4.132605924134225e-10,
+          -1.3411044497146918e-09,
+          -0.009999999776482582
+        ],
+        [
+          -0.00035822391510009766,
+          0.009993581101298332,
+          -1.3411044497146918e-09
+        ],
+        [
+          0.009993581101298332,
+          0.00035822385689243674,
+          -4.6100465111997835e-10
+        ]
+      ]
+    },
+    "spine_01": {
+      "pos": [
+        -0.00012144067295594141,
+        -0.024688879027962685,
+        0.9845994114875793
+      ],
+      "parent": "pelvis",
+      "rot": [
+        [
+          3.9045890076749856e-08,
+          -1.308000596722536e-09,
+          -0.009999999776482582
+        ],
+        [
+          -0.002250010846182704,
+          0.00974358431994915,
+          -1.0075493328542962e-08
+        ],
+        [
+          0.00974358431994915,
+          0.002250010846182704,
+          3.7750421455484684e-08
+        ]
+      ]
+    },
+    "spine_03": {
+      "pos": [
+        -0.00012144262291258201,
+        -0.047065213322639465,
+        1.122894287109375
+      ],
+      "parent": "spine_02",
+      "rot": [
+        [
+          1.004794185632818e-07,
+          -1.2367611823549396e-08,
+          -0.009999999776482582
+        ],
+        [
+          0.0006669258000329137,
+          0.00997773464769125,
+          -5.654507972963074e-09
+        ],
+        [
+          0.00997773464769125,
+          -0.0006669257418252528,
+          1.0108056613944427e-07
+        ]
+      ]
+    },
+    "neck_01": {
+      "pos": [
+        -0.00012143019557697698,
+        0.011688570491969585,
+        1.5038883686065674
+      ],
+      "parent": "spine_05",
+      "rot": [
+        [
+          9.91409692119305e-08,
+          1.5771526307162276e-08,
+          -0.009999999776482582
+        ],
+        [
+          -0.0021354639902710915,
+          0.009769328869879246,
+          -5.779134948369347e-09
+        ],
+        [
+          0.009769328869879246,
+          0.0021354639902710915,
+          1.0022205998438949e-07
+        ]
+      ]
+    },
+    "head": {
+      "pos": [
+        -0.00012143310596002266,
+        -0.012319996953010559,
+        1.618287205696106
+      ],
+      "parent": "neck_02",
+      "rot": [
+        [
+          1.0089076596386803e-07,
+          -5.712059270024383e-09,
+          -0.009999999776482582
+        ],
+        [
+          -4.470344927565151e-10,
+          0.009999998845160007,
+          -5.727721852366585e-09
+        ],
+        [
+          0.009999998845160007,
+          1.490109285962049e-10,
+          1.0089078017472275e-07
+        ]
+      ]
+    },
+    "thigh_l": {
+      "pos": [
+        0.09206150472164154,
+        -0.027287006378173828,
+        0.9384658336639404
+      ],
+      "parent": "pelvis",
+      "rot": [
+        [
+          -0.0004672658396884799,
+          -0.0014721902552992105,
+          -0.00987999513745308
+        ],
+        [
+          -0.00020638169371522963,
+          0.009890109300613403,
+          -0.0014639366418123245
+        ],
+        [
+          0.009986944496631622,
+          0.0001355002459604293,
+          -0.0004925144021399319
+        ]
+      ]
+    },
+    "calf_l": {
+      "pos": [
+        0.1120353415608406,
+        -0.018465476110577583,
+        0.5115646719932556
+      ],
+      "parent": "thigh_l",
+      "rot": [
+        [
+          -0.0004406425287015736,
+          -0.0014803766971454024,
+          -0.00987999513745308
+        ],
+        [
+          -0.0003846826730296016,
+          0.009884780272841454,
+          -0.0014639371074736118
+        ],
+        [
+          0.009982877410948277,
+          0.0003155590093228966,
+          -0.0004925130633637309
+        ]
+      ]
+    },
+    "foot_l": {
+      "pos": [
+        0.13063056766986847,
+        -0.002231607446447015,
+        0.09027969092130661
+      ],
+      "parent": "calf_l",
+      "rot": [
+        [
+          4.6495868446072564e-05,
+          -0.001480376929976046,
+          -0.00988970696926117
+        ],
+        [
+          -0.00031211486202664673,
+          0.009884780272841454,
+          -0.001481106854043901
+        ],
+        [
+          0.009995019063353539,
+          0.0003155590093228966,
+          -2.446025462177204e-07
+        ]
+      ]
+    },
+    "hand_r": {
+      "pos": [
+        -0.4454752206802368,
+        -0.15170525014400482,
+        1.0488858222961426
+      ],
+      "parent": "lowerarm_r",
+      "rot": [
+        [
+          0.005040972027927637,
+          -0.007945487275719643,
+          0.0033849040046334267
+        ],
+        [
+          0.006173181347548962,
+          0.0005739447078667581,
+          -0.007846170105040073
+        ],
+        [
+          0.00603989465162158,
+          0.006044807378202677,
+          0.005194223020225763
+        ]
+      ]
+    }
+  },
+  "mesh": {
+    "name": "SKM_MHC_Wenwang_Candidate_BodyMesh_LOD1",
+    "verts": 758,
+    "polys": 1478,
+    "tris": 1478,
+    "uv_layers": [
+      "DiffuseUV"
+    ],
+    "vgroups": 32,
+    "vgroups_sample": [
+      "pelvis",
+      "spine_04",
+      "clavicle_l",
+      "upperarm_l",
+      "lowerarm_l",
+      "hand_l",
+      "thumb_01_l",
+      "thumb_02_l",
+      "thumb_03_l",
+      "middle_metacarpal_l",
+      "middle_01_l",
+      "middle_02_l"
+    ],
+    "world": [
+      [
+        0.009999999776482582,
+        -1.1525115584110068e-10,
+        5.675246730896255e-12,
+        -5.7369469175228005e-09
+      ],
+      [
+        -1.1525115584110068e-10,
+        0.009999999776482582,
+        4.4883563012076966e-12,
+        8.009373608786063e-09
+      ],
+      [
+        5.675246730896255e-12,
+        4.4883563012076966e-12,
+        0.009999999776482582,
+        1.5686964227601408e-10
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "bounds_min": [
+      -0.5154861211776733,
+      -0.27924054861068726,
+      0.00040696904761716723
+    ],
+    "bounds_max": [
+      0.5154739022254944,
+      0.06619687378406525,
+      1.3808027505874634
+    ],
+    "vgroups_in_bones": 32,
+    "vgroups_not_in_bones_sample": []
+  },
+  "proxy": {
+    "joint_count": 342,
+    "vertex_count": 54412,
+    "bones_sample": {
+      "root": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pelvis": [
+        0.0,
+        0.022808659076690732,
+        0.9589678192138672
+      ],
+      "spine_01": [
+        -1.4267428407702662e-19,
+        0.02047861119388302,
+        0.995664459878672
+      ],
+      "spine_03": [
+        -6.7746706314341415e-19,
+        0.042511567059480074,
+        1.1341920005764612
+      ],
+      "neck_01": [
+        7.292744765878574e-10,
+        -0.015667127465882457,
+        1.5280448094285797
+      ],
+      "head": [
+        6.33824923925795e-10,
+        0.0066312005146474465,
+        1.6257510042595973
+      ],
+      "thigh_l": [
+        -0.09969202995300293,
+        0.02540597346206496,
+        0.9354279855831874
+      ],
+      "calf_l": [
+        -0.12332340721968552,
+        0.02595718609172486,
+        0.502659967778055
+      ],
+      "foot_l": [
+        -0.14087671619532427,
+        -0.009942515423848733,
+        0.08237634457286404
+      ],
+      "hand_r": [
+        0.47768317761112256,
+        0.15698801920282804,
+        1.0446643029430285
+      ]
+    }
+  },
+  "delta_bones": {
+    "pelvis": {
+      "proxy": [
+        0.0,
+        0.0228,
+        0.959
+      ],
+      "actual": [
+        -0.0001,
+        -0.025,
+        0.9464
+      ],
+      "delta_m": [
+        -0.0001,
+        -0.0478,
+        -0.0126
+      ],
+      "dist_m": 0.0494
+    },
+    "spine_01": {
+      "proxy": [
+        -0.0,
+        0.0205,
+        0.9957
+      ],
+      "actual": [
+        -0.0001,
+        -0.0247,
+        0.9846
+      ],
+      "delta_m": [
+        -0.0001,
+        -0.0452,
+        -0.0111
+      ],
+      "dist_m": 0.0465
+    },
+    "spine_03": {
+      "proxy": [
+        -0.0,
+        0.0425,
+        1.1342
+      ],
+      "actual": [
+        -0.0001,
+        -0.0471,
+        1.1229
+      ],
+      "delta_m": [
+        -0.0001,
+        -0.0896,
+        -0.0113
+      ],
+      "dist_m": 0.0903
+    },
+    "neck_01": {
+      "proxy": [
+        0.0,
+        -0.0157,
+        1.528
+      ],
+      "actual": [
+        -0.0001,
+        0.0117,
+        1.5039
+      ],
+      "delta_m": [
+        -0.0001,
+        0.0274,
+        -0.0242
+      ],
+      "dist_m": 0.0365
+    },
+    "head": {
+      "proxy": [
+        0.0,
+        0.0066,
+        1.6258
+      ],
+      "actual": [
+        -0.0001,
+        -0.0123,
+        1.6183
+      ],
+      "delta_m": [
+        -0.0001,
+        -0.019,
+        -0.0075
+      ],
+      "dist_m": 0.0204
+    },
+    "thigh_l": {
+      "proxy": [
+        -0.0997,
+        0.0254,
+        0.9354
+      ],
+      "actual": [
+        0.0921,
+        -0.0273,
+        0.9385
+      ],
+      "delta_m": [
+        0.1918,
+        -0.0527,
+        0.003
+      ],
+      "dist_m": 0.1989
+    },
+    "calf_l": {
+      "proxy": [
+        -0.1233,
+        0.026,
+        0.5027
+      ],
+      "actual": [
+        0.112,
+        -0.0185,
+        0.5116
+      ],
+      "delta_m": [
+        0.2354,
+        -0.0444,
+        0.0089
+      ],
+      "dist_m": 0.2397
+    },
+    "foot_l": {
+      "proxy": [
+        -0.1409,
+        -0.0099,
+        0.0824
+      ],
+      "actual": [
+        0.1306,
+        -0.0022,
+        0.0903
+      ],
+      "delta_m": [
+        0.2715,
+        0.0077,
+        0.0079
+      ],
+      "dist_m": 0.2717
+    },
+    "hand_r": {
+      "proxy": [
+        0.4777,
+        0.157,
+        1.0447
+      ],
+      "actual": [
+        -0.4455,
+        -0.1517,
+        1.0489
+      ],
+      "delta_m": [
+        -0.9232,
+        -0.3087,
+        0.0042
+      ],
+      "dist_m": 0.9734
+    }
+  }
+}

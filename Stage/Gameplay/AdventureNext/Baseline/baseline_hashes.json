@@ -1,0 +1,8 @@
+{
+  "files": {
+    "Source/ThreeBody/ThreeBodyGameMode.cpp": "A2A2A3D4DDA8EF8AD3E778543934D836EB49589EFA7212D4B1310121DF742259",
+    "Source/ThreeBody/ThreeBodyGameModeBox.inl": "4360AD8C904D236C8F46AFF3EEFDBACAA27FC823B93575CBB57D0070C563A25A",
+    "Source/ThreeBody/ThreeBodyPlayerController.cpp": "2C613E077C87A9050EF5FFF41DEE560DA4353388E3D849CDF304C423807AEE08"
+  },
+  "note": "SHA-256 of pre-change Source/ThreeBody files used for safe three-way/incremental install checks."
+}

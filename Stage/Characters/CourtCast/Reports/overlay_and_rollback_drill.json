@@ -1,0 +1,55 @@
+{
+ "generated_at": "2026-12-22T19:21:08",
+ "stage": "CourtCast",
+ "baseline_cpp_sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887",
+ "overlay_cpp_sha256": "abb3453bc0cb196fa68a624bcae334a1760a9cc6ffd213bed9e15edef1a1c014",
+ "overlay_inl_sha256": "2e5d44a74d52b58c89206caf976d48a41868b1ec0c237a5c77bbfedcc5ec2bce",
+ "overlay_cpp_bytes": 80177,
+ "overlay_inl_bytes": 46031,
+ "replacements": [
+  {
+   "name": "include",
+   "old_sha_prefix": "4416ff6b5dfd",
+   "new_sha_prefix": "3f821fa48acf"
+  },
+  {
+   "name": "reset",
+   "old_sha_prefix": "42bf2d3ebfda",
+   "new_sha_prefix": "57dc7d610627"
+  },
+  {
+   "name": "28_pullers",
+   "old_sha_prefix": "20701c505a9d",
+   "new_sha_prefix": "15c256bee605"
+  },
+  {
+   "name": "warehouse_guard",
+   "old_sha_prefix": "b26ceec60b8a",
+   "new_sha_prefix": "b7c83af543a9"
+  },
+  {
+   "name": "tick",
+   "old_sha_prefix": "472f8cd275d8",
+   "new_sha_prefix": "ec7b374f70d5"
+  }
+ ],
+ "cpp_changed_lines": 13,
+ "patch_files": {
+  "01_ThreeBodyCourtCast.inl.patch": "b1545f1d5bdbfdb835d1344a98d8d10d41165f97db351aafcff86de0b8971118",
+  "02_ThreeBodyWorldDirector.cpp.patch": "40d3ba98a7aedf46ba6bbb3d264095589bebb9206d0b9aa8cc58bffcb264739e",
+  "CourtCast_combined.patch": "1600ef259aa7c80bcd7e9d6d109f6a031c84fd43561693e7a5fe10f7fbed2095"
+ },
+ "sandbox": {
+  "path": "Stage/CourtCast/Sandbox/drill_20261222_192107",
+  "git_init_ok": true,
+  "git_add_ok": true,
+  "git_apply_check_rc": 0,
+  "git_apply_check_msg": "",
+  "git_apply_rc": 0,
+  "git_apply_msg": "",
+  "applied_matches_overlay": true,
+  "applied_cpp_sha256": "abb3453bc0cb196fa68a624bcae334a1760a9cc6ffd213bed9e15edef1a1c014",
+  "applied_inl_sha256": "2e5d44a74d52b58c89206caf976d48a41868b1ec0c237a5c77bbfedcc5ec2bce",
+  "rollback_restored_baseline_hash": true
+ }
+}

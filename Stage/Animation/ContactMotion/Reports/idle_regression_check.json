@@ -1,0 +1,246 @@
+{
+ "schema": 1,
+ "kind": "contact_motion_idle_regression_check",
+ "generated_at": "2026-12-22T20:07:32",
+ "ok": true,
+ "errors": [],
+ "checks": [
+  {
+   "name": "fixed_hash:Content/Guard/GaitStudio/ABP_GuardGaitSource.uasset",
+   "pass": true,
+   "detail": {
+    "expected": "4419dfef854f7fe16c76ac6ea23e73eb76ecb8fb93c8cc7a73091edbd8e0a646",
+    "got": "4419dfef854f7fe16c76ac6ea23e73eb76ecb8fb93c8cc7a73091edbd8e0a646"
+   }
+  },
+  {
+   "name": "fixed_hash:Content/Guard/GaitStudio/BS_GuardGaitStand.uasset",
+   "pass": true,
+   "detail": {
+    "expected": "adcc4bb5293a56b0f6479be369f0a7cc024d9e12cf6373091395b55ee71ad1ce",
+    "got": "adcc4bb5293a56b0f6479be369f0a7cc024d9e12cf6373091395b55ee71ad1ce"
+   }
+  },
+  {
+   "name": "fixed_hash:Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.uasset",
+   "pass": true,
+   "detail": {
+    "expected": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8",
+    "got": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8"
+   }
+  },
+  {
+   "name": "fixed_hash:Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.uasset",
+   "pass": true,
+   "detail": {
+    "expected": "029df1521bb78d5e0f68127eb7dea96d6bbef22a425ea52d60f0551fb809092e",
+    "got": "029df1521bb78d5e0f68127eb7dea96d6bbef22a425ea52d60f0551fb809092e"
+   }
+  },
+  {
+   "name": "saved_untouched:Saved/GaitStudio/Tools/make_plan.py",
+   "pass": true,
+   "detail": {
+    "expected": "4e0539cc4314690626ae3e50217bcb281ea445b5661ead0c238df82523d362ea",
+    "got": "4e0539cc4314690626ae3e50217bcb281ea445b5661ead0c238df82523d362ea"
+   }
+  },
+  {
+   "name": "saved_untouched:Saved/GaitStudio/Tools/build_step2_bs_v2.py",
+   "pass": true,
+   "detail": {
+    "expected": "7529ebbc9c96abbc5c3008fd4f1d96b82e2c89a6422434cf0b8ed2ed0121e15a",
+    "got": "7529ebbc9c96abbc5c3008fd4f1d96b82e2c89a6422434cf0b8ed2ed0121e15a"
+   }
+  },
+  {
+   "name": "saved_untouched:Saved/GaitStudio/Tools/build_step3_abp_v2.py",
+   "pass": true,
+   "detail": {
+    "expected": "ded25c1f0ad8615998777b1824463ba712dacc993f5d9fb9878c6d747cdd36c1",
+    "got": "ded25c1f0ad8615998777b1824463ba712dacc993f5d9fb9878c6d747cdd36c1"
+   }
+  },
+  {
+   "name": "saved_untouched:Saved/GaitStudio/asset_plan.json",
+   "pass": true,
+   "detail": {
+    "expected": "63847669cee15c90d7a8f72b5ffd2e7e614b891b6f1567cb92abcd518226d700",
+    "got": "63847669cee15c90d7a8f72b5ffd2e7e614b891b6f1567cb92abcd518226d700"
+   }
+  },
+  {
+   "name": "uasset_imports:Content/Guard/GaitStudio/ABP_GuardGaitSource.uasset",
+   "pass": true,
+   "detail": {
+    "has_MM_Idle": true,
+    "has_old_MT_idle": false
+   }
+  },
+  {
+   "name": "uasset_imports:Content/Guard/GaitStudio/BS_GuardGaitStand.uasset",
+   "pass": true,
+   "detail": {
+    "has_MM_Idle": true,
+    "has_old_MT_idle": false
+   }
+  },
+  {
+   "name": "readback_abp_idle_mm_idle",
+   "pass": true,
+   "detail": {
+    "idle_players": [
+     "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle"
+    ],
+    "old_players": []
+   }
+  },
+  {
+   "name": "readback_bs_9_zero_mm_idle",
+   "pass": true,
+   "detail": {
+    "zero_count": 9,
+    "old": []
+   }
+  },
+  {
+   "name": "readback_bs_13_non_idle_preserved",
+   "pass": true,
+   "detail": {
+    "non_idle_count": 13
+   }
+  },
+  {
+   "name": "readback_abp_controlrig_alpha_zero",
+   "pass": true,
+   "detail": [
+    {
+     "index": 0,
+     "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_ControlRig_0",
+     "node_class": "AnimGraphNode_ControlRig",
+     "node_struct_class": null,
+     "alpha": 0.0,
+     "alpha_input_type": "<AnimAlphaInputType.FLOAT: 0>",
+     "control_rig_asset_reference": "<Struct 'ControlRigAssetStrongReference' (0x000001A730F75590) {}>",
+     "pins": [
+      {
+       "name": "Source",
+       "value": "(LinkID=-1,SourceLinkID=-1)"
+      },
+      {
+       "name": "Alpha",
+       "value": "0.0"
+      },
+      {
+       "name": "ShouldDoIKTrace",
+       "value": "false"
+      },
+      {
+       "name": "Pose",
+       "value": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "plan_22_samples",
+   "pass": true,
+   "detail": {
+    "count": 22
+   }
+  },
+  {
+   "name": "plan_9_idle_rows_mm_idle",
+   "pass": true,
+   "detail": {
+    "zero_count": 9,
+    "first": {
+     "row": "idle",
+     "direction": -180.0,
+     "speed": 0.0,
+     "role": "idle",
+     "clip_id": "MM_Idle",
+     "rate_scale": 1.0,
+     "package": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+     "natural_speed_cm_s": 0.0,
+     "fallback_used": false
+    }
+   }
+  },
+  {
+   "name": "plan_no_old_idle_clip",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "plan_idle_override_mm_idle",
+   "pass": true,
+   "detail": [
+    {
+     "target": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+     "override": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+     "kind": "AnimSequence",
+     "clip_id": "MM_Idle"
+    }
+   ]
+  },
+  {
+   "name": "plan_marker_index_9",
+   "pass": true,
+   "detail": 9
+  },
+  {
+   "name": "rebuild_copy:make_plan_mmidle.py",
+   "pass": true,
+   "detail": {
+    "tokens": [
+     "MM_Idle",
+     "idle_anti_regression"
+    ]
+   }
+  },
+  {
+   "name": "rebuild_copy_no_saved_write:make_plan_mmidle.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "rebuild_copy:build_step2_bs_v2_mmidle.py",
+   "pass": true,
+   "detail": {
+    "tokens": [
+     "idle_mm_idle_ok",
+     "MM_Idle",
+     "Stage/ContactMotion/Runs/RebuildGuard"
+    ]
+   }
+  },
+  {
+   "name": "rebuild_copy_no_saved_write:build_step2_bs_v2_mmidle.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "rebuild_copy:build_step3_abp_v2_mmidle.py",
+   "pass": true,
+   "detail": {
+    "tokens": [
+     "idle_mm_idle_ok",
+     "MM_Idle",
+     "Stage/ContactMotion/Runs/RebuildGuard"
+    ]
+   }
+  },
+  {
+   "name": "rebuild_copy_no_saved_write:build_step3_abp_v2_mmidle.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "make_plan_copy_no_old_idle_row",
+   "pass": true,
+   "detail": null
+  }
+ ]
+}

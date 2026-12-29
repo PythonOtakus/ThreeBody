@@ -1,0 +1,363 @@
+{
+  "kind": "stridephase_gait_adjustments",
+  "utc": "2026-12-22T09:25:09Z",
+  "findings": [
+    {
+      "id": "direction_fallback_leakage",
+      "severity": "high",
+      "title": "Current GaitStudio map falls back to forward clips for diagonal directions",
+      "evidence": {
+        "current_direction_mismatch_samples": 9,
+        "current_max_direction_error_deg": 135.0,
+        "current_mean_ball_residual_cm_s": 353.91,
+        "current_max_ball_residual_cm_s": 857.26,
+        "recommended_direction_mismatch_samples": 6,
+        "recommended_max_direction_error_deg": 135.0,
+        "recommended_mean_ball_residual_cm_s": 199.88,
+        "recommended_max_ball_residual_cm_s": 610.13,
+        "current_samples": [
+          {
+            "row": "walk",
+            "dir": -135.0,
+            "speed": 230.0,
+            "role": "walk_bl",
+            "clip": "LookAtPOI_test_walk_loop",
+            "dir_err_deg": 135.0,
+            "ball_residual_cm_s": 412.52
+          },
+          {
+            "row": "walk",
+            "dir": -45.0,
+            "speed": 230.0,
+            "role": "walk_fl",
+            "clip": "LookAtPOI_test_walk_loop",
+            "dir_err_deg": 45.0,
+            "ball_residual_cm_s": 172.78
+          },
+          {
+            "row": "walk",
+            "dir": 45.0,
+            "speed": 230.0,
+            "role": "walk_fr",
+            "clip": "LookAtPOI_test_walk_loop",
+            "dir_err_deg": 45.0,
+            "ball_residual_cm_s": 169.36
+          },
+          {
+            "row": "walk",
+            "dir": 135.0,
+            "speed": 230.0,
+            "role": "walk_br",
+            "clip": "LookAtPOI_test_walk_loop",
+            "dir_err_deg": 135.0,
+            "ball_residual_cm_s": 411.09
+          },
+          {
+            "row": "run",
+            "dir": -135.0,
+            "speed": 435.0,
+            "role": "run_bl",
+            "clip": "LookAtPOI_test_sprint_loop",
+            "dir_err_deg": 135.0,
+            "ball_residual_cm_s": 857.26
+          },
+          {
+            "row": "run",
+            "dir": 45.0,
+            "speed": 435.0,
+            "role": "run_fr",
+            "clip": "LookAtPOI_test_sprint_loop",
+            "dir_err_deg": 45.0,
+            "ball_residual_cm_s": 346.86
+          },
+          {
+            "row": "run",
+            "dir": 135.0,
+            "speed": 435.0,
+            "role": "run_br",
+            "clip": "LookAtPOI_test_sprint_loop",
+            "dir_err_deg": 135.0,
+            "ball_residual_cm_s": 849.04
+          },
+          {
+            "row": "sprint",
+            "dir": -45.0,
+            "speed": 810.0,
+            "role": "sprint_fl",
+            "clip": "LookAtPOI_test_sprint_loop",
+            "dir_err_deg": 45.0,
+            "ball_residual_cm_s": 610.13
+          },
+          {
+            "row": "sprint",
+            "dir": 45.0,
+            "speed": 810.0,
+            "role": "sprint_fr",
+            "clip": "LookAtPOI_test_sprint_loop",
+            "dir_err_deg": 45.0,
+            "ball_residual_cm_s": 577.26
+          }
+        ],
+        "recommended_remaining_samples": [
+          {
+            "row": "walk",
+            "dir": -135.0,
+            "speed": 230.0,
+            "role": "walk_bl",
+            "clip": "LookAtPOI_test_walk_loop",
+            "dir_err_deg": 135.0,
+            "ball_residual_cm_s": 412.52
+          },
+          {
+            "row": "walk",
+            "dir": -45.0,
+            "speed": 230.0,
+            "role": "walk_fl",
+            "clip": "LookAtPOI_test_walk_loop",
+            "dir_err_deg": 45.0,
+            "ball_residual_cm_s": 172.78
+          },
+          {
+            "row": "walk",
+            "dir": 45.0,
+            "speed": 230.0,
+            "role": "walk_fr",
+            "clip": "LookAtPOI_test_walk_loop",
+            "dir_err_deg": 45.0,
+            "ball_residual_cm_s": 169.36
+          },
+          {
+            "row": "walk",
+            "dir": 135.0,
+            "speed": 230.0,
+            "role": "walk_br",
+            "clip": "LookAtPOI_test_walk_loop",
+            "dir_err_deg": 135.0,
+            "ball_residual_cm_s": 411.09
+          },
+          {
+            "row": "sprint",
+            "dir": -45.0,
+            "speed": 810.0,
+            "role": "sprint_fl",
+            "clip": "LookAtPOI_test_sprint_loop",
+            "dir_err_deg": 45.0,
+            "ball_residual_cm_s": 610.13
+          },
+          {
+            "row": "sprint",
+            "dir": 45.0,
+            "speed": 810.0,
+            "role": "sprint_fr",
+            "clip": "LookAtPOI_test_sprint_loop",
+            "dir_err_deg": 45.0,
+            "ball_residual_cm_s": 577.26
+          }
+        ]
+      },
+      "recommendation": "Point run_fr/run_bl/run_br at the already-retargeted MT_M_Relaxed_Run_Loop_FR/BL/BR (387.39 cm/s, matching directions); add clean diagonal walk/sprint sources when available. Marker sync alone cannot fix a clip whose root direction is wrong."
+    },
+    {
+      "id": "run_f_fallback_rate_clamp",
+      "severity": "high",
+      "title": "run_f currently uses the 723 cm/s LookAtPOI sprint loop at the 435 cm/s run anchor; RateScale is clamped to 0.75 instead of 0.602",
+      "evidence": {
+        "clip_id": "LookAtPOI_test_sprint_loop",
+        "natural_speed_cm_s": 723.14,
+        "anchor_speed_cm_s": 435.0,
+        "needed_rate_scale": 0.6015,
+        "clamped_rate_scale": 0.75,
+        "rate_clamped": true,
+        "predicted_at_clamped_rate": {
+          "world_vx": 11.41,
+          "world_vy": -53.11,
+          "along_cm_s": -53.11,
+          "lateral_cm_s": -11.41,
+          "residual_cm_s": 54.32
+        },
+        "predicted_at_needed_rate": {
+          "world_vx": 9.15,
+          "world_vy": 43.51,
+          "along_cm_s": 43.51,
+          "lateral_cm_s": -9.15,
+          "residual_cm_s": 44.46
+        },
+        "stance_matched_rate_scale": 0.6684,
+        "predicted_at_stance_matched_rate": {
+          "world_vx": 10.17,
+          "world_vy": 0.0,
+          "along_cm_s": 0.0,
+          "lateral_cm_s": -10.17,
+          "residual_cm_s": 10.17
+        },
+        "clamped_cadence_spm": 180.0,
+        "needed_cadence_spm": 144.37
+      },
+      "recommendation": "Once a clean forward jog loop (MT_*Run_Loop_F*, 250-620 cm/s) is added by the motion-capture session, pass it via --extra-report-dir/--assign run_f=<clip_id>; this tool then promotes it automatically and adds its sync markers. Until then avoid using the sprint fallback for sustained jog, or lower the run_f RateScale floor to ~0.60-0.65 for this sample (trade-off: slower cadence, longer stride)."
+    },
+    {
+      "id": "crouch_idle_is_moving_clip",
+      "severity": "high",
+      "title": "GaitStudio asset map assigns the moving LookAtPOI crouch loop (232 cm/s) to crouch_idle",
+      "evidence": {
+        "clip_id": "LookAtPOI_test_crouch_loop",
+        "root_speed_cm_s": 232.44,
+        "natural_speed_cm_s": 232.44,
+        "cadence_spm": 129.73,
+        "standing_idle_pelvis_cm": 90.388,
+        "crouch_pelvis_cm": 69.42,
+        "pelvis_drop_cm": 20.97,
+        "stance_ball_back_speed_cm_s": 203.815
+      },
+      "recommendation": "Map crouch_walk -> MT_LookAtPOI_test_crouch_loop and do NOT use it as crouch_idle. Add a stationary crouch idle output from the motion-capture session; the analyzer detects a stationary crouch clip (pelvis >= 8 cm lower than standing idle, root speed ~0) and disables the moving clip for crouch_idle until then."
+    },
+    {
+      "id": "run_direction_cadence_asymmetry",
+      "severity": "medium",
+      "title": "Relaxed Run diagonals share the same 387 cm/s root speed but differ in cadence and stance slip",
+      "evidence": {
+        "clips": [
+          {
+            "clip_id": "M_Relaxed_Run_Loop_FL",
+            "period_sec": 0.725,
+            "cadence_spm": 165.52,
+            "natural_speed_cm_s": 387.39,
+            "stride_length_cm": 280.86,
+            "stance_ball_back_cm_s": 349.516,
+            "stance_ball_residual_cm_s": 39.934,
+            "stance_ankle_residual_cm_s": 92.001,
+            "stance_matched_rate_at_435": 1.2446
+          },
+          {
+            "clip_id": "M_Relaxed_Run_Loop_FR",
+            "period_sec": 0.725,
+            "cadence_spm": 165.52,
+            "natural_speed_cm_s": 387.39,
+            "stride_length_cm": 280.86,
+            "stance_ball_back_cm_s": 347.759,
+            "stance_ball_residual_cm_s": 40.891,
+            "stance_ankle_residual_cm_s": 93.007,
+            "stance_matched_rate_at_435": 1.2509
+          },
+          {
+            "clip_id": "M_Relaxed_Run_Loop_BL",
+            "period_sec": 0.65,
+            "cadence_spm": 184.62,
+            "natural_speed_cm_s": 387.39,
+            "stride_length_cm": 251.8,
+            "stance_ball_back_cm_s": 390.811,
+            "stance_ball_residual_cm_s": 13.975,
+            "stance_ankle_residual_cm_s": 29.896,
+            "stance_matched_rate_at_435": 1.1131
+          },
+          {
+            "clip_id": "M_Relaxed_Run_Loop_BR",
+            "period_sec": 0.65,
+            "cadence_spm": 184.62,
+            "natural_speed_cm_s": 387.39,
+            "stride_length_cm": 251.8,
+            "stance_ball_back_cm_s": 389.07,
+            "stance_ball_residual_cm_s": 18.479,
+            "stance_ankle_residual_cm_s": 35.566,
+            "stance_matched_rate_at_435": 1.1181
+          }
+        ]
+      },
+      "recommendation": "Marker sync aligns strike phase during direction blends; if PIE still shows foot skating inside stance, optionally raise RateScale for FL/FR toward the stance-matched value (~1.24 at 435 cm/s) or add stance-compensated copies. This shortens cycle time/cadence, so verify visually before adopting."
+    },
+    {
+      "id": "cycle_counts_and_phase_offsets",
+      "severity": "info",
+      "title": "Cycle counts and clip-start phase offsets across all detected locomotion loops",
+      "evidence": {
+        "clips": [
+          {
+            "clip_id": "LookAtPOI_test_crouch_loop",
+            "cycles": 4,
+            "period_sec": 0.925,
+            "start_phase_from_L": 0.0225,
+            "lr_offset_frac": 0.5045,
+            "markers": 8
+          },
+          {
+            "clip_id": "LookAtPOI_test_sprint_loop",
+            "cycles": 4,
+            "period_sec": 0.5,
+            "start_phase_from_L": 0.0393,
+            "lr_offset_frac": 0.5136,
+            "markers": 8
+          },
+          {
+            "clip_id": "LookAtPOI_test_walk_loop",
+            "cycles": 4,
+            "period_sec": 1.025,
+            "start_phase_from_L": 0.035,
+            "lr_offset_frac": 0.5008,
+            "markers": 8
+          },
+          {
+            "clip_id": "M_Relaxed_Run_Loop_BL",
+            "cycles": 4,
+            "period_sec": 0.65,
+            "start_phase_from_L": 0.8112,
+            "lr_offset_frac": 0.4754,
+            "markers": 8
+          },
+          {
+            "clip_id": "M_Relaxed_Run_Loop_BR",
+            "cycles": 4,
+            "period_sec": 0.65,
+            "start_phase_from_L": 0.8112,
+            "lr_offset_frac": 0.4754,
+            "markers": 8
+          },
+          {
+            "clip_id": "M_Relaxed_Run_Loop_FL",
+            "cycles": 4,
+            "period_sec": 0.725,
+            "start_phase_from_L": 0.9713,
+            "lr_offset_frac": 0.5058,
+            "markers": 8
+          },
+          {
+            "clip_id": "M_Relaxed_Run_Loop_FR",
+            "cycles": 4,
+            "period_sec": 0.725,
+            "start_phase_from_L": 0.9713,
+            "lr_offset_frac": 0.5058,
+            "markers": 8
+          }
+        ],
+        "all_current_loops_have_equal_4_cycles": true
+      },
+      "recommendation": "All 7 clean moving loops in the base 20 outputs already have 4 cycles (8 steps), so plain normalized-time sync does not anti-phase them; however start-phase offsets up to ~0.15-0.2 cycle remain between FL/FR and BL/BR and future added loops may have different cycle counts. Alternating L_Foot/R_Foot sync markers make the BlendSpace align every foot strike regardless of cycle count (cyclic [L,R]*N pattern matches in UE5.9)."
+    },
+    {
+      "id": "crouch_walk_mapping",
+      "severity": "medium",
+      "title": "Clean moving crouch loop can serve as the crouch_walk fallback at 230 cm/s",
+      "evidence": {
+        "clip_id": "LookAtPOI_test_crouch_loop",
+        "natural_speed_cm_s": 232.44,
+        "pelvis_avg_cm": 69.42,
+        "pelvis_drop_vs_idle_cm": 20.97,
+        "predicted_at_230": {
+          "world_vx": 4.4,
+          "world_vy": 28.32,
+          "along_cm_s": 28.32,
+          "lateral_cm_s": -4.4,
+          "residual_cm_s": 28.66
+        }
+      },
+      "recommendation": "Map crouch_walk -> MT_LookAtPOI_test_crouch_loop when retargeted Tier-B/extra crouch loops are unavailable; prefer clean Tier-A/extra crouch loops once present."
+    }
+  ],
+  "headline": {
+    "current_plan_mean_ball_residual_cm_s": 353.91,
+    "current_plan_max_ball_residual_cm_s": 857.26,
+    "recommended_plan_mean_ball_residual_cm_s": 199.88,
+    "recommended_plan_max_ball_residual_cm_s": 610.13,
+    "current_direction_mismatch_samples": 9,
+    "recommended_direction_mismatch_samples": 6
+  }
+}

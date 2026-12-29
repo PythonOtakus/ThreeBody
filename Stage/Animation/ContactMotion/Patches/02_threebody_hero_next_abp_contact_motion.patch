@@ -1,0 +1,13 @@
+--- a/Content/Data/threebody-hero-next.json
++++ b/Content/Data/threebody-hero-next.json
+@@ -19,8 +19,8 @@
+     "source_fallback_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+     "body_mesh": "/Game/Guard/Characters/Guard/SK_Guard.SK_Guard",
+     "head_mesh": "/Game/Guard/Characters/Guard/SK_Guard_Head.SK_Guard_Head",
+-    "anim_blueprint": "/Game/Guard/Blueprints/ABP_Guard.ABP_Guard_C",
+-    "anim_blueprint_asset": "/Game/Guard/Blueprints/ABP_Guard.ABP_Guard",
++    "anim_blueprint": "/Game/Guard/ContactMotion/Blueprints/ABP_Guard_ContactMotion.ABP_Guard_ContactMotion_C",
++    "anim_blueprint_asset": "/Game/Guard/ContactMotion/Blueprints/ABP_Guard_ContactMotion.ABP_Guard_ContactMotion",
+     "grooms": [
+       {
+         "name": "Groom1",

@@ -1,0 +1,1157 @@
+{
+  "built_at": "2026-12-21 20:47:46",
+  "num_verts": 17986,
+  "num_tris": 31695,
+  "vertex_bytes": 467636,
+  "index_bytes": 190170,
+  "binary_total_bytes": 657806,
+  "inl_bytes": 912417,
+  "joint_slots": 77,
+  "joint_names": [
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "spine_04",
+    "spine_05",
+    "neck_01",
+    "clavicle_l",
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l",
+    "wrist_inner_l",
+    "wrist_outer_l",
+    "lowerarm_twist_02_l",
+    "lowerarm_twist_01_l",
+    "lowerarm_in_l",
+    "lowerarm_out_l",
+    "lowerarm_fwd_l",
+    "lowerarm_bck_l",
+    "upperarm_twistCor_02_l",
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "hand_r",
+    "wrist_inner_r",
+    "wrist_outer_r",
+    "lowerarm_twist_02_r",
+    "lowerarm_twist_01_r",
+    "lowerarm_out_r",
+    "lowerarm_in_r",
+    "lowerarm_fwd_r",
+    "lowerarm_bck_r",
+    "upperarm_twistCor_02_r",
+    "thigh_r",
+    "calf_r",
+    "foot_r",
+    "ball_r",
+    "littletoe_01_r",
+    "littletoe_02_r",
+    "ringtoe_01_r",
+    "ringtoe_02_r",
+    "middletoe_01_r",
+    "middletoe_02_r",
+    "bigtoe_01_r",
+    "bigtoe_02_r",
+    "indextoe_01_r",
+    "indextoe_02_r",
+    "ankle_bck_r",
+    "ankle_fwd_r",
+    "calf_twistCor_02_r",
+    "calf_twist_01_r",
+    "calf_kneeBack_r",
+    "calf_knee_r",
+    "thigh_twistCor_01_r",
+    "thigh_twistCor_02_r",
+    "thigh_l",
+    "calf_l",
+    "foot_l",
+    "ball_l",
+    "indextoe_01_l",
+    "indextoe_02_l",
+    "bigtoe_01_l",
+    "bigtoe_02_l",
+    "littletoe_01_l",
+    "littletoe_02_l",
+    "middletoe_01_l",
+    "middletoe_02_l",
+    "ringtoe_01_l",
+    "ringtoe_02_l",
+    "ankle_bck_l",
+    "ankle_fwd_l",
+    "calf_twistCor_02_l",
+    "calf_twist_01_l",
+    "calf_kneeBack_l",
+    "calf_knee_l",
+    "thigh_twistCor_01_l",
+    "thigh_twistCor_02_l"
+  ],
+  "weight_sum_254_255": 17986,
+  "max_joint_slot": 76,
+  "bounds_ue_cm": [
+    [
+      -54.9699453895049,
+      -29.923242012627576,
+      0.6
+    ],
+    [
+      54.05724033307213,
+      31.292498119259037,
+      159.0
+    ]
+  ],
+  "degenerate_tris": 0,
+  "pm_winding_ok_fraction": 0.9999053478466635,
+  "uv_in_range": true,
+  "uv_min": [
+    0.005004959182116427,
+    0.001007095445181964
+  ],
+  "uv_max": [
+    0.9924925612268254,
+    0.9903562981612879
+  ],
+  "normal_min": [
+    -1.0,
+    -1.0,
+    -1.0
+  ],
+  "normal_max": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "color_min": [
+    0.27450980392156865,
+    0.2627450980392157,
+    0.24705882352941178,
+    0.7019607843137254
+  ],
+  "color_max": [
+    0.9921568627450981,
+    0.9568627450980393,
+    0.9490196078431372,
+    1.0
+  ],
+  "piece_count": 145,
+  "pieces": [
+    {
+      "name": "Robe_Body",
+      "tile": 0,
+      "verts": 2088,
+      "tris": 3994,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_0",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_1",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_2",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_3",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_4",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_5",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_6",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_7",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_8",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_9",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_10",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_11",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_12",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_13",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_14",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Fray_15",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Collar_Inner_L",
+      "tile": 4,
+      "verts": 52,
+      "tris": 50,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Collar_Inner_R",
+      "tile": 4,
+      "verts": 52,
+      "tris": 50,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Collar_Outer_L",
+      "tile": 0,
+      "verts": 52,
+      "tris": 50,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Collar_Outer_R",
+      "tile": 0,
+      "verts": 52,
+      "tris": 50,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Patch_L",
+      "tile": 4,
+      "verts": 42,
+      "tris": 60,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Patch_L_Stitch",
+      "tile": 4,
+      "verts": 44,
+      "tris": 22,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Patch_Back",
+      "tile": 0,
+      "verts": 42,
+      "tris": 60,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Patch_Back_Stitch",
+      "tile": 0,
+      "verts": 44,
+      "tris": 22,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Sleeve_l",
+      "tile": 0,
+      "verts": 400,
+      "tris": 760,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_SleeveFray_l_0",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_SleeveFray_l_1",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_SleeveFray_l_2",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_SleeveFray_l_3",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_SleeveFray_l_4",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_Sleeve_r",
+      "tile": 0,
+      "verts": 400,
+      "tris": 760,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_SleeveFray_r_0",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_SleeveFray_r_1",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_SleeveFray_r_2",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_SleeveFray_r_3",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Robe_SleeveFray_r_4",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Wrap_Forearm_l",
+      "tile": 4,
+      "verts": 328,
+      "tris": 572,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Wrap_Shin_l",
+      "tile": 4,
+      "verts": 808,
+      "tris": 1539,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Boot_l",
+      "tile": 3,
+      "verts": 1026,
+      "tris": 2015,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Boot_Strap_l",
+      "tile": 3,
+      "verts": 56,
+      "tris": 56,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Boot_Stud_l",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Wrap_Forearm_r",
+      "tile": 4,
+      "verts": 328,
+      "tris": 572,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Wrap_Shin_r",
+      "tile": 4,
+      "verts": 807,
+      "tris": 1537,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Boot_r",
+      "tile": 3,
+      "verts": 1028,
+      "tris": 2019,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Boot_Strap_r",
+      "tile": 3,
+      "verts": 56,
+      "tris": 56,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Boot_Stud_r",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Fold_0",
+      "tile": 5,
+      "verts": 360,
+      "tris": 576,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Fold_1",
+      "tile": 5,
+      "verts": 360,
+      "tris": 576,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Fold_2",
+      "tile": 5,
+      "verts": 360,
+      "tris": 576,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Knot",
+      "tile": 5,
+      "verts": 198,
+      "tris": 360,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Knot_Wrap",
+      "tile": 5,
+      "verts": 198,
+      "tris": 360,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Tail_Long",
+      "tile": 5,
+      "verts": 48,
+      "tris": 60,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Tail_Long_Fray_0",
+      "tile": 5,
+      "verts": 3,
+      "tris": 1,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Tail_Long_Fray_1",
+      "tile": 5,
+      "verts": 3,
+      "tris": 1,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Tail_Short",
+      "tile": 5,
+      "verts": 48,
+      "tris": 60,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Tail_Short_Fray_0",
+      "tile": 5,
+      "verts": 3,
+      "tris": 1,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sash_Tail_Short_Fray_1",
+      "tile": 5,
+      "verts": 3,
+      "tris": 1,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Belt_Leather",
+      "tile": 3,
+      "verts": 504,
+      "tris": 864,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Belt_Keeper_0",
+      "tile": 3,
+      "verts": 12,
+      "tris": 12,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Belt_Keeper_1",
+      "tile": 3,
+      "verts": 12,
+      "tris": 12,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Belt_Keeper_2",
+      "tile": 3,
+      "verts": 12,
+      "tris": 12,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Belt_Keeper_3",
+      "tile": 3,
+      "verts": 12,
+      "tris": 12,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Belt_Keeper_4",
+      "tile": 3,
+      "verts": 12,
+      "tris": 12,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Belt_Tail",
+      "tile": 3,
+      "verts": 16,
+      "tris": 14,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Buckle_Frame",
+      "tile": 6,
+      "verts": 360,
+      "tris": 720,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Buckle_Bar",
+      "tile": 6,
+      "verts": 160,
+      "tris": 320,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Buckle_Prong",
+      "tile": 6,
+      "verts": 96,
+      "tris": 192,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Buckle_Boss",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Body",
+      "tile": 1,
+      "verts": 1156,
+      "tris": 2144,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_0",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_1",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_2",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_3",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_4",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_5",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_6",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_7",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_8",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_9",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_10",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Fray_11",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Cowl",
+      "tile": 1,
+      "verts": 640,
+      "tris": 1248,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Clasp_Base",
+      "tile": 6,
+      "verts": 168,
+      "tris": 288,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Clasp_Ring",
+      "tile": 6,
+      "verts": 224,
+      "tris": 448,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Cloak_Clasp_Boss",
+      "tile": 6,
+      "verts": 84,
+      "tris": 140,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Mantle",
+      "tile": 2,
+      "verts": 952,
+      "tris": 1760,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_0",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_1",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_2",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_3",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_4",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_5",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_6",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_7",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_8",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_9",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_10",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_11",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_12",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_13",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_14",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_15",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_16",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_17",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_18",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_19",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_20",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_21",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_22",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_23",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_24",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_25",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Tuft_26",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Strap",
+      "tile": 3,
+      "verts": 60,
+      "tris": 58,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Strap_Stud_0",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Strap_Stud_1",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Strap_Stud_2",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Hide_Strap_Stud_3",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Pouch_Body",
+      "tile": 3,
+      "verts": 375,
+      "tris": 624,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Pouch_Flap",
+      "tile": 3,
+      "verts": 72,
+      "tris": 112,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Pouch_Stud",
+      "tile": 6,
+      "verts": 70,
+      "tris": 112,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Pouch_Hanger",
+      "tile": 3,
+      "verts": 10,
+      "tris": 8,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Striker_Hanger",
+      "tile": 3,
+      "verts": 117,
+      "tris": 168,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Striker_Ring",
+      "tile": 6,
+      "verts": 140,
+      "tris": 280,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Striker_Iron",
+      "tile": 6,
+      "verts": 210,
+      "tris": 416,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Striker_Flint",
+      "tile": 7,
+      "verts": 117,
+      "tris": 168,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Scabbard_Body",
+      "tile": 7,
+      "verts": 482,
+      "tris": 960,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Scabbard_Throat",
+      "tile": 6,
+      "verts": 101,
+      "tris": 180,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Scabbard_Band_Mid",
+      "tile": 6,
+      "verts": 80,
+      "tris": 120,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Scabbard_Chape",
+      "tile": 6,
+      "verts": 161,
+      "tris": 300,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Scabbard_Tip",
+      "tile": 6,
+      "verts": 135,
+      "tris": 196,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Scabbard_StrapBand_0",
+      "tile": 3,
+      "verts": 48,
+      "tris": 64,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Scabbard_Hanger_0",
+      "tile": 3,
+      "verts": 14,
+      "tris": 12,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Scabbard_StrapBand_1",
+      "tile": 3,
+      "verts": 48,
+      "tris": 64,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Scabbard_Hanger_1",
+      "tile": 3,
+      "verts": 14,
+      "tris": 12,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sword_Guard",
+      "tile": 6,
+      "verts": 344,
+      "tris": 684,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sword_Guard_Collar",
+      "tile": 6,
+      "verts": 49,
+      "tris": 80,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sword_BladeStub",
+      "tile": 6,
+      "verts": 97,
+      "tris": 176,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sword_Grip",
+      "tile": 7,
+      "verts": 194,
+      "tris": 384,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sword_Ferrule_0",
+      "tile": 6,
+      "verts": 49,
+      "tris": 80,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sword_Ferrule_1",
+      "tile": 6,
+      "verts": 49,
+      "tris": 80,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sword_Pommel",
+      "tile": 6,
+      "verts": 181,
+      "tris": 340,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sword_Pommel_Boss_F",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96,
+      "weights_sum_ok": 1.0
+    },
+    {
+      "name": "Sword_Pommel_Boss_B",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96,
+      "weights_sum_ok": 1.0
+    }
+  ],
+  "sha256_vertex": "cf2217941733b62848a13383cd835a223da3e06e1e2a9c4ad600c1871b5e5f4c",
+  "sha256_index": "c59ccbe0e36bda6147bb423e0e0c600f82cd5824fcad6817040f7eef358416f5",
+  "build_seconds": 8.25
+}

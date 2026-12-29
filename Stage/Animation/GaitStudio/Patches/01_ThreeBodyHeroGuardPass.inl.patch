@@ -1,0 +1,138 @@
+--- a/Source/ThreeBody/ThreeBodyHeroGuardPass.inl
++++ b/Source/ThreeBody/ThreeBodyHeroGuardPass.inl
+@@ -27,6 +27,8 @@
+ #include "Animation/AnimSequence.h"
+ #include "Animation/AnimInstance.h"
+ #include "Animation/AnimTypes.h"
++#include "Animation/AnimMontage.h"
++#include "Misc/PackageName.h"
+ #include "AnimationRuntime.h"
+ #include "Components/SkeletalMeshComponent.h"
+ #include "Components/SceneComponent.h"
+@@ -135,6 +137,9 @@
+ 		Out = FVector((*Arr)[0]->AsNumber(), (*Arr)[1]->AsNumber(), (*Arr)[2]->AsNumber());
+ 		return true;
+ 	}
++
++	// GaitStudio 原生运动驱动（非反射，同一编译单元内包含；不新增反射类型/头文件布局）。
++#include "ThreeBodyHeroGait.inl"
+ 
+ 	// ------------------------------------------------------------------ 配置结构
+ 	struct FGroomSpec
+@@ -708,6 +713,7 @@
+ 		UWorld* World = nullptr;
+ 		FConfig Config;
+ 		FLoadedAssets Assets;
++		FGaitRuntime Gait;
+ 		TArray<TObjectPtr<UObject>> GCObjects;
+ 		TSharedPtr<FStreamableHandle> LoadHandle;
+ 		FStreamableManager Streamable;
+@@ -812,6 +818,7 @@
+ 				UE_LOG(LogThreeBody, Error, TEXT("ThreeBodyHeroNext: INIT_FAILED config_invalid"));
+ 				return false;
+ 			}
++			Gait.LoadTuning();
+ 			bInitialized = true;
+ 			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: INIT prefix=%s body=%s head=%s source=%s grooms=%d anims=%d tint=%d async=%d"),
+ 				*Config.ComponentPrefix, *Config.BodyMesh, *Config.HeadMesh, *Config.SourceMesh, Config.Grooms.Num(), Config.Anims.Num(),
+@@ -853,6 +860,7 @@
+ 			{
+ 				AddPath(Pair.Value);
+ 			}
++			Gait.AppendLoadPaths(Paths);
+ 			LoadStartSeconds = Start;
+ 			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_LOAD_REQUEST async=%d targets=%d config=%s"),
+ 				Config.Perf.bAsyncLoad ? 1 : 0, Paths.Num(), *Config.SourcePath);
+@@ -939,6 +947,20 @@
+ 				if (MI) Assets.MaterialBases.Add(Pair.Key, MI);
+ 				else UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MI_MISSING key=%s path=%s"), *Pair.Key, *Pair.Value);
+ 			}
++
++			// GaitStudio：仅从同一异步加载批次解析可选 ABP/蹲伏蒙太奇资产；缺失或失败不影响现有外观就绪。
++			Gait.ResolveAssets(Assets.SourceMesh, GCObjects, [this](const FString& Path, bool bClass) -> UObject*
++			{
++				if (bClass)
++				{
++					UClass* Cls = LoadClass<UAnimInstance>(nullptr, *NormalizeObjectPath(Path));
++					if (Cls) GCObjects.AddUnique(static_cast<UObject*>(Cls));
++					return Cls;
++				}
++				UAnimSequence* Seq = LoadObject<UAnimSequence>(nullptr, *NormalizeObjectPath(Path));
++				if (Seq) GCObjects.AddUnique(static_cast<UObject*>(Seq));
++				return Seq;
++			});
+ 
+ 			const bool bBodyOk = Assets.BodyMesh && Assets.BodyMesh->GetRefSkeleton().GetRawBoneNum() >= 50
+ 				&& Assets.BodyMesh->GetRefSkeleton().FindBoneIndex(FName(TEXT("head"))) != INDEX_NONE;
+@@ -1631,10 +1653,19 @@
+ 			App->VisualRoot = VisualRoot;
+ 			bVisualBuilt = true;
+ 
+-			// 复用 GuardPass01 已验证的原生单节点路径：初始待机由源网格自身 tick 求值，ABP_Guard 重定向。
++			// GaitStudio：优先挂载原生派生 AnimBlueprint（ABP_Unarmed 状态机/BlendSpace/DefaultSlot/FootIK）；
++			// 资产缺失或实例初始化失败时回退到 GuardPass01 已验证的原生单节点路径。
+ 			CurrentAnimKey.Reset();
+ 			CurrentAnimRate = 1.0f;
+-			ApplyNativeAnimation(TEXT("idle"), 1.0f, true);
++			if (Gait.TryActivateAbpDriver(Source))
++			{
++				CurrentAnimKey = TEXT("idle");
++				CurrentAnimRate = 1.0f;
++			}
++			else
++			{
++				ApplyNativeAnimation(TEXT("idle"), 1.0f, true);
++			}
+ 			ApplyVisibility(App);
+ 
+ 			const double ElapsedMs = (FPlatformTime::Seconds() - Start) * 1000.0;
+@@ -1656,6 +1687,10 @@
+ 			const bool bCovered = App->bDesiredHeadCovered;
+ 			const bool bCarrying = App->bDesiredCarrying;
+ 			if (VisualRoot) VisualRoot->SetVisibility(bShown, true);
++			if (!bShown && Gait.bActive)
++			{
++				Gait.ResetRuntime(Source);
++			}
+ 			if (Source)
+ 			{
+ 				// 源网格始终隐藏，只作为重定向源 tick；显示时启用原生动画求值，隐藏/飞行观景时停 tick。
+@@ -1702,6 +1737,7 @@
+ 		// ---------------------------------------------------------------- 状态更新 / 原生单节点动作切换
+ 		void ResetState()
+ 		{
++			Gait.ResetRuntime(Source);
+ 			JumpTime = 0.0f; FallTime = 0.0f; LandTime = 0.0f;
+ 			AirWeight = 0.0f; AirMode = 0; AnimSpeed = 0.0f; CrouchAlpha = 0.0f;
+ 			ActionKind = 0; ActionTime = 0.0f; ActionDuration = 0.0f;
+@@ -1928,7 +1964,21 @@
+ 				Key = TEXT("walk");
+ 				PlayRate = FMath::Clamp(AnimSpeed / FMath::Max(1.0f, NaturalWalk), Config.Anim.WalkRateMin, Config.Anim.WalkRateMax);
+ 			}
+-			ApplyNativeAnimation(Key, PlayRate, false);
++			if (Gait.bActive)
++			{
++				if (!Gait.UpdateAbp(Source, Owner, Dt, Speed, Vel.Z, bAirborne, bCrouched, TimeSeconds))
++				{
++					// AnimInstance 意外丢失：停用并回退原单节点路径，避免空引用/白模。
++					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_GAIT_FALLBACK reason=instance_lost path=legacy"));
++					Gait.Deactivate(Source);
++					CurrentAnimKey.Reset();
++					ApplyNativeAnimation(Key, PlayRate, false);
++				}
++			}
++			else
++			{
++				ApplyNativeAnimation(Key, PlayRate, false);
++			}
+ 
+ 			// 状态日志（供离线/实机探针验证动作切换）
+ 			if (Key != LastStateKey)
+@@ -1986,6 +2036,7 @@
+ 			}
+ 			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_RELEASE built=%d objects=%d async_handle=%d"),
+ 				bVisualBuilt ? 1 : 0, GCObjects.Num(), bHadHandle ? 1 : 0);
++			Gait.Shutdown();
+ 			GCObjects.Reset();
+ 			Assets = FLoadedAssets();
+ 			PendingOwned.Reset();

@@ -1,0 +1,586 @@
+{
+  "schema": 1,
+  "note": "Handoff suggestion only; Stage/GaitStudio/Selection/gait_asset_map.json was NOT modified. Apply in the scheduled integration session if approved.",
+  "recommended_role_overrides": {
+    "run_fr": [
+      "M_Relaxed_Run_Loop_FR"
+    ],
+    "run_bl": [
+      "M_Relaxed_Run_Loop_BL"
+    ],
+    "run_br": [
+      "M_Relaxed_Run_Loop_BR"
+    ],
+    "crouch_walk": [
+      "LookAtPOI_test_crouch_loop"
+    ],
+    "crouch_idle": []
+  },
+  "auto_notes": [
+    {
+      "kind": "auto_role_override",
+      "role": "run_fr",
+      "clip_ids": [
+        "M_Relaxed_Run_Loop_FR"
+      ],
+      "reason": "prefer available clean diagonal run loop over missing staged candidate"
+    },
+    {
+      "kind": "auto_role_override",
+      "role": "run_bl",
+      "clip_ids": [
+        "M_Relaxed_Run_Loop_BL"
+      ],
+      "reason": "prefer available clean diagonal run loop over missing staged candidate"
+    },
+    {
+      "kind": "auto_role_override",
+      "role": "run_br",
+      "clip_ids": [
+        "M_Relaxed_Run_Loop_BR"
+      ],
+      "reason": "prefer available clean diagonal run loop over missing staged candidate"
+    },
+    {
+      "kind": "auto_role_override",
+      "role": "crouch_walk",
+      "clip_ids": [
+        "LookAtPOI_test_crouch_loop"
+      ],
+      "reason": "prefer available clean moving crouch loops; clean LookAtPOI crouch loop is the final fallback"
+    },
+    {
+      "kind": "auto_role_override",
+      "role": "crouch_idle",
+      "clip_ids": [],
+      "reason": "no stationary crouch idle in corpus; disable moving crouch loop as idle"
+    }
+  ],
+  "current_selected_roles": {
+    "idle": "LookAtPOI_test_relaxed_idle_loop",
+    "walk_f": "LookAtPOI_test_walk_loop",
+    "walk_fl": null,
+    "walk_fr": null,
+    "walk_bl": null,
+    "walk_br": null,
+    "walk_b": null,
+    "run_f": "LookAtPOI_test_sprint_loop",
+    "run_fl": "M_Relaxed_Run_Loop_FL",
+    "run_fr": null,
+    "run_bl": null,
+    "run_br": null,
+    "run_b": null,
+    "sprint_f": "LookAtPOI_test_sprint_loop",
+    "sprint_fl": "LookAtPOI_test_sprint_loop",
+    "sprint_fr": "LookAtPOI_test_sprint_loop",
+    "fall": "M_Relaxed_Jump_Loop_Fall",
+    "crouch_idle": "LookAtPOI_test_crouch_loop",
+    "crouch_walk": null,
+    "jump_start": null,
+    "land": null
+  },
+  "recommended_selected_roles": {
+    "idle": "LookAtPOI_test_relaxed_idle_loop",
+    "walk_f": "LookAtPOI_test_walk_loop",
+    "walk_fl": null,
+    "walk_fr": null,
+    "walk_bl": null,
+    "walk_br": null,
+    "walk_b": null,
+    "run_f": "LookAtPOI_test_sprint_loop",
+    "run_fl": "M_Relaxed_Run_Loop_FL",
+    "run_fr": "M_Relaxed_Run_Loop_FR",
+    "run_bl": "M_Relaxed_Run_Loop_BL",
+    "run_br": "M_Relaxed_Run_Loop_BR",
+    "run_b": null,
+    "sprint_f": "LookAtPOI_test_sprint_loop",
+    "sprint_fl": "LookAtPOI_test_sprint_loop",
+    "sprint_fr": "LookAtPOI_test_sprint_loop",
+    "fall": "M_Relaxed_Jump_Loop_Fall",
+    "crouch_idle": null,
+    "crouch_walk": "LookAtPOI_test_crouch_loop",
+    "jump_start": null,
+    "land": null
+  },
+  "pair_sync_summary": {
+    "clip_pair_count": 15,
+    "neighbor_pair_count": 7,
+    "mean_phase_error_no_markers_deg": 45.35,
+    "mean_phase_error_marker_sync_deg": 9.76,
+    "mean_contact_disagreement_no_markers": 0.48,
+    "mean_contact_disagreement_marker_worst": 0.24,
+    "max_phase_error_no_markers_deg": 100.98,
+    "max_phase_error_marker_sync_deg": 43.37,
+    "neighbor_pairs": [
+      {
+        "clip_a": "LookAtPOI_test_sprint_loop",
+        "clip_b": "LookAtPOI_test_walk_loop",
+        "both_marked_loops": true,
+        "phase_no_markers": {
+          "mean_abs_deg": 9.14,
+          "rms_deg": 10.21,
+          "max_abs_deg": 15.86,
+          "mean_signed_deg": 1.45,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "phase_marker_sync_ab": {
+          "mean_abs_deg": 5.4,
+          "rms_deg": 8.46,
+          "max_abs_deg": 26.88,
+          "mean_signed_deg": 3.35,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "contact_disagreement_no_markers": {
+          "left": 0.35,
+          "right": 0.3583,
+          "any": 0.6833
+        },
+        "contact_disagreement_marker_ab": {
+          "left": 0.35,
+          "right": 0.3083,
+          "any": 0.65
+        },
+        "contact_disagreement_marker_ba": {
+          "left": 0.3333,
+          "right": 0.3333,
+          "any": 0.65
+        },
+        "marker_mapping_ab": true,
+        "marker_mapping_ba": true,
+        "marker_offsets": {
+          "ab": 0,
+          "ba": 0
+        },
+        "contact_disagreement_marker_worst": {
+          "left": 0.35,
+          "right": 0.3333,
+          "any": 0.65
+        },
+        "neighbor_pairs": [
+          {
+            "a": {
+              "dir": -45.0,
+              "speed": 230.0,
+              "role": "walk_fl"
+            },
+            "b": {
+              "dir": 0.0,
+              "speed": 435.0,
+              "role": "run_f"
+            }
+          },
+          {
+            "a": {
+              "dir": 0.0,
+              "speed": 230.0,
+              "role": "walk_f"
+            },
+            "b": {
+              "dir": 0.0,
+              "speed": 435.0,
+              "role": "run_f"
+            }
+          },
+          {
+            "a": {
+              "dir": 45.0,
+              "speed": 230.0,
+              "role": "walk_fr"
+            },
+            "b": {
+              "dir": 0.0,
+              "speed": 435.0,
+              "role": "run_f"
+            }
+          }
+        ],
+        "is_grid_neighbor": true
+      },
+      {
+        "clip_a": "LookAtPOI_test_sprint_loop",
+        "clip_b": "M_Relaxed_Run_Loop_FL",
+        "both_marked_loops": true,
+        "phase_no_markers": {
+          "mean_abs_deg": 24.91,
+          "rms_deg": 28.55,
+          "max_abs_deg": 44.02,
+          "mean_signed_deg": 24.42,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "phase_marker_sync_ab": {
+          "mean_abs_deg": 8.75,
+          "rms_deg": 11.57,
+          "max_abs_deg": 32.68,
+          "mean_signed_deg": 4.4,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "contact_disagreement_no_markers": {
+          "left": 0.1667,
+          "right": 0.1833,
+          "any": 0.35
+        },
+        "contact_disagreement_marker_ab": {
+          "left": 0.0667,
+          "right": 0.0917,
+          "any": 0.1583
+        },
+        "contact_disagreement_marker_ba": {
+          "left": 0.0583,
+          "right": 0.0917,
+          "any": 0.15
+        },
+        "marker_mapping_ab": true,
+        "marker_mapping_ba": true,
+        "marker_offsets": {
+          "ab": 1,
+          "ba": 1
+        },
+        "contact_disagreement_marker_worst": {
+          "left": 0.0667,
+          "right": 0.0917,
+          "any": 0.1583
+        },
+        "neighbor_pairs": [
+          {
+            "a": {
+              "dir": -45.0,
+              "speed": 435.0,
+              "role": "run_fl"
+            },
+            "b": {
+              "dir": 0.0,
+              "speed": 435.0,
+              "role": "run_f"
+            }
+          }
+        ],
+        "is_grid_neighbor": true
+      },
+      {
+        "clip_a": "LookAtPOI_test_sprint_loop",
+        "clip_b": "M_Relaxed_Run_Loop_FR",
+        "both_marked_loops": true,
+        "phase_no_markers": {
+          "mean_abs_deg": 24.91,
+          "rms_deg": 28.55,
+          "max_abs_deg": 44.02,
+          "mean_signed_deg": 24.42,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "phase_marker_sync_ab": {
+          "mean_abs_deg": 8.75,
+          "rms_deg": 11.57,
+          "max_abs_deg": 32.68,
+          "mean_signed_deg": 4.4,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "contact_disagreement_no_markers": {
+          "left": 0.1667,
+          "right": 0.1833,
+          "any": 0.35
+        },
+        "contact_disagreement_marker_ab": {
+          "left": 0.0667,
+          "right": 0.0917,
+          "any": 0.1583
+        },
+        "contact_disagreement_marker_ba": {
+          "left": 0.0583,
+          "right": 0.0917,
+          "any": 0.15
+        },
+        "marker_mapping_ab": true,
+        "marker_mapping_ba": true,
+        "marker_offsets": {
+          "ab": 1,
+          "ba": 1
+        },
+        "contact_disagreement_marker_worst": {
+          "left": 0.0667,
+          "right": 0.0917,
+          "any": 0.1583
+        },
+        "neighbor_pairs": [
+          {
+            "a": {
+              "dir": 0.0,
+              "speed": 435.0,
+              "role": "run_f"
+            },
+            "b": {
+              "dir": 45.0,
+              "speed": 435.0,
+              "role": "run_fr"
+            }
+          }
+        ],
+        "is_grid_neighbor": true
+      },
+      {
+        "clip_a": "LookAtPOI_test_walk_loop",
+        "clip_b": "M_Relaxed_Run_Loop_BL",
+        "both_marked_loops": true,
+        "phase_no_markers": {
+          "mean_abs_deg": 80.61,
+          "rms_deg": 81.28,
+          "max_abs_deg": 100.98,
+          "mean_signed_deg": 80.61,
+          "frac_abs_gt_90deg": 0.242
+        },
+        "phase_marker_sync_ab": {
+          "mean_abs_deg": 8.02,
+          "rms_deg": 11.98,
+          "max_abs_deg": 34.55,
+          "mean_signed_deg": 8.02,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "contact_disagreement_no_markers": {
+          "left": 0.2917,
+          "right": 0.225,
+          "any": 0.5083
+        },
+        "contact_disagreement_marker_ab": {
+          "left": 0.2833,
+          "right": 0.25,
+          "any": 0.5167
+        },
+        "contact_disagreement_marker_ba": {
+          "left": 0.2667,
+          "right": 0.2667,
+          "any": 0.525
+        },
+        "marker_mapping_ab": true,
+        "marker_mapping_ba": true,
+        "marker_offsets": {
+          "ab": 1,
+          "ba": 1
+        },
+        "contact_disagreement_marker_worst": {
+          "left": 0.2833,
+          "right": 0.2667,
+          "any": 0.525
+        },
+        "neighbor_pairs": [
+          {
+            "a": {
+              "dir": -135.0,
+              "speed": 230.0,
+              "role": "walk_bl"
+            },
+            "b": {
+              "dir": -135.0,
+              "speed": 435.0,
+              "role": "run_bl"
+            }
+          }
+        ],
+        "is_grid_neighbor": true
+      },
+      {
+        "clip_a": "LookAtPOI_test_walk_loop",
+        "clip_b": "M_Relaxed_Run_Loop_BR",
+        "both_marked_loops": true,
+        "phase_no_markers": {
+          "mean_abs_deg": 80.61,
+          "rms_deg": 81.28,
+          "max_abs_deg": 100.98,
+          "mean_signed_deg": 80.61,
+          "frac_abs_gt_90deg": 0.242
+        },
+        "phase_marker_sync_ab": {
+          "mean_abs_deg": 8.02,
+          "rms_deg": 11.98,
+          "max_abs_deg": 34.55,
+          "mean_signed_deg": 8.02,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "contact_disagreement_no_markers": {
+          "left": 0.2917,
+          "right": 0.225,
+          "any": 0.5083
+        },
+        "contact_disagreement_marker_ab": {
+          "left": 0.2833,
+          "right": 0.25,
+          "any": 0.5167
+        },
+        "contact_disagreement_marker_ba": {
+          "left": 0.2667,
+          "right": 0.2667,
+          "any": 0.525
+        },
+        "marker_mapping_ab": true,
+        "marker_mapping_ba": true,
+        "marker_offsets": {
+          "ab": 1,
+          "ba": 1
+        },
+        "contact_disagreement_marker_worst": {
+          "left": 0.2833,
+          "right": 0.2667,
+          "any": 0.525
+        },
+        "neighbor_pairs": [
+          {
+            "a": {
+              "dir": 135.0,
+              "speed": 230.0,
+              "role": "walk_br"
+            },
+            "b": {
+              "dir": 135.0,
+              "speed": 435.0,
+              "role": "run_br"
+            }
+          }
+        ],
+        "is_grid_neighbor": true
+      },
+      {
+        "clip_a": "LookAtPOI_test_walk_loop",
+        "clip_b": "M_Relaxed_Run_Loop_FL",
+        "both_marked_loops": true,
+        "phase_no_markers": {
+          "mean_abs_deg": 22.97,
+          "rms_deg": 23.76,
+          "max_abs_deg": 30.94,
+          "mean_signed_deg": 22.97,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "phase_marker_sync_ab": {
+          "mean_abs_deg": 3.32,
+          "rms_deg": 3.93,
+          "max_abs_deg": 8.46,
+          "mean_signed_deg": 1.18,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "contact_disagreement_no_markers": {
+          "left": 0.2833,
+          "right": 0.2417,
+          "any": 0.5167
+        },
+        "contact_disagreement_marker_ab": {
+          "left": 0.2833,
+          "right": 0.2417,
+          "any": 0.5167
+        },
+        "contact_disagreement_marker_ba": {
+          "left": 0.2917,
+          "right": 0.25,
+          "any": 0.5333
+        },
+        "marker_mapping_ab": true,
+        "marker_mapping_ba": true,
+        "marker_offsets": {
+          "ab": 1,
+          "ba": 1
+        },
+        "contact_disagreement_marker_worst": {
+          "left": 0.2917,
+          "right": 0.25,
+          "any": 0.5333
+        },
+        "neighbor_pairs": [
+          {
+            "a": {
+              "dir": -45.0,
+              "speed": 230.0,
+              "role": "walk_fl"
+            },
+            "b": {
+              "dir": -45.0,
+              "speed": 435.0,
+              "role": "run_fl"
+            }
+          },
+          {
+            "a": {
+              "dir": 0.0,
+              "speed": 230.0,
+              "role": "walk_f"
+            },
+            "b": {
+              "dir": -45.0,
+              "speed": 435.0,
+              "role": "run_fl"
+            }
+          }
+        ],
+        "is_grid_neighbor": true
+      },
+      {
+        "clip_a": "LookAtPOI_test_walk_loop",
+        "clip_b": "M_Relaxed_Run_Loop_FR",
+        "both_marked_loops": true,
+        "phase_no_markers": {
+          "mean_abs_deg": 22.97,
+          "rms_deg": 23.76,
+          "max_abs_deg": 30.94,
+          "mean_signed_deg": 22.97,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "phase_marker_sync_ab": {
+          "mean_abs_deg": 3.32,
+          "rms_deg": 3.93,
+          "max_abs_deg": 8.46,
+          "mean_signed_deg": 1.18,
+          "frac_abs_gt_90deg": 0.0
+        },
+        "contact_disagreement_no_markers": {
+          "left": 0.2833,
+          "right": 0.2417,
+          "any": 0.5167
+        },
+        "contact_disagreement_marker_ab": {
+          "left": 0.2833,
+          "right": 0.2417,
+          "any": 0.5167
+        },
+        "contact_disagreement_marker_ba": {
+          "left": 0.2917,
+          "right": 0.25,
+          "any": 0.5333
+        },
+        "marker_mapping_ab": true,
+        "marker_mapping_ba": true,
+        "marker_offsets": {
+          "ab": 1,
+          "ba": 1
+        },
+        "contact_disagreement_marker_worst": {
+          "left": 0.2917,
+          "right": 0.25,
+          "any": 0.5333
+        },
+        "neighbor_pairs": [
+          {
+            "a": {
+              "dir": 0.0,
+              "speed": 230.0,
+              "role": "walk_f"
+            },
+            "b": {
+              "dir": 45.0,
+              "speed": 435.0,
+              "role": "run_fr"
+            }
+          },
+          {
+            "a": {
+              "dir": 45.0,
+              "speed": 230.0,
+              "role": "walk_fr"
+            },
+            "b": {
+              "dir": 45.0,
+              "speed": 435.0,
+              "role": "run_fr"
+            }
+          }
+        ],
+        "is_grid_neighbor": true
+      }
+    ],
+    "pairs": null
+  }
+}

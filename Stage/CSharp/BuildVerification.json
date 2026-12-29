@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-21T22:42:00+08:00",
+  "projectRoot": "E:\\Projects\\ThreeBody",
+  "engineRoot": "E:\\DevTools\\UE_5.9",
+  "engineVersion": "5.9.0 (CL 61469031)",
+  "isolatedDotnetSdk": "10.0.405",
+  "constraints": {
+    "unrealEditorOrGameLaunched": false,
+    "unrealEditorProcessCountAtEnd": 0,
+    "gitCommitOrCleanExecuted": false,
+    "clothingFilesModifiedByThisRun": true,
+    "clothingFilesModificationBasis": "User explicitly granted exclusive wardrobe repair in this run; previous parallel session exited.",
+    "systemOrEngineModified": false,
+    "savedEditorConfigModified": false,
+    "maxParallelism": 2,
+    "parallelismSettings": "UBT -MaxParallelActions=2; UAT BuildUserSolution -ExtraArguments=-m:2; Build-Rules.ps1 -m:2"
+  },
+  "rulesTests": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\Stage\\CSharp\\Build-Rules.ps1",
+    "exitCode": 0,
+    "result": "TOTAL=85 PASSED=85 FAILED=0 RESULT=PASS",
+    "notes": "Release, isolated dotnet 10.0.405, -m:2, zero warnings/errors, all logic mirror + JSON protocol tests passed; run again in this final activation session."
+  },
+  "fixes": [
+    {
+      "id": "unrealsharp-enum-exporter-overflow",
+      "problem": "UE 5.9 UHT reports Value=-1 for non-literal enumerator initializers. Engine enum ECaptureManagerRotation has `Default = Auto` after `Auto = 255 : uint8`; UnrealSharp EnumExporter emitted `Default,` (implicit C# increment 256) causing CS0543 in ECaptureManagerRotation.generated.cs.",
+      "files": [
+        "Stage/CSharp/Vendor/UnrealSharp/Source/UnrealSharpManagedGlue/Exporters/EnumExporter.cs",
+        "Plugins/UnrealSharp/Source/UnrealSharpManagedGlue/Exporters/EnumExporter.cs"
+      ],
+      "originalSha256": "6c5b3492ccd501c33852cd7cddf4b5d60b9af9e7417f79efe8a3913e5e9ec574",
+      "patchedSha256": "a92feb3f8740cdeeabac2933e9a6b732c8fc3e53c367f99f15f8887f31e523cc",
+      "patchFile": "Stage/CSharp/Patches/unrealsharp-2c1d078d-enum-overflow.patch",
+      "patchFileSha256": "0a76c526e53af19dc4146d85a17a652a11ebfe61cc23cb8d6579ab4037d0f72f",
+      "behavior": "Only when an implicit C# enum value would exceed its underlying type max, emit explicit previous value; otherwise output unchanged. Generated ECaptureManagerRotation now has `Auto = 255, Default = 255,`.",
+      "verification": "UnrealSharp managed bindings built successfully after patch: 0 errors, 6 pre-existing warnings; all UnrealSharp C++ modules compiled and linked in activation attempts 2/3/4."
+    },
+    {
+      "id": "generated-data-include-path",
+      "problem": "UBT adds Source/ (not Source/ChaogeUE5) to the module include paths. Source/ChaogeUE5/Generated/ChaogeWorldData.cpp includes \"Generated/ChaogeWorldData.h\", so compiling from inside Generated/ failed with C1083.",
+      "file": "Stage/CSharp/Overlay/Source/ChaogeUE5/ChaogeUE5.Build.cs",
+      "change": "PrivateIncludePaths.Add(ModuleDirectory);",
+      "patchedSha256": "4d7763603f72bef9630c77455e1030a4141c9790e82ff2ebc4ad78641aea0944",
+      "verification": "Activation attempt 3/4 and temporary UBT mirror compiled ChaogeWorldData.cpp with no error."
+    },
+    {
+      "id": "clothing-ue59-compile-fixes",
+      "problem": "Source/ChaogeUE5/ChaogeBoWardrobe.inl failed to compile on UE 5.9 (C1083 Engine/Skeleton.h; C2039 USkeletalMeshComponent::GetRefSkeleton; C2039 UProceduralMeshComponent::SetVisible).",
+      "file": "Source/ChaogeUE5/ChaogeBoWardrobe.inl",
+      "originalSha256": "a715e47e8da1944b54b1acc33bf05515c52b0e51988d82c4d7ece30ccf415a51",
+      "fixedSha256": "49644c839ef3b3928c8dba7bb0369a4067316556a190f431cbbaa200c28f43f5",
+      "changes": [
+        {
+          "line": 23,
+          "old": "#include \"Engine/Skeleton.h\"",
+          "new": "#include \"Animation/Skeleton.h\""
+        },
+        {
+          "line": 162,
+          "old": "const FReferenceSkeleton& Ref = InLeader->GetRefSkeleton();",
+          "new": "const FReferenceSkeleton& Ref = LeaderMesh->GetRefSkeleton();"
+        },
+        {
+          "line": 389,
+          "old": "NewProc->SetVisible(bVisible);",
+          "new": "NewProc->SetVisibility(bVisible);"
+        }
+      ],
+      "additionalApiChecks": "Verified against UE 5.9 headers: USkinnedMeshComponent::GetBoneIndex, USkeletalMesh::GetSkeleton/GetRefSkeleton, FReferenceSkeleton::GetRefBonePose/GetParentIndex, FTransform::ContainsNaN/ToMatrixWithScale, FMatrix::TransformPosition/TransformVector implicit TVector4->TVector conversion, UProceduralMeshComponent::CreateMeshSection_LinearColor/UpdateMeshSection_LinearColor/SetVisibility, FTSTicker::AddTicker.",
+      "verification": "Activation attempt 4 UBT logged [198/237] Compile [x64] ChaogeWorldDirector.cpp (includes ChaogeBoWardrobe.inl via ChaogeWorldDirectorFollower.inl) and [199/237] Link [x64] UnrealEditor-ChaogeUE5.dll; no clothing errors remained."
+    },
+    {
+      "id": "uat-duplicate-script-automation-discovery",
+      "problem": "UAT BuildUserSolution was invoked with -ScriptDir=<ProjectRoot>. On UE 5.9 installed builds, UAT recursively scans AdditionalSearchPaths and discovered both Plugins\\UnrealSharp\\Build\\Scripts\\UnrealSharp.Automation.csproj and Stage\\CSharp\\Vendor\\UnrealSharp\\Build\\Scripts\\UnrealSharp.Automation.csproj. Both have the same file name and write Intermediate\\ScriptModules\\UnrealSharp.Automation.json; parallel BuildRecord writing threw IOException (file in use).",
+      "file": "Stage/CSharp/Activate-UnrealSharp.ps1",
+      "change": "Removed -ScriptDir=<ProjectRoot> from UAT BuildUserSolution arguments and DryRun command display. -ScriptsForProject=<uproject> already scopes GameDirectories and the build-record base directory to the project root and discovers the installed plugin through Plugins\\UnrealSharp; -Project remains for the command target.",
+      "verification": "Activation attempt 5 UAT: Find 25 projects (previously 26), Total script module initialization 1.06 s, loaded Plugins\\UnrealSharp\\Build\\Scripts\\bin\\Development\\UnrealSharp.Automation.dll, Intermediate\\ScriptModules\\UnrealSharp.Automation.json ProjectPath is now ..\\..\\Plugins\\UnrealSharp\\Build\\Scripts\\UnrealSharp.Automation.csproj, dotnet publish produced ChaogeGameplay.dll and UserCode.LoadOrder.json, BUILD SUCCESSFUL, exit 0.",
+      "sideEffect": "Attempt 4 mistakenly compiled the Vendor copy and left generated artifacts under Stage\\CSharp\\Vendor\\UnrealSharp\\Build\\Scripts\\bin and obj. Per instruction not to clean/delete existing files, these artifacts were left untouched; no official source file was modified."
+    },
+    {
+      "id": "activation-rollback-and-file-safety-hardening",
+      "files": [
+        "Stage/CSharp/Activate-UnrealSharp.ps1"
+      ],
+      "changes": [
+        "Moved overlay copying and plugin installation inside the same try/catch as dotnet/UBT/UAT, so write failures also auto-rollback.",
+        "Before overwriting existing plugin files that differ from Vendor, back them up into the timestamped backup directory and verify backup hashes; restore on rollback (11 differing existing plugin build/pin files backed up on successful attempt 5).",
+        "Restore-Backups verifies restored file hashes against backup; new files are copied to _created and hash-verified before deletion, otherwise originals are kept.",
+        "Avoided timestamped backup directory collision by adding a suffix if the same-second directory exists.",
+        "Validated native module existence after UBT, ChaogeGameplay.dll non-empty, and UserCode.LoadOrder.json containing ChaogeGameplay; recorded nativeModuleSha256/loadOrderSha256/pluginFilesBackedUp."
+      ],
+      "verification": "Attempt 4 failure exercised rollback: restored 5 files, archived/removed 10 created files, zero rollback hash failures, all 4 baseline hashes matched afterwards. Attempt 5 succeeded with backup recorded and hash-verified artifacts."
+    }
+  ],
+  "activationAttempts": [
+    {
+      "attempt": 1,
+      "backupDir": "Stage/CSharp/Backups/20261221-210925",
+      "result": "FAILED (UBT exit 6)",
+      "error": "Plugins/UnrealSharp/Intermediate/UnrealSharp/UHT/Editor/CaptureDataConverter/ECaptureManagerRotation.generated.cs(21): error CS0543 (enum value overflows byte)",
+      "rollback": { "restoredExistingFiles": 4, "archivedAndRemovedCreatedFiles": 10, "baselineHashesMatchedAfterRollback": true }
+    },
+    {
+      "attempt": 2,
+      "backupDir": "Stage/CSharp/Backups/20261221-212016",
+      "result": "FAILED (UBT exit 6)",
+      "notes": "After EnumExporter patch: UnrealSharp managed bindings succeeded; UnrealSharpCore/Editor/Binds/Utilities/AsyncBlueprint/Compiler/RuntimeGlue DLLs compiled and linked. ChaogeUE5 ChaogeFireBridge.cpp and ChaogeGameMode.cpp compiled.",
+      "errors": [
+        "Source/ChaogeUE5/Generated/ChaogeWorldData.cpp(2): C1083 Generated/ChaogeWorldData.h",
+        "Source/ChaogeUE5/ChaogeBoWardrobe.inl(23): C1083 Engine/Skeleton.h"
+      ],
+      "rollback": { "restoredExistingFiles": 4, "archivedAndRemovedCreatedFiles": 10, "baselineHashesMatchedAfterRollback": true }
+    },
+    {
+      "attempt": 3,
+      "backupDir": "Stage/CSharp/Backups/20261221-213718",
+      "result": "FAILED (UBT exit 6)",
+      "notes": "After Build.cs include fix: ChaogeWorldData.cpp compiled and no longer errors. ChaogeFireBridge.cpp, ChaogeGameMode.cpp and other ChaogeUE5 sources compiled; ChaogeWorldDirector.cpp remained blocked by clothing include.",
+      "errors": [
+        "Source/ChaogeUE5/ChaogeBoWardrobe.inl(23): fatal error C1083: Engine/Skeleton.h: No such file or directory"
+      ],
+      "rollback": { "restoredExistingFiles": 4, "archivedAndRemovedCreatedFiles": 10, "baselineHashesMatchedAfterRollback": true }
+    },
+    {
+      "attempt": 4,
+      "backupDir": "Stage/CSharp/Backups/20261221-221151",
+      "result": "FAILED (UAT exit 1); UBT succeeded",
+      "notes": "Clothing fixes were applied before this run. UBT completed successfully with 237 actions: UnrealSharp bindings export (64.48 s) and Managed/UnrealSharp dotnet build (0 errors, 6 warnings), all UnrealSharp C++ modules compiled/linked, ChaogeWorldDirector.cpp compiled ([198/237]), UnrealEditor-ChaogeUE5.dll and .lib linked ([199/237], [200/237]). UAT failed during script-module initialization due to duplicate UnrealSharp.Automation.csproj discovery (Vendor + Plugins) writing the same Intermediate\\ScriptModules\\UnrealSharp.Automation.json.",
+      "errors": [
+        "System.IO.IOException: The process cannot access the file 'E:\\Projects\\ThreeBody\\Intermediate\\ScriptModules\\UnrealSharp.Automation.json' because it is being used by another process."
+      ],
+      "rollback": { "restoredExistingFiles": 5, "archivedAndRemovedCreatedFiles": 10, "rollbackHashFailures": 0, "baselineHashesMatchedAfterRollback": true }
+    },
+    {
+      "attempt": 5,
+      "backupDir": "Stage/CSharp/Backups/20261221-223328",
+      "result": "SUCCESS (exit 0)",
+      "notes": "After removing -ScriptDir=<ProjectRoot> from UAT arguments: UBT reported Target is up to date (binaries from attempt 4 contain the exact current overlay/bridge/GameMode/clothing sources); UAT BuildUserSolution initialized script modules in 1.06 s with Find 25 projects, loaded the installed Plugins\\UnrealSharp automation DLL, ran dotnet publish for Script\\ChaogeGameplay.csproj, emitted UserCode.LoadOrder.json, BUILD SUCCESSFUL in 9 s. ActivationRecord.json written at 2026-12-21T22:33:52+08:00.",
+      "outputs": {
+        "nativeModule": "Binaries/Win64/UnrealEditor-ChaogeUE5.dll",
+        "nativeModuleBytes": 2763776,
+        "nativeModuleSha256": "e800b54d75f021968781c0bf5d88c7c362f4fd0fd527039ac557b241f663df10",
+        "userAssembly": "Binaries/Managed/net10.0/ChaogeGameplay.dll",
+        "userAssemblyBytes": 22016,
+        "userAssemblySha256": "6161d95ddaf8fe444a17f7a58919cf59b1c6c0e8a3b735b0243baa47ac814ca2",
+        "loadOrder": "Binaries/Managed/net10.0/UserCode.LoadOrder.json",
+        "loadOrderContent": "{\"Priority\":0,\"Collectible\":true,\"LoadOrder\":[\"ChaogeGameplay\"]}",
+        "loadOrderSha256": "f27dd10d13c19ee93913c561e660540cb1d0ba4cba9424a44967f6b5b7b3b3d8",
+        "glueAssembly": "Binaries/Managed/net10.0/ChaogeUE5.dll",
+        "glueAssemblySha256": "eb3e1f1ceddc8bb8b53b711821b8bc29165fb7c9c45f6a59771512e1bcbc4c7b"
+      }
+    }
+  ],
+  "independentVerificationInTempMirror": {
+    "note": "Historical verification from the prior staging session; real active-project build superseded it in attempts 4/5.",
+    "userProjectDotnetBuild": {
+      "command": "dotnet build ChaogeGameplay.csproj -c Release -m:2 (temp mirror with real Plugins/UnrealSharp props, analyzers and assemblies)",
+      "exitCode": 0,
+      "result": "0 warnings, 0 errors; ChaogeGameplay.dll produced"
+    },
+    "uatBuildUserSolution": {
+      "command": "RunUAT.bat BuildUserSolution -ScriptDir=<temp> -ScriptsForProject=<temp>/ChaogeUE5.uproject -Project=<temp>/ChaogeUE5.uproject -OutputPath=<temp>/Binaries/Managed/net10.0 -TargetConfiguration=Development -TargetType=Editor -TargetPlatform=Win64 -ExtraArguments=-m:2",
+      "exitCode": 0,
+      "result": "BUILD SUCCESSFUL",
+      "outputDll": "Binaries/Managed/net10.0/ChaogeGameplay.dll (22016 bytes)",
+      "outputDllSha256": "7266963d5a3ead71345742bc4897617153832b12aabbc43786c90a85f23a38a2",
+      "loadOrder": "Binaries/Managed/net10.0/UserCode.LoadOrder.json = {\"Priority\":0,\"Collectible\":true,\"LoadOrder\":[\"ChaogeGameplay\"]}",
+      "loadOrderSha256": "f27dd10d13c19ee93913c561e660540cb1d0ba4cba9424a44967f6b5b7b3b3d8"
+    },
+    "ubtFullMirror": {
+      "note": "Temporary project copy used before real activation; ONLY the temp copy of ChaogeBoWardrobe.inl had line 23 changed from Engine/Skeleton.h to Animation/Skeleton.h. Superseded by real active-project attempt 4/5.",
+      "result": "FAILED on remaining clothing API errors (not on bridge/plugin/GameMode/data code)",
+      "errors": [
+        "Source/ChaogeUE5/ChaogeBoWardrobe.inl(162): C2039 USkeletalMeshComponent has no member GetRefSkeleton (InLeader->GetRefSkeleton()); use LeaderMesh->GetRefSkeleton() or InLeader->GetSkinnedAsset()->GetRefSkeleton()",
+        "Source/ChaogeUE5/ChaogeBoWardrobe.inl(389): C2039 UProceduralMeshComponent has no member SetVisible (NewProc->SetVisible(bVisible)); use NewProc->SetVisibility(bVisible)"
+      ]
+    }
+  },
+  "activeProjectStateAfterLastRollback": {
+    "note": "Historical state after attempt 3 rollback; superseded by finalActiveProjectStateAfterActivation.",
+    "ChaogeUE5.uproject": "SHA-256 1cb3c74977e60bde6cdd821219d635215c01bbdd268117da7e61e25ad22da60f (baseline, UnrealSharp not enabled in active .uproject)",
+    "baseHashesVerified": {
+      "ChaogeUE5.uproject": "MATCH",
+      "Source/ChaogeUE5/ChaogeUE5.Build.cs": "MATCH",
+      "Source/ChaogeUE5/ChaogeGameMode.h": "MATCH",
+      "Source/ChaogeUE5/ChaogeGameMode.cpp": "MATCH"
+    },
+    "pluginsUnrealSharpInstalled": true,
+    "pluginsUnrealSharpPinCommit": "2c1d078dd825fcaaec3fbc0fb5bc37b85c524321",
+    "pluginEnumExporterPatchedInInstalledCopy": true,
+    "overlayBridgeFilesActive": false,
+    "configDefaultUnrealSharpActive": false,
+    "activationRecordWritten": false
+  },
+  "blocker": {
+    "resolved": true,
+    "owner": "parallel clothing session (historical; user granted exclusive repair in this run)",
+    "file": "Source/ChaogeUE5/ChaogeBoWardrobe.inl",
+    "fileSha256ObservedBeforeFix": "a715e47e8da1944b54b1acc33bf05515c52b0e51988d82c4d7ece30ccf415a51",
+    "fileSha256AfterFix": "49644c839ef3b3928c8dba7bb0369a4067316556a190f431cbbaa200c28f43f5",
+    "fileLastWriteTimeObservedBeforeFix": "2026-12-21T21:17:41+08:00",
+    "requiredErrors": [
+      {
+        "line": 23,
+        "current": "#include \"Engine/Skeleton.h\"",
+        "problem": "UE 5.9 header path is Animation/Skeleton.h; Engine/Skeleton.h does not exist",
+        "fixApplied": "#include \"Animation/Skeleton.h\""
+      },
+      {
+        "line": 162,
+        "current": "const FReferenceSkeleton& Ref = InLeader->GetRefSkeleton();",
+        "problem": "USkeletalMeshComponent has no GetRefSkeleton; it is on USkinnedAsset/USkeletalMesh",
+        "fixApplied": "const FReferenceSkeleton& Ref = LeaderMesh->GetRefSkeleton(); (LeaderMesh already fetched at line 152)"
+      },
+      {
+        "line": 389,
+        "current": "NewProc->SetVisible(bVisible);",
+        "problem": "UProceduralMeshComponent has no SetVisible; visibility is on USceneComponent",
+        "fixApplied": "NewProc->SetVisibility(bVisible);"
+      }
+    ],
+    "nextStepAfterClothingFix": "Completed: Activate-UnrealSharp.ps1 succeeded in attempt 5; ActivationRecord.json written."
+  },
+  "finalActiveProjectStateAfterActivation": {
+    "activatedAt": "2026-12-21T22:33:52.0835910+08:00",
+    "activationRecord": "Stage/CSharp/ActivationRecord.json",
+    "backupDir": "Stage/CSharp/Backups/20261221-223328",
+    "unrealSharpEnabledInUproject": true,
+    "allOverlayAndRuleFilesMatchActive": true,
+    "defaultUnrealSharpNamespaceSupportFalse": true,
+    "overlayAndRuleFiles": {
+      "ChaogeUE5.uproject": "293f5e8864374dc9feed47fb767fde6bc4d7801278f52f2e8652051278f10425",
+      "Config/DefaultUnrealSharp.ini": "b09e2843f30de32ed1d5473edc63f4b4141164b34d51c8bdd687cc2ac01d1822",
+      "Source/ChaogeUE5/ChaogeUE5.Build.cs": "4d7763603f72bef9630c77455e1030a4141c9790e82ff2ebc4ad78641aea0944",
+      "Source/ChaogeUE5/ChaogeFireBridge.h": "e3b973d6c13ef937e996dd79a909275b6437be3269710b1eaa951b91fa5f19a7",
+      "Source/ChaogeUE5/ChaogeFireBridge.cpp": "909035b594500e962de68758fb54a28390048a4aa3e9718c982a483be70bdde5",
+      "Source/ChaogeUE5/ChaogeGameMode.h": "a4a5b4914fefa70c6637f5d5646a5fa7986ed11c963f8fcffb2c5b57d2b07bc0",
+      "Source/ChaogeUE5/ChaogeGameMode.cpp": "154afd9686149d7d8e8761e62899afa4fc9042ba5211f5d4fd3ba8536c28c9d2",
+      "Source/ChaogeUE5/ChaogeBoWardrobe.inl": "49644c839ef3b3928c8dba7bb0369a4067316556a190f431cbbaa200c28f43f5",
+      "Script/ChaogeFireRulesBridge.cs": "df1f7072cf1c2761707efee168e5666d7a30a100237c794517dc790d53e46de5",
+      "Script/ChaogeGameplay.csproj": "7ebc4cb05dd9497b77bd0a21e564c5558fb1a7b40dc46207df1c5376dce02ffd",
+      "Script/global.json": "218234a8cdab22abb6aa2e915cb99ab506905a2441e9b6d9907943e4397b2634",
+      "Script/FireRules/FirePlayState.cs": "df57e96ca8347c273d0bc99cd3fc1b55dfb88f503fe94800c3e63729d6d4dd40",
+      "Script/FireRules/FireRulesMath.cs": "49914ef637709f0690c627e0ccbdbb3b6fe81477971781f7f9377d8d92d1fd2b",
+      "Script/FireRules/FireRulesProtocol.cs": "f19814059b3b7c096c12c46d3f34321e390878aa54a70fcaff771f4b70761807",
+      "Script/FireRules/FireRuleTypes.cs": "2fb95a86df761c739f4e58bff6ee2bc1424f494c92dfa01a2801679d91f78371"
+    },
+    "pluginVerification": {
+      "pinFile": "Plugins/UnrealSharp/UNREALSHARP_PIN.json",
+      "pinSha256": "5e4096a4ce0d3bdcf77d0532f0d12f19542b554ad49ba95fde41bbf1348e39b8",
+      "win64Dlls": {
+        "UnrealEditor-UnrealSharpAsync.dll": "e7e6339b496622f45d0188a6499d303157c6c4f126ad5c1ee29031c533513d21",
+        "UnrealEditor-UnrealSharpAsyncBlueprint.dll": "af1a58625ea9174f09fd419ca7652a2e3672a6e2f8fb52108bfcd7fa16122ff5",
+        "UnrealEditor-UnrealSharpBinds.dll": "a2f073cf90872937cff0077eb6d28957e9fc219d700ee4dd0345ab114dc9fa46",
+        "UnrealEditor-UnrealSharpCompiler.dll": "114dafe0d73f64f2c3f0616ee44bc68a209764a948ed3df783aa0bca49345d6e",
+        "UnrealEditor-UnrealSharpCore.dll": "51278b96229b546f845b0e14a3a61dc04ba914881e7a1b45ef0cb2a7053d0191",
+        "UnrealEditor-UnrealSharpEditor.dll": "46810b352f97269798b76cb4102fce19c2f2d3a8ab5bc15b0a935a95be6d1621",
+        "UnrealEditor-UnrealSharpRuntimeGlue.dll": "d32d16659dc98057fa1dcfc21eac919ee75ac21e8f5f76b60f5e83239b20f09c",
+        "UnrealEditor-UnrealSharpUtilities.dll": "a03e98e33e95d2484f28232ba0577732a53c47de8ca589a96b5c696d8493a6c4"
+      }
+    },
+    "bridgeVerification": {
+      "uatScriptModulesRecordProjectPath": "..\\..\\Plugins\\UnrealSharp\\Build\\Scripts\\UnrealSharp.Automation.csproj",
+      "uatLogFoundProjectCount": 25,
+      "nativeDllUtf16MarkersPresent": [
+        "/Script/UnrealSharp.ChaogeFireRulesBridge_C",
+        "ApplyCommand",
+        "ChaogeWardrobe",
+        "ChaogeWardrobe: attached Bo wardrobe"
+      ],
+      "managedGameplayDllUtf8MarkersPresent": [
+        "UChaogeFireRulesBridge",
+        "ApplyCommand",
+        "FireRulesProtocol",
+        "ChaogeGameplay"
+      ],
+      "rulesSourceTestsRun": true
+    },
+    "savedEditorConfigRestorePromptMarkersStillPresent": true,
+    "leftoverBuildGeneratedFilesLeftUntouched": [
+      "Script/bin",
+      "Script/obj",
+      "Script/ManagedChaogeUE5.sln",
+      "Script/ManagedChaogeUE5.sln.projects.json",
+      "Stage/CSharp/Vendor/UnrealSharp/Build/Scripts/bin (from failed UAT attempt 4)",
+      "Stage/CSharp/Vendor/UnrealSharp/Build/Scripts/obj (from failed UAT attempt 4)"
+    ]
+  },
+  "observedParallelFileHashes": {
+    "Source/ChaogeUE5/ChaogeWorldDirectorFollower.inl": "730945e76dca88845029d91797453ed74daf03757bcada7b8151732b8e99a5b5",
+    "Source/ChaogeUE5/ChaogeBoWardrobe.inl": "49644c839ef3b3928c8dba7bb0369a4067316556a190f431cbbaa200c28f43f5",
+    "Source/ChaogeUE5/ChaogeWorldDirectorPrivate.inl": "62d5384866d5ace13e96e56258a3734ca6925bbf5a38b686d26a8686ba0bc896",
+    "Source/ChaogeUE5/ChaogeBoWardrobeData.inl": "95daecf8aece141be2454d61d803ab12989e3c601df084810ff7a99128db7f88"
+  }
+}

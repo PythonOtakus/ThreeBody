@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "fbx": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Assets\\Export\\SK_Wenwang_ElderGarments.fbx",
+  "skeleton_path": "/Game/Chaoge/Cast/MH_Wenwang_Optimized/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel",
+  "dest": "/Game/Chaoge/WenwangCast/ElderGarments/SK_Wenwang_ElderGarments_TestSkel",
+  "skeleton_loaded": true,
+  "skeleton_class": "Skeleton",
+  "skeleton_asset_path": "/Game/Chaoge/Cast/MH_Wenwang_Optimized/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel",
+  "ui_skeleton_set": true,
+  "mesh_loaded": true,
+  "mesh_class": "SkeletalMesh",
+  "mesh_skeleton": "/Game/Chaoge/Cast/MH_Wenwang_Optimized/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel",
+  "saved": true,
+  "materials_assigned": [
+    [
+      0,
+      "M_Elder_Hemp",
+      "MI_WenwangElder_Hemp"
+    ],
+    [
+      1,
+      "M_Elder_Leather",
+      "MI_WenwangElder_Leather"
+    ],
+    [
+      2,
+      "M_Elder_Rope",
+      "MI_WenwangElder_Rope"
+    ],
+    [
+      3,
+      "M_Elder_Bronze",
+      "MI_WenwangElder_Bronze"
+    ],
+    [
+      4,
+      "M_Elder_FurPelt",
+      "MI_WenwangElder_FurPelt"
+    ],
+    [
+      5,
+      "M_Elder_Wood",
+      "MI_WenwangElder_Wood"
+    ]
+  ]
+}

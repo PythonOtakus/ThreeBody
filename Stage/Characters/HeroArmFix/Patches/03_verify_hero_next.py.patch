@@ -1,0 +1,216 @@
+diff --git a/Tools/HeroNext/verify_hero_next.py b/Tools/HeroNext/verify_hero_next.py
+index b14c6ba..66d9ff3 100644
+--- a/Tools/HeroNext/verify_hero_next.py
++++ b/Tools/HeroNext/verify_hero_next.py
+@@ -2,15 +2,20 @@
+ # -*- coding: utf-8 -*-
+ """Offline verifier for ThreeBody HeroNext staged overlay / installed merge.
+ 
+-Runs without Unreal Editor, without MCP, without compiling or launching anything.
++HeroArmFix (2026-12-22): contract updated to the finished-material data-only fix:
++  * no body/head/hair MID overrides and no hidden body material slots in config
++  * completed /Game/Guard material slots & finished MIs stay in use
++  * native single-node animation/pose path unchanged (crash-path regression kept)
++  * legacy Stage/HeroNext patches + installer sandbox still verified in installed mode
++
+ It validates:
+   * baseline applicability (project files still match Baseline or already Installed)
+   * staged candidate files, config reproducibility, asset existence & metadata
+   * static safety constraints (no reflection/header changes, no global static
+     destructor caches, async load + weak callback, PIE cleanup, GuardPass01
+-    log-key isolation, real-MI tint pipeline, hidden weapon slot)
+-  * patches apply cleanly to baseline in an isolated temp sandbox
+-  * incremental installer dry-run / apply / refusal / rollback in temp sandbox
++    log-key isolation, finished-material data mode, accessory-only RT/MID pipeline)
++  * patches apply cleanly to baseline in an isolated temp sandbox (installed mode)
++  * incremental installer dry-run / apply / refusal / rollback in temp sandbox (installed mode)
+   * native single-node state simulation and crash-trigger-path regression checks
+   * review-tool syntax/feature checks
+ """
+@@ -235,6 +240,12 @@ def main() -> int:
+     cand_cpp = CAND_ROOT / cpp_rel
+     cand_inl = CAND_ROOT / inl_rel
+     cand_cfg = CAND_ROOT / cfg_rel
++    # HeroArmFix stages only the data/tool overlay; source files are intentionally unchanged and
++    # inherited from the project when a staged tree does not carry copies of them.
++    if not cand_cpp.exists() and (PROJECT_ROOT / cpp_rel).exists():
++        cand_cpp = PROJECT_ROOT / cpp_rel
++    if not cand_inl.exists() and (PROJECT_ROOT / inl_rel).exists():
++        cand_inl = PROJECT_ROOT / inl_rel
+     base_cpp = BASELINE_DIR / cpp_rel
+     base_char = BASELINE_DIR / char_rel if (BASELINE_DIR / char_rel).exists() else BASELINE_DIR / "Source/ThreeBody/ThreeBodyCharacter.cpp"
+     base_hdr = BASELINE_DIR / hdr_rel
+@@ -269,7 +280,11 @@ def main() -> int:
+     check(not (stage_root_eff / char_rel).exists(), "stage does not carry a modified ThreeBodyCharacter.cpp (0 callsite diff)")
+     if MODE == "stage":
+         check(not proj_inl.exists() or sha256(proj_inl) == cand_inl_hash, "no unexpected project ThreeBodyHeroGuardPass.inl before merge")
+-        check(not proj_cfg.exists() or sha256(proj_cfg) == cand_cfg_hash, "no divergent project threebody-hero-next.json before merge")
++        premerge_cfgs = [STAGE_ROOT / "Baseline/Content/Data/threebody-hero-next.json",
++                         PROJECT_ROOT / "Stage/HeroNext/Content/Data/threebody-hero-next.json"]
++        premerge_hashes = {sha256(p) for p in premerge_cfgs if p.exists()}
++        check(not proj_cfg.exists() or sha256(proj_cfg) == cand_cfg_hash or sha256(proj_cfg) in premerge_hashes,
++              "project threebody-hero-next.json is pre-merge baseline or installed candidate")
+     else:
+         check(sha256(proj_inl) == cand_inl_hash, "installed inl matches staged")
+         check(sha256(proj_cfg) == cand_cfg_hash, "installed config matches staged")
+@@ -322,25 +337,20 @@ def main() -> int:
+ 
+     mat = cfg["appearance"]["materials"]
+     check(cfg["appearance"]["component_prefix"] == "HeroNext", "component prefix HeroNext")
+-    check(mat["tint_enabled"] is True and len(mat["body_slots"]) == 4, "4 clothing tint slots enabled")
+-    check([s["label"] for s in mat["body_slots"]] == ["Clo", "Misc", "Pants", "Skirt"], "clothing slots Clo/Misc/Pants/Skirt")
+-    check(any(h["label"] == "Weapon" and h["slot"] == "Guard_Weapon" for h in mat["hidden_body_slots"]),
+-          "Weapon material slot hidden (traveler does not carry guard sword)")
+-    check(len(mat["head_slots"]) == 2 and {s["label"] for s in mat["head_slots"]} == {"Eyelashes", "Head"},
+-          "head materials variant configured via real MIs")
+-    check(mat["hair_groom"]["base"] == "Hair" and "Color" in mat["hair_groom"]["vectors"], "groom hair tint configured")
++    check(mat.get("mode") == "finished_guard_defaults", "finished-material mode marker present")
++    check(mat.get("body_slots") == [] and mat.get("hidden_body_slots") == [],
++          "no body MID overrides / no hidden body slots (forearm bracers + weapon stay complete)")
++    check(mat.get("head_slots") == [], "no head MID overrides (finished MI_Guard_Head / Face_Eyelashes)")
++    hair = mat.get("hair_groom") or {}
++    check(hair.get("base", "") == "" and not hair.get("scalars") and not hair.get("vectors"),
++          "no groom hair MID override (finished MI_Guard_Hair default color)")
++    check(mat.get("tint_enabled") is True, "accessory tint flag preserved")
+     rt_bytes = 0
+-    for s in mat["body_slots"]:
+-        c = s["tint_color"]
+-        check(len(c) == 3 and all(0.0 <= float(x) <= 2.5 for x in c), f"tint color bounded {s['label']}")
+-        check(64 <= int(s["tint_resolution"]) <= int(cfg["performance"]["max_tint_resolution"]) <= 2048,
+-              f"tint resolution bounded {s['label']}")
+-        rt_bytes += int(s["tint_resolution"]) ** 2 * 4
+     for k in ("cowl", "scroll_wrap", "scroll_strap"):
+         acc = mat["accessories"][k]
+         check(acc["base"] in a["material_bases"] and 64 <= int(acc["tint_resolution"]) <= 1024, f"accessory material valid {k}")
+         rt_bytes += int(acc["tint_resolution"]) ** 2 * 4
+-    check(rt_bytes <= 32 * 1024 * 1024, f"runtime tint RT memory <= 32 MiB ({rt_bytes / (1024 * 1024):.1f} MiB)")
++    check(rt_bytes <= 32 * 1024 * 1024, f"runtime tint RT memory <= 32 MiB ({rt_bytes / (1024 * 1024):.1f} MiB; body/head/hair RTs removed)")
+ 
+     perf = cfg["performance"]
+     check(perf["async_load"] is True and perf["hide_until_ready"] is True, "async load + hide until ready")
+@@ -364,8 +374,13 @@ def main() -> int:
+     skel_b = skel_disk.read_bytes() if skel_disk.exists() else b""
+     abp_disk = asset_disk("/Game/Guard/Blueprints/ABP_Guard.ABP_Guard")
+     abp_b = abp_disk.read_bytes() if abp_disk.exists() else b""
+-    check(all(s in body_b for s in (b"MI_Guard_Clo", b"MI_Guard_Misc", b"MI_Guard_Pants", b"MI_Guard_Skirt", b"MI_Guard_Weapon", b"SKEL_Guard")),
+-          "SK_Guard asset references real material slots + SKEL_Guard")
++    check(all(s in body_b for s in (b"MI_Guard_Clo", b"MI_Guard_Misc", b"MI_Guard_Pants", b"MI_Guard_Skirt", b"MI_Guard_Weapon",
++                                    b"M_Transparent", b"SKEL_Guard")),
++          "SK_Guard asset references all 6 real material slots (incl M_Transparent) + SKEL_Guard")
++    for needle, label in ((b"T_Guard_Head_B", "MI_Guard_Head basecolor"), (b"SSP_skin_unified", "MI_Guard_Head subsurface"),
++                          (b"T_Guard_Head_SRMF", "MI_Guard_Head SRMF")):
++        mp = asset_disk("/Game/Guard/Materials/MI_Guard_Head.MI_Guard_Head")
++        check(mp.exists() and needle in mp.read_bytes(), f"finished {label} present in MI_Guard_Head")
+     head_morphs = sorted(set(m.decode("ascii") for m in re.findall(rb"Morph-[A-Za-z0-9]+", head_b)))
+     check(len(head_morphs) >= 45, f"SK_Guard_Head exposes ARKit morphs ({len(head_morphs)})")
+     check(all(("Morph-" + n).encode("ascii") in head_b for n in ("EyeBlinkLeft", "EyeBlinkRight", "BrowDownLeft", "BrowDownRight",
+@@ -467,13 +482,18 @@ def main() -> int:
+           "cloth disabled + URO disabled for native source synchronization")
+     check("bOverrideSettings" in inl_text and "bEnableSimulation" in inl_text and "SimulationSettings" in inl_text,
+           "Groom simulation explicitly overridden off via reflection")
+-    check("ShowMaterialSection" in inl_code and "HIDDEN_SLOT" in inl_text and "Guard_Weapon" in cand_cfg.read_text(encoding="utf-8"),
+-          "weapon material slot hidden at runtime")
++    check("ShowMaterialSection" in inl_code and "HIDDEN_SLOT" in inl_text,
++          "runtime hidden-slot capability still present in code (kept untouched for Live Coding safety)")
++    cfg_mat = cfg["appearance"]["materials"]
++    check(not cfg_mat.get("hidden_body_slots") and not cfg_mat.get("body_slots")
++          and '"hidden_body_slots": []' in cand_cfg.read_text(encoding="utf-8"),
++          "data disables ShowMaterialSection path (Guard_Weapon / M_weapon10 bracers stay visible)")
+     check("UMaterialInstanceDynamic::Create" in inl_code and 'FName(TEXT("B"))' in inl_text and "SetTextureParameterValue" in inl_code,
+-          "real MI -> MID -> B basecolor RT tint pipeline present")
++          "real MI -> MID -> B basecolor RT pipeline still available for accessories")
+     check("GetTextureParameterValue" in inl_code and "FCanvasTileItem" in inl_code and "RTF_RGBA8_SRGB" in inl_code,
+-          "basecolor texture read from real MI + sRGB RT recolor")
+-    check("TrySetScalar" in inl_code and "TrySetVector" in inl_code and "HairMID" in inl_code, "real material parameter tinting for head/hair")
++          "basecolor texture read from real MI + sRGB RT recolor (accessories only)")
++    check("TrySetScalar" in inl_code and "TrySetVector" in inl_code and "HairMID" in inl_code,
++          "real material parameter capability retained in code; data requests none for head/hair")
+     # Native single-node playback path copied from device-verified GuardPass01 (no manual pose math).
+     check("SetAnimationMode(EAnimationMode::AnimationSingleNode)" in inl_code
+           and "Source->PlayAnimation(Seq, bLoop)" in inl_code and "Source->SetPlayRate(Rate)" in inl_code,
+@@ -541,15 +561,16 @@ def main() -> int:
+         check("StopPIE" not in rtxt and "StartPIE" not in rtxt and "CompileLiveCoding" not in rtxt
+               and "subprocess" not in rtxt and "os.system" not in rtxt,
+               "review tool never stops/starts PIE, compiles or launches processes")
+-        import py_compile
+         try:
+-            py_compile.compile(str(review_path), doraise=True)
++            compile(read_text(review_path), str(review_path), "exec")
+             check(True, "review tool compiles offline")
+         except Exception as exc:
+             check(False, "review tool compiles offline", str(exc))
+ 
+     # ------------------------------------------------------------------ motion simulation
+     sim_path = SCRIPT.parent / "simulate_motion.py"
++    if not sim_path.exists():
++        sim_path = PROJECT_ROOT / "Tools/HeroNext/simulate_motion.py"
+     check(sim_path.exists(), "simulate_motion.py present")
+     if sim_path.exists():
+         proc = subprocess.run([sys.executable, str(sim_path)], capture_output=True, text=True, encoding="utf-8", timeout=60)
+@@ -591,8 +612,16 @@ def main() -> int:
+                 check(False, "existing Tools/verify_ue_static.py passes on simulated merge mirror", str(exc))
+ 
+     # ------------------------------------------------------------------ patches + sandbox tools
+-    if not args.skip_sandbox:
+-        patches_dir = STAGE_ROOT / "Patches" if STAGE_ROOT is not None else PROJECT_ROOT / "Stage/HeroNext/Patches"
++    # Installed mode keeps verifying the legacy Stage/HeroNext patches + installer sandbox against
++    # the legacy Stage/HeroNext candidate files. Stage overlay mode skips these legacy checks
++    # (HeroArmFix has its own patches/installer/verifier under Tools/HeroArmFix).
++    if not args.skip_sandbox and MODE == "installed":
++        patches_dir = PROJECT_ROOT / "Stage/HeroNext/Patches"
++        legacy_stage_cfg = PROJECT_ROOT / "Stage/HeroNext/Content/Data/threebody-hero-next.json"
++        legacy_stage_inl = PROJECT_ROOT / "Stage/HeroNext/Source/ThreeBody/ThreeBodyHeroGuardPass.inl"
++        patch_cfg = legacy_stage_cfg if legacy_stage_cfg.exists() else cand_cfg
++        patch_cfg_hash = sha256(patch_cfg)
++        patch_inl = legacy_stage_inl if legacy_stage_inl.exists() else cand_inl
+         patch_mod = patches_dir / "ThreeBodyHeroAppearance.cpp.patch"
+         patch_new = patches_dir / "HeroNext_new_files.patch"
+         check(patch_mod.exists() and patch_new.exists(), "unified patches exist")
+@@ -615,10 +644,10 @@ def main() -> int:
+                         p = root / rel
+                         ok = ok and p.exists()
+                         if p.exists() and rel.startswith("Source/"):
+-                            ok = ok and p.read_text(encoding="utf-8").replace("\r\n", "\n") == cand_inl.read_text(encoding="utf-8").replace("\r\n", "\n")
++                            ok = ok and p.read_text(encoding="utf-8").replace("\r\n", "\n") == patch_inl.read_text(encoding="utf-8").replace("\r\n", "\n")
+                         if p.exists() and rel.startswith("Content/"):
+-                            ok = ok and p.read_text(encoding="utf-8").replace("\r\n", "\n") == cand_cfg.read_text(encoding="utf-8").replace("\r\n", "\n")
+-                    check(ok, f"HeroNext_new_files.patch creates staged new files exactly ({n} files)")
++                            ok = ok and p.read_text(encoding="utf-8").replace("\r\n", "\n") == patch_cfg.read_text(encoding="utf-8").replace("\r\n", "\n")
++                    check(ok, f"HeroNext_new_files.patch creates staged legacy files exactly ({n} files)")
+                 except Exception as exc:
+                     check(False, "HeroNext_new_files.patch applies cleanly", str(exc))
+ 
+@@ -647,12 +676,12 @@ def main() -> int:
+                             ok_git = False
+                             break
+                     if ok_git:
+-                        for rel, staged in ((cpp_rel, cand_cpp), (inl_rel, cand_inl), (cfg_rel, cand_cfg)):
++                        for rel, staged in ((cpp_rel, cand_cpp), (inl_rel, patch_inl), (cfg_rel, patch_cfg)):
+                             if (groot / rel).read_bytes() != staged.read_bytes():
+                                 ok_git = False
+                         if (groot / char_rel).read_bytes() != base_char.read_bytes():
+                             ok_git = False
+-                    check(ok_git, "real git apply replays both patches byte-exactly (Character.cpp untouched)")
++                    check(ok_git, "real git apply replays both legacy patches byte-exactly (Character.cpp untouched)")
+                 except Exception as exc:
+                     check(False, "real git apply replays both patches byte-exactly (Character.cpp untouched)", str(exc))
+ 
+@@ -684,8 +713,8 @@ def main() -> int:
+                 r1 = subprocess.run([sys.executable, str(inst_script), "--project-root", str(troot), "--backup-dir", str(tbackup), "--apply"],
+                                     capture_output=True, text=True, encoding="utf-8", timeout=60)
+                 ok_apply = r1.returncode == 0 and (troot / cpp_rel).exists() and (troot / inl_rel).exists() and (troot / cfg_rel).exists()
+-                ok_apply = ok_apply and sha256(troot / cpp_rel) == cand_cpp_hash and sha256(troot / inl_rel) == cand_inl_hash and sha256(troot / cfg_rel) == cand_cfg_hash
+-                check(ok_apply, "installer applies staged files to sandbox project", r1.stderr[-200:])
++                ok_apply = ok_apply and sha256(troot / cpp_rel) == cand_cpp_hash and sha256(troot / inl_rel) == cand_inl_hash and sha256(troot / cfg_rel) == patch_cfg_hash
++                check(ok_apply, "installer applies staged legacy files to sandbox project", r1.stderr[-200:])
+                 check(sha256(troot / char_rel) == base_char_hash, "installer leaves ThreeBodyCharacter.cpp untouched")
+                 bdirs = sorted(tbackup.glob("*")) if tbackup.exists() else []
+                 check(bool(bdirs), "installer created a timestamped backup directory")
+@@ -718,6 +747,7 @@ def main() -> int:
+         "assetSerializedBytes": total_bytes,
+         "runtimeAsyncSubsetBytes": runtime_bytes,
+         "tintRtBytes": rt_bytes,
++        "materialsMode": "finished_guard_defaults",
+         "completedAt": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
+     }
+     print(f"RESULT: {'PASS' if failed == 0 else 'FAIL'} passed={passed} failed={failed}")

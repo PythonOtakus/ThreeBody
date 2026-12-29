@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>朝歌之路 · 山道与宫门</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12191a;color:#e8e4d7;font:16px/1.65 "Microsoft YaHei",sans-serif}main{width:min(1200px,94vw);margin:4vh auto}header{color:#d0ab70;letter-spacing:.15em;font-size:13px}
+h1{font:500 clamp(22px,3vw,35px) serif;margin:.5em 0}nav{display:flex;gap:6px;flex-wrap:wrap}
+button,code{border:1px solid #59584b;padding:8px 15px;color:inherit;background:transparent;border-radius:4px;cursor:pointer}button[aria-pressed=true]{background:#d0ab70;color:#12191a}
+figure{margin:1em 0;position:relative;aspect-ratio:1280/772;background:#232b2a;overflow:hidden;--edge:50%}
+img,input{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+#old{clip-path:inset(0 calc(100% - var(--edge)) 0 0)}figure:after{content:"";position:absolute;left:var(--edge);height:100%;width:2px;background:#ead6ac;pointer-events:none}
+input{opacity:0;cursor:ew-resize;margin:0}figure:focus-within{outline:2px solid #ead6ac}
+b{position:absolute;top:12px;background:#101515de;padding:5px 12px;font-size:13px;pointer-events:none}b:first-of-type{left:12px}b:last-of-type{right:12px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#c9c3b4;font-size:14px}code{cursor:text;white-space:nowrap;color:#efd09b}
+</style><main><header>THREEBODY　/　环境美术　·　UE 5.9</header><h1>朝歌之路 · 山道与宫门</h1>
+<nav></nav><figure><img id="now" alt="本轮地表"><img id="old" alt="上轮地表"><b>调整前</b><b>调整后</b><input type="range" min="0" max="100" value="50" aria-label="左右拖动查看前后差异"></figure>
+<footer><span id="note"></span><code></code></footer><p>拖动分界线或用方向键查看。使用相同相机坐标与朝向，光照时刻、植被风动和渲染帧可能不同。</p></main>
+<script>
+const $=s=>document.querySelector(s),items=[
+['B　山道转折','trail_b','b','b','路肩火把后方的近岩、错落的坡脚和远处的山脊。'],
+['F　巨摆外环','trail_g','g','f','看巨摆旁的银杏与桧柏。摆球位置随时间变化。'],
+['G　林间望门','first_approach','approach','610 -115 -37','从林中看旗帜与入口。左图为本轮第一次复拍。'],
+['G　门前广场','first_front','front','gate','对照台阶、旗杆和门内的地面。左图为清理草甸前。'],
+['G　火廊','first_tunnel','tunnel','gate','从正门沿火光走入。左图为清理草甸前。']];
+for(const [title,ref,k,gm,note] of items){
+const button=document.createElement('button');button.textContent=title;$('nav').append(button);
+button.onclick=()=>{document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===button));
+$('#old').src=ref+'.png';$('#now').src='ridge_'+k+'.png';$('#note').textContent=note;$('code').textContent='gm tp '+gm};
+}
+$('button').click();$('input').oninput=e=>$('figure').style.setProperty('--edge',e.target.value+'%');
+</script></html>

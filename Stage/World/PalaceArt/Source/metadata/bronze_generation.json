@@ -1,0 +1,45 @@
+{
+  "schema": "palaceart_bronze_texture_v1",
+  "origin": "procedural original generated for this task (numpy FFT noise)",
+  "seed": 20261222,
+  "size": 1024,
+  "metallic_scale": 1.0,
+  "world_tile_m": 1.2,
+  "layers": {
+    "base_bronze_linear": [
+      0.20499999821186066,
+      0.11800000071525574,
+      0.05000000074505806
+    ],
+    "oxide_patina_linear": [
+      0.041999999433755875,
+      0.09399999678134918,
+      0.07800000160932541
+    ],
+    "furnace_soot_linear": [
+      0.014000000432133675,
+      0.014000000432133675,
+      0.013000000268220901
+    ],
+    "rubbed_highpoint_linear": [
+      0.32499998807907104,
+      0.19499999284744263,
+      0.08500000089406967
+    ]
+  },
+  "maps": {
+    "BC": "T_Palace_Bronze_BC.png",
+    "R": "T_Palace_Bronze_R.png",
+    "M": "T_Palace_Bronze_M.png",
+    "AO": "T_Palace_Bronze_AO.png",
+    "N_DX": "T_Palace_Bronze_N_DX.png",
+    "N_GL": "T_Palace_Bronze_N_GL.png"
+  },
+  "stats": {
+    "mean_patina_cover": 0.1721,
+    "mean_soot_cover": 0.1063,
+    "mean_worn_cover": 0.0214,
+    "mean_roughness": 0.4253,
+    "mean_metallic": 0.8149
+  }
+}

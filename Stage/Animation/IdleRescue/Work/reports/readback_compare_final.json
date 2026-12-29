@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "tool": "Stage/IdleRescue/Work/compare_readback.py",
+  "offline_only": true,
+  "before": "Stage/IdleRescue/Work/reports/readback_before.json",
+  "after": "Stage/IdleRescue/Work/reports/readback_final.json",
+  "ok": true,
+  "passed": 29,
+  "total": 29,
+  "failed": [],
+  "checks": [
+    {
+      "name": "readback_class_valid",
+      "pass": true,
+      "detail": {
+        "abp_b": "AnimBlueprint",
+        "abp_a": "AnimBlueprint",
+        "bs_b": "BlendSpace",
+        "bs_a": "BlendSpace"
+      }
+    },
+    {
+      "name": "native_mm_idle_valid",
+      "pass": true,
+      "detail": {
+        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+        "play_length": 7.5667,
+        "has_root_motion": null
+      }
+    },
+    {
+      "name": "abp_file_sha_changed",
+      "pass": true,
+      "detail": {
+        "before": "6c451164dce506440e6dad72869c06e2ac57fdd781430cbc0e8cff22c57c9c89",
+        "after": "4419dfef854f7fe16c76ac6ea23e73eb76ecb8fb93c8cc7a73091edbd8e0a646",
+        "bytes_after": 395951
+      }
+    },
+    {
+      "name": "bs_file_sha_changed",
+      "pass": true,
+      "detail": {
+        "before": "9760f3177b8e13efb93b9ae356916436fbd16862e464ca5e92785c3659778e9e",
+        "after": "adcc4bb5293a56b0f6479be369f0a7cc024d9e12cf6373091395b55ee71ad1ce",
+        "bytes_after": 46370
+      }
+    },
+    {
+      "name": "native_mm_idle_file_unchanged",
+      "pass": true,
+      "detail": {
+        "before": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8",
+        "after": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8"
+      }
+    },
+    {
+      "name": "mt_idle_file_unchanged",
+      "pass": true,
+      "detail": {
+        "before": "029df1521bb78d5e0f68127eb7dea96d6bbef22a425ea52d60f0551fb809092e",
+        "after": "029df1521bb78d5e0f68127eb7dea96d6bbef22a425ea52d60f0551fb809092e"
+      }
+    },
+    {
+      "name": "bs_num_samples_preserved",
+      "pass": true,
+      "detail": {
+        "before": 22,
+        "after": 22
+      }
+    },
+    {
+      "name": "bs_sample_index_with_markers_preserved",
+      "pass": true,
+      "detail": {
+        "before": 9,
+        "after": 9
+      }
+    },
+    {
+      "name": "bs_marker_based_sync_preserved",
+      "pass": true,
+      "detail": {
+        "before": true,
+        "after": true
+      }
+    },
+    {
+      "name": "bs_loop_preserved",
+      "pass": true,
+      "detail": {
+        "before": true,
+        "after": true
+      }
+    },
+    {
+      "name": "bs_runtime_data_valid_preserved",
+      "pass": true,
+      "detail": {
+        "before": true,
+        "after": true
+      }
+    },
+    {
+      "name": "bs_axes_preserved",
+      "pass": true,
+      "detail": {
+        "before": [
+          {
+            "index": 0,
+            "display_name": "Direction",
+            "min": -180.0,
+            "max": 180.0,
+            "grid_num": 8,
+            "snap_to_grid": true,
+            "wrap_input": false
+          },
+          {
+            "index": 1,
+            "display_name": "Speed",
+            "min": 0.0,
+            "max": 900.0,
+            "grid_num": 9,
+            "snap_to_grid": false,
+            "wrap_input": false
+          }
+        ],
+        "after": [
+          {
+            "index": 0,
+            "display_name": "Direction",
+            "min": -180.0,
+            "max": 180.0,
+            "grid_num": 8,
+            "snap_to_grid": true,
+            "wrap_input": false
+          },
+          {
+            "index": 1,
+            "display_name": "Speed",
+            "min": 0.0,
+            "max": 900.0,
+            "grid_num": 9,
+            "snap_to_grid": false,
+            "wrap_input": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "bs_idle_indices_preserved",
+      "pass": true,
+      "detail": {
+        "before": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "after": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "name": "bs_non_idle_indices_preserved",
+      "pass": true,
+      "detail": {
+        "before": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "after": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "name": "bs_structure_22_9_9",
+      "pass": true,
+      "detail": {
+        "num_samples": 22,
+        "idle_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "non_idle_count": 13,
+        "marker_index": 9,
+        "runtime_data_valid": true
+      }
+    },
+    {
+      "name": "bs_all_9_idle_samples_are_native_MM_Idle",
+      "pass": true,
+      "detail": [
+        {
+          "index": 0,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "ok": true
+        },
+        {
+          "index": 1,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "ok": true
+        },
+        {
+          "index": 2,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "ok": true
+        },
+        {
+          "index": 3,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "ok": true
+        },
+        {
+          "index": 4,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "ok": true
+        },
+        {
+          "index": 5,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "ok": true
+        },
+        {
+          "index": 6,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "ok": true
+        },
+        {
+          "index": 7,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "ok": true
+        },
+        {
+          "index": 8,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "bs_idle_sample_fields_except_animation_preserved",
+      "pass": true,
+      "detail": [
+        {
+          "index": 0,
+          "before": {
+            "dir": -180.0,
+            "speed": 0.0,
+            "z": 0.0,
+            "rate_scale": 1.0,
+            "mirror": false,
+            "single_frame": false,
+            "frame_index_to_sample": 0
+          },
+          "after": {
+            "dir": -180.0,
+            "speed": 0.0,
+            "z": 0.0,
+            "rate_scale": 1.0,
+            "mirror": false,
+            "single_frame": false,
+            "frame_index_to_sample": 0
+          }
+        },
+        {
+          "index": 1,
+          "before": {
+            "dir": -135.0,
+            "speed": 0.0,
+            "z": 0.0,
+            "rate_scale": 1.0,
+            "mirror": false,
+            "single_frame": false,
+            "frame_index_to_sample": 0
+          },
+          "after": {
+            "dir": -135.0,
+            "speed": 0.0,
+            "z": 0.0,
+            "rate_scale": 1.0,
+            "mirror": false,
+            "single_frame": false,
+            "frame_index_to_sample": 0
+          }
+        },
+        {
+          "index": 2,
+          "before": {
+            "dir": -90.0,
+            "speed": 0.0,
+            "z": 0.0,
+            "rate_scale": 1.0,
+            "mirror": false,
+            "single_frame": false,
+            "frame_index_to_sample": 0
+          },
+          "after": {
+            "dir": -90.0,
+            "speed": 0.0,
+            "z": 0.0,
+            "rate_scale": 1.0,
+            "mirror": false,
+            "single_frame": false,
+            "frame_index_to_sample": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "bs_13_non_idle_samples_all_fields_unchanged",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "abp_sequence_players_count_preserved",
+      "pass": true,
+      "detail": {
+        "before": 4,
+        "after": 4
+      }
+    },
+    {
+      "name": "abp_controlrig_nodes_count_preserved",
+      "pass": true,
+      "detail": {
+        "before": 1,
+        "after": 1
+      }
+    },
+    {
+      "name": "abp_blendspace_nodes_count_preserved",
+      "pass": true,
+      "detail": {
+        "before": 1,
+        "after": 1
+      }
+    },
+    {
+      "name": "abp_exactly_one_idle_player",
+      "pass": true,
+      "detail": {
+        "before_count": 1,
+        "after_count": 1
+      }
+    },
+    {
+      "name": "abp_idle_player_is_native_MM_Idle",
+      "pass": true,
+      "detail": {
+        "before": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "after": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle"
+      }
+    },
+    {
+      "name": "abp_idle_player_node_identity_preserved",
+      "pass": true,
+      "detail": {
+        "before": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_1.Idle.AnimGraphNode_SequencePlayer_1",
+        "after": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_1.Idle.AnimGraphNode_SequencePlayer_1"
+      }
+    },
+    {
+      "name": "abp_all_non_idle_sequence_players_unchanged",
+      "pass": true,
+      "detail": {
+        "before": [
+          [
+            "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_1.Jump.AnimGraphNode_SequencePlayer_1",
+            "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.MM_Jump"
+          ],
+          [
+            "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_2.Fall Loop.AnimGraphNode_SequencePlayer_3",
+            "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall.MT_M_Relaxed_Jump_Loop_Fall"
+          ],
+          [
+            "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_3.Land.AnimGraphNode_SequencePlayer_4",
+            "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.MM_Land"
+          ]
+        ],
+        "after": [
+          [
+            "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_1.Jump.AnimGraphNode_SequencePlayer_1",
+            "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.MM_Jump"
+          ],
+          [
+            "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_2.Fall Loop.AnimGraphNode_SequencePlayer_3",
+            "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall.MT_M_Relaxed_Jump_Loop_Fall"
+          ],
+          [
+            "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_3.Land.AnimGraphNode_SequencePlayer_4",
+            "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.MM_Land"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "abp_jump_land_fall_preserved",
+      "pass": true,
+      "detail": [
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land",
+        "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall"
+      ]
+    },
+    {
+      "name": "abp_controlrig_nodes_unchanged",
+      "pass": true,
+      "detail": {
+        "before": [
+          {
+            "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_ControlRig_0",
+            "alpha": 0.0,
+            "alpha_input_type": "<AnimAlphaInputType.FLOAT: 0>",
+            "pins": [
+              {
+                "name": "Source",
+                "value": "(LinkID=-1,SourceLinkID=-1)"
+              },
+              {
+                "name": "Alpha",
+                "value": "0.0"
+              },
+              {
+                "name": "ShouldDoIKTrace",
+                "value": "false"
+              },
+              {
+                "name": "Pose",
+                "value": ""
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_ControlRig_0",
+            "alpha": 0.0,
+            "alpha_input_type": "<AnimAlphaInputType.FLOAT: 0>",
+            "pins": [
+              {
+                "name": "Source",
+                "value": "(LinkID=-1,SourceLinkID=-1)"
+              },
+              {
+                "name": "Alpha",
+                "value": "0.0"
+              },
+              {
+                "name": "ShouldDoIKTrace",
+                "value": "false"
+              },
+              {
+                "name": "Pose",
+                "value": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "abp_controlrig_alpha_zero",
+      "pass": true,
+      "detail": {
+        "alpha": 0.0,
+        "alpha_pins": [
+          {
+            "name": "Alpha",
+            "value": "0.0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "abp_blendspace_nodes_unchanged",
+      "pass": true,
+      "detail": {
+        "before": [
+          "/Game/Guard/GaitStudio/BS_GuardGaitStand.BS_GuardGaitStand"
+        ],
+        "after": [
+          "/Game/Guard/GaitStudio/BS_GuardGaitStand.BS_GuardGaitStand"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "pass": "HEM_DYNAMICS",
+  "captured_utc": "2026-12-22T06:48:45Z",
+  "note": "Read-only baseline captured before writing the HemDynamics stage deliverables. Control files are outside Stage/HemDynamics and must remain byte-identical. ThreeBodyHeroGuardPass.inl is the only existing project file the merge patch edits (2 added lines).",
+  "files": {
+    "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": {
+      "exists": true,
+      "bytes": 80875,
+      "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237"
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.cpp": {
+      "exists": true,
+      "bytes": 3868,
+      "sha256": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122"
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.h": {
+      "exists": true,
+      "bytes": 2552,
+      "sha256": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c"
+    },
+    "Source/ThreeBody/ThreeBody.Build.cs": {
+      "exists": true,
+      "bytes": 672,
+      "sha256": "729d65d74d4b6e9ef86f6f0437c844edee3f57200896c2156656cf7ec727e3a1"
+    },
+    "ThreeBody.uproject": {
+      "exists": true,
+      "bytes": 554,
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550"
+    },
+    "Content/Data/threebody-hero-next.json": {
+      "exists": true,
+      "bytes": 9784,
+      "sha256": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114"
+    },
+    "Content/Guard/Characters/Guard/SK_Guard.uasset": {
+      "exists": true,
+      "bytes": 24373274,
+      "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3"
+    },
+    "Content/Guard/Characters/Guard/PHYS_Guard.uasset": {
+      "exists": true,
+      "bytes": 304024,
+      "sha256": "4e907fc7751d96877165cc9d2d97f07da491d2b091a45aa72830e409ec4a8ff4"
+    },
+    "Tools/OpenEditor.ps1": {
+      "exists": true,
+      "bytes": 9147,
+      "sha256": "297eb11d5dcb545c7a6aeeb7934b8c8869054b7caefaa8ed190853dab0b4423d"
+    },
+    "Tools/SkirtAudit/uasset_cloth.py": {
+      "exists": true,
+      "bytes": 58308,
+      "sha256": "8a3f5bef77669fad9b41ceb4f27513af34bd85cd0151f5ac6d5dc503e1820534"
+    },
+    "Tools/SkirtAudit/gait_probe.py": {
+      "exists": true,
+      "bytes": 75104,
+      "sha256": "fbf96e71ca54c5bf621b1570fe19ab8fde85e578415b8c4fd5bdad80e06a5c0b"
+    },
+    "Stage/SkirtAudit/Docs/OFFLINE_EVIDENCE.json": {
+      "exists": true,
+      "bytes": 65587,
+      "sha256": "3e77c982eb92fe3b24c98871d713d03ebbeeb3f9eae68cc18f9b530bd1a1bb08"
+    }
+  }
+}

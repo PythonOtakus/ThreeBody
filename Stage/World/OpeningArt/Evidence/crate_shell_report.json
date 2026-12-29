@@ -1,0 +1,57 @@
+{
+  "out": "SourceAssets/Meshes/SM_OpeningArt_CrateShell.glb",
+  "bytes": 454496,
+  "triangles": 14104,
+  "vertices": 14383,
+  "bounds_ue_game_m": {
+    "min": [
+      -0.29936,
+      -0.48974,
+      0.00129
+    ],
+    "max": [
+      0.25925,
+      0.48991,
+      0.99568
+    ]
+  },
+  "cut_faces": {
+    "lower": 1241,
+    "upper": 1963
+  },
+  "clutter_faces": {
+    "lower": 67,
+    "upper": 1223,
+    "lid": 0
+  },
+  "cut_bounds_yz_m": {
+    "lower": [
+      -0.4580296576023102,
+      0.4621148109436035,
+      0.04540083557367325,
+      0.450331449508667
+    ],
+    "upper": [
+      -0.4593789279460907,
+      0.4621148109436035,
+      0.45186102390289307,
+      0.9004007577896118
+    ]
+  },
+  "opening_cut_game_m": {
+    "abs_y_lt": 0.395,
+    "z0": 0.131,
+    "z1": 0.885
+  },
+  "source_parts": [
+    "SourceAssets/Meshes/SM_OpeningArt_Crate.glb",
+    "SourceAssets/Meshes/SM_OpeningArt_Crate.glb",
+    "SourceAssets/Meshes/SM_OpeningArt_CrateLid.glb"
+  ],
+  "z_layout_m": {
+    "lower": 0.0,
+    "upper": 0.45057,
+    "lid": 0.9016400000000001
+  },
+  "elapsed_s": 0.81
+}

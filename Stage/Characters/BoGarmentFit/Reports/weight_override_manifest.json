@@ -1,0 +1,21 @@
+{
+  "format": "BOGFIT01",
+  "headerBytes": 40,
+  "recordBytes": 12,
+  "version": 1,
+  "numVerts": 17986,
+  "numTris": 31695,
+  "numJointSlots": 77,
+  "numRecords": 1308,
+  "reserved": 0,
+  "recordLayout": "u32 vertexIndex LE; u8 joints[4]; u8 weights[4] (sum=255); records sorted ascending",
+  "payloadFnv1a64": 7636393683986182149,
+  "fileBytes": 15736,
+  "fileSha256": "3a05de667e9dd55735e4bf452235035b8b89329ec2746d246f8049e4016b5a19",
+  "changedVertexCount": 1308,
+  "changedVertexMin": 0,
+  "changedVertexMax": 2595,
+  "changedMaxZcm": 97.5,
+  "sourceVertexDataSha256": "cf2217941733b62848a13383cd835a223da3e06e1e2a9c4ad600c1871b5e5f4c",
+  "sourceIndexDataSha256": "c59ccbe0e36bda6147bb423e0e0c600f82cd5824fcad6817040f7eef358416f5"
+}

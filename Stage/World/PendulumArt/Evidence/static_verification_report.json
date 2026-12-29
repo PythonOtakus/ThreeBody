@@ -1,0 +1,429 @@
+{
+  "schema": "pendulumart_static_verification_v1",
+  "total": 84,
+  "passed": 84,
+  "failed": 0,
+  "ok": true,
+  "checks": [
+    {
+      "name": "baseline_existing_files_untouched_by_pendulumart",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "external_changes_documented_not_ours",
+      "ok": true,
+      "detail": "['Stage/OpeningArt/Scripts/extract_textures.py']"
+    },
+    {
+      "name": "our_scripts_default_root_is_stage_or_manual_apply",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch_build_figure_parts_tail_identical",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch_build_figure_parts_call_untouched",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch_fpendulum_visual_init_unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch_includes_and_hooks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch_header_not_modified_copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "patch_file_exists",
+      "ok": true,
+      "detail": "28070"
+    },
+    {
+      "name": "patch_file_contains_new_inl_and_cpp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "rollback_drill_ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_no_reflection_macro_UCLASS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_no_reflection_macro_USTRUCT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_no_reflection_macro_UPROPERTY",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_no_reflection_macro_UFUNCTION",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_no_reflection_macro_GENERATED_BODY",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_namespace",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_has_ResetDirector",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_has_Build",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_has_CanUseArt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_has_BuildPendulumDecor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_has_BuildWorkerRig",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_has_ReleaseRuntime",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_has_EnsureWorldCleanupDelegate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_fallback_paths",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_cleanup_hooks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_component_flags",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_braces_balanced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_bob_contract",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inl_tower_base_load_path",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "config_enabled_and_9_assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "config_paths_under_game_root",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "import_tool_9_meshes_7_materials",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "config_assets_match_import_mesh_list",
+      "ok": true,
+      "detail": "['SM_Pendulum_Bob', 'SM_Pendulum_Lintel', 'SM_Pendulum_PulleyStand', 'SM_Pendulum_RopeAnchor', 'SM_Pendulum_SwingRig', 'SM_Pendulum_TowerA', 'SM_Pendulum_TowerB', 'SM_PullRope_Long', 'SM_PullRope_Short']"
+    },
+    {
+      "name": "materials_in_config_match_import_tool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "material_params_config_eq_import_tool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "import_tool_textures_present",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "bob_max_radius_is_1m",
+      "ok": true,
+      "detail": "{'min': 0.7531, 'mean': 0.9067, 'max': 1.0, 'std': 0.0483, 'mean_over_max': 0.9067}"
+    },
+    {
+      "name": "bob_fullness_mean_ge_0.85",
+      "ok": true,
+      "detail": "{'min': 0.7531, 'mean': 0.9067, 'max': 1.0, 'std': 0.0483, 'mean_over_max': 0.9067}"
+    },
+    {
+      "name": "bob_bbox_round_and_full",
+      "ok": true,
+      "detail": "[1.7684, 1.7684, 1.7682]"
+    },
+    {
+      "name": "bob_tris_budget",
+      "ok": true,
+      "detail": "30000"
+    },
+    {
+      "name": "bob_native_uv_preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bob_sculpt_from_real_scan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two_towers_present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tower_SM_Pendulum_TowerA_slots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tower_SM_Pendulum_TowerA_tris_budget",
+      "ok": true,
+      "detail": "30288"
+    },
+    {
+      "name": "tower_SM_Pendulum_TowerA_height",
+      "ok": true,
+      "detail": "20.9643"
+    },
+    {
+      "name": "tower_SM_Pendulum_TowerA_taper_bbox",
+      "ok": true,
+      "detail": "[3.6475, 3.4239, 20.9643]"
+    },
+    {
+      "name": "tower_SM_Pendulum_TowerB_slots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tower_SM_Pendulum_TowerB_tris_budget",
+      "ok": true,
+      "detail": "30288"
+    },
+    {
+      "name": "tower_SM_Pendulum_TowerB_height",
+      "ok": true,
+      "detail": "20.9688"
+    },
+    {
+      "name": "tower_SM_Pendulum_TowerB_taper_bbox",
+      "ok": true,
+      "detail": "[3.4743, 3.3561, 20.9688]"
+    },
+    {
+      "name": "lintel_slots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lintel_tris_budget",
+      "ok": true,
+      "detail": "18392"
+    },
+    {
+      "name": "lintel_bearing_cheeks_recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "swing_slots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "swing_tris_budget",
+      "ok": true,
+      "detail": "59488"
+    },
+    {
+      "name": "swing_clearances_positive",
+      "ok": true,
+      "detail": "[0.0047, 0.0043]"
+    },
+    {
+      "name": "swing_has_4_cradle_slings_under_bottom",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "swing_8_vertical_ropes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "swing_eye_matches_axle",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pulley_assets_present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pulley_slots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anchor_slots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pull_rope_slots",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "import_mesh_slots_match_reports",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fbx_SM_Pendulum_TowerA",
+      "ok": true,
+      "detail": "1100700"
+    },
+    {
+      "name": "fbx_SM_Pendulum_TowerB",
+      "ok": true,
+      "detail": "1100204"
+    },
+    {
+      "name": "fbx_SM_Pendulum_Bob",
+      "ok": true,
+      "detail": "984508"
+    },
+    {
+      "name": "fbx_SM_Pendulum_Lintel",
+      "ok": true,
+      "detail": "459164"
+    },
+    {
+      "name": "fbx_SM_Pendulum_SwingRig",
+      "ok": true,
+      "detail": "1490060"
+    },
+    {
+      "name": "fbx_SM_Pendulum_PulleyStand",
+      "ok": true,
+      "detail": "1154828"
+    },
+    {
+      "name": "fbx_SM_Pendulum_RopeAnchor",
+      "ok": true,
+      "detail": "256524"
+    },
+    {
+      "name": "fbx_SM_PullRope_Short",
+      "ok": true,
+      "detail": "42636"
+    },
+    {
+      "name": "fbx_SM_PullRope_Long",
+      "ok": true,
+      "detail": "49020"
+    },
+    {
+      "name": "texture_manifest_files_match",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "texture_licenses_recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all_textures_2k",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no_virtual_texture_assets",
+      "ok": true,
+      "detail": "no uasset/VT delivered; only source images + FBX + blend"
+    },
+    {
+      "name": "sources_manifest_cc0_only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "textures_dir_matches_manifest",
+      "ok": true,
+      "detail": "{'actual': 18, 'expected': 18}"
+    },
+    {
+      "name": "python_tools_syntax_ok",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "import_tool_mock_flow_ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "git_apply_check_patch_clean",
+      "ok": true,
+      "detail": "['exit_code=0', 'git.exe : Checking patch Source/ThreeBody/ThreeBodyPendulumArt.inl...']"
+    }
+  ]
+}

@@ -1,0 +1,562 @@
+{
+ "schema": 1,
+ "kind": "msr_continuity_report",
+ "generated_at": "2026-12-22T19:07:08",
+ "note": "Full-skeleton in-place positional distances on the 93-bone official UEFN skeleton (root-relative component space, cm). Real official keyframes only.",
+ "checks": [
+  {
+   "id": "facing_Run_Loop_F",
+   "kind": "facing",
+   "description": "Run_Loop_F: travel yaw vs in-place shoulder facing after root removal",
+   "travel_yaw_deg": 90.0,
+   "shoulder_inplace_yaw_mean_deg": 85.937,
+   "shoulder_vs_travel_mean_deg": -4.063,
+   "note": "Official full-body forward clip; removing root leaves the body facing source travel direction (unlike root-only rotated diagonal derivation).",
+   "pass_rule": "abs(shoulder_vs_travel_mean_deg) <= 20 deg (run/walk natural torso counter-rotation; walk/run < 5 deg)",
+   "pass": true
+  },
+  {
+   "id": "facing_Walk_Loop_F",
+   "kind": "facing",
+   "description": "Walk_Loop_F: travel yaw vs in-place shoulder facing after root removal",
+   "travel_yaw_deg": 90.0,
+   "shoulder_inplace_yaw_mean_deg": 89.375,
+   "shoulder_vs_travel_mean_deg": -0.625,
+   "note": "Official full-body forward clip; removing root leaves the body facing source travel direction (unlike root-only rotated diagonal derivation).",
+   "pass_rule": "abs(shoulder_vs_travel_mean_deg) <= 20 deg (run/walk natural torso counter-rotation; walk/run < 5 deg)",
+   "pass": true
+  },
+  {
+   "id": "facing_Crouch_Loop_F",
+   "kind": "facing",
+   "description": "Crouch_Loop_F: travel yaw vs in-place shoulder facing after root removal",
+   "travel_yaw_deg": 90.0,
+   "shoulder_inplace_yaw_mean_deg": 106.247,
+   "shoulder_vs_travel_mean_deg": 16.247,
+   "note": "Official full-body forward clip; removing root leaves the body facing source travel direction (unlike root-only rotated diagonal derivation).",
+   "pass_rule": "abs(shoulder_vs_travel_mean_deg) <= 20 deg (run/walk natural torso counter-rotation; walk/run < 5 deg)",
+   "pass": true
+  },
+  {
+   "id": "run_start_first_to_idle",
+   "kind": "continuity",
+   "description": "Run_Start_F_Lfoot f0 vs Relaxed Stand Idle f0",
+   "bones": 93,
+   "max_cm": 0.0,
+   "avg_cm": 0.0,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "run_start_last_to_run_loop",
+   "kind": "continuity",
+   "description": "Run_Start_F_Lfoot f90 vs Run_Loop_F best phase",
+   "frame": 75,
+   "time_sec": 2.5,
+   "max_cm": 7.233,
+   "avg_cm": 2.747,
+   "pelvis_cm": 1.399,
+   "pass_rule": "max_cm <= 10 (short blend advised)",
+   "pass": true
+  },
+  {
+   "id": "run_start_profile",
+   "kind": "info",
+   "description": "Run_Start_F_Lfoot root speed profile",
+   "first_speed_cm_s": 0.28,
+   "max_speed_cm_s": 380.05,
+   "last_3frame_avg_speed_cm_s": 375.0,
+   "root_net_xyz_cm": [
+    0.0,
+    998.951,
+    0.0
+   ]
+  },
+  {
+   "id": "run_stop_first_to_run_loop",
+   "kind": "continuity",
+   "description": "Run_Stop_F_Lfoot f0 vs Run_Loop_F best phase",
+   "frame": 55,
+   "time_sec": 1.833,
+   "max_cm": 0.995,
+   "avg_cm": 0.058,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 1.5",
+   "pass": true
+  },
+  {
+   "id": "run_stop_last_to_idle",
+   "kind": "continuity",
+   "description": "Run_Stop_F_Lfoot f115 vs Relaxed Stand Idle f0",
+   "bones": 93,
+   "max_cm": 0.166,
+   "avg_cm": 0.012,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "run_stop_profile",
+   "kind": "info",
+   "description": "Run_Stop_F_Lfoot deceleration landmarks",
+   "first_speed_cm_s": 375.0,
+   "last_move_over_1cm_s_frame": 44,
+   "last_move_sec": 1.467,
+   "root_net_xyz_cm": [
+    0.0,
+    407.699,
+    0.0
+   ],
+   "tail_note": "f44 root stops; recovery sway settles to exact idle pose at f115 (3.833s). Blend out after root stop is integration choice."
+  },
+  {
+   "id": "walk_start_first_to_idle",
+   "kind": "continuity",
+   "description": "Walk_Start_F_Lfoot f0 vs Relaxed Stand Idle f0",
+   "bones": 93,
+   "max_cm": 0.0,
+   "avg_cm": 0.0,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "walk_start_last_to_walk_loop",
+   "kind": "continuity",
+   "description": "Walk_Start_F_Lfoot f105 vs Walk_Loop_F best phase",
+   "frame": 92,
+   "time_sec": 3.067,
+   "max_cm": 0.23,
+   "avg_cm": 0.019,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "walk_stop_first_to_walk_loop",
+   "kind": "continuity",
+   "description": "Walk_Stop_F_Lfoot f0 vs Walk_Loop_F best phase",
+   "frame": 82,
+   "time_sec": 2.733,
+   "max_cm": 0.265,
+   "avg_cm": 0.026,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "walk_stop_last_to_idle",
+   "kind": "continuity",
+   "description": "Walk_Stop_F_Lfoot f111 vs Relaxed Stand Idle f0",
+   "bones": 93,
+   "max_cm": 0.0,
+   "avg_cm": 0.0,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "stand_turn_endpoints_to_idle",
+   "kind": "continuity",
+   "description": "Stand_Turn_090_L start/end local pose vs Relaxed Stand Idle f0",
+   "start": {
+    "bones": 93,
+    "max_cm": 0.0,
+    "avg_cm": 0.0,
+    "pelvis_cm": 0.0
+   },
+   "end": {
+    "bones": 93,
+    "max_cm": 0.0,
+    "avg_cm": 0.0,
+    "pelvis_cm": 0.0
+   },
+   "pass_rule": "both max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "stand_turn_root_yaw",
+   "kind": "continuity",
+   "description": "Stand_Turn_090_L root yaw change (preserved only with root motion)",
+   "keys": 61,
+   "travel_yaw_deg": null,
+   "root_yaw_mean_deg": -81.701,
+   "root_yaw_first_last_deg": [
+    0.0,
+    -90.0
+   ],
+   "pelvis_local_yaw_mean_deg": -156.057,
+   "pelvis_local_yaw_first_last_deg": [
+    -138.458,
+    -138.458
+   ],
+   "shoulder_inplace_yaw_mean_deg": 102.401,
+   "shoulder_inplace_yaw_first_last_deg": [
+    95.078,
+    95.078
+   ],
+   "pass_rule": "root yaw change == -90 deg",
+   "pass": true
+  },
+  {
+   "id": "run_turn_first_to_run_loop",
+   "kind": "continuity",
+   "description": "Run_Turn_L_090_Lfoot f0 vs Run_Loop_F best phase",
+   "frame": 55,
+   "time_sec": 1.833,
+   "max_cm": 0.947,
+   "avg_cm": 0.073,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 1.5",
+   "pass": true
+  },
+  {
+   "id": "run_turn_last_to_run_loop",
+   "kind": "continuity",
+   "description": "Run_Turn_L_090_Lfoot f118 vs Run_Loop_F best phase",
+   "frame": 53,
+   "time_sec": 1.767,
+   "max_cm": 5.43,
+   "avg_cm": 2.713,
+   "pelvis_cm": 1.433,
+   "pass_rule": "max_cm <= 8 (short blend advised)",
+   "pass": true
+  },
+  {
+   "id": "run_turn_root_motion",
+   "kind": "continuity",
+   "description": "Run_Turn_L_090_Lfoot root rotation / travel",
+   "keys": 119,
+   "travel_yaw_deg": 112.793,
+   "root_yaw_mean_deg": 28.739,
+   "root_yaw_first_last_deg": [
+    90.0,
+    0.0
+   ],
+   "pelvis_local_yaw_mean_deg": 82.012,
+   "pelvis_local_yaw_first_last_deg": [
+    76.445,
+    82.637
+   ],
+   "shoulder_inplace_yaw_mean_deg": 92.811,
+   "shoulder_inplace_yaw_first_last_deg": [
+    102.736,
+    105.502
+   ],
+   "pass_rule": "root yaw change == -90 deg",
+   "pass": true
+  },
+  {
+   "id": "run_pivot_first_to_run_loop",
+   "kind": "continuity",
+   "description": "Run_Pivot_F_B_Lfoot f0 vs Run_Loop_F phase 45..69",
+   "frame": 54,
+   "time_sec": 1.8,
+   "max_cm": 5.129,
+   "avg_cm": 0.269,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 6",
+   "pass": true
+  },
+  {
+   "id": "run_pivot_backpedal_reversal",
+   "kind": "continuity",
+   "description": "Run_Pivot_F_B_Lfoot: official Pivot is backpedal-style reversal (hips twist, torso/head keep forward), not a 180-deg body turn",
+   "root_net_xyz_cm": [
+    0.0,
+    -496.756,
+    0.0
+   ],
+   "root_path_xy_cm": 1325.223,
+   "root_forward_peak_from_start_cm": 414.233,
+   "root_end_from_start_cm": -496.756,
+   "root_yaw_change_deg": 0.0,
+   "shoulder_facing_change_deg": 25.22,
+   "head_yaw_change_deg": 2.47,
+   "pelvis_local_yaw_twist_deg": 114.4,
+   "note": "Measured from official keys: root moves +Y ~414cm to origin then reverses to -497cm net; root yaw stays 0, torso/head still face roughly +Y after pivot. Use as official Pivot/backpedal; for a full 180-deg body turn expand reserve M_Relaxed_Run_Turn_L_180_Lfoot.",
+   "pass_rule": "root yaw |d|<5 AND shoulder |d|<45 AND |pelvis twist|>=80 AND forward peak>=300cm AND net Y<=-400cm",
+   "pass": true
+  },
+  {
+   "id": "reserve_run_turn_l_180",
+   "kind": "reserve",
+   "description": "Reserve candidate M_Relaxed_Run_Turn_L_180_Lfoot (full 180-deg run turn, not emitted by default)",
+   "length_sec": 4.0,
+   "frames": 120,
+   "root_yaw_first_last_deg": [
+    0.0,
+    -180.0
+   ],
+   "shoulder_inplace_yaw_first_last_deg": [
+    102.736,
+    105.502
+   ],
+   "root_net_xyz_cm": [
+    0.0,
+    -596.469,
+    0.0
+   ],
+   "avg_speed_cm_s": 340.62,
+   "first_vs_run_loop": {
+    "frame": 55,
+    "time_sec": 1.833,
+    "max_cm": 0.947,
+    "avg_cm": 0.073,
+    "pelvis_cm": 0.0
+   },
+   "last_vs_run_loop": {
+    "frame": 53,
+    "time_sec": 1.767,
+    "max_cm": 5.43,
+    "avg_cm": 2.713,
+    "pelvis_cm": 1.433
+   }
+  },
+  {
+   "id": "jump_start_first_to_idle",
+   "kind": "continuity",
+   "description": "Jump_Start f0 vs Relaxed Stand Idle f0",
+   "bones": 93,
+   "max_cm": 0.0,
+   "avg_cm": 0.0,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "jump_start_root_arc",
+   "kind": "info",
+   "description": "Jump_Start raw root Z arc (offline official keys)",
+   "apex_frame": 35,
+   "apex_time_sec": 1.167,
+   "apex_root_z_cm": 103.3,
+   "end_root_z_cm": -626.866,
+   "root_net_xyz_cm": [
+    0.0,
+    0.0,
+    -626.866
+   ],
+   "output_policy": "remove_root_zero_lock (HasRootMotion=false, overlay compatible); full source root arc kept in bundle for optional preserve_root policy"
+  },
+  {
+   "id": "jump_land_contact",
+   "kind": "continuity",
+   "description": "Jump_Land official ground contact frame",
+   "contact_frame": 15,
+   "contact_time_sec": 0.5,
+   "root_at_contact": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "root_start_xyz_cm": [
+    0.0,
+    -168.159,
+    474.041
+   ],
+   "trim": [
+    15,
+    115
+   ],
+   "output_frames": 100,
+   "output_length_sec": 3.3333,
+   "pass_rule": "root Z == 0 and Y == 0 at contact",
+   "pass": true
+  },
+  {
+   "id": "jump_land_end_to_idle",
+   "kind": "continuity",
+   "description": "Jump_Land official end f115 vs Relaxed Stand Idle f0",
+   "bones": 93,
+   "max_cm": 0.0,
+   "avg_cm": 0.0,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "jump_start_end_vs_fall_loop_gap",
+   "kind": "blend_gap",
+   "description": "Jump_Start end pose vs existing FallLoop best phase (blend gap)",
+   "frame": 19,
+   "time_sec": 0.633,
+   "max_cm": 33.401,
+   "avg_cm": 18.206,
+   "pelvis_cm": 18.174
+  },
+  {
+   "id": "jump_land_contact_vs_fall_loop_gap",
+   "kind": "blend_gap",
+   "description": "Jump_Land contact pose vs existing FallLoop best phase (blend gap)",
+   "frame": 69,
+   "time_sec": 2.3,
+   "max_cm": 24.878,
+   "avg_cm": 16.057,
+   "pelvis_cm": 11.413
+  },
+  {
+   "id": "stand_to_crouch_endpoints",
+   "kind": "continuity",
+   "description": "stand_to_crouch: start vs Relaxed Stand Idle, end vs deep Crouch Idle Loop",
+   "start": {
+    "bones": 93,
+    "max_cm": 0.0,
+    "avg_cm": 0.0,
+    "pelvis_cm": 0.0
+   },
+   "end": {
+    "bones": 93,
+    "max_cm": 0.0,
+    "avg_cm": 0.0,
+    "pelvis_cm": 0.0
+   },
+   "pass_rule": "both max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "crouch_to_stand_endpoints",
+   "kind": "continuity",
+   "description": "crouch_to_stand: start vs deep Crouch Idle Loop, end vs Relaxed Stand Idle",
+   "start": {
+    "bones": 93,
+    "max_cm": 0.0,
+    "avg_cm": 0.0,
+    "pelvis_cm": 0.0
+   },
+   "end": {
+    "bones": 93,
+    "max_cm": 0.0,
+    "avg_cm": 0.0,
+    "pelvis_cm": 0.0
+   },
+   "pass_rule": "both max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "crouch_break_v01_first_to_crouch_idle",
+   "kind": "continuity",
+   "description": "M_Neutral_Crouch_Idle_Break_v01 f0 vs M_Neutral_Crouch_Idle_Loop f0",
+   "bones": 93,
+   "max_cm": 0.004,
+   "avg_cm": 0.001,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "crouch_break_v02_first_to_crouch_idle",
+   "kind": "continuity",
+   "description": "M_Neutral_Crouch_Idle_Break_v02 f0 vs M_Neutral_Crouch_Idle_Loop f0",
+   "bones": 93,
+   "max_cm": 0.004,
+   "avg_cm": 0.001,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "crouch_break_v03_first_to_crouch_idle",
+   "kind": "continuity",
+   "description": "M_Neutral_Crouch_Idle_Break_v03 f0 vs M_Neutral_Crouch_Idle_Loop f0",
+   "bones": 93,
+   "max_cm": 0.004,
+   "avg_cm": 0.001,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "crouch_break_v04_first_to_crouch_idle",
+   "kind": "continuity",
+   "description": "M_Neutral_Crouch_Idle_Break_v04 f0 vs M_Neutral_Crouch_Idle_Loop f0",
+   "bones": 93,
+   "max_cm": 0.004,
+   "avg_cm": 0.001,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "crouch_break_v05_first_to_crouch_idle",
+   "kind": "continuity",
+   "description": "M_Neutral_Crouch_Idle_Break_v05 f0 vs M_Neutral_Crouch_Idle_Loop f0",
+   "bones": 93,
+   "max_cm": 0.004,
+   "avg_cm": 0.001,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "crouch_stop_last_to_crouch_idle",
+   "kind": "continuity",
+   "description": "Crouch_Stop_F_Lfoot f150 vs deep Crouch Idle Loop f0",
+   "bones": 93,
+   "max_cm": 0.101,
+   "avg_cm": 0.029,
+   "pelvis_cm": 0.0,
+   "pass_rule": "max_cm <= 0.5",
+   "pass": true
+  },
+  {
+   "id": "crouch_stop_first_to_crouch_loop",
+   "kind": "continuity",
+   "description": "Crouch_Stop_F_Lfoot f0 vs Crouch_Loop_F best phase",
+   "frame": 22,
+   "time_sec": 0.733,
+   "max_cm": 5.48,
+   "avg_cm": 1.931,
+   "pelvis_cm": 1.52,
+   "pass_rule": "max_cm <= 8 / avg <= 4 (short blend advised)",
+   "pass": true
+  },
+  {
+   "id": "crouch_height_gap",
+   "kind": "limitation",
+   "description": "Height gap between official high crouch loop and deep crouch idle",
+   "crouch_loop_pelvis_avg_cm": 68.378,
+   "crouch_idle_pelvis_avg_cm": 43.441,
+   "gap_cm": 24.937,
+   "bridge": "M_Neutral_Crouch_Stop_F_Lfoot start pose matches Crouch_Loop_F f22 (5.48cm max) and ends at deep crouch idle (0.10cm max)."
+  },
+  {
+   "id": "lookatpoi_idle_vs_official_relaxed_idle",
+   "kind": "comparison",
+   "description": "LookAtPOI idle f0 vs official Relaxed Stand Idle f0",
+   "bones": 93,
+   "max_cm": 25.084,
+   "avg_cm": 5.544,
+   "pelvis_cm": 0.906,
+   "rot_max_deg": 90.0,
+   "rot_avg_deg": 12.804,
+   "note": "Includes LookAt helper bone 'poi'; the 90-deg max local-rotation difference is on poi."
+  },
+  {
+   "id": "lookatpoi_walk_vs_official_relaxed_walk_loop",
+   "kind": "comparison",
+   "description": "LookAtPOI walk f0 vs official Relaxed Walk Loop f0",
+   "bones": 93,
+   "max_cm": 36.034,
+   "avg_cm": 0.387,
+   "pelvis_cm": 0.0,
+   "rot_max_deg": 90.0,
+   "rot_avg_deg": 0.968,
+   "note": "Includes LookAt helper bone 'poi'; the 90-deg max local-rotation difference is on poi."
+  },
+  {
+   "id": "lookatpoi_crouch_vs_official_neutral_crouch_loop",
+   "kind": "comparison",
+   "description": "LookAtPOI crouch f0 vs official Neutral Crouch Loop f0",
+   "bones": 93,
+   "max_cm": 77.014,
+   "avg_cm": 0.864,
+   "pelvis_cm": 0.0,
+   "rot_max_deg": 90.0,
+   "rot_avg_deg": 2.522,
+   "note": "Includes LookAt helper bone 'poi'; the 90-deg max local-rotation difference is on poi."
+  }
+ ],
+ "failed_checks": []
+}

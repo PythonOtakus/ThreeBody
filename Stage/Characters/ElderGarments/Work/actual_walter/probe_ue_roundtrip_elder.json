@@ -1,0 +1,94 @@
+{
+  "objects": [
+    [
+      "Wenwang_MetaHuman_Rig",
+      "ARMATURE",
+      null,
+      342
+    ],
+    [
+      "SK_Wenwang_ElderGarments_TestSkel.001",
+      "MESH",
+      87085,
+      null
+    ],
+    [
+      "SK_Wenwang_ElderGarments_TestSkel",
+      "EMPTY",
+      null,
+      null
+    ]
+  ],
+  "mesh": {
+    "name": "SK_Wenwang_ElderGarments_TestSkel.001",
+    "verts": 87085,
+    "polys": 142844,
+    "vgroups": 103,
+    "zero_weight_verts": 0,
+    "weight_sum_min": 0.9999999625142664,
+    "weight_sum_mean": 1.0000000151965327,
+    "weight_sum_max": 1.0000000521540642,
+    "max_influences": 4,
+    "bounds_min": [
+      -0.55,
+      -0.261,
+      -0.009
+    ],
+    "bounds_max": [
+      0.539,
+      0.275,
+      1.559
+    ],
+    "top_groups": [
+      [
+        "pelvis",
+        13182.3
+      ],
+      [
+        "spine_04",
+        7664.7
+      ],
+      [
+        "spine_01",
+        6511.2
+      ],
+      [
+        "spine_05",
+        6098.6
+      ],
+      [
+        "spine_02",
+        4679.8
+      ],
+      [
+        "upperarm_twist_02_l",
+        4209.4
+      ],
+      [
+        "spine_03",
+        4107.1
+      ],
+      [
+        "upperarm_twist_02_r",
+        3634.3
+      ],
+      [
+        "upperarm_twist_01_r",
+        2221.8
+      ],
+      [
+        "upperarm_twist_01_l",
+        1941.7
+      ],
+      [
+        "thigh_r",
+        1486.5
+      ],
+      [
+        "calf_twist_01_l",
+        1350.8
+      ]
+    ],
+    "vgroups_not_in_arm": []
+  }
+}

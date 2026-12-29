@@ -1,0 +1,28 @@
+{
+  "start_time": "2026-12-22 21:57:31",
+  "success": true,
+  "project_dir": "E:\\Projects\\ThreeBody",
+  "stage_dir": "E:\\Projects\\ThreeBody\\Stage\\WenwangCast",
+  "source_files": {
+    "T_WenwangWardrobe_BC.png": 8383893,
+    "T_WenwangWardrobe_N.png": 3789883,
+    "T_WenwangWardrobe_ORM.png": 6335183
+  },
+  "imported": {
+    "T_WenwangWardrobe_BC": true,
+    "T_WenwangWardrobe_N": true,
+    "T_WenwangWardrobe_ORM": true
+  },
+  "material_path": "/Game/Chaoge/WenwangCast/Wardrobe/M_WenwangWardrobe.M_WenwangWardrobe",
+  "material_info": {
+    "reused": false,
+    "texture_parameters": [
+      "BaseColorTex",
+      "NormalTex",
+      "OrmTex"
+    ],
+    "node_count": 15
+  },
+  "reader_material_path": "/Game/Chaoge/WenwangCast/Wardrobe/M_WenwangWardrobe.M_WenwangWardrobe",
+  "end_time": "2026-12-22 21:57:43"
+}

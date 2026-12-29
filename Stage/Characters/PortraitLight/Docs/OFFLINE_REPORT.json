@@ -1,0 +1,595 @@
+{
+  "action": "portrait_light_offline_verification",
+  "timestamp": "2026-12-22T16:20:50",
+  "scope": "offline only: no UE start/compile/PIE/MCP/system changes; project Source/Content/Script/Config/Tools untouched",
+  "meta": {
+    "project": "E:\\Projects\\ThreeBody",
+    "stage": "E:\\Projects\\ThreeBody\\Stage\\PortraitLight",
+    "targetRoot": "E:\\Projects\\ThreeBody",
+    "baselineTargetSha256": "0a86f848f85f2385d4714696c37d097ca96557ce51616ee7b2ba47eac6aeed26",
+    "candidateTargetSha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887",
+    "targetState": "installed",
+    "inlSha256": "4c4dce84bfe8b0f484976c3c9527e55a0e0e677031558f98ccc89bacd8aa5c15",
+    "inlBytes": 46456,
+    "configSha256": "2cbe315feba228a21a46ed55b7e85c198a173eabbba23d3325a4d92339805a4c",
+    "engineEvidence": {
+      "root": "E:\\DevTools\\UE_5.9",
+      "present": 10,
+      "missing": []
+    },
+    "referenceMetrics": {
+      "passed": 26,
+      "failed": 0,
+      "images": [
+        "hero_02_backlit",
+        "hero_05b_sunlit_control",
+        "bo_08_closeup_upper",
+        "guard_diag_exp00_baseline",
+        "guard_diag_exp01_key_control",
+        "night_12_ending",
+        "fab_11_trio_day_control"
+      ],
+      "path": "E:\\Projects\\ThreeBody\\Stage\\PortraitLight\\Docs\\evidence\\reference_metrics.json"
+    },
+    "predictedBacklitSrgb": {
+      "dusk": {
+        "skin_srgb": 68.8,
+        "cloth_srgb": 30.5,
+        "hair_srgb": 19.7
+      },
+      "night": {
+        "skin_srgb": 46.4,
+        "cloth_srgb": 18.5,
+        "hair_srgb": 10.5
+      },
+      "heat": {
+        "skin_srgb": 66.5,
+        "cloth_srgb": 29.3,
+        "hair_srgb": 18.7
+      },
+      "blue": {
+        "skin_srgb": 55.3,
+        "cloth_srgb": 23.2,
+        "hair_srgb": 14.1
+      }
+    },
+    "nightCampfireSrgb": {
+      "skin_srgb": 54.2,
+      "cloth_srgb": 22.7,
+      "hair_srgb": 13.7
+    },
+    "reviewThresholdLogic": {
+      "positiveScenarios": 8,
+      "negativeCases": 5
+    }
+  },
+  "passed": 80,
+  "failed": 0,
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "baseline hashes manifest exists",
+      "pass": true,
+      "detail": "E:\\Projects\\ThreeBody\\Stage\\PortraitLight\\Baseline\\baseline_hashes.json"
+    },
+    {
+      "name": "stage baseline WorldDirector.cpp exists",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stage candidate WorldDirector.cpp exists",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "baseline snapshot matches manifest hash",
+      "pass": true,
+      "detail": "0a86f848f85f2385d4714696c37d097ca96557ce51616ee7b2ba47eac6aeed26"
+    },
+    {
+      "name": "real project WorldDirector.cpp is baseline or installed candidate",
+      "pass": true,
+      "detail": {
+        "actual": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887",
+        "baseline": "0a86f848f85f2385d4714696c37d097ca96557ce51616ee7b2ba47eac6aeed26",
+        "candidate": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887"
+      }
+    },
+    {
+      "name": "target WorldDirector.cpp is baseline or installed candidate",
+      "pass": true,
+      "detail": {
+        "targetSha": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887",
+        "state": "installed"
+      }
+    },
+    {
+      "name": "all control files unchanged (header/guard/follower/hero/config/ignore untouched; known cloth fix exact-hash allowed)",
+      "pass": true,
+      "detail": {
+        "checked": 16,
+        "changed": [],
+        "knownUpdates": [
+          "Content/Data/threebody-hero-next.json"
+        ]
+      }
+    },
+    {
+      "name": "candidate keeps UTF-8 BOM and LF-only line endings",
+      "pass": true,
+      "detail": {
+        "bom": true,
+        "crlf": 0
+      }
+    },
+    {
+      "name": "minimal diff: exactly 5 added lines, 0 removed, 0 replaced",
+      "pass": true,
+      "detail": {
+        "added": [
+          "#include \"ThreeBodyPortraitLight.inl\"",
+          "\tThreeBodyPortraitLight::ResetDirector(this);",
+          "\tThreeBodyPortraitLight::Build(this);",
+          "\tThreeBodyPortraitLight::TagFigureRoot(Root, static_cast<int32>(Which));",
+          "\tThreeBodyPortraitLight::Tick(this, Time, DeltaTime, FocusCm);"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "name": "no header/reflection files added to stage",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "installed .inl exists",
+      "pass": true,
+      "detail": "E:\\Projects\\ThreeBody\\Source\\ThreeBody\\ThreeBodyPortraitLight.inl"
+    },
+    {
+      "name": "no UCLASS reflection in .inl",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no USTRUCT reflection in .inl",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no UENUM reflection in .inl",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no UPROPERTY reflection in .inl",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no UFUNCTION reflection in .inl",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no GENERATED_BODY reflection in .inl",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": ".inl forbidden API absent: material override",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": ".inl forbidden API absent: emissive",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": ".inl forbidden API absent: post process",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": ".inl forbidden API absent: auto exposure",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": ".inl forbidden API absent: raw console exec",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": ".inl forbidden API absent: asset load",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": ".inl forbidden API absent: strong object ptr",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": ".inl forbidden API absent: shadow enabled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": ".inl forbidden API absent: extra shadow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all required safety/log/lighting tokens present in .inl",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "only whitelisted static locals (heap TMap pointer + delegate handle; no static ctors/destructors)",
+      "pass": true,
+      "detail": {
+        "staticLines": [
+          "static TMap<TWeakObjectPtr<AThreeBodyWorldDirector>, TSharedPtr<FRuntime>>* Map =",
+          "static FDelegateHandle Handle;"
+        ],
+        "bad": []
+      }
+    },
+    {
+      "name": "heap-backed RuntimeMap never destroyed at DLL unload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "three lights configured movable/channel-1/shadowless",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no manual Destroy of unrelated components; only own 3 light components destroyed on ResetDirector",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "camera-turn smoothing / focus crossfade present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sun-facing fill attenuation present and smoothly followed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fire response subtle & bounded in code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "installed JSON config exists",
+      "pass": true,
+      "detail": "E:\\Projects\\ThreeBody\\Content\\Data\\threebody-portrait-light.json"
+    },
+    {
+      "name": "JSON config passes schema/safety invariants",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON config is canonical/deterministic",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C++ default scalars match JSON config",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "C++ four sky profile defaults match JSON",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "CVar name/default documented and implemented",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "UE 5.9 local source confirms lighting channels + light flags + console lifecycle APIs",
+      "pass": true,
+      "detail": {
+        "present": 10,
+        "missing": []
+      }
+    },
+    {
+      "name": "renderer baseline still r.DynamicGlobalIlluminationMethod=0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "renderer baseline still r.ReflectionMethod=0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "renderer baseline still r.DefaultFeature.AutoExposure=False",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "renderer baseline still r.Shadow.Virtual.Enable=0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "real baseline screenshots: reference metrics expected-pass checks",
+      "pass": true,
+      "detail": {
+        "passed": 26,
+        "failed": 0
+      }
+    },
+    {
+      "name": "real evidence: hero backlit torso near-black (p50<=8, >=45% pixels <=4)",
+      "pass": true,
+      "detail": {
+        "p50": 3.0,
+        "frac_le_4": 0.625
+      }
+    },
+    {
+      "name": "real evidence: Bo shadow-half face near-black vs lit-half healthy",
+      "pass": true,
+      "detail": {
+        "shadow_p50": 2.5,
+        "shadow_lo4": 0.726,
+        "lit_p50": 115.32
+      }
+    },
+    {
+      "name": "real evidence: guard baseline face dark; diagnostic key control readable",
+      "pass": true,
+      "detail": {
+        "baseline_p50": 9.73,
+        "key_p50": 111.39
+      }
+    },
+    {
+      "name": "real evidence: night ending hero dark while ground remains visible",
+      "pass": true,
+      "detail": {
+        "hero_p50": 12.13,
+        "ground_p50": 55.67
+      }
+    },
+    {
+      "name": "lighting budget simulation all checks pass",
+      "pass": true,
+      "detail": {
+        "passed": 32,
+        "failed": 0
+      }
+    },
+    {
+      "name": "predicted backlit readability across all four skies",
+      "pass": true,
+      "detail": {
+        "dusk": {
+          "skin_srgb": 68.8,
+          "cloth_srgb": 30.5,
+          "hair_srgb": 19.7
+        },
+        "night": {
+          "skin_srgb": 46.4,
+          "cloth_srgb": 18.5,
+          "hair_srgb": 10.5
+        },
+        "heat": {
+          "skin_srgb": 66.5,
+          "cloth_srgb": 29.3,
+          "hair_srgb": 18.7
+        },
+        "blue": {
+          "skin_srgb": 55.3,
+          "cloth_srgb": 23.2,
+          "hair_srgb": 14.1
+        }
+      }
+    },
+    {
+      "name": "predicted night stays moodier than dusk and below clip",
+      "pass": true,
+      "detail": {
+        "dusk": 68.8,
+        "night": 46.4
+      }
+    },
+    {
+      "name": "predicted campfire night readable",
+      "pass": true,
+      "detail": {
+        "skin_srgb": 54.2,
+        "cloth_srgb": 22.7,
+        "hair_srgb": 13.7
+      }
+    },
+    {
+      "name": "unified patches exist (>=2)",
+      "pass": true,
+      "detail": [
+        "01_ThreeBodyWorldDirector.cpp.patch",
+        "02_portrait_light_new_files.patch",
+        "03_docs.patch"
+      ]
+    },
+    {
+      "name": "git executable available for patch replay",
+      "pass": true,
+      "detail": "C:\\Program Files\\Git\\cmd\\git.EXE"
+    },
+    {
+      "name": "sandbox: patch 01 git apply --check passes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sandbox: patch 01 replays WorldDirector.cpp byte-exactly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sandbox: patch 02 new-files git apply --check passes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sandbox: patch 02 replays new runtime/config/tools byte-exactly",
+      "pass": true,
+      "detail": {
+        "stderr": "",
+        "mismatch": []
+      }
+    },
+    {
+      "name": "sandbox: optional docs patch git apply --check passes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sandbox: docs patch replays byte-exactly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "installer script exists",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "installer dry-run exit 0 and writes nothing",
+      "pass": true,
+      "detail": {
+        "rc": 0,
+        "out": "ortraitLight/verify_portrait_light.py\n  [create] Tools/PortraitLight/install_portrait_light.py\n  [create] Tools/PortraitLight/review_portrait_light.py\n[DRY-RUN] would write 10 file(s); use --apply to install (backup root: E:\\Projects\\ThreeBody\\Stage\\PortraitLight\\Sandbox\\installer_yvy8fu7p\\Backups)\n",
+        "err": ""
+      }
+    },
+    {
+      "name": "installer apply copies candidate/runtime/config/tools byte-exactly",
+      "pass": true,
+      "detail": {
+        "rc": 0,
+        "out": "10 file(s); backup manifest: E:\\Projects\\ThreeBody\\Stage\\PortraitLight\\Sandbox\\installer_yvy8fu7p\\Backups\\20261222_162049\\install_manifest.json\n[OK] rollback: python \"E:\\Projects\\ThreeBody\\Stage\\PortraitLight\\Sandbox\\installer_yvy8fu7p\\proj\\Tools\\PortraitLight\\install_portrait_light.py\" --restore-backup \"E:\\Projects\\ThreeBody\\Stage\\PortraitLight\\Sandbox\\installer_yvy8fu7p\\Backups\\20261222_162049\"\n",
+        "err": ""
+      }
+    },
+    {
+      "name": "installer created timestamped backup manifest + baseline backup",
+      "pass": true,
+      "detail": [
+        "20261222_162049"
+      ]
+    },
+    {
+      "name": "installer re-apply is idempotent (already installed, no new backup)",
+      "pass": true,
+      "detail": {
+        "rc": 0,
+        "out": "t/verify_portrait_light.py\n  [already-installed] Tools/PortraitLight/install_portrait_light.py\n  [already-installed] Tools/PortraitLight/review_portrait_light.py\n[OK] already installed; nothing to do\n"
+      }
+    },
+    {
+      "name": "installer refuses conflicting target (exit 3) without overwriting",
+      "pass": true,
+      "detail": {
+        "rc": 3,
+        "err": "[REFUSED] conflicting target files differ from baseline/staged; use --force to back up and overwrite\n"
+      }
+    },
+    {
+      "name": "installer --force backs up conflict and installs candidate",
+      "pass": true,
+      "detail": {
+        "rc": 0,
+        "dirs": [
+          "20261222_162049",
+          "20261222_162050"
+        ],
+        "err": ""
+      }
+    },
+    {
+      "name": "installer restore-backup restores baseline byte-exactly and removes new files/dirs",
+      "pass": true,
+      "detail": {
+        "rc": 0,
+        "out": "[OK] restore complete: restored_files=1 removed_new_files=9 from E:\\Projects\\ThreeBody\\Stage\\PortraitLight\\Sandbox\\installer_yvy8fu7p\\Backups\\20261222_162049\n",
+        "err": ""
+      }
+    },
+    {
+      "name": "installer restore of forced backup restores pre-force content",
+      "pass": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      }
+    },
+    {
+      "name": "all 7 tool files parse as valid Python syntax",
+      "pass": true,
+      "detail": {
+        "parsed": 7,
+        "bad": []
+      }
+    },
+    {
+      "name": "embedded UE-Python snippets in review tool compile",
+      "pass": true,
+      "detail": {
+        "blocks": 12,
+        "errors": []
+      }
+    },
+    {
+      "name": "review tool placeholder __DETAILED__ wired",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "review tool placeholder __ARGS__ wired",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "review tool placeholder __FALLBACK__ wired",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "review tool placeholder __VAL__ wired",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tool modules import cleanly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "review threshold logic accepts predicted realistic A/B profiles (8 scenarios)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "review threshold logic rejects red tint / ground wash / washed night / highlight clip / still-black",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

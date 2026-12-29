@@ -1,0 +1,140 @@
+{
+  "schema": "palaceart_alignment_check_v1",
+  "generated_source_values": {
+    "PyramidCenterX": 676.0,
+    "PyramidCenterZ": -208.0,
+    "PyramidGround": 37.6,
+    "PortalX": 661.5,
+    "PortalZ": -151.9,
+    "PortalNormalX": -0.25,
+    "PortalNormalZ": 0.9683
+  },
+  "portal_xz": [
+    661.5,
+    -151.9
+  ],
+  "center_xz": [
+    676.0,
+    -208.0
+  ],
+  "ground_z": 37.6,
+  "D_corner_radius_m": 57.943593261032746,
+  "inward": [
+    0.2502433691793722,
+    -0.968182966273295
+  ],
+  "lateral": [
+    0.968182966273295,
+    0.2502433691793722
+  ],
+  "yaw_deg": -75.50808601757973,
+  "official_corners_xz": [
+    [
+      661.5,
+      -151.9
+    ],
+    [
+      619.9,
+      -222.5
+    ],
+    [
+      690.5,
+      -264.1
+    ],
+    [
+      732.1,
+      -193.5
+    ]
+  ],
+  "computed_corners_xz": [
+    [
+      661.5,
+      -151.9
+    ],
+    [
+      619.9,
+      -222.5
+    ],
+    [
+      690.5,
+      -264.1
+    ],
+    [
+      732.1,
+      -193.5
+    ]
+  ],
+  "corner_max_error_m": 0.0,
+  "corner_matches": [
+    {
+      "computed_xz": [
+        661.5,
+        -151.9
+      ],
+      "official_xz": [
+        661.5,
+        -151.9
+      ],
+      "error_m": 0.0
+    },
+    {
+      "computed_xz": [
+        619.9,
+        -222.5
+      ],
+      "official_xz": [
+        619.9,
+        -222.5
+      ],
+      "error_m": 0.0
+    },
+    {
+      "computed_xz": [
+        690.5,
+        -264.1
+      ],
+      "official_xz": [
+        690.5,
+        -264.1
+      ],
+      "error_m": 0.0
+    },
+    {
+      "computed_xz": [
+        732.1,
+        -193.5
+      ],
+      "official_xz": [
+        732.1,
+        -193.5
+      ],
+      "error_m": 0.0
+    }
+  ],
+  "apex_world_m": [
+    676.0,
+    -208.0,
+    141.6
+  ],
+  "apex_abs_error_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "apex_ok": true,
+  "portal_axis_dot_check": 0.9999999649142813,
+  "tiers_local_z_relative_to_ground": [
+    [
+      -0.8030067682266235,
+      -58.95805358886719,
+      -0.3560621738433838
+    ],
+    [
+      116.9300308227539,
+      58.97777557373047,
+      104.0
+    ]
+  ],
+  "pendulums_and_formal_project": "not modified; protected files (including ThreeBodyWorldData.cpp/.h and ThreeBodyWorldDirector.cpp) hash-verified unchanged",
+  "pass": true
+}

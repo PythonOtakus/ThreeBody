@@ -1,0 +1,2204 @@
+{
+  "meta": {
+    "timestamp": "2026-12-22 13:16:38",
+    "offline_only": true,
+    "not_executed": [
+      "UE editor/game launch",
+      "UE MCP",
+      "UBT/UAT compile",
+      "Live Coding",
+      "PIE",
+      "screenshots",
+      "real-device motion measurement"
+    ],
+    "project": "E:\\Projects\\ThreeBody",
+    "engine_root": "E:\\DevTools\\UE_5.9",
+    "script": "Stage/MotionAudit/Tools/MotionAudit/audit_motion.py"
+  },
+  "baseline": {
+    "inl": {
+      "path": "Stage/MotionAudit/Baseline/Source/ThreeBody/ThreeBodyHeroGuardPass.inl",
+      "bytes": 80875,
+      "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237"
+    },
+    "hero_appearance_json": {
+      "path": "Stage/MotionAudit/Baseline/Content/Data/threebody-hero-next.json",
+      "bytes": 9258,
+      "sha256": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe"
+    },
+    "candidate_inl": {
+      "path": "Stage/MotionAudit/Candidate/Source/ThreeBody/ThreeBodyHeroGuardPass.inl",
+      "bytes": 107230,
+      "sha256": "00816adcdea5930371d4829b1081268eb268bf65abff8e3664c3da0b1975b8ed"
+    },
+    "candidate_motion_json": {
+      "path": "Stage/MotionAudit/Candidate/Content/Data/threebody-hero-motion.json",
+      "bytes": 3008,
+      "sha256": "b54e0079d336769f855ecd903bb9bee1bf7801f5c4db384a8d50623654cfb798"
+    }
+  },
+  "project_animations": {
+    "root": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed",
+    "count": 26,
+    "skeletons": [
+      "SK_Mannequin"
+    ],
+    "total_bytes": 14947893,
+    "assets": [
+      {
+        "name": "MM_Attack_01",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01.uasset",
+        "bytes": 757723,
+        "classify": "attack",
+        "length_sec": 1.0,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 30,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny.SKM_Manny",
+        "source_sex": "male_source(MM/Manny)",
+        "source_fbx_tail": "",
+        "sha256": "069f6f704deb527d5cbdf772f3ed62f4eabfd7269eef0a0ffd84fd17166fb7f9"
+      },
+      {
+        "name": "MM_Attack_02",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_02.uasset",
+        "bytes": 661482,
+        "classify": "attack",
+        "length_sec": 1.0,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 30,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny.SKM_Manny",
+        "source_sex": "male_source(MM/Manny)",
+        "source_fbx_tail": "",
+        "sha256": "f023079c596fa0cc12409f730bf0200f37cf9712256c3fbccec14b6c77fab9e4"
+      },
+      {
+        "name": "MM_Attack_03",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_03.uasset",
+        "bytes": 1036189,
+        "classify": "attack",
+        "length_sec": 1.666667,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 50,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny.SKM_Manny",
+        "source_sex": "male_source(MM/Manny)",
+        "source_fbx_tail": "",
+        "sha256": "5fa906e72584e2ed858c3162ba619a0e288a9c74fda3f8e8e666466ef49787c5"
+      },
+      {
+        "name": "MM_ChargedAttack",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Attack/MM_ChargedAttack.uasset",
+        "bytes": 1057990,
+        "classify": "attack",
+        "length_sec": 1.833333,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 55,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny.SKM_Manny",
+        "source_sex": "male_source(MM/Manny)",
+        "source_fbx_tail": "",
+        "sha256": "4c75e7d5312631aae38418d4b79dbf5b9dafffd7818a6bb092a2e11b7b50d1d9"
+      },
+      {
+        "name": "MF_Unarmed_Jog_Bwd",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Bwd.uasset",
+        "bytes": 445024,
+        "classify": "jog",
+        "length_sec": 1.5,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 45,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "MF_Unarmed_Jog_Bwd.fbx",
+        "sha256": "01f0ec75c45976b51d9b7e070417ac8dbb565fe805910158c24690d36b1e5ce4"
+      },
+      {
+        "name": "MF_Unarmed_Jog_Bwd_Left",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Bwd_Left.uasset",
+        "bytes": 379348,
+        "classify": "jog",
+        "length_sec": 1.5,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 45,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "",
+        "sha256": "e094d500cea83163d501eb820cf0325de8cbba0efbfd86ed6d751dc7fc05a235"
+      },
+      {
+        "name": "MF_Unarmed_Jog_Bwd_Right",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Bwd_Right.uasset",
+        "bytes": 379361,
+        "classify": "jog",
+        "length_sec": 1.5,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 45,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "",
+        "sha256": "f3c36bf637a654fdab7a10aedb985193d85c13b9ca2f875bb49a8abd8238eae8"
+      },
+      {
+        "name": "MF_Unarmed_Jog_Fwd",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.uasset",
+        "bytes": 493905,
+        "classify": "jog",
+        "length_sec": 1.766667,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 53,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "False",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "MF_Unarmed_Jog_Fwd.fbx",
+        "sha256": "ee484bf64ec435e0816b986455a27a8e2cab35461a5f4cbea7fb2e0e90d4a323"
+      },
+      {
+        "name": "MF_Unarmed_Jog_Fwd_Left",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd_Left.uasset",
+        "bytes": 429189,
+        "classify": "jog",
+        "length_sec": 1.766667,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 53,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "",
+        "sha256": "4a0d3071bf2177eac3d5ba3ce3fa36e58f51fcab1967c00c3f6db250feef33ff"
+      },
+      {
+        "name": "MF_Unarmed_Jog_Fwd_Right",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd_Right.uasset",
+        "bytes": 429567,
+        "classify": "jog",
+        "length_sec": 1.766667,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 53,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "",
+        "sha256": "094195f25afff3fbe56bcaff1ac1d7eb020cc81b14b5ff24d1fcc20e381adc73"
+      },
+      {
+        "name": "MF_Unarmed_Jog_Left",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Left.uasset",
+        "bytes": 449600,
+        "classify": "jog",
+        "length_sec": 1.533333,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 46,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "MF_Unarmed_Jog_Left.fbx",
+        "sha256": "f050f7559f0035d3abd88b934f0b063e7b21c34a697ea1bee07feae4476303b4"
+      },
+      {
+        "name": "MF_Unarmed_Jog_Right",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Right.uasset",
+        "bytes": 483762,
+        "classify": "jog",
+        "length_sec": 1.733333,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 52,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "MF_Unarmed_Jog_Right.fbx",
+        "sha256": "1d50f60492c2d7a865b5f9fe18da1b9d182517d1da11b2fca72cfa0edf6ea436"
+      },
+      {
+        "name": "MM_Dash",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Dash.uasset",
+        "bytes": 663254,
+        "classify": "dash",
+        "length_sec": 0.966667,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 29,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "male_source(MM/Manny)",
+        "source_fbx_tail": "MM_Dash_Forward.FBX",
+        "sha256": "76ec663580fd3b0642c25b2732b20c7aea7399acf61f0da11bed4bf0b4ef3eb1"
+      },
+      {
+        "name": "MM_Fall_Loop",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop.uasset",
+        "bytes": 926688,
+        "classify": "fall_loop",
+        "length_sec": 3.0,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 90,
+        "target_fps": "30.00",
+        "import_fps": "60.000000",
+        "root_motion": "False",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "male_source(MM/Manny)",
+        "source_fbx_tail": "MM_Unarmed_Jump_Fall_Loop.fbx",
+        "sha256": "bab8a400bcd32c9064eab8ad500e69527ae25fa8386ca5ab7879d4c943f293e8"
+      },
+      {
+        "name": "MM_Jump",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.uasset",
+        "bytes": 404255,
+        "classify": "jump",
+        "length_sec": 0.866667,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 26,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "False",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "/Game/Guard/Characters/NandiziA/SK_MenpaiA_NandiziA_Bodypart.SK_MenpaiA_NandiziA_Bodypart",
+        "source_sex": "male_source(MM/Manny)",
+        "source_fbx_tail": "MM_Unarmed_Jump_StartAndApex.fbx",
+        "sha256": "3d202735f04621b07aa68dc66cc3d4873f85db282c9ed4eec531b16234f2f0a4"
+      },
+      {
+        "name": "MM_Land",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.uasset",
+        "bytes": 409945,
+        "classify": "land",
+        "length_sec": 0.866667,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 26,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "False",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "male_source(MM/Manny)",
+        "source_fbx_tail": "MM_Unarmed_Jump_Land_Additive.fbx",
+        "sha256": "48f366fd6d4023908eb28f5a6692569261a60a8238114dde435b05b7178fa340"
+      },
+      {
+        "name": "MM_WallJump",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_WallJump.uasset",
+        "bytes": 409256,
+        "classify": "walljump",
+        "length_sec": 0.466667,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 14,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "False",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny.SKM_Manny",
+        "source_sex": "male_source(MM/Manny)",
+        "source_fbx_tail": "",
+        "sha256": "6d96d560b5091d507c35890fda4b5a988b51c07cf5314cdb58afce8286c69e94"
+      },
+      {
+        "name": "MM_Idle",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.uasset",
+        "bytes": 1437648,
+        "classify": "idle",
+        "length_sec": 7.566667,
+        "loop_property": null,
+        "skeleton": "SK_Mannequin",
+        "frames": 227,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "False",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "/Game/Guard/Characters/NandiziA/SK_MenpaiA_NandiziA.SK_MenpaiA_NandiziA",
+        "source_sex": "male_source(MM/Manny)",
+        "source_fbx_tail": "MM_Unarmed_Idle_Ready.fbx",
+        "sha256": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8"
+      },
+      {
+        "name": "MF_Unarmed_Walk_Bwd",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Bwd.uasset",
+        "bytes": 568922,
+        "classify": "walk",
+        "length_sec": 2.133333,
+        "loop_property": true,
+        "skeleton": "SK_Mannequin",
+        "frames": 64,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "False",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "/Game/Guard/Characters/NandiziA/SK_MenpaiA_NandiziA.SK_MenpaiA_NandiziA",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "MF_Unarmed_Walk_Bwd.fbx",
+        "sha256": "b1f5afeb133077e8bca20be02c123903d4d28e5ed13506ce2a84ae90c015500d"
+      },
+      {
+        "name": "MF_Unarmed_Walk_Bwd_Left",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Bwd_Left.uasset",
+        "bytes": 499616,
+        "classify": "walk",
+        "length_sec": 2.133333,
+        "loop_property": true,
+        "skeleton": "SK_Mannequin",
+        "frames": 64,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "",
+        "sha256": "9b7056550bfa8f8c2eeaf39f405ec5b10a9c6f0d06004081cc742d9be67cc629"
+      },
+      {
+        "name": "MF_Unarmed_Walk_Bwd_Right",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Bwd_Right.uasset",
+        "bytes": 499440,
+        "classify": "walk",
+        "length_sec": 2.133333,
+        "loop_property": true,
+        "skeleton": "SK_Mannequin",
+        "frames": 64,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "",
+        "sha256": "055f445836f03407f426902463c2388953848ec28c60aeff8b0a3a94347540ea"
+      },
+      {
+        "name": "MF_Unarmed_Walk_Fwd",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd.uasset",
+        "bytes": 476162,
+        "classify": "walk",
+        "length_sec": 1.5,
+        "loop_property": true,
+        "skeleton": "SK_Mannequin",
+        "frames": 45,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "MF_Unarmed_Walk_Fwd.fbx",
+        "sha256": "de05813f8045e9a781ff07fdfc804cc7be76136ae71e3f439a1b1b9ad69345d0"
+      },
+      {
+        "name": "MF_Unarmed_Walk_Fwd_Left",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd_Left.uasset",
+        "bytes": 373338,
+        "classify": "walk",
+        "length_sec": 1.5,
+        "loop_property": true,
+        "skeleton": "SK_Mannequin",
+        "frames": 45,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "",
+        "sha256": "a18fdb2647cba18a7282d08525a3e7b5ae1de7ff1e28e6b6ed5caad3157cc03f"
+      },
+      {
+        "name": "MF_Unarmed_Walk_Fwd_Right",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd_Right.uasset",
+        "bytes": 373355,
+        "classify": "walk",
+        "length_sec": 1.5,
+        "loop_property": true,
+        "skeleton": "SK_Mannequin",
+        "frames": 45,
+        "target_fps": "30.00",
+        "import_fps": "0.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "",
+        "sha256": "c08dfc45bb6786ad9de9341c4e905bbb04c13464b410b6e0ada7af1f8300f54d"
+      },
+      {
+        "name": "MF_Unarmed_Walk_Left",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Left.uasset",
+        "bytes": 448801,
+        "classify": "walk",
+        "length_sec": 1.533333,
+        "loop_property": true,
+        "skeleton": "SK_Mannequin",
+        "frames": 46,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "MF_Unarmed_Walk_Left.fbx",
+        "sha256": "e60b8fd608c87ebbe93489b8c8326274262f4baaaa12b644b8bc6f065603f6b8"
+      },
+      {
+        "name": "MF_Unarmed_Walk_Right",
+        "rel": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Right.uasset",
+        "bytes": 454073,
+        "classify": "walk",
+        "length_sec": 1.533333,
+        "loop_property": true,
+        "skeleton": "SK_Mannequin",
+        "frames": 46,
+        "target_fps": "30.00",
+        "import_fps": "30.000000",
+        "root_motion": "True",
+        "additive": "AAT_None",
+        "retarget_source": "None",
+        "preview_mesh": "None",
+        "source_sex": "female_source(MF/Quinn)",
+        "source_fbx_tail": "MF_Unarmed_Walk_Right.fbx",
+        "sha256": "f676ba6ea79fa24beb1bd37c165f4c20f677b34809e62f587e7ffc25cffbf5a7"
+      }
+    ],
+    "categories": {
+      "attack": [
+        "MM_Attack_01",
+        "MM_Attack_02",
+        "MM_Attack_03",
+        "MM_ChargedAttack"
+      ],
+      "dash": [
+        "MM_Dash"
+      ],
+      "fall_loop": [
+        "MM_Fall_Loop"
+      ],
+      "idle": [
+        "MM_Idle"
+      ],
+      "jog": [
+        "MF_Unarmed_Jog_Bwd",
+        "MF_Unarmed_Jog_Bwd_Left",
+        "MF_Unarmed_Jog_Bwd_Right",
+        "MF_Unarmed_Jog_Fwd",
+        "MF_Unarmed_Jog_Fwd_Left",
+        "MF_Unarmed_Jog_Fwd_Right",
+        "MF_Unarmed_Jog_Left",
+        "MF_Unarmed_Jog_Right"
+      ],
+      "jump": [
+        "MM_Jump"
+      ],
+      "land": [
+        "MM_Land"
+      ],
+      "walk": [
+        "MF_Unarmed_Walk_Bwd",
+        "MF_Unarmed_Walk_Bwd_Left",
+        "MF_Unarmed_Walk_Bwd_Right",
+        "MF_Unarmed_Walk_Fwd",
+        "MF_Unarmed_Walk_Fwd_Left",
+        "MF_Unarmed_Walk_Fwd_Right",
+        "MF_Unarmed_Walk_Left",
+        "MF_Unarmed_Walk_Right"
+      ],
+      "walljump": [
+        "MM_WallJump"
+      ]
+    },
+    "coverage": {
+      "idle": [
+        "MM_Idle"
+      ],
+      "walk_directions": {
+        "Bwd": [
+          "MF_Unarmed_Walk_Bwd"
+        ],
+        "Bwd_Left": [
+          "MF_Unarmed_Walk_Bwd_Left"
+        ],
+        "Bwd_Right": [
+          "MF_Unarmed_Walk_Bwd_Right"
+        ],
+        "Fwd": [
+          "MF_Unarmed_Walk_Fwd"
+        ],
+        "Fwd_Left": [
+          "MF_Unarmed_Walk_Fwd_Left"
+        ],
+        "Fwd_Right": [
+          "MF_Unarmed_Walk_Fwd_Right"
+        ],
+        "Left": [
+          "MF_Unarmed_Walk_Left"
+        ],
+        "Right": [
+          "MF_Unarmed_Walk_Right"
+        ]
+      },
+      "jog_directions": {
+        "Bwd": [
+          "MF_Unarmed_Jog_Bwd"
+        ],
+        "Bwd_Left": [
+          "MF_Unarmed_Jog_Bwd_Left"
+        ],
+        "Bwd_Right": [
+          "MF_Unarmed_Jog_Bwd_Right"
+        ],
+        "Fwd": [
+          "MF_Unarmed_Jog_Fwd"
+        ],
+        "Fwd_Left": [
+          "MF_Unarmed_Jog_Fwd_Left"
+        ],
+        "Fwd_Right": [
+          "MF_Unarmed_Jog_Fwd_Right"
+        ],
+        "Left": [
+          "MF_Unarmed_Jog_Left"
+        ],
+        "Right": [
+          "MF_Unarmed_Jog_Right"
+        ]
+      },
+      "jump_fall_land": [
+        "MM_Jump",
+        "MM_Fall_Loop",
+        "MM_Land"
+      ],
+      "attacks": [
+        "MM_Attack_01",
+        "MM_Attack_02",
+        "MM_Attack_03",
+        "MM_ChargedAttack"
+      ],
+      "dash_walljump": [
+        "MM_Dash",
+        "MM_WallJump"
+      ],
+      "start_stop_turn": [],
+      "crouch": [],
+      "pickup_interact_bow_cover": []
+    },
+    "missing_for_requested_motion_set": {
+      "turn_in_place": "no separate turn/pivot sequence in project animation set",
+      "start_stop_transition": "no start/stop transition sequence; ABP Idle<->WalkRun crossfades only",
+      "crouch": "no crouch/sneak sequence; capsule+state fallback retained",
+      "interaction_actions": "no pickup/bow/cover/interact sequence; only strike maps to MM_Attack_01"
+    },
+    "sex_mix": {
+      "male": [
+        "MM_Attack_01",
+        "MM_Attack_02",
+        "MM_Attack_03",
+        "MM_ChargedAttack",
+        "MM_Dash",
+        "MM_Fall_Loop",
+        "MM_Idle",
+        "MM_Jump",
+        "MM_Land",
+        "MM_WallJump"
+      ],
+      "female": [
+        "MF_Unarmed_Jog_Bwd",
+        "MF_Unarmed_Jog_Bwd_Left",
+        "MF_Unarmed_Jog_Bwd_Right",
+        "MF_Unarmed_Jog_Fwd",
+        "MF_Unarmed_Jog_Fwd_Left",
+        "MF_Unarmed_Jog_Fwd_Right",
+        "MF_Unarmed_Jog_Left",
+        "MF_Unarmed_Jog_Right",
+        "MF_Unarmed_Walk_Bwd",
+        "MF_Unarmed_Walk_Bwd_Left",
+        "MF_Unarmed_Walk_Bwd_Right",
+        "MF_Unarmed_Walk_Fwd",
+        "MF_Unarmed_Walk_Fwd_Left",
+        "MF_Unarmed_Walk_Fwd_Right",
+        "MF_Unarmed_Walk_Left",
+        "MF_Unarmed_Walk_Right"
+      ]
+    }
+  },
+  "blendspace": {
+    "file": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run.uasset",
+    "bytes": 52588,
+    "skeleton": "/Script/Engine.Skeleton'/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin'",
+    "axis_order": [
+      "Direction",
+      "Speed"
+    ],
+    "axes": [
+      {
+        "name": "Direction",
+        "min": -180.0,
+        "max": 180.0,
+        "grid": 8,
+        "snap": true,
+        "wrap": false
+      },
+      {
+        "name": "Speed",
+        "min": 0.0,
+        "max": 600.0,
+        "grid": null,
+        "snap": true,
+        "wrap": false
+      }
+    ],
+    "sample_count": 27,
+    "unique_animations": 17,
+    "animations": [
+      "MF_Unarmed_Jog_Bwd",
+      "MF_Unarmed_Jog_Bwd_Left",
+      "MF_Unarmed_Jog_Bwd_Right",
+      "MF_Unarmed_Jog_Fwd",
+      "MF_Unarmed_Jog_Fwd_Left",
+      "MF_Unarmed_Jog_Fwd_Right",
+      "MF_Unarmed_Jog_Left",
+      "MF_Unarmed_Jog_Right",
+      "MF_Unarmed_Walk_Bwd",
+      "MF_Unarmed_Walk_Bwd_Left",
+      "MF_Unarmed_Walk_Bwd_Right",
+      "MF_Unarmed_Walk_Fwd",
+      "MF_Unarmed_Walk_Fwd_Left",
+      "MF_Unarmed_Walk_Fwd_Right",
+      "MF_Unarmed_Walk_Left",
+      "MF_Unarmed_Walk_Right",
+      "MM_Idle"
+    ],
+    "missing_animation_files": [],
+    "direction_values_deg": [
+      -180.0,
+      -135.0,
+      -90.0,
+      -45.0,
+      0.0,
+      45.0,
+      90.0,
+      135.0,
+      180.0
+    ],
+    "speed_values_cm_s": [
+      0.0,
+      300.0,
+      600.0
+    ],
+    "sample_positions_by_animation": {
+      "MF_Unarmed_Walk_Fwd": {
+        "samples": [
+          [
+            0.0,
+            300.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Walk_Fwd_Left": {
+        "samples": [
+          [
+            -45.0,
+            300.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Walk_Left": {
+        "samples": [
+          [
+            -90.0,
+            300.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Walk_Fwd_Right": {
+        "samples": [
+          [
+            45.0,
+            300.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Walk_Right": {
+        "samples": [
+          [
+            90.0,
+            300.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Walk_Bwd": {
+        "samples": [
+          [
+            -180.0,
+            300.0
+          ],
+          [
+            180.0,
+            300.0
+          ]
+        ],
+        "rate_scales": [
+          1.0,
+          1.0
+        ]
+      },
+      "MF_Unarmed_Walk_Bwd_Left": {
+        "samples": [
+          [
+            -135.0,
+            300.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Walk_Bwd_Right": {
+        "samples": [
+          [
+            135.0,
+            300.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Jog_Fwd": {
+        "samples": [
+          [
+            0.0,
+            600.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Jog_Fwd_Left": {
+        "samples": [
+          [
+            -45.0,
+            600.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Jog_Fwd_Right": {
+        "samples": [
+          [
+            45.0,
+            600.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Jog_Left": {
+        "samples": [
+          [
+            -90.0,
+            600.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Jog_Right": {
+        "samples": [
+          [
+            90.0,
+            600.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Jog_Bwd": {
+        "samples": [
+          [
+            180.0,
+            600.0
+          ],
+          [
+            -180.0,
+            600.0
+          ]
+        ],
+        "rate_scales": [
+          1.0,
+          1.0
+        ]
+      },
+      "MF_Unarmed_Jog_Bwd_Left": {
+        "samples": [
+          [
+            -135.0,
+            600.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MF_Unarmed_Jog_Bwd_Right": {
+        "samples": [
+          [
+            135.0,
+            600.0
+          ]
+        ],
+        "rate_scales": [
+          1.0
+        ]
+      },
+      "MM_Idle": {
+        "samples": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            45.0,
+            0.0
+          ],
+          [
+            90.0,
+            0.0
+          ],
+          [
+            135.0,
+            0.0
+          ],
+          [
+            180.0,
+            0.0
+          ],
+          [
+            -45.0,
+            0.0
+          ],
+          [
+            -90.0,
+            0.0
+          ],
+          [
+            -135.0,
+            0.0
+          ],
+          [
+            -180.0,
+            0.0
+          ]
+        ],
+        "rate_scales": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "speed_axis_max_cm_s": 600.0,
+    "direction_axis_range_deg": [
+      -180.0,
+      180.0
+    ],
+    "rate_scale_values": [
+      1.0
+    ],
+    "char_speeds_cm_s": {
+      "max_walk_speed": 435.0,
+      "sprint_target_speed": 810.0,
+      "crouch_max_speed": 230.0,
+      "carry_multiplier": 0.86,
+      "note": "BS Speed axis max=600; sprint 810 exceeds it, so both drivers apply an overdrive rate clamp(>=1.0,<=1.5) when MotionBlendSpeed>600"
+    },
+    "source_mix_note": "BS 样本由 9 个 MM_Idle 角度样本 + 8 方向 MF_Unarmed_Walk + 8 方向 MF_Unarmed_Jog 组成；Walk/Jog 元数据来自 Feminine FBX，Idle/Jump/Land/Attack 来自 Manny FBX，共用 SK_Mannequin 骨架。",
+    "imports_all_exist": true
+  },
+  "native_abp": {
+    "file": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.uasset",
+    "bytes": 390374,
+    "class_export": "ABP_Unarmed_C",
+    "registry_tags": {},
+    "imported_anim_sequences": [
+      "MM_Fall_Loop",
+      "MM_Idle",
+      "MM_Jump",
+      "MM_Land"
+    ],
+    "imported_blendspaces": [
+      "BS_Idle_Walk_Run"
+    ],
+    "skeleton_imports": [
+      "SK_Mannequin"
+    ],
+    "import_classes": [
+      "AnimSequence",
+      "BlendSpace",
+      "Skeleton"
+    ],
+    "export_classes": {
+      "?": 1,
+      "AnimBlueprint": 1,
+      "AnimBlueprintExtension_Attributes": 1,
+      "AnimBlueprintExtension_Base": 1,
+      "AnimBlueprintExtension_CachedPose": 1,
+      "AnimBlueprintExtension_PropertyAccess": 1,
+      "AnimBlueprintExtension_StateMachine": 1,
+      "AnimBlueprintGeneratedClass": 1,
+      "AnimGraphNodeBinding_Base": 26,
+      "AnimGraphNode_BlendSpacePlayer": 1,
+      "AnimGraphNode_ControlRig": 1,
+      "AnimGraphNode_Root": 1,
+      "AnimGraphNode_SaveCachedPose": 1,
+      "AnimGraphNode_SequencePlayer": 4,
+      "AnimGraphNode_Slot": 1,
+      "AnimGraphNode_StateMachine": 2,
+      "AnimGraphNode_StateResult": 6,
+      "AnimGraphNode_TransitionResult": 8,
+      "AnimGraphNode_UseCachedPose": 1,
+      "AnimStateAliasNode": 2,
+      "AnimStateEntryNode": 2,
+      "AnimStateNode": 6,
+      "AnimStateTransitionNode": 8,
+      "AnimationGraph": 1,
+      "AnimationStateGraph": 6,
+      "AnimationStateMachineGraph": 2,
+      "AnimationTransitionGraph": 8,
+      "EdGraph": 1,
+      "EdGraphNode_Comment": 6,
+      "Function": 5,
+      "K2Node_CallFunction": 10,
+      "K2Node_CommutativeAssociativeBinaryOperator": 2,
+      "K2Node_DynamicCast": 1,
+      "K2Node_Event": 2,
+      "K2Node_ExecutionSequence": 1,
+      "K2Node_Knot": 3,
+      "K2Node_PromotableOperator": 3,
+      "K2Node_Select": 1,
+      "K2Node_VariableGet": 21,
+      "K2Node_VariableSet": 7,
+      "ScriptStruct": 2
+    },
+    "tokens_present": [
+      "AnimGraphNode_BlendSpacePlayer",
+      "AnimGraphNode_ControlRig",
+      "AnimGraphNode_Slot",
+      "AnimGraphNode_StateMachine",
+      "AnimStateTransitionNode",
+      "BS_Idle_Walk_Run",
+      "MM_Idle",
+      "MM_Jump",
+      "MM_Fall_Loop",
+      "MM_Land",
+      "CR_Mannequin_FootIK",
+      "DefaultSlot",
+      "CalculateDirection"
+    ],
+    "slot_name_in_names": "DefaultSlot",
+    "cdo_name": "Default__ABP_Unarmed_C",
+    "cdo_contains_default_slot": true,
+    "cdo_default_slot_rel_offset": 26138,
+    "transitions": [
+      {
+        "export": "AnimStateTransitionNode#1",
+        "crossfade_sec": null,
+        "blend_mode": "EAlphaBlendOption::Cubic"
+      },
+      {
+        "export": "AnimStateTransitionNode#1",
+        "crossfade_sec": 0.15,
+        "blend_mode": "EAlphaBlendOption::Cubic"
+      },
+      {
+        "export": "AnimStateTransitionNode#2",
+        "crossfade_sec": 0.4,
+        "blend_mode": "EAlphaBlendOption::Cubic"
+      },
+      {
+        "export": "AnimStateTransitionNode#3",
+        "crossfade_sec": 0.3,
+        "blend_mode": "EAlphaBlendOption::Cubic"
+      },
+      {
+        "export": "AnimStateTransitionNode#4",
+        "crossfade_sec": 0.3,
+        "blend_mode": "EAlphaBlendOption::Cubic"
+      },
+      {
+        "export": "AnimStateTransitionNode#6",
+        "crossfade_sec": 0.1,
+        "blend_mode": "EAlphaBlendOption::Cubic"
+      },
+      {
+        "export": "AnimStateTransitionNode#7",
+        "crossfade_sec": 0.4,
+        "blend_mode": "EAlphaBlendOption::Cubic"
+      },
+      {
+        "export": "AnimStateTransitionNode#8",
+        "crossfade_sec": 0.5,
+        "blend_mode": "EAlphaBlendOption::Cubic"
+      }
+    ],
+    "transition_crossfade_seconds": {
+      "values": [
+        0.1,
+        0.15,
+        0.3,
+        0.3,
+        0.4,
+        0.4,
+        0.5
+      ],
+      "min": 0.1,
+      "max": 0.5
+    },
+    "package_refs": {
+      "file": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.uasset",
+      "ref_count": 7,
+      "refs": [
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Rigs/CR_Mannequin_FootIK"
+      ],
+      "missing": []
+    },
+    "control_rig": {
+      "file": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Rigs/CR_Mannequin_FootIK.uasset",
+      "bytes": 537545,
+      "class_present_in_package": true,
+      "package_refs": {
+        "file": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Rigs/CR_Mannequin_FootIK.uasset",
+        "ref_count": 0,
+        "refs": [],
+        "missing": []
+      },
+      "plugin": {
+        "path": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\Animation\\ControlRig\\ControlRig.uplugin",
+        "exists": true,
+        "enabled_by_default": true,
+        "modules": [
+          "ControlRig",
+          "ControlRigDeveloper",
+          "ControlRigEditor"
+        ]
+      },
+      "note": "ControlRig node performs foot traces/PBIK on hidden Source; CPU cost must be measured in PIE. Driver config supports switching to single_node_blendspace to omit ABP/ControlRig."
+    },
+    "root_motion_note": "Attack/Walk/Jog sequences carry bEnableRootMotion; ABP_Unarmed state machine plays BS/sequences, and DefaultSlot montages use MM_Attack_01. Verify hero/Source location does not drift during strike montage in PIE."
+  },
+  "guard_retarget": {
+    "source_quinn": {
+      "exists": true,
+      "bytes": 16253160,
+      "skeleton_imports": [
+        "SK_Mannequin"
+      ],
+      "tokens": [],
+      "refs_ok": true,
+      "missing_refs": []
+    },
+    "source_manny": {
+      "exists": true,
+      "bytes": 15828922,
+      "skeleton_imports": [
+        "SK_Mannequin"
+      ],
+      "tokens": [
+        "SKM_Manny_Simple"
+      ],
+      "refs_ok": true,
+      "missing_refs": []
+    },
+    "body": {
+      "exists": true,
+      "bytes": 24373274,
+      "skeleton_imports": [
+        "SKEL_Guard"
+      ],
+      "tokens": [
+        "SKEL_Guard"
+      ],
+      "refs_ok": true,
+      "missing_refs": []
+    },
+    "head": {
+      "exists": true,
+      "bytes": 2565215,
+      "skeleton_imports": [
+        "SKEL_Guard"
+      ],
+      "tokens": [
+        "SKEL_Guard"
+      ],
+      "refs_ok": true,
+      "missing_refs": []
+    },
+    "abp_guard": {
+      "exists": true,
+      "bytes": 43671,
+      "skeleton_imports": [
+        "SKEL_Guard"
+      ],
+      "tokens": [
+        "ParentSkeletalMeshComponent",
+        "RTG_Guard",
+        "SKEL_Guard",
+        "AnimGraphNode_RetargetPoseFromMesh"
+      ],
+      "refs_ok": true,
+      "missing_refs": []
+    },
+    "rtg_guard": {
+      "exists": true,
+      "bytes": 24639,
+      "skeleton_imports": [],
+      "tokens": [
+        "RTG_Guard",
+        "IK_Guard",
+        "SKM_Manny_Simple",
+        "IK_SKM_Manny_Simple"
+      ],
+      "refs_ok": true,
+      "missing_refs": []
+    },
+    "ik_guard": {
+      "exists": true,
+      "bytes": 121735,
+      "skeleton_imports": [],
+      "tokens": [
+        "IK_Guard"
+      ],
+      "refs_ok": true,
+      "missing_refs": []
+    },
+    "retarget_chain": "hidden Source(SKM_Quinn_Simple) -> ABP_Unarmed/legacy single-node pose -> Body ABP_Guard RetargetPoseFromMesh(ParentSkeletalMeshComponent + RTG_Guard/IK_Guard) -> SK_Guard; Head leader-posed to Body"
+  },
+  "motion_config": {
+    "config_file": "Stage/MotionAudit/Candidate/Content/Data/threebody-hero-motion.json",
+    "config_bytes": 3008,
+    "config_sha256": "b54e0079d336769f855ecd903bb9bee1bf7801f5c4db384a8d50623654cfb798",
+    "schema": 1,
+    "pass": "HERO_NEXT_MOTION",
+    "driver": "auto",
+    "prefer": [
+      "native_abp",
+      "single_node_blendspace",
+      "legacy"
+    ],
+    "native_abp": {
+      "asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed",
+      "class": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed_C",
+      "control_rig_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Rigs/CR_Mannequin_FootIK.CR_Mannequin_FootIK",
+      "control_rig_class": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Rigs/CR_Mannequin_FootIK.CR_Mannequin_FootIK_C",
+      "slot": "DefaultSlot"
+    },
+    "single_node_blendspace": {
+      "asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run.BS_Idle_Walk_Run",
+      "direction_axis": 0,
+      "speed_axis": 1,
+      "direction_min": -180.0,
+      "direction_max": 180.0,
+      "speed_min": 0.0,
+      "speed_max": 600.0
+    },
+    "input": {
+      "direction_damp_rate": 14.0,
+      "speed_damp_rate": 10.0
+    },
+    "actions": {
+      "pickup": [],
+      "strike": [
+        {
+          "anim": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01.MM_Attack_01",
+          "slot": "DefaultSlot",
+          "blend_in": 0.12,
+          "blend_out": 0.18,
+          "play_rate": 1.0
+        }
+      ],
+      "bow": [],
+      "cover": []
+    },
+    "action_refs": [
+      {
+        "kind": "strike",
+        "index": 0,
+        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01.MM_Attack_01",
+        "exists": true,
+        "length_sec": 1.0,
+        "skeleton": "SK_Mannequin",
+        "slot": "DefaultSlot",
+        "blend_in": 0.12,
+        "blend_out": 0.18,
+        "play_rate": 1.0,
+        "root_motion": "True"
+      }
+    ],
+    "added_asset_files": [
+      "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.uasset",
+      "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Rigs/CR_Mannequin_FootIK.uasset",
+      "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run.uasset",
+      "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01.uasset"
+    ],
+    "added_serialized_bytes": 1738230,
+    "added_serialized_mib": 1.658,
+    "hero_appearance_config_baseline_hash": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe",
+    "hero_appearance_config_unchanged_by_patch": true,
+    "errors": [],
+    "warnings": [],
+    "valid": true
+  },
+  "compatibility": [
+    {
+      "asset": "SKM_Quinn_Simple",
+      "kind": "SkeletalMesh",
+      "skeleton": "SK_Mannequin",
+      "compatible": true,
+      "note": "hidden retarget Source"
+    },
+    {
+      "asset": "SKM_Manny_Simple",
+      "kind": "SkeletalMesh fallback",
+      "skeleton": "SK_Mannequin",
+      "compatible": true,
+      "note": "loaded only if primary invalid"
+    },
+    {
+      "asset": "26 Guard Demo AnimSequences",
+      "kind": "AnimSequence",
+      "skeleton": "SK_Mannequin",
+      "compatible": true,
+      "note": "all share source skeleton"
+    },
+    {
+      "asset": "BS_Idle_Walk_Run",
+      "kind": "BlendSpace 2D",
+      "skeleton": "SK_Mannequin",
+      "compatible": true,
+      "note": "27 samples / 17 unique animations"
+    },
+    {
+      "asset": "ABP_Unarmed",
+      "kind": "AnimBlueprint",
+      "skeleton": "SK_Mannequin",
+      "compatible": true,
+      "note": "state machine + DefaultSlot + FootIK ControlRig"
+    },
+    {
+      "asset": "CR_Mannequin_FootIK",
+      "kind": "ControlRig Blueprint",
+      "skeleton": "SK_Mannequin",
+      "compatible": true,
+      "note": "PBIK/foot traces; optional via driver=config"
+    },
+    {
+      "asset": "MM_Attack_01 (strike candidate)",
+      "kind": "AnimSequence",
+      "skeleton": "SK_Mannequin",
+      "compatible": true,
+      "note": "dynamic montage on DefaultSlot; root motion True needs PIE drift check"
+    },
+    {
+      "asset": "ABP_Guard / RTG_Guard / IK_Guard",
+      "kind": "Retarget chain",
+      "skeleton": "SKEL_Guard",
+      "compatible": true,
+      "note": "unchanged; ParentSkeletalMeshComponent reads Source pose"
+    },
+    {
+      "asset": "SK_Guard + SK_Guard_Head + Grooms + materials",
+      "kind": "Appearance",
+      "skeleton": "SKEL_Guard",
+      "compatible": true,
+      "note": "untouched by this patch"
+    }
+  ],
+  "engine_templates": {
+    "root": "E:\\DevTools\\UE_5.9\\Templates\\TemplateResources",
+    "exists": true,
+    "note": "Engine template resources are under engine install dir; not mounted as /Game assets in this project and not referenced at runtime unless copied/imported with future user approval.",
+    "unarmed_like_counts": {
+      "Unarmed/anim_bp": 1,
+      "Unarmed/blendspace": 1,
+      "Unarmed/idle": 1,
+      "Unarmed/attack": 4,
+      "Unarmed/jog": 8,
+      "Unarmed/dash": 1,
+      "Unarmed/fall_loop": 1,
+      "Unarmed/jump": 1,
+      "Unarmed/land": 1,
+      "Unarmed/walljump": 1,
+      "Unarmed/walk": 8,
+      "ThirdPersonTemplateAnimations": 19
+    },
+    "other_template_anim_dirs": {
+      "High/Characters/Content/Mannequins/Anims/Pistol": 29,
+      "High/Characters/Content/Mannequins/Anims/Rifle": 39,
+      "Standard/Variant_Combat/Content/Anims": 6,
+      "Standard/Variant_Platforming/Content/Anims": 3,
+      "Standard/Variant_Shooter/Content/Anims": 7
+    },
+    "parsed_key_assets": [
+      {
+        "rel": "High/Characters/Content/Mannequins/Anims/Unarmed/MM_Idle.uasset",
+        "exists": true,
+        "bytes": 1436554,
+        "type": "AnimSequence",
+        "length_sec": 7.566667,
+        "skeleton": "SK_Mannequin",
+        "frames": "227",
+        "root_motion": "False"
+      },
+      {
+        "rel": "High/Characters/Content/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd.uasset",
+        "exists": true,
+        "bytes": 475783,
+        "type": "AnimSequence",
+        "length_sec": 1.5,
+        "skeleton": "SK_Mannequin",
+        "frames": "45",
+        "root_motion": "True"
+      },
+      {
+        "rel": "High/Characters/Content/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.uasset",
+        "exists": true,
+        "bytes": 531789,
+        "type": "AnimSequence",
+        "length_sec": 1.766667,
+        "skeleton": "SK_Mannequin",
+        "frames": "53",
+        "root_motion": "True"
+      },
+      {
+        "rel": "High/Characters/Content/Mannequins/Anims/Unarmed/Jump/MM_Jump.uasset",
+        "exists": true,
+        "bytes": 403730,
+        "type": "AnimSequence",
+        "length_sec": 0.866667,
+        "skeleton": "SK_Mannequin",
+        "frames": "26",
+        "root_motion": "False"
+      },
+      {
+        "rel": "High/Characters/Content/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop.uasset",
+        "exists": true,
+        "bytes": 925351,
+        "type": "AnimSequence",
+        "length_sec": 3.0,
+        "skeleton": "SK_Mannequin",
+        "frames": "90",
+        "root_motion": "False"
+      },
+      {
+        "rel": "High/Characters/Content/Mannequins/Anims/Unarmed/Jump/MM_Land.uasset",
+        "exists": true,
+        "bytes": 410017,
+        "type": "AnimSequence",
+        "length_sec": 0.866667,
+        "skeleton": "SK_Mannequin",
+        "frames": "26",
+        "root_motion": "False"
+      },
+      {
+        "rel": "High/Mannequin/Content/Animations/ThirdPerson_IdleRun_2D.uasset",
+        "exists": true,
+        "bytes": 1488,
+        "type": "unparsed",
+        "error": "property tag format too old (UE5=1004)"
+      },
+      {
+        "rel": "High/Mannequin/Content/Animations/ThirdPerson_WalkRun_1D.uasset",
+        "exists": true,
+        "bytes": 9978,
+        "type": "unparsed",
+        "error": "property tag format too old (UE5=1004)"
+      },
+      {
+        "rel": "High/Mannequin/Content/Animations/ThirdPersonIdle.uasset",
+        "exists": true,
+        "bytes": 168253,
+        "type": "unparsed",
+        "error": "property tag format too old (UE5=0)"
+      },
+      {
+        "rel": "High/Mannequin/Content/Animations/ThirdPersonWalk.uasset",
+        "exists": true,
+        "bytes": 136368,
+        "type": "unparsed",
+        "error": "property tag format too old (UE5=0)"
+      },
+      {
+        "rel": "High/Mannequin/Content/Animations/ThirdPersonRun.uasset",
+        "exists": true,
+        "bytes": 123042,
+        "type": "unparsed",
+        "error": "property tag format too old (UE5=0)"
+      },
+      {
+        "rel": "High/Mannequin/Content/Animations/ThirdPersonJump_Start.uasset",
+        "exists": true,
+        "bytes": 119538,
+        "type": "unparsed",
+        "error": "property tag format too old (UE5=0)"
+      },
+      {
+        "rel": "High/Mannequin/Content/Animations/ThirdPersonJump_Loop.uasset",
+        "exists": true,
+        "bytes": 125105,
+        "type": "unparsed",
+        "error": "property tag format too old (UE5=0)"
+      },
+      {
+        "rel": "High/Mannequin/Content/Animations/ThirdPersonJump_End.uasset",
+        "exists": true,
+        "bytes": 114597,
+        "type": "unparsed",
+        "error": "property tag format too old (UE5=0)"
+      }
+    ],
+    "found_gameplay_named_tokens": {
+      "crouch": [],
+      "pickup": [],
+      "interact": [],
+      "bow": [],
+      "cover": [],
+      "turn_in_place": [],
+      "note": "Template filenames include Jump/Start/Fall/Land/Walk/Jog/Attack/Equip/Reload/Dash but no dedicated crouch/pickup/bow/cover/turn-in-place sequence."
+    }
+  },
+  "library_candidates": {
+    "library_dir": "Saved/ResidentReview/fab_pass01_library",
+    "all_items_count": 92,
+    "all_items_captured_at": "2026-12-21 23:35-23:36 per docs/UE5/FAB_INVENTORY.md / fab_user_picks.md",
+    "animation_related_items": [
+      {
+        "title": "Game Animation Sample",
+        "seller": "Epic Games",
+        "listingType": "tutorials-examples",
+        "listingId": "880e319a-a59e-4ed2-b268-b32dac7fa016",
+        "licenses": [
+          "personal"
+        ],
+        "owned": true,
+        "acquiredVia": "acquired",
+        "installable": false,
+        "notInstallableReason": "Its Unreal Engine format is a complete project, which is created as a new project rather than added to this one.",
+        "engineVersions": [
+          "UE_5.4",
+          "UE_5.5",
+          "UE_5.6",
+          "UE_5.7",
+          "UE_5.8",
+          "UE_5.9"
+        ],
+        "distributionMethod": "complete_project",
+        "installOptions": null,
+        "tags_from_detail": null,
+        "fabUrl": "https://www.fab.com/listings/880e319a-a59e-4ed2-b268-b32dac7fa016"
+      },
+      {
+        "title": "Free Animations Pack",
+        "seller": "SoerGame",
+        "listingType": "animation",
+        "listingId": "9e93d929-36e8-45f9-b925-325db1b9385d",
+        "licenses": [
+          "personal"
+        ],
+        "owned": true,
+        "acquiredVia": "acquired",
+        "installable": true,
+        "notInstallableReason": null,
+        "engineVersions": [
+          "UE_5.3",
+          "UE_5.4",
+          "UE_5.5",
+          "UE_5.6",
+          "UE_5.7",
+          "UE_5.8",
+          "UE_5.9"
+        ],
+        "distributionMethod": "asset_pack",
+        "installOptions": [
+          {
+            "assetFormat": "unreal-engine",
+            "engineVersion": "UE_5.9",
+            "distributionMethod": "asset_pack"
+          }
+        ],
+        "tags_from_detail": [
+          "Character",
+          "Female",
+          "Fight",
+          "Fighting",
+          "Magic",
+          "Male",
+          "Mannequin",
+          "Motioncapture",
+          "Animation"
+        ],
+        "fabUrl": "https://www.fab.com/listings/9e93d929-36e8-45f9-b925-325db1b9385d"
+      }
+    ],
+    "detail_files": {
+      "9e93d929-36e8-45f9-b925-325db1b9385d": {
+        "title": "Free Animations Pack",
+        "seller": "SoerGame",
+        "listingType": "animation",
+        "tags": [
+          "Character",
+          "Female",
+          "Fight",
+          "Fighting",
+          "Magic",
+          "Male",
+          "Mannequin",
+          "Motioncapture",
+          "Animation"
+        ],
+        "licenses": [
+          {
+            "name": "Personal",
+            "licenseId": "eec3bdd5-ba7a-45a8-b15d-67462b9630f6",
+            "free": true
+          },
+          {
+            "name": "Professional",
+            "licenseId": "eec3bdd5-ba7a-45a8-b15d-67462b9630f9",
+            "free": false,
+            "price": 13.34,
+            "priceCurrency": "CNY"
+          }
+        ],
+        "assetFormats": [
+          "unreal-engine"
+        ],
+        "engineVersions": [
+          "UE_5.3",
+          "UE_5.4",
+          "UE_5.5",
+          "UE_5.6",
+          "UE_5.7",
+          "UE_5.8",
+          "UE_5.9"
+        ],
+        "targetPlatforms": [
+          "Android",
+          "Gear VR",
+          "HTML5",
+          "HoloLens 2",
+          "Linux",
+          "Mac",
+          "Nintendo Switch",
+          "Oculus",
+          "PS4",
+          "SteamVR / HTC Vive",
+          "Win32",
+          "Windows",
+          "Xbox One",
+          "iOS"
+        ],
+        "distributionMethod": "asset_pack",
+        "free": true,
+        "fabUrl": "https://www.fab.com/listings/9e93d929-36e8-45f9-b925-325db1b9385d",
+        "description_excerpt": "<p><strong>This free animation pack includes selected animations from other collections, such as the </strong><a target=\"_blank\" href=\"https://www.fab.com/listings/d794e928-5cfd-47c7-84b6-dd6397d15728\" rel=\"noopener noreferrer nofollow\"><strong>Female Animations Pack</strong></a><strong>, </strong><a target=\"_blank\" href=\"https://www.fab.com/listings/d4cc4d4"
+      }
+    },
+    "keyword_files_present": [
+      "kw_animation_items.json",
+      "kw_animation_page_01.json"
+    ],
+    "stage_fab_cache": {
+      "file": "Stage/Fab/fab_library_cached_assets.json",
+      "count": 91,
+      "note": "Epic Games Launcher local catalog cache decoded (base64 JSON, 476 items total, 91 type/asset). These are library/catalog entries, NOT downloaded files.",
+      "animation_like": [
+        {
+          "title": "Sci-Fi Shelter",
+          "developer": "STONEMOCAP STUDIO",
+          "fabListingUid": "225ca09c-ed8d-4cc8-a4c5-94b1e86eaba3",
+          "cachedItemId": "a7184d696127469c874e80f26b1b2028"
+        },
+        {
+          "title": "Free Animations Pack",
+          "developer": "SoerGame",
+          "fabListingUid": "9e93d929-36e8-45f9-b925-325db1b9385d",
+          "cachedItemId": "33ecfa0402014e3f91ad7634d94b777f"
+        },
+        {
+          "title": "Game Animation Sample",
+          "developer": "Epic Games",
+          "fabListingUid": "880e319a-a59e-4ed2-b268-b32dac7fa016",
+          "cachedItemId": "c5c0cc79127c41a19fa7aaf5293d2677"
+        }
+      ]
+    },
+    "content_top_directories": [
+      "Chaoge",
+      "Collections",
+      "Data",
+      "Developers",
+      "Guard",
+      "Iceland_Environment",
+      "MS",
+      "Vefects",
+      "__ExternalActors__",
+      "__ExternalObjects__"
+    ],
+    "free_animations_pack_installed_in_project": false,
+    "candidate_ranking": [
+      {
+        "rank": 1,
+        "title": "Free Animations Pack",
+        "seller": "SoerGame",
+        "why": "owned=true/acquiredVia=acquired; listingType=animation; tags include Motioncapture/Female/Male/Mannequin/Animation; UE_5.3..5.9; installable via UE_5.9 asset_pack; personal license; description names selected animations from Female/Fighting/Social/etc packs",
+        "blocker": "not installed in project Content (only library metadata present); installation/import must be scheduled by user; then retarget to SK_Mannequin/SKEL_Guard and audit actual sequence names (cannot claim which moves it contains from listing tags alone)",
+        "mocap_evidence": "Fab tags include Motioncapture; not independently verified from installed files because files are absent"
+      },
+      {
+        "rank": 2,
+        "title": "Game Animation Sample",
+        "seller": "Epic Games",
+        "why": "owned=true/acquired=true; UE_5.4..5.8/5.9 listed; large Epic locomotion sample",
+        "blocker": "distributionMethod=complete_project, installable=false (complete project not directly addable to this project); would need separate project/export/retarget with user approval"
+      },
+      {
+        "rank": 3,
+        "title": "Current /Game/Guard Demo Unarmed set (already present)",
+        "seller": "bundled with Chinese Ancient Guard sample",
+        "why": "26 SK_Mannequin AnimSequences + BS_Idle_Walk_Run 2D 27 samples + ABP_Unarmed state machine + CR_Mannequin_FootIK, all offline-verified on disk, zero new download; male MM_* idle/jump/land/attack and female MF_* walk/jog sources share SK_Mannequin",
+        "blocker": "no turn-in-place/start-stop/crouch/pickup/bow/cover sequences; not explicitly tagged mocap in uasset registry (Epic UE5 demo templates; provenance not re-verified as captured mocap); mixed male idle + female locomotion source shapes before retarget",
+        "mocap_evidence": "uasset AssetImportData points to Epic UE5 Mannequin/Manny/Feminine FBX templates; no 'motioncapture' tag found in the parsed uassets"
+      }
+    ]
+  },
+  "historical_real_device": {
+    "offline_boundary": "These are historical resident-editor summaries/logs already saved in Saved/ResidentReview; this audit only reads them and does not re-run UE/PIE.",
+    "hero_next_20261222_061640": {
+      "exists": true,
+      "dir": "hero_next_20261222_061640",
+      "timestamp": "2026-12-22T06:16:40",
+      "action": "hero_next_review",
+      "completedAt": "2026-12-22T06:17:11",
+      "passed": 37,
+      "failed": 6,
+      "result": "FAIL",
+      "failed_checks": [
+        {
+          "name": "Traveler variant mounted (Head/Hair material overrides + hidden Weapon + fade tint logs)",
+          "detail": {
+            "tint": false,
+            "mat_lines": 0
+          }
+        },
+        {
+          "name": "Head morph setup resolved=8/8",
+          "detail": []
+        },
+        {
+          "name": "Calibration and async load logs present",
+          "detail": ""
+        },
+        {
+          "name": "Native single-node source animation active",
+          "detail": {
+            "tick": true,
+            "option": "<VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES: 0>"
+          }
+        },
+        {
+          "name": "Jump/fall/land states logged",
+          "detail": {
+            "jump": true,
+            "fall": false,
+            "land": true
+          }
+        },
+        {
+          "name": "Expression blink morph evidence logged",
+          "detail": ""
+        }
+      ],
+      "phase_speeds": {
+        "walk": {
+          "speed2D": 181.93,
+          "isFalling": false,
+          "capsuleHalfHeight": 88.0
+        },
+        "jog_run": {
+          "speed2D": 383.6,
+          "isFalling": false,
+          "capsuleHalfHeight": 88.0
+        },
+        "jump_air": {
+          "speed2D": 0.0,
+          "isFalling": true,
+          "capsuleHalfHeight": 88.0
+        },
+        "fall_air": {
+          "speed2D": 0.0,
+          "isFalling": false,
+          "capsuleHalfHeight": 88.0
+        },
+        "crouch": {
+          "speed2D": 0.0,
+          "isFalling": false,
+          "capsuleHalfHeight": 40.0
+        }
+      },
+      "perf_samples": {
+        "idle_front_far": {
+          "frameMs": {
+            "n": 12,
+            "mean": 33.3335,
+            "min": 33.3334,
+            "max": 33.3335,
+            "p50": 33.3335,
+            "p95": 33.3335
+          },
+          "gameThreadMs": {
+            "n": 12,
+            "mean": 14.0795,
+            "min": 12.4118,
+            "max": 17.4807,
+            "p50": 13.2626,
+            "p95": 17.4807
+          },
+          "renderThreadMs": {
+            "n": 12,
+            "mean": 13.5868,
+            "min": 12.4637,
+            "max": 15.3036,
+            "p50": 13.1588,
+            "p95": 15.3036
+          },
+          "gpuMs": {
+            "n": 12,
+            "mean": 6.9265,
+            "min": 6.8552,
+            "max": 7.0694,
+            "p50": 6.8805,
+            "p95": 7.0694
+          }
+        }
+      },
+      "invalid_or_weak_assertions": [],
+      "check_count": 43
+    },
+    "hero_armfix_20261222_081150": {
+      "exists": true,
+      "dir": "hero_armfix_20261222_081150",
+      "timestamp": "2026-12-22T08:11:54",
+      "action": "hero_next_review",
+      "completedAt": "2026-12-22T08:12:27",
+      "passed": 41,
+      "failed": 4,
+      "result": "FAIL",
+      "failed_checks": [
+        {
+          "name": "Head morph setup resolved=8/8",
+          "detail": []
+        },
+        {
+          "name": "Calibration and async load logs present",
+          "detail": ""
+        },
+        {
+          "name": "Native single-node source animation active",
+          "detail": {
+            "tick": true,
+            "option": "<VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES: 0>"
+          }
+        },
+        {
+          "name": "Expression blink morph evidence logged",
+          "detail": ""
+        }
+      ],
+      "phase_speeds": {
+        "walk": {
+          "speed2D": 181.93,
+          "isFalling": false,
+          "capsuleHalfHeight": 88.0
+        },
+        "jog_run": {
+          "speed2D": 383.6,
+          "isFalling": false,
+          "capsuleHalfHeight": 88.0
+        },
+        "jump_air": {
+          "speed2D": 0.0,
+          "isFalling": true,
+          "capsuleHalfHeight": 88.0
+        },
+        "fall_air": {
+          "speed2D": 0.0,
+          "isFalling": false,
+          "capsuleHalfHeight": 88.0
+        },
+        "crouch": {
+          "speed2D": 0.0,
+          "isFalling": false,
+          "capsuleHalfHeight": 40.0
+        }
+      },
+      "perf_samples": {
+        "idle_front_far": {
+          "frameMs": {
+            "n": 24,
+            "mean": 33.3337,
+            "min": 33.3334,
+            "max": 33.3399,
+            "p50": 33.3335,
+            "p95": 33.3335
+          },
+          "gameThreadMs": {
+            "n": 24,
+            "mean": 14.3878,
+            "min": 12.6283,
+            "max": 17.9081,
+            "p50": 14.03,
+            "p95": 16.607
+          },
+          "renderThreadMs": {
+            "n": 24,
+            "mean": 14.1919,
+            "min": 12.9686,
+            "max": 17.143,
+            "p50": 13.6468,
+            "p95": 16.9656
+          },
+          "gpuMs": {
+            "n": 24,
+            "mean": 7.0591,
+            "min": 6.8931,
+            "max": 7.4158,
+            "p50": 7.0707,
+            "p95": 7.1218
+          }
+        }
+      },
+      "invalid_or_weak_assertions": [],
+      "check_count": 45
+    },
+    "guard_pass01_20261222_025554": {
+      "exists": true,
+      "dir": "guard_pass01_20261222_025554",
+      "timestamp": "2026-12-22T02:55:54",
+      "action": "guard_pass01_review",
+      "completedAt": "2026-12-22T02:56:21",
+      "passed": 54,
+      "failed": 0,
+      "result": "PASS",
+      "failed_checks": [],
+      "phase_speeds": {},
+      "perf_samples": {
+        "preview_idle": {
+          "frameMs": {
+            "n": 30,
+            "mean": 41.0798,
+            "min": 33.3334,
+            "max": 265.7247,
+            "p50": 33.3335,
+            "p95": 33.3335
+          },
+          "gameThreadMs": {
+            "n": 30,
+            "mean": 25.1106,
+            "min": 13.9897,
+            "max": 242.2327,
+            "p50": 16.8772,
+            "p95": 25.4142
+          },
+          "renderThreadMs": {
+            "n": 30,
+            "mean": 15.8113,
+            "min": 13.402,
+            "max": 24.3151,
+            "p50": 15.2956,
+            "p95": 20.6416
+          },
+          "gpuMs": {
+            "n": 30,
+            "mean": 7.9827,
+            "min": 7.4814,
+            "max": 8.9865,
+            "p50": 7.9139,
+            "p95": 8.733
+          }
+        },
+        "preview_idle_after_all_anim_loaded": {
+          "frameMs": {
+            "n": 30,
+            "mean": 41.2556,
+            "min": 33.3334,
+            "max": 270.9397,
+            "p50": 33.3335,
+            "p95": 33.3906
+          },
+          "gameThreadMs": {
+            "n": 30,
+            "mean": 22.8995,
+            "min": 13.3882,
+            "max": 245.9391,
+            "p50": 15.0035,
+            "p95": 17.8616
+          },
+          "renderThreadMs": {
+            "n": 30,
+            "mean": 15.566,
+            "min": 13.5528,
+            "max": 26.0093,
+            "p50": 14.9816,
+            "p95": 18.2121
+          },
+          "gpuMs": {
+            "n": 30,
+            "mean": 8.0986,
+            "min": 7.6763,
+            "max": 9.4596,
+            "p50": 8.0277,
+            "p95": 8.517
+          }
+        }
+      },
+      "invalid_or_weak_assertions": [
+        {
+          "name": "retargeted pose differs across walk vs attack",
+          "detail": [
+            32.86,
+            32.86
+          ],
+          "why": "both reported values are identical; assertion text does not prove differing poses"
+        }
+      ],
+      "check_count": 54
+    },
+    "guard_pass01_20261222_042914": {
+      "exists": true,
+      "dir": "guard_pass01_20261222_042914",
+      "timestamp": "2026-12-22T04:29:14",
+      "action": "guard_pass01_review",
+      "completedAt": "2026-12-22T04:29:43",
+      "passed": 55,
+      "failed": 0,
+      "result": "PASS",
+      "failed_checks": [],
+      "phase_speeds": {},
+      "perf_samples": {
+        "preview_idle": {
+          "frameMs": {
+            "n": 30,
+            "mean": 33.3335,
+            "min": 33.3334,
+            "max": 33.3336,
+            "p50": 33.3335,
+            "p95": 33.3335
+          },
+          "gameThreadMs": {
+            "n": 30,
+            "mean": 15.3227,
+            "min": 12.731,
+            "max": 19.5464,
+            "p50": 15.0441,
+            "p95": 18.9791
+          },
+          "renderThreadMs": {
+            "n": 30,
+            "mean": 15.9634,
+            "min": 13.436,
+            "max": 20.6789,
+            "p50": 15.1908,
+            "p95": 20.6564
+          },
+          "gpuMs": {
+            "n": 30,
+            "mean": 7.9705,
+            "min": 7.8672,
+            "max": 8.4305,
+            "p50": 7.9144,
+            "p95": 8.3137
+          }
+        },
+        "preview_idle_after_all_anim_loaded": {
+          "frameMs": {
+            "n": 30,
+            "mean": 42.2518,
+            "min": 33.3334,
+            "max": 300.8827,
+            "p50": 33.3335,
+            "p95": 33.3336
+          },
+          "gameThreadMs": {
+            "n": 30,
+            "mean": 25.1422,
+            "min": 12.9342,
+            "max": 273.1329,
+            "p50": 16.4753,
+            "p95": 22.6063
+          },
+          "renderThreadMs": {
+            "n": 30,
+            "mean": 15.6429,
+            "min": 13.4401,
+            "max": 28.5736,
+            "p50": 14.6766,
+            "p95": 19.619
+          },
+          "gpuMs": {
+            "n": 30,
+            "mean": 8.0145,
+            "min": 7.9012,
+            "max": 8.7332,
+            "p50": 7.936,
+            "p95": 8.2604
+          }
+        }
+      },
+      "invalid_or_weak_assertions": [
+        {
+          "name": "retargeted pose differs across walk vs attack",
+          "detail": [
+            33.33,
+            33.33
+          ],
+          "why": "both reported values are identical; assertion text does not prove differing poses"
+        }
+      ],
+      "check_count": 55
+    },
+    "docs_notes": [
+      "docs/UE5/HERO_NEXT_FIX.md states the previous hand-written pose path asserted at NamedValueArray.h:436 and the fix round did not run UE/PIE.",
+      "Source/ThreeBody/ThreeBodyGuardPass01.inl uses single-node PlayAnimation with fixed per-sequence Rate and Attack loop=true; no BlendSpace, no crossfade, no foot-lock measurement.",
+      "No historical multi-frame foot-lock/skate/turn/repeated-trigger metrics were found in Saved/ResidentReview; measure_motion.py is prepared for the next authorized PIE run."
+    ],
+    "guard_pass01_static_findings": {
+      "single_node_call": "Source->SetAnimationMode(EAnimationMode::AnimationSingleNode); Source->PlayAnimation(Seq, Spec->bLoop); Source->SetPlayRate(Spec->Rate)",
+      "lacks": [
+        "BlendSpace",
+        "state transition crossfade",
+        "directional pool",
+        "phase matching",
+        "multi-frame foot lock metric"
+      ]
+    }
+  },
+  "limitations": [
+    "No UE process was started/operated; no compile/PIE/runtime validation performed.",
+    "ABP_Unarmed/ControlRig/BS runtime behavior on hidden Source must be measured in PIE.",
+    "Asset registry tags cannot prove mocap provenance of /Game/Guard demo sequences; only source FBX paths/names are factual.",
+    "Free Animations Pack content is not present on disk; only Fab listing metadata is available.",
+    "Metric thresholds in metrics_motion.py are provisional synthetic-tested values, not calibrated on PIE."
+  ]
+}

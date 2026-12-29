@@ -1,0 +1,124 @@
+diff --git a/Tools/HeroNext/review_hero_next.py b/Tools/HeroNext/review_hero_next.py
+index 4224f2a..d40fa55 100644
+--- a/Tools/HeroNext/review_hero_next.py
++++ b/Tools/HeroNext/review_hero_next.py
+@@ -14,6 +14,11 @@
+ HeroArmFix (2026-12-22): material checks updated to finished-Guard-material mode (Body/Head/Groom keep
+ default /Game/Guard MIs, no hidden material section, no body/head/hair MID overrides); adds two sunlit
+ front captures (05b/05c) next to existing screenshots.
++
++SkirtAudit (2026-12-22): cloth checks updated to ENABLED mode: Body must have allow_cloth_actors=True,
++disable_cloth_simulation=False and an active UClothingSimulationInteractor (Wuxia_Clothing ChaosCloth)
++with num_cloths/dynamic/kinematic particles and non-zero simulation time; HERO_BUILD cloth_disabled=0.
++Use Tools/SkirtAudit/gait_probe.py for continuous multi-frame walk/jog penetration sampling.
+ """
+ from __future__ import annotations
+ 
+@@ -78,6 +83,51 @@
+         return obj.get_path_name() if obj is not None else None
+     except Exception:
+         return None
++
++def cloth_info(comp):
++    d = {}
++    for pn in ("allow_cloth_actors", "disable_cloth_simulation", "cloth_blend_weight", "cloth_max_distance_scale"):
++        try:
++            d[pn] = comp.get_editor_property(pn)
++        except Exception:
++            pass
++    try:
++        d["suspended"] = bool(comp.is_clothing_simulation_suspended())
++    except Exception:
++        pass
++    itr = None
++    try:
++        itr = comp.get_clothing_simulation_interactor()
++    except Exception as exc:
++        d["interactor_error"] = str(exc)
++    if itr is not None:
++        ii = {}
++        try:
++            ii["class"] = itr.get_class().get_name()
++        except Exception:
++            ii["class"] = "UClothingSimulationInteractor"
++        for key, meth in (("num_cloths", "get_num_cloths"),
++                          ("kinematic_particles", "get_num_kinematic_particles"),
++                          ("dynamic_particles", "get_num_dynamic_particles"),
++                          ("num_iterations", "get_num_iterations"),
++                          ("num_substeps", "get_num_substeps"),
++                          ("simulation_time_ms", "get_simulation_time")):
++            fn = getattr(itr, meth, None)
++            if fn is not None:
++                try:
++                    val = fn()
++                    ii[key] = round(float(val), 4) if key == "simulation_time_ms" else int(val)
++                except Exception as exc:
++                    ii[key + "_err"] = str(exc)
++        try:
++            name_obj = unreal.Name("Wuxia_Clothing") if hasattr(unreal, "Name") else "Wuxia_Clothing"
++            ci = itr.get_clothing_interactor(name_obj)
++            if ci is not None:
++                ii["cloth_interactor_class"] = ci.get_class().get_name()
++        except Exception as exc:
++            ii["cloth_interactor_err"] = str(exc)
++        d["interactor"] = ii
++    return d
+ 
+ def bone_world(comp, name):
+     for meth, args in (("get_socket_transform", (name, unreal.RelativeTransformSpace.RTS_WORLD)),
+@@ -118,6 +168,7 @@
+             "leader_pose": path_of(prop(comp, "leader_pose_component")),
+             "allow_cloth_actors": prop(comp, "allow_cloth_actors"),
+             "disable_cloth_simulation": prop(comp, "disable_cloth_simulation"),
++            "cloth": cloth_info(comp),
+             "visibility_based_anim_tick_option": str(prop(comp, "visibility_based_anim_tick_option")),
+             "cast_shadow": prop(comp, "cast_shadow"),
+             "num_materials": comp.get_num_materials(),
+@@ -565,9 +616,21 @@
+                    {"mesh": src.get("mesh"), "visible": src.get("visible")})
+         self.check("Body is finished SK_Guard mesh", bool(body.get("mesh") and "SK_Guard." in body["mesh"]), body.get("mesh"))
+         self.check("Body uses ABP_Guard retarget instance", bool(body.get("anim_instance") and "ABP_Guard" in body["anim_instance"]), body.get("anim_instance"))
+-        self.check("Body cloth actors/sim disabled",
+-                   body.get("disable_cloth_simulation") is True and body.get("allow_cloth_actors") is False,
+-                   {"disable": body.get("disable_cloth_simulation"), "allow": body.get("allow_cloth_actors")})
++        cloth0 = body.get("cloth") or {}
++        itr0 = cloth0.get("interactor") or {}
++        self.check("Body cloth simulation enabled for outer-skirt/leg avoidance (allow=true, disable=false, interactor active)",
++                   body.get("disable_cloth_simulation") is False and body.get("allow_cloth_actors") is True
++                   and bool(itr0) and int(itr0.get("num_cloths") or 0) >= 1
++                   and int(itr0.get("dynamic_particles") or 0) > 0
++                   and int(itr0.get("kinematic_particles") or 0) > 0
++                   and float(itr0.get("simulation_time_ms") or 0.0) > 0.0,
++                   {"disable": body.get("disable_cloth_simulation"), "allow": body.get("allow_cloth_actors"),
++                    "interactor": itr0})
++        self.check("Wuxia_Clothing cloth asset slice active (2079 dynamic / 273 kinematic expected)",
++                   bool(itr0) and int(itr0.get("num_cloths") or 0) == 1
++                   and int(itr0.get("dynamic_particles") or 0) + int(itr0.get("kinematic_particles") or 0) == 2352
++                   and int(itr0.get("dynamic_particles") or 0) > 0 and int(itr0.get("kinematic_particles") or 0) > 0,
++                   {k: itr0.get(k) for k in ("num_cloths", "dynamic_particles", "kinematic_particles", "simulation_time_ms")})
+         self.check("Body forced LOD clamped to actual LOD count",
+                    bool(body.get("forced_lod") is not None and int(body.get("forced_lod")) == min(int(perf.get("body_forced_lod", 2)), int(body.get("num_lods") or 1))),
+                    {"forced": body.get("forced_lod"), "lods": body.get("num_lods")})
+@@ -613,6 +676,9 @@
+                    [l for l in logs.splitlines() if "HERO_EXPR_SETUP" in l][-1:])
+         self.check("Calibration and async load logs present",
+                    "HERO_LOAD_DONE" in logs and "ready=1" in logs and "HERO_CALIB" in logs and "HERO_BUILD" in logs)
++        self.check("HERO_BUILD logs cloth_disabled=0",
++                   any("HERO_BUILD" in ln and "cloth_disabled=0" in ln for ln in logs.splitlines() if "ThreeBodyHeroNext" in ln),
++                   [ln for ln in logs.splitlines() if "HERO_BUILD" in ln][-1:])
+         self.check("Native single-node source animation active",
+                    src.get("tick_enabled") is True and "AlwaysTickPose" in str(src.get("visibility_based_anim_tick_option"))
+                    and "HERO_ANIM key=idle" in logs,
+@@ -734,6 +800,12 @@
+         self.check("Walk/run produced real hero velocity before capture",
+                    bool((st_w.get("heroSpeed2D") or 0.0) > 30.0 or (st_r.get("heroSpeed2D") or 0.0) > 30.0),
+                    {"walk_speed": st_w.get("heroSpeed2D"), "run_speed": st_r.get("heroSpeed2D")})
++        w_itr = ((st_w.get("hub", {}).get("Body") or {}).get("cloth") or {}).get("interactor") or {}
++        r_itr = ((st_r.get("hub", {}).get("Body") or {}).get("cloth") or {}).get("interactor") or {}
++        self.check("Cloth interactor active through walk/jog phases",
++                   int(w_itr.get("num_cloths") or 0) >= 1 and int(r_itr.get("num_cloths") or 0) >= 1
++                   and int(w_itr.get("dynamic_particles") or 0) > 0 and int(r_itr.get("dynamic_particles") or 0) > 0,
++                   {"walk": w_itr, "jog": r_itr})
+ 
+         # ---------------- pickup (wood) ----------------
+         wood = review.get("wood_vantage_cm", [-49460.0, 9470.0, 2403.0])

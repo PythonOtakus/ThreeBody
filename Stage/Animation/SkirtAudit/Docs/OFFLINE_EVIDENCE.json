@@ -1,0 +1,2554 @@
+{
+  "schema": 1,
+  "pass": "SKIRT_AUDIT",
+  "generated_by": "Tools/SkirtAudit/uasset_cloth.py",
+  "assets": {
+    "SK_Guard": {
+      "path": "Content/Guard/Characters/Guard/SK_Guard.uasset",
+      "bytes": 24373274,
+      "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3"
+    },
+    "PHYS_Guard": {
+      "path": "Content/Guard/Characters/Guard/PHYS_Guard.uasset",
+      "bytes": 304024,
+      "sha256": "4e907fc7751d96877165cc9d2d97f07da491d2b091a45aa72830e409ec4a8ff4"
+    }
+  },
+  "sk_guard": {
+    "package": "/Game/Guard/Characters/Guard/SK_Guard",
+    "package_ue_version": {
+      "ue4": 522,
+      "ue5": 1017
+    },
+    "export_count": 7,
+    "material_slots": [
+      {
+        "index": 0,
+        "material": "MI_Guard_Skirt",
+        "slot_name": "M_skirt8"
+      },
+      {
+        "index": 1,
+        "material": "M_Transparent",
+        "slot_name": "M_skirt_004"
+      },
+      {
+        "index": 2,
+        "material": "MI_Guard_Pants",
+        "slot_name": "M_pants10"
+      },
+      {
+        "index": 3,
+        "material": "MI_Guard_Clo",
+        "slot_name": "M_clo10"
+      },
+      {
+        "index": 4,
+        "material": "MI_Guard_Weapon",
+        "slot_name": "M_weapon10"
+      },
+      {
+        "index": 5,
+        "material": "MI_Guard_Misc",
+        "slot_name": "M_misc10"
+      }
+    ],
+    "skeleton": {
+      "bone_count": 152,
+      "skirt_chain_roots": [
+        "skirt_main",
+        "skirt_54",
+        "skirt_50",
+        "skirt_46",
+        "skirt_42",
+        "skirt_38",
+        "skirt_34",
+        "skirt_30",
+        "skirt_26",
+        "skirt_22",
+        "skirt_18",
+        "skirt_14",
+        "skirt_10",
+        "skirt_6",
+        "skirt_2",
+        "front_l_2",
+        "front_r_2"
+      ],
+      "skirt_family_bones": 67,
+      "key_rest_positions": {
+        "pelvis": [
+          -0.0,
+          2.18,
+          105.23
+        ],
+        "thigh_l": [
+          9.11,
+          2.21,
+          103.11
+        ],
+        "calf_l": [
+          13.55,
+          1.0,
+          58.32
+        ],
+        "foot_l": [
+          18.22,
+          -1.25,
+          9.79
+        ],
+        "thigh_r": [
+          -9.11,
+          2.21,
+          103.11
+        ],
+        "calf_r": [
+          -13.58,
+          0.98,
+          58.02
+        ],
+        "foot_r": [
+          -18.22,
+          -1.25,
+          9.79
+        ],
+        "spine_03": [
+          -0.0,
+          3.91,
+          119.66
+        ],
+        "head": [
+          -0.0,
+          0.05,
+          173.33
+        ]
+      }
+    },
+    "sections": [
+      {
+        "index": 0,
+        "material_index": 0,
+        "material": "MI_Guard_Skirt",
+        "slot_name": "M_skirt8",
+        "base_index": 0,
+        "num_triangles": 18966,
+        "base_vertex_index": 0,
+        "num_vertices": 11218,
+        "soft_vertices_offset": 2168687,
+        "use_16bit_bone_index": false,
+        "bone_map_length": 78,
+        "bone_map_names": [
+          "pelvis",
+          "thigh_r",
+          "thigh_twist_01_r",
+          "spine_02",
+          "skirt_34",
+          "skirt_main",
+          "thigh_twist_02_r",
+          "spine_03",
+          "skirt_30",
+          "skirt_38",
+          "skirt_42",
+          "thigh_l",
+          "skirt_46",
+          "skirt_50",
+          "front_l_6",
+          "front_l_5",
+          "front_r_5",
+          "front_r_6",
+          "front_r_4",
+          "front_l_4",
+          "front_l_3",
+          "front_r_3",
+          "front_r_2",
+          "front_l_2",
+          "thigh_twist_01_l",
+          "thigh_twist_02_l",
+          "skirt_32",
+          "skirt_36",
+          "skirt_37",
+          "skirt_33",
+          "skirt_40",
+          "skirt_35",
+          "skirt_31",
+          "skirt_44",
+          "skirt_39",
+          "skirt_41",
+          "skirt_43",
+          "skirt_47",
+          "skirt_48",
+          "skirt_51",
+          "skirt_52",
+          "skirt_55",
+          "skirt_54",
+          "skirt_26",
+          "skirt_22",
+          "spine_04",
+          "skirt_18",
+          "skirt_14",
+          "skirt_23",
+          "skirt_27",
+          "skirt_19",
+          "skirt_56",
+          "skirt_45",
+          "skirt_49",
+          "skirt_53",
+          "skirt_57",
+          "skirt_28",
+          "skirt_24",
+          "skirt_29",
+          "skirt_25",
+          "skirt_20",
+          "skirt_10",
+          "skirt_15",
+          "skirt_11",
+          "skirt_16",
+          "skirt_12",
+          "skirt_7",
+          "skirt_6",
+          "skirt_8",
+          "skirt_3",
+          "skirt_4",
+          "skirt_2",
+          "skirt_13",
+          "skirt_17",
+          "skirt_21",
+          "skirt_9",
+          "skirt_5",
+          "calf_l"
+        ],
+        "max_bone_influences": 12,
+        "cloth_mapping_lods": [
+          56090
+        ],
+        "correspond_cloth_asset_index": 0,
+        "clothing_asset_guid": "3327ce3a5f3f7845ac0df51ae3f6d182",
+        "clothing_asset_lod_index": 0,
+        "overlapping_map_entries": 1032,
+        "overlapping_vertex_links": 1104,
+        "disabled": false,
+        "generate_up_to_lod_index": -1,
+        "original_data_section_index": 0,
+        "chunked_parent_section_index": -1,
+        "recompute_tangent": false,
+        "recompute_tangent_mask": 3,
+        "cast_shadow": true,
+        "visible_in_ray_tracing": true
+      },
+      {
+        "index": 1,
+        "material_index": 1,
+        "material": "M_Transparent",
+        "slot_name": "M_skirt_004",
+        "base_index": 56898,
+        "num_triangles": 4400,
+        "base_vertex_index": 11218,
+        "num_vertices": 2369,
+        "soft_vertices_offset": 7297022,
+        "use_16bit_bone_index": false,
+        "bone_map_length": 78,
+        "bone_map_names": [
+          "front_l_6",
+          "front_l_5",
+          "front_r_5",
+          "front_r_6",
+          "front_r_4",
+          "front_l_4",
+          "front_l_3",
+          "front_r_3",
+          "front_r_2",
+          "front_l_2",
+          "skirt_34",
+          "pelvis",
+          "thigh_l",
+          "thigh_twist_01_l",
+          "skirt_main",
+          "thigh_twist_02_l",
+          "spine_02",
+          "thigh_r",
+          "thigh_twist_01_r",
+          "spine_03",
+          "thigh_twist_02_r",
+          "skirt_30",
+          "skirt_32",
+          "skirt_36",
+          "skirt_37",
+          "skirt_33",
+          "skirt_40",
+          "skirt_35",
+          "skirt_31",
+          "skirt_44",
+          "skirt_39",
+          "skirt_38",
+          "spine_04",
+          "skirt_42",
+          "skirt_46",
+          "skirt_43",
+          "skirt_50",
+          "skirt_47",
+          "skirt_48",
+          "skirt_41",
+          "skirt_51",
+          "skirt_52",
+          "skirt_54",
+          "skirt_26",
+          "skirt_55",
+          "skirt_22",
+          "skirt_18",
+          "skirt_14",
+          "skirt_27",
+          "skirt_23",
+          "skirt_19",
+          "skirt_56",
+          "skirt_28",
+          "skirt_24",
+          "skirt_20",
+          "skirt_45",
+          "skirt_49",
+          "skirt_53",
+          "skirt_57",
+          "skirt_29",
+          "skirt_25",
+          "skirt_10",
+          "skirt_15",
+          "skirt_11",
+          "skirt_16",
+          "skirt_12",
+          "skirt_7",
+          "skirt_6",
+          "skirt_8",
+          "skirt_3",
+          "skirt_4",
+          "skirt_2",
+          "skirt_13",
+          "skirt_17",
+          "skirt_21",
+          "skirt_9",
+          "skirt_5",
+          "calf_l"
+        ],
+        "max_bone_influences": 12,
+        "cloth_mapping_lods": [],
+        "correspond_cloth_asset_index": -1,
+        "clothing_asset_guid": "00000000000000000000000000000000",
+        "clothing_asset_lod_index": -1,
+        "overlapping_map_entries": 34,
+        "overlapping_vertex_links": 34,
+        "disabled": false,
+        "generate_up_to_lod_index": -1,
+        "original_data_section_index": 1,
+        "chunked_parent_section_index": -1,
+        "recompute_tangent": false,
+        "recompute_tangent_mask": 3,
+        "cast_shadow": true,
+        "visible_in_ray_tracing": true
+      },
+      {
+        "index": 2,
+        "material_index": 2,
+        "material": "MI_Guard_Pants",
+        "slot_name": "M_pants10",
+        "base_index": 70098,
+        "num_triangles": 8266,
+        "base_vertex_index": 13587,
+        "num_vertices": 4740,
+        "soft_vertices_offset": 7619865,
+        "use_16bit_bone_index": false,
+        "bone_map_length": 23,
+        "bone_map_names": [
+          "spine_02",
+          "pelvis",
+          "spine_03",
+          "thigh_r",
+          "spine_04",
+          "clavicle_r",
+          "thigh_twist_01_r",
+          "thigh_l",
+          "thigh_twist_01_l",
+          "clavicle_l",
+          "calf_twist_02_r",
+          "calf_twist_01_r",
+          "calf_r",
+          "thigh_twist_02_r",
+          "thigh_twist_02_l",
+          "weapon_4",
+          "calf_twist_02_l",
+          "calf_twist_01_l",
+          "calf_l",
+          "foot_l",
+          "ball_l",
+          "foot_r",
+          "ball_r"
+        ],
+        "max_bone_influences": 9,
+        "cloth_mapping_lods": [],
+        "correspond_cloth_asset_index": -1,
+        "clothing_asset_guid": "00000000000000000000000000000000",
+        "clothing_asset_lod_index": -1,
+        "overlapping_map_entries": 946,
+        "overlapping_vertex_links": 1020,
+        "disabled": false,
+        "generate_up_to_lod_index": -1,
+        "original_data_section_index": 2,
+        "chunked_parent_section_index": -1,
+        "recompute_tangent": false,
+        "recompute_tangent_mask": 3,
+        "cast_shadow": true,
+        "visible_in_ray_tracing": true
+      },
+      {
+        "index": 3,
+        "material_index": 3,
+        "material": "MI_Guard_Clo",
+        "slot_name": "M_clo10",
+        "base_index": 94896,
+        "num_triangles": 27978,
+        "base_vertex_index": 18327,
+        "num_vertices": 15627,
+        "soft_vertices_offset": 8276294,
+        "use_16bit_bone_index": false,
+        "bone_map_length": 59,
+        "bone_map_names": [
+          "spine_04",
+          "upperarm_l",
+          "clavicle_l",
+          "clavicle_r",
+          "neck_01",
+          "neck_02",
+          "head",
+          "upperarm_r",
+          "spine_03",
+          "spine_02",
+          "upperarm_twist_01_l",
+          "upperarm_twist_02_l",
+          "pelvis",
+          "thigh_l",
+          "thigh_r",
+          "upperarm_twist_01_r",
+          "upperarm_twist_02_r",
+          "lowerarm_l",
+          "lowerarm_r",
+          "lowerarm_twist_02_r",
+          "lowerarm_twist_02_l",
+          "thigh_twist_01_l",
+          "thigh_twist_02_l",
+          "thigh_twist_01_r",
+          "thigh_twist_02_r",
+          "pinky_02_r",
+          "pinky_01_r",
+          "pinky_03_r",
+          "hand_r",
+          "ring_01_r",
+          "ring_02_r",
+          "middle_01_r",
+          "middle_02_r",
+          "index_01_r",
+          "thumb_01_r",
+          "thumb_02_r",
+          "lowerarm_twist_01_r",
+          "thumb_03_r",
+          "index_02_r",
+          "index_03_r",
+          "middle_03_r",
+          "ring_03_r",
+          "pinky_02_l",
+          "pinky_03_l",
+          "pinky_01_l",
+          "ring_01_l",
+          "hand_l",
+          "middle_01_l",
+          "middle_02_l",
+          "index_01_l",
+          "middle_03_l",
+          "ring_02_l",
+          "thumb_01_l",
+          "ring_03_l",
+          "thumb_02_l",
+          "lowerarm_twist_01_l",
+          "thumb_03_l",
+          "index_02_l",
+          "index_03_l"
+        ],
+        "max_bone_influences": 8,
+        "cloth_mapping_lods": [],
+        "correspond_cloth_asset_index": -1,
+        "clothing_asset_guid": "00000000000000000000000000000000",
+        "clothing_asset_lod_index": -1,
+        "overlapping_map_entries": 2872,
+        "overlapping_vertex_links": 2998,
+        "disabled": false,
+        "generate_up_to_lod_index": -1,
+        "original_data_section_index": 3,
+        "chunked_parent_section_index": -1,
+        "recompute_tangent": false,
+        "recompute_tangent_mask": 3,
+        "cast_shadow": true,
+        "visible_in_ray_tracing": true
+      },
+      {
+        "index": 4,
+        "material_index": 4,
+        "material": "MI_Guard_Weapon",
+        "slot_name": "M_weapon10",
+        "base_index": 178830,
+        "num_triangles": 42356,
+        "base_vertex_index": 33954,
+        "num_vertices": 29425,
+        "soft_vertices_offset": 10436747,
+        "use_16bit_bone_index": false,
+        "bone_map_length": 32,
+        "bone_map_names": [
+          "weapon_5",
+          "thigh_r",
+          "weapon_4",
+          "pelvis",
+          "spine_02",
+          "thigh_twist_01_r",
+          "spine_03",
+          "weapon_3",
+          "weapon_2",
+          "thigh_l",
+          "thigh_twist_01_l",
+          "thigh_twist_02_l",
+          "spine_04",
+          "lowerarm_twist_02_r",
+          "lowerarm_r",
+          "upperarm_twist_02_r",
+          "lowerarm_twist_01_r",
+          "upperarm_twist_01_r",
+          "upperarm_r",
+          "clavicle_r",
+          "lowerarm_twist_02_l",
+          "lowerarm_l",
+          "upperarm_twist_02_l",
+          "lowerarm_twist_01_l",
+          "upperarm_twist_01_l",
+          "upperarm_l",
+          "clavicle_l",
+          "hand_l",
+          "thumb_01_l",
+          "hand_r",
+          "thumb_01_r",
+          "head"
+        ],
+        "max_bone_influences": 10,
+        "cloth_mapping_lods": [],
+        "correspond_cloth_asset_index": -1,
+        "clothing_asset_guid": "00000000000000000000000000000000",
+        "clothing_asset_lod_index": -1,
+        "overlapping_map_entries": 12603,
+        "overlapping_vertex_links": 24168,
+        "disabled": false,
+        "generate_up_to_lod_index": -1,
+        "original_data_section_index": 4,
+        "chunked_parent_section_index": -1,
+        "recompute_tangent": false,
+        "recompute_tangent_mask": 3,
+        "cast_shadow": true,
+        "visible_in_ray_tracing": true
+      },
+      {
+        "index": 5,
+        "material_index": 5,
+        "material": "MI_Guard_Misc",
+        "slot_name": "M_misc10",
+        "base_index": 305898,
+        "num_triangles": 23396,
+        "base_vertex_index": 63379,
+        "num_vertices": 14253,
+        "soft_vertices_offset": 14636202,
+        "use_16bit_bone_index": false,
+        "bone_map_length": 21,
+        "bone_map_names": [
+          "spine_02",
+          "spine_03",
+          "pelvis",
+          "thigh_l",
+          "spine_04",
+          "clavicle_l",
+          "thigh_r",
+          "thigh_twist_01_l",
+          "thigh_twist_02_l",
+          "clavicle_r",
+          "thigh_twist_01_r",
+          "upperarm_l",
+          "upperarm_twist_02_l",
+          "upperarm_twist_01_l",
+          "upperarm_r",
+          "neck_01",
+          "lowerarm_l",
+          "neck_02",
+          "head",
+          "weapon_2",
+          "weapon_4"
+        ],
+        "max_bone_influences": 7,
+        "cloth_mapping_lods": [],
+        "correspond_cloth_asset_index": -1,
+        "clothing_asset_guid": "00000000000000000000000000000000",
+        "clothing_asset_lod_index": -1,
+        "overlapping_map_entries": 4412,
+        "overlapping_vertex_links": 4622,
+        "disabled": false,
+        "generate_up_to_lod_index": -1,
+        "original_data_section_index": 5,
+        "chunked_parent_section_index": -1,
+        "recompute_tangent": false,
+        "recompute_tangent_mask": 3,
+        "cast_shadow": true,
+        "visible_in_ray_tracing": true
+      }
+    ],
+    "totals": {
+      "lod_count": 1,
+      "section_count": 6,
+      "vertices": 77632,
+      "triangles": 125362,
+      "index_buffer_count": 376086,
+      "active_bone_indices_count": 143,
+      "active_bone_indices_sorted": true,
+      "user_sections_data_count": 6
+    },
+    "render_weight_stats": {
+      "0": {
+        "vertices": 11218,
+        "weight_sums_by_group": {
+          "skirt": 6924.54,
+          "pelvis": 1844.71,
+          "thigh": 1295.88,
+          "front": 658.82,
+          "spine": 494.03,
+          "calf": 0.02
+        },
+        "dominant_by_group": {
+          "skirt": 7224,
+          "pelvis": 2224,
+          "thigh": 815,
+          "front": 684,
+          "spine": 271
+        },
+        "leg_weight_gt_0_3_vertices": 1384,
+        "max_nonzero_influences": 12,
+        "weight_sum_error_vertices": 0
+      },
+      "1": {
+        "vertices": 2369,
+        "weight_sums_by_group": {
+          "skirt": 1482.5,
+          "pelvis": 310.3,
+          "front": 307.28,
+          "thigh": 160.79,
+          "spine": 108.13,
+          "calf": 0.01
+        },
+        "dominant_by_group": {
+          "skirt": 1517,
+          "pelvis": 333,
+          "front": 319,
+          "thigh": 121,
+          "spine": 79
+        },
+        "leg_weight_gt_0_3_vertices": 176,
+        "max_nonzero_influences": 12,
+        "weight_sum_error_vertices": 0
+      },
+      "2": {
+        "vertices": 4740,
+        "weight_sums_by_group": {
+          "calf": 2019.91,
+          "thigh": 882.98,
+          "spine": 829.46,
+          "foot": 586.8,
+          "pelvis": 420.2,
+          "weapon": 0.51,
+          "other": 0.14
+        },
+        "dominant_by_group": {
+          "calf": 2014,
+          "spine": 929,
+          "thigh": 880,
+          "foot": 600,
+          "pelvis": 317
+        },
+        "leg_weight_gt_0_3_vertices": 2986,
+        "max_nonzero_influences": 9,
+        "weight_sum_error_vertices": 0
+      }
+    },
+    "cloth_asset": {
+      "export_name": "Wuxia_Clothing_1",
+      "asset_guid": "3327ce3a5f3f7845ac0df51ae3f6d182",
+      "physics_asset": "PHYS_Guard",
+      "cloth_configs_map": {
+        "ChaosClothConfig": "ChaosClothConfig",
+        "ChaosClothSharedSimConfig": "ChaosClothSharedSimConfig"
+      },
+      "lod_map": [
+        0
+      ],
+      "lod_data_count": 1,
+      "reference_bone_index": 1,
+      "reference_bone_name": "pelvis",
+      "used_bone_count": 78,
+      "used_bone_names": [
+        "front_l_6",
+        "front_l_5",
+        "front_r_5",
+        "front_r_6",
+        "front_r_4",
+        "front_l_4",
+        "front_l_3",
+        "front_r_3",
+        "front_r_2",
+        "front_l_2",
+        "skirt_34",
+        "pelvis",
+        "thigh_l",
+        "thigh_twist_01_l",
+        "skirt_main",
+        "thigh_twist_02_l",
+        "spine_02",
+        "thigh_r",
+        "thigh_twist_01_r",
+        "spine_03",
+        "thigh_twist_02_r",
+        "skirt_30",
+        "skirt_32",
+        "skirt_36",
+        "skirt_37",
+        "skirt_33",
+        "skirt_40",
+        "skirt_35",
+        "skirt_31",
+        "skirt_44",
+        "skirt_39",
+        "skirt_38",
+        "spine_04",
+        "skirt_42",
+        "skirt_46",
+        "skirt_43",
+        "skirt_50",
+        "skirt_47",
+        "skirt_48",
+        "skirt_41",
+        "skirt_51",
+        "skirt_52",
+        "skirt_54",
+        "skirt_26",
+        "skirt_55",
+        "skirt_22",
+        "skirt_18",
+        "skirt_14",
+        "skirt_27",
+        "skirt_23",
+        "skirt_19",
+        "skirt_56",
+        "skirt_28",
+        "skirt_24",
+        "skirt_20",
+        "skirt_45",
+        "skirt_49",
+        "skirt_53",
+        "skirt_57",
+        "skirt_29",
+        "skirt_25",
+        "skirt_10",
+        "skirt_15",
+        "skirt_11",
+        "skirt_16",
+        "skirt_12",
+        "skirt_7",
+        "skirt_6",
+        "skirt_8",
+        "skirt_3",
+        "skirt_4",
+        "skirt_2",
+        "skirt_13",
+        "skirt_17",
+        "skirt_21",
+        "skirt_9",
+        "skirt_5",
+        "calf_l"
+      ],
+      "used_bone_indices": [
+        137,
+        136,
+        141,
+        142,
+        140,
+        135,
+        134,
+        139,
+        138,
+        133,
+        93,
+        1,
+        64,
+        70,
+        72,
+        71,
+        3,
+        56,
+        62,
+        4,
+        63,
+        97,
+        99,
+        95,
+        96,
+        100,
+        91,
+        94,
+        98,
+        87,
+        90,
+        89,
+        5,
+        85,
+        81,
+        86,
+        77,
+        82,
+        83,
+        92,
+        78,
+        79,
+        73,
+        101,
+        74,
+        105,
+        109,
+        113,
+        102,
+        106,
+        110,
+        75,
+        103,
+        107,
+        111,
+        88,
+        84,
+        80,
+        76,
+        104,
+        108,
+        117,
+        114,
+        118,
+        115,
+        119,
+        122,
+        121,
+        123,
+        126,
+        127,
+        125,
+        120,
+        116,
+        112,
+        124,
+        128,
+        65
+      ],
+      "used_bone_indices_match_skeleton_names": true,
+      "physical_mesh": {
+        "vertices": 2352,
+        "normals": 2352,
+        "vertex_colors": 2352,
+        "indices": 13200,
+        "triangles": 4400,
+        "max_vertex_index": 2351,
+        "bounds": {
+          "x": [
+            -37.857,
+            37.471
+          ],
+          "y": [
+            -24.319,
+            20.46
+          ],
+          "z": [
+            35.529,
+            120.435
+          ]
+        },
+        "inverse_masses_nonzero": 0,
+        "max_bone_weights": 12,
+        "num_fixed_verts": 0,
+        "bone_data_vertices": 2352,
+        "bone_data_max_nonzero_influences": 12,
+        "bone_data_influence_distribution": {
+          "1": 6,
+          "2": 4,
+          "3": 10,
+          "4": 24,
+          "5": 78,
+          "6": 189,
+          "7": 171,
+          "8": 220,
+          "9": 142,
+          "10": 183,
+          "11": 157,
+          "12": 1168
+        },
+        "bone_data_weight_errors": 0,
+        "cloth_weight_sums_by_group": {
+          "skirt": 1473.22,
+          "front": 307.28,
+          "pelvis": 303.93,
+          "thigh": 160.46,
+          "spine": 107.11,
+          "calf": 0.01
+        },
+        "cloth_dominant_by_group": {
+          "skirt": 1507,
+          "pelvis": 326,
+          "front": 319,
+          "thigh": 121,
+          "spine": 79
+        },
+        "weight_maps": {
+          "1": {
+            "target": "MaxDistance",
+            "num_values": 2352,
+            "sum": 155083.4964,
+            "min": 0.0,
+            "max": 100.0,
+            "mean": 65.9369,
+            "zeros": 273,
+            "positive": 2079
+          },
+          "2": {
+            "target": "BackstopDistance",
+            "num_values": 0,
+            "sum": 0.0,
+            "min": null,
+            "max": null,
+            "mean": null,
+            "zeros": 0,
+            "positive": 0
+          },
+          "3": {
+            "target": "BackstopRadius",
+            "num_values": 0,
+            "sum": 0.0,
+            "min": null,
+            "max": null,
+            "mean": null,
+            "zeros": 0,
+            "positive": 0
+          },
+          "4": {
+            "target": "AnimDriveStiffness",
+            "num_values": 0,
+            "sum": 0.0,
+            "min": null,
+            "max": null,
+            "mean": null,
+            "zeros": 0,
+            "positive": 0
+          }
+        },
+        "max_distance_by_z_band": [
+          {
+            "z_min": 100,
+            "z_max": 200,
+            "points": 475,
+            "mean": 0.01,
+            "min": 0.0,
+            "max": 1.22,
+            "zeros": 273
+          },
+          {
+            "z_min": 85,
+            "z_max": 100,
+            "points": 434,
+            "mean": 46.38,
+            "min": 0.01,
+            "max": 99.9,
+            "zeros": 0
+          },
+          {
+            "z_min": 55,
+            "z_max": 85,
+            "points": 894,
+            "mean": 99.68,
+            "min": 77.38,
+            "max": 100.0,
+            "zeros": 0
+          },
+          {
+            "z_min": 35,
+            "z_max": 55,
+            "points": 549,
+            "mean": 83.48,
+            "min": 22.21,
+            "max": 99.99,
+            "zeros": 0
+          }
+        ],
+        "point_weight_maps": [
+          {
+            "current_target_byte": 1,
+            "target": "MaxDistance",
+            "enabled": true,
+            "name": "None",
+            "num_values": 2352,
+            "min": 0.0,
+            "max": 100.0,
+            "mean": 65.9369,
+            "zeros": 273,
+            "values_equal_weightmap_1": true
+          }
+        ],
+        "point_weight_maps_equal_weightmap_1": true,
+        "lod_flags": {
+          "bUseMultipleInfluences": true,
+          "SkinningKernelRadius": 100.0,
+          "bSmoothTransition": true
+        },
+        "tethers": {
+          "EuclideanTethers": {
+            "present": true,
+            "bytes": 12,
+            "batches": 0,
+            "tethers": 0
+          },
+          "GeodesicTethers": {
+            "present": true,
+            "bytes": 22468,
+            "batches": 1,
+            "tethers": 1871
+          }
+        }
+      }
+    },
+    "cloth_configs": {
+      "refs": {
+        "ChaosClothConfig": "ChaosClothConfig",
+        "ChaosClothSharedSimConfig": "ChaosClothSharedSimConfig"
+      },
+      "ChaosClothConfig": {
+        "export_name": "ChaosClothConfig",
+        "overrides": {
+          "bUseBendingElements": true,
+          "CollisionThickness": 3.0,
+          "FrictionCoefficient": 0.0,
+          "bUseCCD": true,
+          "DampingCoefficient": 0.05,
+          "AnimDriveStiffness": {
+            "Low": 0.4
+          }
+        },
+        "effective": {
+          "MassMode": "Density",
+          "UniformMass": 0.00015,
+          "TotalMass": 0.5,
+          "Density": 0.35,
+          "MinPerParticleMass": 0.0001,
+          "EdgeStiffnessWeighted": {
+            "Low": 1.0,
+            "High": 1.0
+          },
+          "BendingStiffnessWeighted": {
+            "Low": 1.0,
+            "High": 1.0
+          },
+          "bUseBendingElements": true,
+          "BucklingRatio": 0.0,
+          "BucklingStiffnessWeighted": {
+            "Low": 1.0,
+            "High": 1.0
+          },
+          "FlatnessRatio": {
+            "Low": 0.0,
+            "High": 1.0
+          },
+          "AreaStiffnessWeighted": {
+            "Low": 1.0,
+            "High": 1.0
+          },
+          "VolumeStiffness": 0.0,
+          "TetherStiffness": {
+            "Low": 1.0,
+            "High": 1.0
+          },
+          "TetherScale": {
+            "Low": 1.0,
+            "High": 1.0
+          },
+          "bUseGeodesicDistance": true,
+          "ShapeTargetStiffness": 0.0,
+          "CollisionThickness": 3.0,
+          "FrictionCoefficient": 0.0,
+          "bUseCCD": true,
+          "bUseSelfCollisions": false,
+          "SelfCollisionThickness": 2.0,
+          "SelfCollisionFriction": 0.0,
+          "bUseSelfIntersections": false,
+          "bUseSelfCollisionSpheres": false,
+          "SelfCollisionSphereRadius": 0.5,
+          "SelfCollisionSphereStiffness": 1.0,
+          "SelfCollisionSphereRadiusCullMultiplier": 1.0,
+          "bUseLegacyBackstop": false,
+          "DampingCoefficient": 0.05,
+          "LocalDampingCoefficient": 0.0,
+          "bUsePointBasedWindModel": false,
+          "Drag": {
+            "Low": 0.035,
+            "High": 1.0
+          },
+          "bEnableOuterDrag": false,
+          "OuterDrag": {
+            "Low": 0.035,
+            "High": 1.0
+          },
+          "Lift": {
+            "Low": 0.035,
+            "High": 1.0
+          },
+          "bEnableOuterLift": false,
+          "bUseGravityOverride": false,
+          "GravityScale": 1.0,
+          "Pressure": {
+            "Low": 0.0,
+            "High": 1.0
+          },
+          "AnimDriveStiffness": {
+            "Low": 0.4,
+            "High": 1.0
+          },
+          "AnimDriveDamping": {
+            "Low": 0.0,
+            "High": 1.0
+          },
+          "VelocityScaleSpace": "ReferenceBoneSpace",
+          "LinearVelocityScale": [
+            0.75,
+            0.75,
+            0.75
+          ],
+          "AngularVelocityScale": 0.75,
+          "FictitiousAngularScale": 1.0,
+          "bUseTetrahedralConstraints": false,
+          "bUseThinShellVolumeConstraints": false,
+          "bUseContinuousCollisionDetection": false
+        }
+      },
+      "ChaosClothSharedSimConfig": {
+        "export_name": "ChaosClothSharedSimConfig",
+        "overrides": {
+          "IterationCount": 2
+        },
+        "effective": {
+          "IterationCount": 2,
+          "MaxIterationCount": 10,
+          "SubdivisionCount": 1,
+          "bUseLocalSpaceSimulation": true,
+          "bUseXPBDConstraints": false
+        }
+      }
+    }
+  },
+  "phys_guard": {
+    "package": "/Game/Guard/Characters/Guard/PHYS_Guard",
+    "export_count": 47,
+    "body_count": 22,
+    "shape_count": 23,
+    "bounds_bodies": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "bones_with_shapes": [
+      "calf_l",
+      "calf_r",
+      "clavicle_l",
+      "clavicle_r",
+      "foot_l",
+      "foot_r",
+      "hand_l",
+      "hand_r",
+      "head",
+      "lowerarm_l",
+      "lowerarm_r",
+      "neck_01",
+      "neck_02",
+      "pelvis",
+      "spine_02",
+      "spine_03",
+      "spine_04",
+      "spine_05",
+      "thigh_l",
+      "thigh_r",
+      "upperarm_l",
+      "upperarm_r"
+    ],
+    "bones_without_requested_colliders": [],
+    "leg_capsules": [
+      {
+        "bone": "thigh_l",
+        "a": [
+          8.68106193229718,
+          4.662398429841614,
+          91.83407109001851
+        ],
+        "b": [
+          11.238860242452176,
+          5.154559855645026,
+          67.72436464353686
+        ],
+        "radius": 9.75,
+        "length": 24.25,
+        "radius_cm": 9.75
+      },
+      {
+        "bone": "calf_l",
+        "a": [
+          12.61350977266972,
+          3.4406119492745257,
+          63.39571646852606
+        ],
+        "b": [
+          17.742818054449895,
+          1.0848227570697033,
+          14.218583023881774
+        ],
+        "radius": 10.0,
+        "length": 49.5,
+        "radius_cm": 10.0
+      },
+      {
+        "bone": "thigh_r",
+        "a": [
+          -8.376387197911352,
+          5.20033925808284,
+          91.80335285611427
+        ],
+        "b": [
+          -10.761871297365584,
+          4.514753422537787,
+          67.6807091852114
+        ],
+        "radius": 9.75,
+        "length": 24.25,
+        "radius_cm": 9.75
+      },
+      {
+        "bone": "calf_r",
+        "a": [
+          -13.496874213982151,
+          0.8444961869857639,
+          60.65212431721313
+        ],
+        "b": [
+          -18.082168550311003,
+          -1.2614409693433435,
+          16.690748035949788
+        ],
+        "radius": 10.5,
+        "length": 44.25,
+        "radius_cm": 10.5
+      }
+    ],
+    "pelvis_capsules": [
+      {
+        "bone": "pelvis",
+        "a": [
+          -2.9160306483180904,
+          2.12289507265112,
+          99.84387036023136
+        ],
+        "b": [
+          4.882943133593068,
+          2.160134293163566,
+          99.88420748217865
+        ],
+        "radius": 11.888189,
+        "length": 7.799167,
+        "radius_cm": 11.8882
+      },
+      {
+        "bone": "pelvis",
+        "a": [
+          -2.000000002942628,
+          4.503290427483579,
+          93.19316432855156
+        ],
+        "b": [
+          1.9999999970573366,
+          4.503289895193234,
+          93.19316434763157
+        ],
+        "radius": 11.25,
+        "length": 4.0,
+        "radius_cm": 11.25
+      }
+    ],
+    "bodies": [
+      {
+        "index": 0,
+        "export_name": "SkeletalBodySetup_1",
+        "bone": "pelvis",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              -5.364080267618171,
+              0.1493441521661081,
+              -0.9834562273411461
+            ],
+            "Rotation": [
+              0.26279556751251826,
+              -90.00000000000003,
+              0.3059437870979309
+            ],
+            "Radius": 11.888189,
+            "Length": 7.799167,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              0.9835,
+              2.1415,
+              99.864
+            ],
+            "rest_rotation_quat": [
+              -0.493447,
+              0.509014,
+              0.488478,
+              -0.508727
+            ],
+            "a": [
+              -2.9160306483180904,
+              2.12289507265112,
+              99.84387036023136
+            ],
+            "b": [
+              4.882943133593068,
+              2.160134293163566,
+              99.88420748217865
+            ]
+          },
+          {
+            "type": "KSphylElem",
+            "Center": [
+              -11.946069599363167,
+              2.7485684345585906,
+              3.643466360962475e-07
+            ],
+            "Rotation": [
+              0.0,
+              0.0,
+              -0.0
+            ],
+            "Radius": 11.25,
+            "Length": 4.0,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "pelvis_capsule",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -0.0,
+              4.5033,
+              93.1932
+            ],
+            "rest_rotation_quat": [
+              0.012667,
+              0.706993,
+              -0.012667,
+              -0.706993
+            ],
+            "a": [
+              -2.000000002942628,
+              4.503290427483579,
+              93.19316432855156
+            ],
+            "b": [
+              1.9999999970573366,
+              4.503289895193234,
+              93.19316434763157
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem",
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 1,
+        "export_name": "SkeletalBodySetup_2",
+        "bone": "spine_03",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Radius": 11.22083,
+            "Length": 6.189425,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -0.0,
+              3.9058,
+              119.6567
+            ],
+            "rest_rotation_quat": [
+              0.023592,
+              -0.70671,
+              -0.023593,
+              0.706717
+            ],
+            "a": [
+              -3.0947125931871344,
+              3.9058404169366194,
+              119.65673280569189
+            ],
+            "b": [
+              3.0947124065067584,
+              3.9058340059746848,
+              119.65667158338644
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 2,
+        "export_name": "SkeletalBodySetup_3",
+        "bone": "spine_04",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Radius": 11.980914,
+            "Length": 5.479151,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -0.0,
+              3.2807,
+              129.0088
+            ],
+            "rest_rotation_quat": [
+              -0.076102,
+              0.702996,
+              0.076103,
+              -0.703003
+            ],
+            "a": [
+              -2.739575591991061,
+              3.280735805365482,
+              129.00880890899526
+            ],
+            "b": [
+              2.7395754077379593,
+              3.2807301300983864,
+              129.00875471231984
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 3,
+        "export_name": "SkeletalBodySetup_4",
+        "bone": "spine_05",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              -6.466330528259277,
+              -0.6624382138252258,
+              2.035440421633479e-16
+            ],
+            "Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Radius": 13.002758,
+            "Length": 6.74819,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -0.0001,
+              0.6052,
+              137.3189
+            ],
+            "rest_rotation_quat": [
+              0.066693,
+              -0.703951,
+              -0.066694,
+              0.703958
+            ],
+            "a": [
+              -3.3741574653402298,
+              0.6052124327742276,
+              137.3189584931629
+            ],
+            "b": [
+              3.3740325343311364,
+              0.6052019803615889,
+              137.31889271984758
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 4,
+        "export_name": "SkeletalBodySetup_5",
+        "bone": "upperarm_l",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              12.076677285252641,
+              -0.43967009868908646,
+              -0.062434466641347885
+            ],
+            "Rotation": [
+              -9.54166404439055e-15,
+              -90.0,
+              -90.0
+            ],
+            "Radius": 7.0,
+            "Length": 24.0,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              25.6116,
+              -3.6355,
+              141.8222
+            ],
+            "rest_rotation_quat": [
+              -0.654759,
+              0.690208,
+              -0.20721,
+              0.227964
+            ],
+            "a": [
+              32.643952254372,
+              -3.4856717154429453,
+              132.0999067051896
+            ],
+            "b": [
+              18.57924007671572,
+              -3.7853666327446267,
+              151.544547465981
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 5,
+        "export_name": "SkeletalBodySetup_6",
+        "bone": "lowerarm_l",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              12.174365997314453,
+              -0.5828214287757874,
+              -0.03321133181452751
+            ],
+            "Rotation": [
+              -6.361109013662547e-15,
+              88.03680419921875,
+              -88.17213439941406
+            ],
+            "Radius": 5.295462,
+            "Length": 14.870253,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              42.1095,
+              3.9344,
+              119.7639
+            ],
+            "rest_rotation_quat": [
+              -0.006801,
+              0.412326,
+              -0.693424,
+              -0.59085
+            ],
+            "a": [
+              38.556861508099665,
+              -0.376969524360077,
+              124.67024767161222
+            ],
+            "b": [
+              45.66206893084456,
+              8.245841753043027,
+              114.85762429974729
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 6,
+        "export_name": "SkeletalBodySetup_7",
+        "bone": "hand_l",
+        "shapes": [
+          {
+            "type": "KBoxElem",
+            "Center": [
+              8.0,
+              -1.149999976158142,
+              0.0
+            ],
+            "Rotation": [
+              1.9632874727249146,
+              -4.899150371551514,
+              0.28308412432670593
+            ],
+            "X": 16.0,
+            "Y": 5.0,
+            "Z": 10.0,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "hand_l_box",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              53.2884,
+              19.5306,
+              103.8882
+            ],
+            "rest_rotation_quat": [
+              0.70061,
+              0.530082,
+              -0.115896,
+              0.463386
+            ]
+          }
+        ],
+        "shape_types": [
+          "KBoxElem"
+        ]
+      },
+      {
+        "index": 7,
+        "export_name": "SkeletalBodySetup_9",
+        "bone": "lowerarm_r",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              -12.174430847167969,
+              0.5827922224998474,
+              0.032926127314567566
+            ],
+            "Rotation": [
+              9.54166352049382e-15,
+              88.03680419921875,
+              -88.1721420288086
+            ],
+            "Radius": 5.295466,
+            "Length": 14.870253,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -42.1084,
+              3.9348,
+              119.7632
+            ],
+            "rest_rotation_quat": [
+              0.59085,
+              -0.693432,
+              -0.412313,
+              -0.006817
+            ],
+            "a": [
+              -45.660768333460375,
+              8.246307996455515,
+              114.85671290314986
+            ],
+            "b": [
+              -38.556112608835114,
+              -0.3766230772716366,
+              124.66963046197554
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 8,
+        "export_name": "SkeletalBodySetup_10",
+        "bone": "hand_r",
+        "shapes": [
+          {
+            "type": "KBoxElem",
+            "Center": [
+              -8.0,
+              1.149999976158142,
+              0.0
+            ],
+            "Rotation": [
+              0.0,
+              -10.0,
+              0.0
+            ],
+            "X": 16.0,
+            "Y": 5.0,
+            "Z": 10.0,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "hand_r_box",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -53.2863,
+              19.5311,
+              103.8869
+            ],
+            "rest_rotation_quat": [
+              -0.468025,
+              -0.147534,
+              -0.552852,
+              0.673454
+            ]
+          }
+        ],
+        "shape_types": [
+          "KBoxElem"
+        ]
+      },
+      {
+        "index": 9,
+        "export_name": "SkeletalBodySetup_13",
+        "bone": "foot_r",
+        "shapes": [
+          {
+            "type": "KBoxElem",
+            "Center": [
+              4.400000095367432,
+              -8.75,
+              0.30000001192092896
+            ],
+            "Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "X": 6.5,
+            "Y": 25.0,
+            "Z": 10.0,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "foot_r_box",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -20.0237,
+              7.1809,
+              5.1403
+            ],
+            "rest_rotation_quat": [
+              0.687182,
+              0.040045,
+              -0.722462,
+              0.065009
+            ]
+          }
+        ],
+        "shape_types": [
+          "KBoxElem"
+        ]
+      },
+      {
+        "index": 10,
+        "export_name": "SkeletalBodySetup_14",
+        "bone": "thigh_l",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              -23.219639778866092,
+              3.1151517257950454,
+              1.9197687286916088
+            ],
+            "Rotation": [
+              90.0,
+              -2.8127471936364827,
+              0.0
+            ],
+            "Radius": 9.75,
+            "Length": 24.25,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              9.96,
+              4.9085,
+              79.7792
+            ],
+            "rest_rotation_quat": [
+              0.013951,
+              -0.051943,
+              -0.072124,
+              0.995944
+            ],
+            "a": [
+              8.68106193229718,
+              4.662398429841614,
+              91.83407109001851
+            ],
+            "b": [
+              11.238860242452176,
+              5.154559855645026,
+              67.72436464353686
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 11,
+        "export_name": "SkeletalBodySetup_15",
+        "bone": "calf_l",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              -19.49682226357162,
+              2.107317943578131,
+              0.5567564155037216
+            ],
+            "Rotation": [
+              3.1805546814635168e-15,
+              -89.98162078857426,
+              -89.5357971191407
+            ],
+            "Radius": 10.0,
+            "Length": 49.5,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              15.1782,
+              2.2627,
+              38.8071
+            ],
+            "rest_rotation_quat": [
+              -0.023744,
+              0.051937,
+              0.756176,
+              -0.651871
+            ],
+            "a": [
+              12.61350977266972,
+              3.4406119492745257,
+              63.39571646852606
+            ],
+            "b": [
+              17.742818054449895,
+              1.0848227570697033,
+              14.218583023881774
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 12,
+        "export_name": "SkeletalBodySetup_16",
+        "bone": "foot_l",
+        "shapes": [
+          {
+            "type": "KBoxElem",
+            "Center": [
+              -4.400000095367432,
+              8.75,
+              -0.30000001192092896
+            ],
+            "Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "X": 6.5,
+            "Y": 25.0,
+            "Z": 10.0,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "foot_l_box",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              20.0236,
+              7.1809,
+              5.1403
+            ],
+            "rest_rotation_quat": [
+              -0.065009,
+              -0.722462,
+              -0.040045,
+              0.687182
+            ]
+          }
+        ],
+        "shape_types": [
+          "KBoxElem"
+        ]
+      },
+      {
+        "index": 13,
+        "export_name": "SkeletalBodySetup_18",
+        "bone": "spine_02",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Radius": 11.045483,
+            "Length": 8.18607,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "spine_02_capsule",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -0.0,
+              3.2609,
+              113.1746
+            ],
+            "rest_rotation_quat": [
+              0.035049,
+              0.706236,
+              -0.035048,
+              -0.706239
+            ],
+            "a": [
+              -4.093035027300993,
+              3.260881016641975,
+              113.17461004062021
+            ],
+            "b": [
+              4.093034972637146,
+              3.260869097755879,
+              113.17458053128139
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 14,
+        "export_name": "SkeletalBodySetup_19",
+        "bone": "neck_01",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "Radius": 7.411851,
+            "Length": 1.268051,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "neck_01_capsule",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -0.0,
+              -2.5446,
+              160.9605
+            ],
+            "rest_rotation_quat": [
+              0.107394,
+              -5e-06,
+              0.0,
+              -0.994216
+            ],
+            "a": [
+              5.667106858458689e-06,
+              -2.4092535610855945,
+              161.5798556007867
+            ],
+            "b": [
+              -6.524348611596972e-06,
+              -2.680041621206244,
+              160.34105490456938
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 15,
+        "export_name": "SkeletalBodySetup_20",
+        "bone": "neck_02",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              -4.084169002993576e-09,
+              0.7648963928222656,
+              4.2642853901849256e-14
+            ],
+            "Rotation": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "Radius": 7.411851,
+            "Length": 1.820833,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "neck_02_capsule",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -0.0,
+              -0.4633,
+              166.9008
+            ],
+            "rest_rotation_quat": [
+              -0.099543,
+              5e-06,
+              -0.0,
+              0.995033
+            ],
+            "a": [
+              7.67571768400301e-06,
+              -0.28294516397623243,
+              167.79316830603014
+            ],
+            "b": [
+              -9.851369187958055e-06,
+              -0.6436471671263144,
+              166.00841989840924
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 16,
+        "export_name": "SkeletalBodySetup_21",
+        "bone": "head",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              4.779209136962891,
+              2.4686901569366455,
+              0.0006896117120049894
+            ],
+            "Rotation": [
+              90.0,
+              176.59230041503906,
+              -171.2505340576172
+            ],
+            "Radius": 8.345651,
+            "Length": 5.571242,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "head_capsule",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -0.0006,
+              2.5208,
+              178.1119
+            ],
+            "rest_rotation_quat": [
+              0.105892,
+              5e-06,
+              -1e-06,
+              0.994378
+            ],
+            "a": [
+              -0.0006160882220873939,
+              1.9341190319386692,
+              180.83508213391428
+            ],
+            "b": [
+              -0.0006666967160997264,
+              3.1073889459854485,
+              175.38878291987953
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 17,
+        "export_name": "SkeletalBodySetup_23",
+        "bone": "clavicle_r",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              -9.612117767333984,
+              5.646026579597674e-08,
+              3.037842759567866e-07
+            ],
+            "Rotation": [
+              74.1797866821289,
+              1.0601726216918905e-06,
+              1.1247800557612209e-06
+            ],
+            "Radius": 8.535752,
+            "Length": 8.845653,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "clavicle_r_capsule",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -10.8105,
+              -3.175,
+              152.8346
+            ],
+            "rest_rotation_quat": [
+              0.756674,
+              0.008536,
+              0.653695,
+              -0.007374
+            ],
+            "a": [
+              -6.435661122824833,
+              -3.0762582306413564,
+              152.19219145952505
+            ],
+            "b": [
+              -15.185270478247773,
+              -3.273697178590767,
+              153.47707705199505
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 18,
+        "export_name": "SkeletalBodySetup_24",
+        "bone": "clavicle_l",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              9.612117767333984,
+              -5.646026579597674e-08,
+              -3.037842759567866e-07
+            ],
+            "Rotation": [
+              74.1797866821289,
+              1.0601726216918905e-06,
+              -180.0
+            ],
+            "Radius": 8.535752,
+            "Length": 8.845653,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "clavicle_r_capsule",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              10.8105,
+              -3.1751,
+              152.8349
+            ],
+            "rest_rotation_quat": [
+              0.756684,
+              -0.008542,
+              -0.653684,
+              -0.00738
+            ],
+            "a": [
+              6.435716279625265,
+              -3.0763418651052383,
+              152.19235448490082
+            ],
+            "b": [
+              15.18528345978837,
+              -3.273919145575145,
+              153.4775059835436
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 19,
+        "export_name": "SkeletalBodySetup_11",
+        "bone": "upperarm_r",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              -12.076677285252641,
+              0.43967009868908646,
+              0.062434466641347885
+            ],
+            "Rotation": [
+              -1.2722218725854067e-14,
+              -90.0,
+              90.00000000000003
+            ],
+            "Radius": 7.0,
+            "Length": 24.0,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -25.6113,
+              -3.6354,
+              141.822
+            ],
+            "rest_rotation_quat": [
+              -0.654771,
+              -0.690205,
+              0.207196,
+              0.227952
+            ],
+            "a": [
+              -32.64325848351203,
+              -3.4854235986641635,
+              132.09937270072157
+            ],
+            "b": [
+              -18.57928149267941,
+              -3.7853632051269885,
+              151.54454144346602
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 20,
+        "export_name": "SkeletalBodySetup_26",
+        "bone": "thigh_r",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              23.219639791569623,
+              -3.007747040351045,
+              -2.300808952964233
+            ],
+            "Rotation": [
+              90.0,
+              180.0,
+              0.0
+            ],
+            "Radius": 9.75,
+            "Length": 24.25,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -9.5691,
+              4.8575,
+              79.742
+            ],
+            "rest_rotation_quat": [
+              -0.010498,
+              0.050157,
+              0.073377,
+              0.995987
+            ],
+            "a": [
+              -8.376387197911352,
+              5.20033925808284,
+              91.80335285611427
+            ],
+            "b": [
+              -10.761871297365584,
+              4.514753422537787,
+              67.6807091852114
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      },
+      {
+        "index": 21,
+        "export_name": "SkeletalBodySetup_8",
+        "bone": "calf_r",
+        "shapes": [
+          {
+            "type": "KSphylElem",
+            "Center": [
+              19.50373818582515,
+              0.23970567828377323,
+              0.38977052930492184
+            ],
+            "Rotation": [
+              0.0,
+              -89.98162078857438,
+              90.4642028808595
+            ],
+            "Radius": 10.5,
+            "Length": 44.25,
+            "RestOffset": 0.0,
+            "bIsGenerated": false,
+            "Name": "None",
+            "bContributeToMass": true,
+            "CollisionEnabled": "ECollisionEnabled::QueryAndPhysics",
+            "rest_center": [
+              -15.7895,
+              -0.2085,
+              38.6714
+            ],
+            "rest_rotation_quat": [
+              0.023744,
+              0.051938,
+              0.756176,
+              0.651871
+            ],
+            "a": [
+              -13.496874213982151,
+              0.8444961869857639,
+              60.65212431721313
+            ],
+            "b": [
+              -18.082168550311003,
+              -1.2614409693433435,
+              16.690748035949788
+            ]
+          }
+        ],
+        "shape_types": [
+          "KSphylElem"
+        ]
+      }
+    ]
+  },
+  "rest_clearance": {
+    "definition": "Signed distance from rest component-space vertex to nearest of PHYS_Guard leg capsules (thigh_l, calf_l, thigh_r, calf_r); negative = inside capsule surface; collision thickness is 3.0 cm.",
+    "leg_capsules": [
+      {
+        "a": [
+          8.68106193229718,
+          4.662398429841614,
+          91.83407109001851
+        ],
+        "b": [
+          11.238860242452176,
+          5.154559855645026,
+          67.72436464353686
+        ],
+        "radius": 9.75
+      },
+      {
+        "a": [
+          12.61350977266972,
+          3.4406119492745257,
+          63.39571646852606
+        ],
+        "b": [
+          17.742818054449895,
+          1.0848227570697033,
+          14.218583023881774
+        ],
+        "radius": 10.0
+      },
+      {
+        "a": [
+          -8.376387197911352,
+          5.20033925808284,
+          91.80335285611427
+        ],
+        "b": [
+          -10.761871297365584,
+          4.514753422537787,
+          67.6807091852114
+        ],
+        "radius": 9.75
+      },
+      {
+        "a": [
+          -13.496874213982151,
+          0.8444961869857639,
+          60.65212431721313
+        ],
+        "b": [
+          -18.082168550311003,
+          -1.2614409693433435,
+          16.690748035949788
+        ],
+        "radius": 10.5
+      }
+    ],
+    "cloth_physical_mesh": {
+      "points": 2352,
+      "min_cm": 1.9,
+      "median_cm": 8.049,
+      "p95_cm": 17.371,
+      "max_cm": 21.335,
+      "penetrating_gt_0cm": 0,
+      "near_within_3cm": 65,
+      "near_within_2cm": 5
+    },
+    "render_section0_MI_Guard_Skirt": {
+      "points": 11218,
+      "min_cm": 0.98,
+      "median_cm": 8.196,
+      "p95_cm": 15.095,
+      "max_cm": 21.259,
+      "penetrating_gt_0cm": 0,
+      "near_within_3cm": 405,
+      "near_within_2cm": 91
+    },
+    "render_section1_M_Transparent": {
+      "points": 2369,
+      "min_cm": 1.9,
+      "median_cm": 8.1,
+      "p95_cm": 17.391,
+      "max_cm": 21.335,
+      "penetrating_gt_0cm": 0,
+      "near_within_3cm": 65,
+      "near_within_2cm": 5
+    },
+    "render_section2_MI_Guard_Pants_leg_dominated": {
+      "points": 2894,
+      "min_cm": -9.515,
+      "median_cm": -1.662,
+      "p95_cm": 2.936,
+      "max_cm": 8.099,
+      "penetrating_gt_0cm": 2116,
+      "near_within_3cm": 2756,
+      "near_within_2cm": 2616
+    },
+    "render_section2_MI_Guard_Pants_leg_weight_gt_0_5": {
+      "points": 2891,
+      "min_cm": -9.515,
+      "median_cm": -1.669,
+      "p95_cm": 2.9,
+      "max_cm": 8.099,
+      "penetrating_gt_0cm": 2116,
+      "near_within_3cm": 2756,
+      "near_within_2cm": 2616
+    },
+    "render_section0_leg_weight_gt_0_3": {
+      "points": 1384,
+      "min_cm": 1.119,
+      "median_cm": 7.449,
+      "p95_cm": 9.766,
+      "max_cm": 11.033,
+      "penetrating_gt_0cm": 0,
+      "near_within_3cm": 92,
+      "near_within_2cm": 31
+    }
+  }
+}

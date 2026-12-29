@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "pass": "PORTRAIT_LIGHT",
+  "generated_by": "Stage/PortraitLight/Tools/PortraitLight/build_portrait_light.py",
+  "naming": "ThreeBody",
+  "enabled": true,
+  "truth": {
+    "problem": "Lumen/GI/reflection are disabled (r.DynamicGlobalIlluminationMethod=0, r.ReflectionMethod=0, AutoExposure off). Backlit characters in shadow receive almost no bounced light: real screenshots show hero torso median 3/255, Bo shadow-half face median 2.5/255, guard baseline face median 9.7, night ending hero median 12/255.",
+    "approach": "Permanent normal-gameplay character-only indirect-style fill using three native movable shadowless UE lights on lighting channel 1: camera-hemisphere sky wrap + camera-hemisphere ground bounce (directional) and one bounded near-shot soft point reflector following the nearest in-frame character. Character primitives keep channel 0 and add channel 1; world geometry stays channel 0 only, so terrain/ground/props/fog are untouched.",
+    "not_used": "No self-emissive/material edits, no post-process exposure hacks, no preview-only lights, no shadow maps, no Lumen/VSM, no new assets, no UCLASS/header/layout changes.",
+    "measured_offline_only": "This stage only performed offline verification with existing real screenshots, engine source API checks and a calibrated lighting model. PIE A/B and GPU timing must be run later in the resident editor via Tools/PortraitLight/review_portrait_light.py."
+  },
+  "characters": {
+    "component_tag": "PortraitLightCharacter",
+    "figure_root_tag": "PortraitLightFigureRoot",
+    "mode": "channel0_and_channel1",
+    "light_channel_mask": "channel1_only",
+    "targets": [
+      "Hero (AThreeBodyCharacter)",
+      "FollowerBo (MetaHuman BP + Wardrobe PMC)",
+      "Wenwang (procedural PMC)",
+      "King (procedural PMC)",
+      "GuardGateL/GuardGateR (SK_Guard + Grooms)"
+    ],
+    "excluded": [
+      "world terrain/rocks/ground",
+      "fire/props/pickups",
+      "capsules",
+      "HUD"
+    ]
+  },
+  "lights": {
+    "sky_wrap": {
+      "component": "PortraitLight_SkyWrap",
+      "type": "DirectionalLightComponent",
+      "channels": [
+        false,
+        true,
+        false
+      ],
+      "cast_shadows": false,
+      "volumetric_scattering": 0.0,
+      "indirect_lighting": 0.0,
+      "movable": true
+    },
+    "ground_bounce": {
+      "component": "PortraitLight_GroundBounce",
+      "type": "DirectionalLightComponent",
+      "channels": [
+        false,
+        true,
+        false
+      ],
+      "cast_shadows": false,
+      "volumetric_scattering": 0.0,
+      "indirect_lighting": 0.0,
+      "movable": true
+    },
+    "reflector": {
+      "component": "PortraitLight_Reflector",
+      "type": "PointLightComponent",
+      "channels": [
+        false,
+        true,
+        false
+      ],
+      "cast_shadows": false,
+      "volumetric_scattering": 0.0,
+      "indirect_lighting": 0.0,
+      "movable": true,
+      "intensity_units": "unitless_inverse_squared"
+    }
+  },
+  "ambient": {
+    "direction_follow_rate": 3.2,
+    "sky_toward_camera_weight": 0.55,
+    "sky_up_weight": 0.75,
+    "bounce_toward_camera_weight": 0.45,
+    "bounce_down_weight": 0.55,
+    "sky_specular_scale": 0.02,
+    "bounce_specular_scale": 0.015,
+    "directional_source_angle_deg": 12.0
+  },
+  "local": {
+    "offset_toward_camera_cm": 140.0,
+    "offset_right_cm": 35.0,
+    "offset_up_cm": 30.0,
+    "attenuation_radius_cm": 650.0,
+    "fade_start_cm": 1100.0,
+    "fade_end_cm": 1600.0,
+    "source_radius_cm": 38.0,
+    "soft_source_radius_cm": 76.0,
+    "specular_scale": 0.05,
+    "position_follow_rate": 10.0,
+    "teleport_snap_cm": 220.0,
+    "focus_switch_fade_rate": 8.0,
+    "min_facing_dot": 0.15,
+    "switch_off_intensity": 1.5,
+    "hero_priority_bias_cm": 400.0
+  },
+  "global": {
+    "intensity_fade_rate": 4.0,
+    "color_follow_rate": 3.2,
+    "suppress_in_guard_preview": true,
+    "console_variable": "pl.PortraitLight.Enable",
+    "console_variable_default": 1
+  },
+  "fire_response": {
+    "radius_cm": 520.0,
+    "max_boost": 0.1,
+    "warm_mix": 0.1,
+    "warm_color": [
+      1.0,
+      0.84,
+      0.7
+    ],
+    "note": "Subtle warm response near already-lit fires; existing fire point lights stay the warm key and never turn red or overexposed."
+  },
+  "skies": {
+    "dusk": {
+      "label": "乱纪元·暮 / A 灰白曙光",
+      "ambient_sky": 0.62,
+      "ambient_bounce": 0.26,
+      "local_intensity": 1400.0,
+      "sky_color": [
+        0.8,
+        0.87,
+        1.0
+      ],
+      "bounce_color": [
+        0.92,
+        0.9,
+        0.86
+      ],
+      "local_color": [
+        0.88,
+        0.92,
+        1.0
+      ]
+    },
+    "night": {
+      "label": "寒夜",
+      "ambient_sky": 0.58,
+      "ambient_bounce": 0.24,
+      "local_intensity": 720.0,
+      "sky_color": [
+        0.46,
+        0.6,
+        0.96
+      ],
+      "bounce_color": [
+        0.5,
+        0.58,
+        0.8
+      ],
+      "local_color": [
+        0.58,
+        0.72,
+        1.0
+      ]
+    },
+    "heat": {
+      "label": "大太阳·酷热",
+      "ambient_sky": 0.5,
+      "ambient_bounce": 0.21,
+      "local_intensity": 1300.0,
+      "sky_color": [
+        0.84,
+        0.91,
+        1.0
+      ],
+      "bounce_color": [
+        0.89,
+        0.88,
+        0.83
+      ],
+      "local_color": [
+        0.86,
+        0.91,
+        1.0
+      ]
+    },
+    "blue": {
+      "label": "恒纪元·蓝日",
+      "ambient_sky": 0.5,
+      "ambient_bounce": 0.22,
+      "local_intensity": 850.0,
+      "sky_color": [
+        0.64,
+        0.82,
+        1.0
+      ],
+      "bounce_color": [
+        0.68,
+        0.78,
+        0.94
+      ],
+      "local_color": [
+        0.7,
+        0.86,
+        1.0
+      ]
+    }
+  },
+  "review": {
+    "scenarios": [
+      "dusk_default_spawn_hud",
+      "dusk_backlit_hero_front",
+      "dusk_backlit_hero_threequarter",
+      "dusk_backlit_hero_side",
+      "dusk_backlit_hero_back",
+      "dusk_sunlit_hero_front",
+      "dusk_trio_wenwang_bo",
+      "night_backlit_hero_front",
+      "night_campfire_hero",
+      "night_guards_portal",
+      "heat_backlit_hero_front",
+      "blue_backlit_hero_front",
+      "blue_backlit_hero_back",
+      "guard_preview_suppress",
+      "turn_360_consistency"
+    ],
+    "thresholds": {
+      "backlit_face_median_min": 38.0,
+      "backlit_face_median_max": 170.0,
+      "backlit_min_lift_delta": 12.0,
+      "night_character_median_min": 14.0,
+      "night_character_median_max": 115.0,
+      "day_character_median_min": 24.0,
+      "dark_to_readable_frac_min": 0.45,
+      "fire_ground_tolerance_scale": 1.5,
+      "fire_night_frame_mean_delta_max": 4.5,
+      "backlit_clothes_median_min": 16.0,
+      "backlit_clothes_median_max": 125.0,
+      "backlit_hair_median_min": 8.0,
+      "character_clip_high_frac_max": 0.01,
+      "character_clip_band_245_frac_max": 0.015,
+      "character_clip_low_frac_max": 0.2,
+      "ground_median_delta_max": 4.0,
+      "ground_p95_abs_delta_max": 12.0,
+      "world_dark_median_delta_max": 2.0,
+      "added_tint_r_over_g_max": 1.15,
+      "added_tint_r_over_b_max": 1.2,
+      "day_character_to_ground_median_max": 0.7,
+      "night_frame_mean_delta_max": 3.0,
+      "sunlit_face_increase_max_frac": 0.4,
+      "sunlit_face_p90_max": 235.0,
+      "guard_preview_suppress_residual_intensity_max": 1.0,
+      "perf_frame_p95_delta_ms_max": 1.5,
+      "perf_gpu_p95_delta_ms_max": 0.8
+    }
+  }
+}

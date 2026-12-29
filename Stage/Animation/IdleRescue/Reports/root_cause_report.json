@@ -1,0 +1,574 @@
+{
+  "schema": 1,
+  "tool": "Stage/IdleRescue/Tools/build_root_cause_report.py",
+  "offline_only": true,
+  "not_verified_in_ue": true,
+  "verdict": "当前 GaitStudio idle 半蹲是动画片段本身（重定向后的 MT_LookAtPOI_test_relaxed_idle_loop）站高被压缩约 10cm、球骨离地约 9cm 所致；不是简单曲线/ControlRig 抖动，也不是玩家把蹲姿误认为站姿。",
+  "direct_cause": [
+    "ABP_GuardGaitSource 的 Idle SequencePlayer 被替换为 /Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop（build_step3_abp_v2.json sequence_players/readback）。",
+    "BS_GuardGaitStand 的 0 速行 9 个样本（Direction -180..180, Speed 0）全部指向同一个 MT_LookAtPOI_test_relaxed_idle_loop（build_step2_bs_v2.json samples_readback[0..8]；当前资产 sha256=9760f317... 与账本一致）。",
+    "该片段经 MotionTransfer 重定向到 SK_Mannequin 后的 ground truth：骨盆均值 90.39cm（原生 MM_Idle 102.43cm，低 12cm），foot_l/foot_r 16.31/17.31cm，ball_l/ball_r 8.53/8.82cm（原生 +0.73/+0.75cm），即片段本身 baked-in 屈膝站高压缩。",
+    "GaitStudio PIE（v2）实测源骨骼：idle pelvis=93.4cm、ball_l=9.4cm、ball_r=9.8cm；Body 重定向后 CSV：pelvis 92.61cm、膝伸展角 112.17/116.82°、ball 9.13/9.77cm、head 160.45cm —— 与片段 ground truth 一致。"
+  ],
+  "why_not_curve_or_footik": {
+    "curves": {
+      "clip_curve_names": [
+        "disablefaceoverride",
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h"
+      ],
+      "pie_idle_curves": {
+        "curve_contact_l": 0.0,
+        "curve_contact_r": 0.0,
+        "curve_movedata_speed": 0.0,
+        "curve_DisableFaceOverride": 1.0
+      },
+      "conclusion": "该 idle 片段只带 face/lookat 曲线（DisableFaceOverride/face__*），没有 contact_l/r、phase、pelvis/leg 修正曲线；接触曲线全 0，不是曲线驱动蹲姿。"
+    },
+    "controlrig": {
+      "build_step3_note": "v2 将 ControlRig(CR_Mannequin_FootIK) Alpha 从 1 设为 0，原因是 FootIK 会把摆动脚钉地。",
+      "v1_alpha1_vs_v2_alpha0": {
+        "v1_pelvis_cm": 94.64,
+        "v2_pelvis_cm": 92.61,
+        "v1_knee_ext_lr": [
+          134.528,
+          132.602
+        ],
+        "v2_knee_ext_lr": [
+          112.174,
+          116.82
+        ],
+        "v1_ball_cm": [
+          -1.363,
+          -1.513
+        ],
+        "v2_ball_cm": [
+          9.126,
+          9.772
+        ]
+      },
+      "conclusion": "v1(alpha=1) 与 v2(alpha=0) 都半蹲：v1 FootIK 把脚拉回地面（ball -1.4cm）但骨盆仍低 ~8cm、膝仍屈 ~24°；v2 关闭后暴露片段原始球骨离地 ~9cm 与更深屈膝。关闭 FootIK 不是根因，且不应简单全局恢复 alpha=1（会影响跑步摆脚）。"
+    }
+  },
+  "suspected_upstream_cause": {
+    "summary": "MotionTransfer UEFN→SK_Mannequin 重定向输出系统性地把站立类片段骨盆压到 ~88-91cm（原生 102.4cm），且把所有源片段球骨抬到 ~8-9cm；怀疑重定向器目标 IK Rig 被从模板目标 IK_UE5_Mannequin_Retarget 改为项目 FootIK Rig IK_SKM_Manny_Simple，导致 pelvis/腿链平移缩放不正确。",
+    "retargeter_info": {
+      "mode": "duplicate_repointed",
+      "manifest_target_ik_rig": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple",
+      "manifest_template_retargeter": "/Game/Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin",
+      "manifest_source_ik_rig": "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin",
+      "manifest_target_skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin",
+      "warnings": [
+        "IK重定向器骨骼链Root无法标准化。链过短。",
+        "IK重定向器骨骼链Root无法标准化。链过短。"
+      ],
+      "chain_map_root": "Root"
+    },
+    "ik_rig_string_evidence": {
+      "IK_SKM_Manny_Simple": {
+        "path": "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple.uasset",
+        "tokens": {
+          "IKRigFBIKSettings": 1,
+          "bAllowStretch": 1,
+          "GlobalPullChainAlpha": 1,
+          "calf_correctiveRoot_l": 0,
+          "calf_correctiveRoot_r": 0,
+          "EPBIKRootBehavior::Free": 1,
+          "EPBIKRootBehavior::PinToInput": 0
+        }
+      },
+      "IK_UE5_Mannequin_Retarget(staged_template_target)": {
+        "path": "Stage/MotionTransfer/StagedContent/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget.uasset",
+        "tokens": {
+          "IKRigFBIKSettings": 0,
+          "bAllowStretch": 0,
+          "GlobalPullChainAlpha": 0,
+          "calf_correctiveRoot_l": 1,
+          "calf_correctiveRoot_r": 1,
+          "EPBIKRootBehavior::Free": 0,
+          "EPBIKRootBehavior::PinToInput": 1
+        }
+      },
+      "IK_Guard": {
+        "path": "Content/Guard/Characters/Guard/IK_Guard.uasset",
+        "tokens": {
+          "IKRigFBIKSettings": 1,
+          "bAllowStretch": 1,
+          "GlobalPullChainAlpha": 1,
+          "calf_correctiveRoot_l": 0,
+          "calf_correctiveRoot_r": 0,
+          "EPBIKRootBehavior::Free": 1,
+          "EPBIKRootBehavior::PinToInput": 0
+        }
+      },
+      "interpretation": "Manifest 把重定向目标 IK Rig 指向项目的 IK_SKM_Manny_Simple（带 FBIK 参数、无 calf_correctiveRoot 链）；官方模板目标 IK_UE5_Mannequin_Retarget 带 calf_correctiveRoot 校正链与 PinToInput。这是系统站高压缩的强嫌疑上游原因（需 UE 侧重跑重定向验证，本阶段未改）。"
+    },
+    "all_standing_mt_pelvis_heights_cm": {
+      "LookAtPOI_test_relaxed_idle_loop": 90.389,
+      "M_Neutral_Stand_Idle_Break_v01": 89.888,
+      "LookAtPOI_test_relaxed_gesture_agree_v2": 90.597,
+      "LookAtPOI_test_relaxed_gesture_come_on_in": 90.748,
+      "LookAtPOI_test_relaxed_gesture_disagree_v2": 90.535,
+      "M_relaxed_ragdoll_shove_stand_F_A": 89.166,
+      "M_Neutral_avoid_idle_move_0_6m_F_Rfoot": 88.983,
+      "M_Neutral_avoid_idle_move_0_6m_B_Lfoot": 87.61,
+      "M_Neutral_avoid_idle_move_0_6m_LL_Lfoot": 87.948,
+      "M_Neutral_avoid_idle_move_0_6m_RR_Rfoot": 87.789
+    },
+    "lookatpoi_idle_retarget_verify": {
+      "valid": true,
+      "root_motion_enabled": false,
+      "root_motion_lock_forced": true,
+      "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+      "note": "root 轨道已移除且 root lock ZERO；root 采样全 0。问题不在 root 漂移，而在 pelvis/腿相对 root 的高度被压缩。"
+    },
+    "not_fixed_here": "本阶段不改 MotionTransfer/源资产/重定向器（另一会话资产 + 需重跑重定向才能验证），优先立即还原原生 MM_Idle 给 idle 与 BS 0 速行；上游重定向器修复作为后续独立任务。"
+  },
+  "metrics_comparison": {
+    "baseline_MM_Idle": {
+      "pelvis_cm": 102.431,
+      "knee_ext_lr_deg": [
+        156.481,
+        158.709
+      ],
+      "ball_lr_cm": [
+        0.734,
+        0.745
+      ],
+      "foot_lr_cm": [
+        9.609,
+        9.86
+      ],
+      "head_cm": 170.095,
+      "sway_cm": {
+        "head": 0.759,
+        "hand_l": 2.877,
+        "hand_r": 2.035,
+        "spine_04": 0.222,
+        "pelvis": 0.236,
+        "foot_l": 0.09,
+        "foot_r": 0.081
+      },
+      "breathing": {
+        "head_z_range_cm": 0.49,
+        "pelvis_z_range_cm": 0.36
+      }
+    },
+    "gaitstudio_v1": {
+      "pelvis_cm": 94.64,
+      "knee_ext_lr_deg": [
+        134.528,
+        132.602
+      ],
+      "ball_lr_cm": [
+        -1.363,
+        -1.513
+      ],
+      "foot_lr_cm": [
+        7.146,
+        6.984
+      ],
+      "head_cm": 162.287,
+      "sway_cm": {
+        "head": 4.89,
+        "hand_l": 4.115,
+        "hand_r": 3.298,
+        "spine_04": 2.42,
+        "pelvis": 2.093,
+        "foot_l": 0.229,
+        "foot_r": 0.254
+      }
+    },
+    "gaitstudio_v2": {
+      "pelvis_cm": 92.61,
+      "knee_ext_lr_deg": [
+        112.174,
+        116.82
+      ],
+      "ball_lr_cm": [
+        9.126,
+        9.772
+      ],
+      "foot_lr_cm": [
+        18.514,
+        19.931
+      ],
+      "head_cm": 160.451,
+      "sway_cm": {
+        "head": 4.383,
+        "hand_l": 4.4,
+        "hand_r": 3.617,
+        "spine_04": 3.926,
+        "pelvis": 3.67,
+        "foot_l": 0.593,
+        "foot_r": 0.698
+      },
+      "breathing": {
+        "head_z_range_cm": 1.41,
+        "pelvis_z_range_cm": 1.67
+      }
+    },
+    "motiontransfer_idle_clip": {
+      "report": "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/LookAtPOI_test_relaxed_idle_loop.json",
+      "samples": 351,
+      "bones": {
+        "pelvis": {
+          "n": 351,
+          "mean": 90.389,
+          "min": 89.426,
+          "max": 91.632,
+          "range": 2.206,
+          "stdev": 0.574
+        },
+        "foot_l": {
+          "n": 351,
+          "mean": 16.308,
+          "min": 15.757,
+          "max": 16.697,
+          "range": 0.94,
+          "stdev": 0.228
+        },
+        "foot_r": {
+          "n": 351,
+          "mean": 17.31,
+          "min": 16.471,
+          "max": 17.791,
+          "range": 1.32,
+          "stdev": 0.259
+        },
+        "ball_l": {
+          "n": 351,
+          "mean": 8.529,
+          "min": 8.358,
+          "max": 8.856,
+          "range": 0.498,
+          "stdev": 0.102
+        },
+        "ball_r": {
+          "n": 351,
+          "mean": 8.816,
+          "min": 8.496,
+          "max": 9.045,
+          "range": 0.55,
+          "stdev": 0.127
+        }
+      }
+    },
+    "deltas": {
+      "v2_vs_baseline": {
+        "pelvis_above_ground_cm": -9.821,
+        "knee_ext_l_deg": -44.307,
+        "knee_ext_r_deg": -41.889,
+        "ball_l_cm": 8.392,
+        "ball_r_cm": 9.027,
+        "head_above_ground_cm": -9.644,
+        "pelvis_sway_cm": 3.434
+      },
+      "v1_vs_baseline": {
+        "pelvis_above_ground_cm": -7.791,
+        "knee_ext_l_deg": -21.953,
+        "knee_ext_r_deg": -26.107,
+        "ball_l_cm": -2.097,
+        "ball_r_cm": -2.258
+      }
+    }
+  },
+  "runtime_evidence": {
+    "pie_probe_curves_idle": {
+      "should_move": "False",
+      "ground_speed": 0.0,
+      "direction": 0.0,
+      "curve_contact_l": 0.0,
+      "curve_contact_r": 0.0,
+      "curve_movedata_speed": 0.0,
+      "curve_DisableFaceOverride": 1.0,
+      "src_root_z": 1203.3,
+      "src_rel": {
+        "pelvis": 93.4,
+        "foot_l": 16.4,
+        "foot_r": 17.8,
+        "ball_l": 9.4,
+        "ball_r": 9.8
+      },
+      "body_rel": {
+        "pelvis": 93.9,
+        "foot_l": 18.1,
+        "foot_r": 20.3
+      },
+      "vel": [
+        0.0,
+        0.0
+      ]
+    },
+    "pie_smoke_v1_checks": {
+      "source_anim_instance_is_gait_abp": true,
+      "source_anim_mode_blueprint": false,
+      "source_tick_enabled": true,
+      "body_anim_instance_abp_guard": true,
+      "gait_ready_logged": true,
+      "no_gait_fallback": true,
+      "crouch_idle_seq_logged": true,
+      "crouch_walk_seq_logged": true,
+      "idle_pose_delta_cm": {
+        "pelvis": 0.555,
+        "foot_l": 0.18,
+        "foot_r": 0.172,
+        "hand_l": 2.552,
+        "hand_r": 3.76,
+        "head": 1.944,
+        "spine_03": 0.629
+      },
+      "idle_animates": true,
+      "pelvis_height_cm": 1294.51
+    },
+    "qa_analysis_idle_sway": {
+      "baseline": {
+        "head": {
+          "maxDispFromMeanCm": 0.759,
+          "rangeX": 1.22,
+          "rangeY": 0.57,
+          "rangeZ": 0.49
+        },
+        "hand_l": {
+          "maxDispFromMeanCm": 2.877,
+          "rangeX": 4.47,
+          "rangeY": 1.88,
+          "rangeZ": 2.33
+        },
+        "hand_r": {
+          "maxDispFromMeanCm": 2.035,
+          "rangeX": 2.16,
+          "rangeY": 2.83,
+          "rangeZ": 1.67
+        },
+        "spine_04": {
+          "maxDispFromMeanCm": 0.222,
+          "rangeX": 0.25,
+          "rangeY": 0.27,
+          "rangeZ": 0.34
+        },
+        "pelvis": {
+          "maxDispFromMeanCm": 0.236,
+          "rangeX": 0.08,
+          "rangeY": 0.27,
+          "rangeZ": 0.36
+        },
+        "foot_l": {
+          "maxDispFromMeanCm": 0.09,
+          "rangeX": 0.06,
+          "rangeY": 0.11,
+          "rangeZ": 0.1
+        },
+        "foot_r": {
+          "maxDispFromMeanCm": 0.081,
+          "rangeX": 0.06,
+          "rangeY": 0.04,
+          "rangeZ": 0.14
+        }
+      },
+      "gaitstudio_v2": {
+        "head": {
+          "maxDispFromMeanCm": 4.383,
+          "rangeX": 5.96,
+          "rangeY": 5.77,
+          "rangeZ": 1.41
+        },
+        "hand_l": {
+          "maxDispFromMeanCm": 4.4,
+          "rangeX": 5.5,
+          "rangeY": 2.08,
+          "rangeZ": 4.83
+        },
+        "hand_r": {
+          "maxDispFromMeanCm": 3.617,
+          "rangeX": 5.08,
+          "rangeY": 3.98,
+          "rangeZ": 1.96
+        },
+        "spine_04": {
+          "maxDispFromMeanCm": 3.926,
+          "rangeX": 5.48,
+          "rangeY": 4.03,
+          "rangeZ": 1.65
+        },
+        "pelvis": {
+          "maxDispFromMeanCm": 3.67,
+          "rangeX": 4.92,
+          "rangeY": 3.9,
+          "rangeZ": 1.67
+        },
+        "foot_l": {
+          "maxDispFromMeanCm": 0.593,
+          "rangeX": 0.57,
+          "rangeY": 0.68,
+          "rangeZ": 0.84
+        },
+        "foot_r": {
+          "maxDispFromMeanCm": 0.698,
+          "rangeX": 0.42,
+          "rangeY": 0.65,
+          "rangeZ": 0.99
+        }
+      }
+    },
+    "build_step3_sequence_players": [
+      {
+        "before": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "action": "replaced_with_idle",
+        "after": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop"
+      },
+      {
+        "before": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.MM_Jump",
+        "action": "kept_native",
+        "after": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.MM_Jump"
+      },
+      {
+        "before": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop.MM_Fall_Loop",
+        "action": "replaced_with_fall",
+        "after": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall.MT_M_Relaxed_Jump_Loop_Fall"
+      },
+      {
+        "before": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.MM_Land",
+        "action": "kept_native",
+        "after": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.MM_Land"
+      }
+    ],
+    "build_step2_bs_idle_samples": [
+      {
+        "index": 0,
+        "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "dir": -180.0,
+        "speed": 0.0,
+        "rate_scale": 1.0
+      },
+      {
+        "index": 1,
+        "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "dir": -135.0,
+        "speed": 0.0,
+        "rate_scale": 1.0
+      },
+      {
+        "index": 2,
+        "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "dir": -90.0,
+        "speed": 0.0,
+        "rate_scale": 1.0
+      },
+      {
+        "index": 3,
+        "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "dir": -45.0,
+        "speed": 0.0,
+        "rate_scale": 1.0
+      },
+      {
+        "index": 4,
+        "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "dir": 0.0,
+        "speed": 0.0,
+        "rate_scale": 1.0
+      },
+      {
+        "index": 5,
+        "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "dir": 45.0,
+        "speed": 0.0,
+        "rate_scale": 1.0
+      },
+      {
+        "index": 6,
+        "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "dir": 90.0,
+        "speed": 0.0,
+        "rate_scale": 1.0
+      },
+      {
+        "index": 7,
+        "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "dir": 135.0,
+        "speed": 0.0,
+        "rate_scale": 1.0
+      },
+      {
+        "index": 8,
+        "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "dir": 180.0,
+        "speed": 0.0,
+        "rate_scale": 1.0
+      }
+    ],
+    "build_step2_bs_non_idle_count": 13,
+    "probe_ue2_bs_num_samples": 27
+  },
+  "proposed_fix": {
+    "target_assets_only": [
+      "/Game/Guard/GaitStudio/ABP_GuardGaitSource",
+      "/Game/Guard/GaitStudio/BS_GuardGaitStand"
+    ],
+    "change_1": "ABP 中原本指向 MT_LookAtPOI_test_relaxed_idle_loop 的 Idle SequencePlayer -> /Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+    "change_2": "BS_GuardGaitStand 中 Speed==0 的样本（当前 9 个：Direction -180..180）动画 -> MM_Idle；保留 direction/rate_scale=1.0/镜像/单帧设置、其余 13 个 walk/run/sprint 样本、轴、loop、marker case sync 与 sample_index_with_markers=9。",
+    "not_changed": [
+      "ABP_Unarmed",
+      "BS_Idle_Walk_Run",
+      "MM_Idle",
+      "所有 MT_* 片段",
+      "ControlRig alpha=0",
+      "Source/Config/Tools/Content 其它资产",
+      "runtime_tuning.json 运行行为（仅可选元数据补丁）"
+    ],
+    "why_no_clone": "ThreeBodyHeroGait.inl 的 GaitAbpAssetPath()/GaitAbpClassPath() 硬编码 /Game/Guard/GaitStudio/ABP_GuardGaitSource；LoadTuning 不读取 assets.source_abp_*，新建副本无法在零源码编译/零重启下切换。因此只改已新建的 GaitStudio 资产本身。"
+  },
+  "evidence_files": {
+    "Saved/GaitStudio/Reports/build_step2_bs_v2.json": {
+      "bytes": 5523,
+      "sha256": "f075b142f44538a76cea131c27733533764edd5f8b611d7d002c072227a6deb1"
+    },
+    "Saved/GaitStudio/Reports/build_step3_abp_v2.json": {
+      "bytes": 6547,
+      "sha256": "1ece4ce4eedea2048d324ea5bc03c791246f0ae94c07fc837971148d63e19835"
+    },
+    "Saved/GaitStudio/Reports/pie_probe_curves.json": {
+      "bytes": 23129,
+      "sha256": "7791d7a42a54ada2f2f71d15e4738e69e603f4d065661e15c35506ed7c20bf56"
+    },
+    "Saved/GaitStudio/Reports/pie_smoke_20261222_175649.json": {
+      "bytes": 9797,
+      "sha256": "306420b305d86c56738f791298b35823be4347a6afeaf0e5692518c42b513cbe"
+    },
+    "Saved/GaitStudio/Tools/build_step3_abp_v2.py": {
+      "bytes": 9031,
+      "sha256": "ded25c1f0ad8615998777b1824463ba712dacc993f5d9fb9878c6d747cdd36c1"
+    },
+    "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/LookAtPOI_test_relaxed_idle_loop.json": {
+      "bytes": 236459,
+      "sha256": "1e25444e9fe11b7392eea84c2d33cfb1baee60ac865cb10a6c149fd51e059106"
+    },
+    "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/M_Neutral_Stand_Idle_Break_v01.json": {
+      "bytes": 110718,
+      "sha256": "b130e4e9d6d057b5950164163f36f890172d3fba57be2c82cc5eebc88862adf5"
+    },
+    "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/motion_summary.json": {
+      "bytes": 248192,
+      "sha256": "7e7544ecdae3fe2b594f9eb635e33818f1519d69c32f3b49c2e381979cce9178"
+    },
+    "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.uasset": {
+      "bytes": 1437648,
+      "sha256": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8"
+    },
+    "Content/Guard/GaitStudio/ABP_GuardGaitSource.uasset": {
+      "bytes": 396031,
+      "sha256": "6c451164dce506440e6dad72869c06e2ac57fdd781430cbc0e8cff22c57c9c89"
+    },
+    "Content/Guard/GaitStudio/BS_GuardGaitStand.uasset": {
+      "bytes": 46350,
+      "sha256": "9760f3177b8e13efb93b9ae356916436fbd16862e464ca5e92785c3659778e9e"
+    },
+    "Source/ThreeBody/ThreeBodyHeroGait.inl": {
+      "bytes": 25435,
+      "sha256": "1051f714fc129e6b12f0203f8b346af52a92a615ef82f34c7960d3a25ba4d1c6"
+    }
+  }
+}

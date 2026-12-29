@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "offline_inspection_only": true,
+  "images": [
+    {
+      "key": "baseline_front",
+      "tag": "baseline_20261222_135410",
+      "path": "Saved/LocomotionQA/baseline_20261222_135410/screenshots/003_idle_lit_03_idle_front_lit.png",
+      "size_px": [
+        960,
+        579
+      ],
+      "bytes": 783241,
+      "sha256": "8fb9a811631d0edfbfc7abf07a0c54928406243a821a5dc98c23c3f11236fcf2"
+    },
+    {
+      "key": "baseline_side",
+      "tag": "baseline_20261222_135410",
+      "path": "Saved/LocomotionQA/baseline_20261222_135410/screenshots/004_idle_lit_04_idle_side_lit.png",
+      "size_px": [
+        960,
+        579
+      ],
+      "bytes": 782967,
+      "sha256": "76dc0bd6e302baab7ec16eb2331be9200bb6f4df21da30e0d90583c06cd05d3e"
+    },
+    {
+      "key": "gaitstudio_v2_front",
+      "tag": "gaitstudio_v2_20261222_181615",
+      "path": "Saved/LocomotionQA/gaitstudio_v2_20261222_181615/screenshots/003_idle_lit_03_idle_front_lit.png",
+      "size_px": [
+        960,
+        579
+      ],
+      "bytes": 781450,
+      "sha256": "33c42ee8d0196860ee5ee11083542ecd9b613adfba87d1cef1e763cc6b52a05d"
+    },
+    {
+      "key": "gaitstudio_v2_side",
+      "tag": "gaitstudio_v2_20261222_181615",
+      "path": "Saved/LocomotionQA/gaitstudio_v2_20261222_181615/screenshots/004_idle_lit_04_idle_side_lit.png",
+      "size_px": [
+        960,
+        579
+      ],
+      "bytes": 785811,
+      "sha256": "a2d5aa0c49b4143fb084bb75ef05d4f954aa42bc75bc3120b8b535a0689d3580"
+    },
+    {
+      "key": "gaitstudio_v1_front",
+      "tag": "gaitstudio_20261222_175707",
+      "path": "Saved/LocomotionQA/gaitstudio_20261222_175707/screenshots/003_idle_lit_03_idle_front_lit.png",
+      "size_px": [
+        960,
+        579
+      ],
+      "bytes": 782303,
+      "sha256": "dc25afecd7455e3e2c1045082dc8615572e10bae8387eaf66a2c6674635c8d1f"
+    },
+    {
+      "key": "gaitstudio_v1_side",
+      "tag": "gaitstudio_20261222_175707",
+      "path": "Saved/LocomotionQA/gaitstudio_20261222_175707/screenshots/004_idle_lit_04_idle_side_lit.png",
+      "size_px": [
+        960,
+        579
+      ],
+      "bytes": 784260,
+      "sha256": "e1f885074527dc9b75f2c6f4e87ab68f6df45221e0585d453baa72e0273bb18d"
+    }
+  ],
+  "assessment": {
+    "baseline_20261222_135410": {
+      "front": "角色直立，双脚自然分开，膝部伸展，头肩高度正常，无半蹲。",
+      "side": "躯干直立、髋在踝上方，腿部接近伸直，脚掌着地自然。"
+    },
+    "gaitstudio_20261222_175707": {
+      "v1_note": "v1 QA 同机位图像为正面/侧面半蹲初现（骨盆 94.64 cm、膝伸展角 134.5/132.6 度）；此时 ControlRig alpha=1，球骨被 FootIK 压至 -1.36/-1.51cm，掩盖了动画片段本身的重心压缩。"
+    },
+    "gaitstudio_v2_20261222_181615": {
+      "front": "明显半蹲：双膝屈曲内扣，骨盆/躯干下沉，两脚比 baseline 靠拢。",
+      "side": "髋部后坐、膝盖明显弯曲，重心低于 baseline，脚掌/脚踝姿态异常（数据上球骨离地约 9~10cm）。"
+    },
+    "conclusion": "图像与逐帧骨骼数据一致：gaitstudio 的 idle 是半蹲，不是站姿；baseline 原生 MM_Idle 是直立参照。"
+  },
+  "verification": {
+    "referenced_in": "root_cause_report.json",
+    "no_ue": true
+  }
+}

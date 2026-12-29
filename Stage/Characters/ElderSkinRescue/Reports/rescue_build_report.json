@@ -1,0 +1,445 @@
+{
+  "stage": "elder_skin_rescue_build",
+  "template_fbx": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Work\\actual_walter\\SKM_MHC_Wenwang_Candidate_BodyMesh_READONLY.fbx",
+  "template_sha256": "5aadbc2e358922558cbfc0a4680eff22682c180061c630432f1cbe6261986bbc",
+  "template_bytes": 683520,
+  "elder_source_fbx": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Assets\\Export\\SK_Wenwang_ElderGarments.fbx",
+  "elder_source_sha256": "6cc236293fffec85305332b58203fd6b873cf03e6251fb64c6df6633431dc228",
+  "elder_source_bytes": 6908204,
+  "body_bone_world_json": "E:\\Projects\\ThreeBody\\Stage\\ElderSkinRescue\\Work\\body_bone_world.json",
+  "template_layout": {
+    "null_id": 2040796922832,
+    "root_id": 2040796926832,
+    "lodgroup_id": 2042368861952,
+    "lod0_model_id": 2042368867952,
+    "lod0_geo_id": 2039672647456,
+    "lod0_pose_id": 1966392432768,
+    "lod0_skin_id": 1966392432416,
+    "lod0_clusters": 92,
+    "lod1_model_id": 2042368845952,
+    "lod1_geo_id": 2039672647872,
+    "lod1_pose_id": 1966392431360,
+    "lod1_skin_id": 1966392431184,
+    "lod1_clusters": 32
+  },
+  "renamed": {
+    "null": "SK_Wenwang_ElderGarments",
+    "lodgroup": "SK_Wenwang_ElderGarments_LodGroup",
+    "lod0_model": "SK_Wenwang_ElderGarments_LOD0",
+    "lod0_geo": "SK_Wenwang_ElderGarments_LOD0",
+    "lod0_pose": "SK_Wenwang_ElderGarments_LOD0"
+  },
+  "elder_geometry": {
+    "verts": 87085,
+    "polys": 113711,
+    "loops": 370266,
+    "normals": [
+      "ByVertice",
+      "IndexToDirect"
+    ],
+    "uv": [
+      "ByPolygonVertex",
+      "IndexToDirect"
+    ],
+    "color": [
+      "ByPolygonVertex",
+      "IndexToDirect"
+    ],
+    "material_usage": [
+      79447,
+      9722,
+      5226,
+      3764,
+      15168,
+      384
+    ],
+    "raw_bounds_min": [
+      -0.5497,
+      -0.2605,
+      -0.0094
+    ],
+    "raw_bounds_max": [
+      0.5389,
+      0.2754,
+      1.5588
+    ],
+    "body_raw_bounds_min": [
+      -53.8905,
+      -27.5382,
+      -0.9441
+    ],
+    "body_raw_bounds_max": [
+      54.9719,
+      26.0516,
+      155.8775
+    ]
+  },
+  "elder_weights": {
+    "source_clusters": 342,
+    "source_weighted_bones": 103,
+    "used_bones": 103,
+    "weighted_vertices": 87085,
+    "max_influences_after": 4,
+    "dropped_extra_influences": 0,
+    "top_bones": [
+      [
+        "pelvis",
+        29606
+      ],
+      [
+        "spine_02",
+        23347
+      ],
+      [
+        "spine_05",
+        22818
+      ],
+      [
+        "spine_01",
+        18500
+      ],
+      [
+        "spine_04",
+        18210
+      ],
+      [
+        "spine_03",
+        15360
+      ],
+      [
+        "upperarm_twist_02_l",
+        11005
+      ],
+      [
+        "clavicle_r",
+        10568
+      ],
+      [
+        "upperarm_twist_02_r",
+        10295
+      ],
+      [
+        "clavicle_l",
+        9867
+      ]
+    ],
+    "root_weight_present": false
+  },
+  "skeleton_scope_check": {
+    "compared": 124,
+    "worst": [
+      [
+        "thigh_twist_01_r",
+        0.00241
+      ],
+      [
+        "thigh_twist_02_r",
+        0.00241
+      ],
+      [
+        "calf_twist_02_r",
+        0.00144
+      ],
+      [
+        "upperarm_twist_01_r",
+        0.00111
+      ],
+      [
+        "upperarm_twist_01_l",
+        0.00025
+      ],
+      [
+        "thigh_twist_01_l",
+        0.00019
+      ]
+    ],
+    "mean_cm": 7.7e-05
+  },
+  "pose_lod0": {
+    "entries_before": 108,
+    "entries_after": 109,
+    "added_bones": [
+      "neck_01"
+    ]
+  },
+  "skin": {
+    "id": 2043000001000,
+    "name": "DefaultSkin"
+  },
+  "clusters": {
+    "count": 103,
+    "max_tl_vs_pose_err_cm": 0.002413,
+    "bones": [
+      "ball_l",
+      "ball_r",
+      "bigtoe_01_l",
+      "bigtoe_01_r",
+      "bigtoe_02_l",
+      "bigtoe_02_r",
+      "calf_correctiveRoot_l",
+      "calf_correctiveRoot_r",
+      "calf_l",
+      "calf_r",
+      "calf_twist_01_l",
+      "calf_twist_01_r",
+      "calf_twist_02_l",
+      "calf_twist_02_r",
+      "clavicle_l",
+      "clavicle_r",
+      "foot_l",
+      "foot_r",
+      "hand_l",
+      "hand_r",
+      "index_01_l",
+      "index_01_r",
+      "index_02_l",
+      "index_02_r",
+      "index_03_l",
+      "index_03_r",
+      "index_metacarpal_l",
+      "index_metacarpal_r",
+      "indextoe_01_l",
+      "indextoe_01_r",
+      "indextoe_02_l",
+      "indextoe_02_r",
+      "littletoe_01_l",
+      "littletoe_01_r",
+      "littletoe_02_l",
+      "littletoe_02_r",
+      "lowerarm_correctiveRoot_l",
+      "lowerarm_correctiveRoot_r",
+      "lowerarm_twist_01_l",
+      "lowerarm_twist_01_r",
+      "lowerarm_twist_02_l",
+      "lowerarm_twist_02_r",
+      "middle_01_l",
+      "middle_01_r",
+      "middle_02_l",
+      "middle_02_r",
+      "middle_03_l",
+      "middle_03_r",
+      "middle_metacarpal_l",
+      "middle_metacarpal_r",
+      "middletoe_01_l",
+      "middletoe_01_r",
+      "middletoe_02_l",
+      "middletoe_02_r",
+      "neck_01",
+      "pelvis",
+      "pinky_01_l",
+      "pinky_01_r",
+      "pinky_02_l",
+      "pinky_02_r",
+      "pinky_03_l",
+      "pinky_03_r",
+      "pinky_metacarpal_l",
+      "pinky_metacarpal_r",
+      "ring_01_l",
+      "ring_01_r",
+      "ring_02_l",
+      "ring_02_r",
+      "ring_03_l",
+      "ring_03_r",
+      "ring_metacarpal_l",
+      "ring_metacarpal_r",
+      "ringtoe_01_l",
+      "ringtoe_01_r",
+      "ringtoe_02_l",
+      "ringtoe_02_r",
+      "spine_01",
+      "spine_02",
+      "spine_03",
+      "spine_04",
+      "spine_05",
+      "thigh_correctiveRoot_l",
+      "thigh_correctiveRoot_r",
+      "thigh_l",
+      "thigh_r",
+      "thigh_twist_01_l",
+      "thigh_twist_01_r",
+      "thigh_twist_02_l",
+      "thigh_twist_02_r",
+      "thumb_01_l",
+      "thumb_01_r",
+      "thumb_02_l",
+      "thumb_02_r",
+      "thumb_03_l",
+      "thumb_03_r",
+      "upperarm_correctiveRoot_l",
+      "upperarm_correctiveRoot_r",
+      "upperarm_l",
+      "upperarm_r",
+      "upperarm_twist_01_l",
+      "upperarm_twist_01_r",
+      "upperarm_twist_02_l",
+      "upperarm_twist_02_r"
+    ]
+  },
+  "cluster_samples": [
+    {
+      "bone": "ball_l",
+      "verts": 203,
+      "weight_sum": 20.1432,
+      "tl_pose_err_cm": 1.3e-05,
+      "pose_added": false
+    },
+    {
+      "bone": "ball_r",
+      "verts": 202,
+      "weight_sum": 19.7934,
+      "tl_pose_err_cm": 6e-06,
+      "pose_added": false
+    },
+    {
+      "bone": "bigtoe_01_l",
+      "verts": 110,
+      "weight_sum": 24.3647,
+      "tl_pose_err_cm": 1.3e-05,
+      "pose_added": false
+    },
+    {
+      "bone": "bigtoe_01_r",
+      "verts": 109,
+      "weight_sum": 23.6383,
+      "tl_pose_err_cm": 7e-06,
+      "pose_added": false
+    },
+    {
+      "bone": "bigtoe_02_l",
+      "verts": 165,
+      "weight_sum": 112.9552,
+      "tl_pose_err_cm": 1.4e-05,
+      "pose_added": false
+    }
+  ],
+  "materials": [
+    {
+      "slot": 0,
+      "name": "M_Elder_Hemp",
+      "id": 2043000001104
+    },
+    {
+      "slot": 1,
+      "name": "M_Elder_Leather",
+      "id": 2043000001105
+    },
+    {
+      "slot": 2,
+      "name": "M_Elder_Rope",
+      "id": 2043000001106
+    },
+    {
+      "slot": 3,
+      "name": "M_Elder_Bronze",
+      "id": 2043000001107
+    },
+    {
+      "slot": 4,
+      "name": "M_Elder_FurPelt",
+      "id": 2043000001108
+    },
+    {
+      "slot": 5,
+      "name": "M_Elder_Wood",
+      "id": 2043000001109
+    }
+  ],
+  "definitions_count_updates": [
+    [
+      "AnimationStack",
+      1,
+      1
+    ],
+    [
+      "AnimationLayer",
+      1,
+      1
+    ],
+    [
+      "Model",
+      346,
+      345
+    ],
+    [
+      "NodeAttribute",
+      343,
+      343
+    ],
+    [
+      "Geometry",
+      2,
+      1
+    ],
+    [
+      "Material",
+      1,
+      6
+    ],
+    [
+      "Deformer",
+      126,
+      104
+    ],
+    [
+      "Pose",
+      2,
+      1
+    ]
+  ],
+  "pre_write_verify": {
+    "cluster_pose_mismatch": [],
+    "cluster_inv_mismatch": 0,
+    "skeleton_limb_count": 341,
+    "model_type_counts": {
+      "Null": 1,
+      "Root": 1,
+      "LimbNode": 341,
+      "LodGroup": 1,
+      "Mesh": 1
+    },
+    "lod1_absent": true,
+    "objects_count": 802,
+    "connections_count": 903
+  },
+  "output": {
+    "path": "E:\\Projects\\ThreeBody\\Stage\\ElderSkinRescue\\Deliver\\SK_Wenwang_ElderGarments_Rescue.fbx",
+    "bytes": 7096146,
+    "sha256": "a21cec8db8753187de9c814554f971d15985d1dd39862ba989458467a41ae1f4",
+    "reparse_ok": true,
+    "objects": 802,
+    "models": 345,
+    "limb_nodes": 341,
+    "root_models": 1,
+    "geometries": 1,
+    "poses": 1,
+    "deformers": 104,
+    "materials": 6,
+    "geometry": {
+      "verts": 87085,
+      "loops": 370266,
+      "polys": 113711
+    },
+    "material_names": [
+      "M_Elder_Hemp",
+      "M_Elder_Leather",
+      "M_Elder_Rope",
+      "M_Elder_Bronze",
+      "M_Elder_FurPelt",
+      "M_Elder_Wood"
+    ],
+    "pose_names": [
+      "SK_Wenwang_ElderGarments_LOD0"
+    ],
+    "global_settings": {
+      "UpAxis": 2,
+      "UpAxisSign": 1,
+      "FrontAxis": 1,
+      "FrontAxisSign": -1,
+      "CoordAxis": 0,
+      "CoordAxisSign": 1,
+      "UnitScaleFactor": 1.0,
+      "OriginalUnitScaleFactor": 1.0
+    }
+  },
+  "elapsed_s": 2.33
+}

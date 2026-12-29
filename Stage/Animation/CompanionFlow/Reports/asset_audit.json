@@ -1,0 +1,916 @@
+{
+  "tool": "CompanionFlow/audit_assets.py",
+  "projectRoot": "E:\\Projects\\ThreeBody",
+  "engineRoot": "E:\\DevTools\\UE_5.9\\Engine",
+  "candidateFollower": {
+    "path": "E:\\Projects\\ThreeBody\\Stage\\CompanionFlow\\Candidate\\Source\\ThreeBody\\ThreeBodyWorldDirectorFollower.inl",
+    "sha256": "35ce307a97362ce422edadc70271cb5616d93692dd14edc3b799149fc87fd14d",
+    "bytes": 40673
+  },
+  "locomotionPreset": {
+    "loco_dir": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion",
+    "loco_dir_exists": true,
+    "total_assets": 25,
+    "all_assets": [
+      {
+        "name": "AS_MH_Neutral_Run_Loop_B",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_B.uasset",
+        "bytes": 711548,
+        "sha256": "1f958994b53b3bf999422cbaf98658393fc7b132b5b61f1b297fa104b515b006",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_B",
+        "length_s": 2.566667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "77",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Loop_F",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_F.uasset",
+        "bytes": 703806,
+        "sha256": "c6ae541c55bfa88776bd7393c2af92ae9055eb7bb42c5969ae6578316b081de0",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_F",
+        "length_s": 2.5,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "75",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Loop_LR",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_LR.uasset",
+        "bytes": 695897,
+        "sha256": "4c96556733500bb3bc6e9dfcfd232e6750f96313abec5026a06e6026d654f7f3",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_LR",
+        "length_s": 2.366667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "71",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Loop_RL",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_RL.uasset",
+        "bytes": 701217,
+        "sha256": "465e486769a49a51a7147f07bb4a36ac25b03282b2922534a173898ffd6b24e2",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_RL",
+        "length_s": 2.433333,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "73",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Start_B_Lfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Start_B_Lfoot.uasset",
+        "bytes": 645999,
+        "sha256": "398fbfb6fdb135310eef593d42f6d62d5fd0bdbd195fe72afabd4fdf60fcb9c2",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Start_B_Lfoot",
+        "length_s": 1.733333,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "52",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "R",
+          "L"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Start_F_Lfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Start_F_Lfoot.uasset",
+        "bytes": 687926,
+        "sha256": "8d3dd926b883065073e2e8d7aa3b952c2907cf3471b8ae76c71f2849dca97dc8",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Start_F_Lfoot",
+        "length_s": 2.266667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "68",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "R",
+          "L"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Start_LR_Lfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Start_LR_Lfoot.uasset",
+        "bytes": 679873,
+        "sha256": "7cc9fcf2addb7fe5165c61bab4d45e258bcf5ad03533cdeb438226a4c4a3b6a0",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Start_LR_Lfoot",
+        "length_s": 2.166667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "65",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "R",
+          "L"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Start_RL_Rfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Start_RL_Rfoot.uasset",
+        "bytes": 640493,
+        "sha256": "6d58f8965b8d3734b35a4104d96f2dce865f36f9f5fdb060344059a6dff79405",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Start_RL_Rfoot",
+        "length_s": 1.666667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "50",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Stop_B_Rfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Stop_B_Rfoot.uasset",
+        "bytes": 759931,
+        "sha256": "3e00db2e77bc627b06537bb56541e1413eb07abc1e5e38e96629a51f3fa11f08",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Stop_B_Rfoot",
+        "length_s": 3.2,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "96",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": []
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Stop_F_Lfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Stop_F_Lfoot.uasset",
+        "bytes": 702177,
+        "sha256": "ca9d4cfbca590164689f5e3fe7ec290e6a5aacddc2345aff09194c2a626536c9",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Stop_F_Lfoot",
+        "length_s": 2.466667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "74",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": []
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Stop_LR_Lfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Stop_LR_Lfoot.uasset",
+        "bytes": 752023,
+        "sha256": "6d41d9464aede273d35099d25463cc7447183d21fc4afc185aaa09521d541272",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Stop_LR_Lfoot",
+        "length_s": 3.1,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "93",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": []
+      },
+      {
+        "name": "AS_MH_Neutral_Run_Stop_RL_Rfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Stop_RL_Rfoot.uasset",
+        "bytes": 670767,
+        "sha256": "ca6fd05de9d3cd6d3fdeb3612b00fd9d4850a21f978c4275b8ac2176e22bd5b9",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Stop_RL_Rfoot",
+        "length_s": 2.066667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "62",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": []
+      },
+      {
+        "name": "AS_MH_Neutral_Stand_Idle_Loop",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Stand_Idle_Loop.uasset",
+        "bytes": 1285527,
+        "sha256": "e0b70b74a7933b998747d940a7d293a8fff6ee95ea610e5def3ac6ed4d16602c",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Stand_Idle_Loop",
+        "length_s": 10.0,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "300",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": []
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Loop_B",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_B.uasset",
+        "bytes": 827061,
+        "sha256": "d98544daceb31d51b0aae1cd1b7d3ada21c2cb01da72e93d73f4a99498e4b996",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_B",
+        "length_s": 4.033333,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "121",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Loop_F",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_F.uasset",
+        "bytes": 824259,
+        "sha256": "1c6703198d72135267aba95c248707c95250365be172bda2f48c0e069fb2edab",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_F",
+        "length_s": 4.0,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "120",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Loop_LR",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_LR.uasset",
+        "bytes": 822024,
+        "sha256": "f050664cb396eb27e90dbc312e023f893fecbfb499a78fe9241f070a4ed07949",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_LR",
+        "length_s": 3.966667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "119",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Loop_RL",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_RL.uasset",
+        "bytes": 821787,
+        "sha256": "8b09035675b91e0680d2697264e2a1b5735cae24f5793fc68377f67c3ee3803e",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_RL",
+        "length_s": 3.966667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "119",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "R",
+          "L"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Start_B_Lfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Start_B_Lfoot.uasset",
+        "bytes": 734777,
+        "sha256": "651ff5ab740c1bf4a4a5bebd9fcb00ecf78c45a8f63dcea2d7e9f84118edb8a0",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Start_B_Lfoot",
+        "length_s": 2.866667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "86",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "R",
+          "L"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Start_F_Rfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Start_F_Rfoot.uasset",
+        "bytes": 761348,
+        "sha256": "188107bead7dfda97e5f0f1acb382eff4d77d6809e182e6d737c15acdf486120",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Start_F_Rfoot",
+        "length_s": 3.2,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "96",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Start_LR_Lfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Start_LR_Lfoot.uasset",
+        "bytes": 711304,
+        "sha256": "01c2ad9d63584860385e350b291342137c4505ee3daa91706c0e91403ece77b1",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Start_LR_Lfoot",
+        "length_s": 2.566667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "77",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "L",
+          "R"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Start_RL_Rfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Start_RL_Rfoot.uasset",
+        "bytes": 716298,
+        "sha256": "2dc9e6d17f24da2b1ff3cae1fc50e2ac2a8b3b9bf382ef9cc6bfb0367db260d7",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Start_RL_Rfoot",
+        "length_s": 2.633333,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "79",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": [
+          "R",
+          "L"
+        ]
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Stop_B_Rfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Stop_B_Rfoot.uasset",
+        "bytes": 641854,
+        "sha256": "a17bd1ce92946480940d7848c9384b24493397edc1d3e204febb31bd1097655c",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Stop_B_Rfoot",
+        "length_s": 1.7,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "51",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": []
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Stop_F_Lfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Stop_F_Lfoot.uasset",
+        "bytes": 625993,
+        "sha256": "d99b0f6324cfd90d2317c8cc0b7d5fe23d62319c8129ded64ef44b11e5d68425",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Stop_F_Lfoot",
+        "length_s": 1.5,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "45",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": []
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Stop_LR_Lfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Stop_LR_Lfoot.uasset",
+        "bytes": 780863,
+        "sha256": "f362c7eed8176e169dce3cc146daba2854ab0d672ca911b8dfac355cd1f06462",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Stop_LR_Lfoot",
+        "length_s": 3.466667,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "104",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": []
+      },
+      {
+        "name": "AS_MH_Neutral_Walk_Stop_RL_Rfoot",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Stop_RL_Rfoot.uasset",
+        "bytes": 807111,
+        "sha256": "d5f7b1f4357c8b1bef5c15fe66e731555d4dd2a29928b4afdf39cdb0489cfdb3",
+        "package": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Stop_RL_Rfoot",
+        "length_s": 3.8,
+        "skeleton_import": "metahuman_base_skel",
+        "skeleton_tag": "/Script/Engine.Skeleton'/MetaHumanCharacter/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel'",
+        "frames": "114",
+        "fps": "30.000000",
+        "enable_root_motion": "False",
+        "additive": "AAT_None",
+        "sync_markers": []
+      }
+    ],
+    "selected": [
+      {
+        "role": "Idle",
+        "name": "AS_MH_Neutral_Stand_Idle_Loop",
+        "blendspace_coord_cm_s": [
+          0.0,
+          0.0
+        ],
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Stand_Idle_Loop.uasset",
+        "length_s": 10.0,
+        "frames": "300",
+        "fps": "30.000000",
+        "skeleton_import": "metahuman_base_skel",
+        "enable_root_motion": "False",
+        "sync_markers": [],
+        "sha256": "e0b70b74a7933b998747d940a7d293a8fff6ee95ea610e5def3ac6ed4d16602c",
+        "ok": true
+      },
+      {
+        "role": "WalkF",
+        "name": "AS_MH_Neutral_Walk_Loop_F",
+        "blendspace_coord_cm_s": [
+          170.0,
+          0.0
+        ],
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_F.uasset",
+        "length_s": 4.0,
+        "frames": "120",
+        "fps": "30.000000",
+        "skeleton_import": "metahuman_base_skel",
+        "enable_root_motion": "False",
+        "sync_markers": [
+          "L",
+          "R"
+        ],
+        "sha256": "1c6703198d72135267aba95c248707c95250365be172bda2f48c0e069fb2edab",
+        "ok": true
+      },
+      {
+        "role": "WalkB",
+        "name": "AS_MH_Neutral_Walk_Loop_B",
+        "blendspace_coord_cm_s": [
+          -170.0,
+          0.0
+        ],
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_B.uasset",
+        "length_s": 4.033333,
+        "frames": "121",
+        "fps": "30.000000",
+        "skeleton_import": "metahuman_base_skel",
+        "enable_root_motion": "False",
+        "sync_markers": [
+          "L",
+          "R"
+        ],
+        "sha256": "d98544daceb31d51b0aae1cd1b7d3ada21c2cb01da72e93d73f4a99498e4b996",
+        "ok": true
+      },
+      {
+        "role": "WalkL",
+        "name": "AS_MH_Neutral_Walk_Loop_LR",
+        "blendspace_coord_cm_s": [
+          0.0,
+          -170.0
+        ],
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_LR.uasset",
+        "length_s": 3.966667,
+        "frames": "119",
+        "fps": "30.000000",
+        "skeleton_import": "metahuman_base_skel",
+        "enable_root_motion": "False",
+        "sync_markers": [
+          "L",
+          "R"
+        ],
+        "sha256": "f050664cb396eb27e90dbc312e023f893fecbfb499a78fe9241f070a4ed07949",
+        "ok": true
+      },
+      {
+        "role": "WalkR",
+        "name": "AS_MH_Neutral_Walk_Loop_RL",
+        "blendspace_coord_cm_s": [
+          0.0,
+          170.0
+        ],
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_RL.uasset",
+        "length_s": 3.966667,
+        "frames": "119",
+        "fps": "30.000000",
+        "skeleton_import": "metahuman_base_skel",
+        "enable_root_motion": "False",
+        "sync_markers": [
+          "R",
+          "L"
+        ],
+        "sha256": "8b09035675b91e0680d2697264e2a1b5735cae24f5793fc68377f67c3ee3803e",
+        "ok": true
+      },
+      {
+        "role": "RunF",
+        "name": "AS_MH_Neutral_Run_Loop_F",
+        "blendspace_coord_cm_s": [
+          420.0,
+          0.0
+        ],
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_F.uasset",
+        "length_s": 2.5,
+        "frames": "75",
+        "fps": "30.000000",
+        "skeleton_import": "metahuman_base_skel",
+        "enable_root_motion": "False",
+        "sync_markers": [
+          "L",
+          "R"
+        ],
+        "sha256": "c6ae541c55bfa88776bd7393c2af92ae9055eb7bb42c5969ae6578316b081de0",
+        "ok": true
+      },
+      {
+        "role": "RunB",
+        "name": "AS_MH_Neutral_Run_Loop_B",
+        "blendspace_coord_cm_s": [
+          -420.0,
+          0.0
+        ],
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_B.uasset",
+        "length_s": 2.566667,
+        "frames": "77",
+        "fps": "30.000000",
+        "skeleton_import": "metahuman_base_skel",
+        "enable_root_motion": "False",
+        "sync_markers": [
+          "L",
+          "R"
+        ],
+        "sha256": "1f958994b53b3bf999422cbaf98658393fc7b132b5b61f1b297fa104b515b006",
+        "ok": true
+      },
+      {
+        "role": "RunL",
+        "name": "AS_MH_Neutral_Run_Loop_LR",
+        "blendspace_coord_cm_s": [
+          0.0,
+          -420.0
+        ],
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_LR.uasset",
+        "length_s": 2.366667,
+        "frames": "71",
+        "fps": "30.000000",
+        "skeleton_import": "metahuman_base_skel",
+        "enable_root_motion": "False",
+        "sync_markers": [
+          "L",
+          "R"
+        ],
+        "sha256": "4c96556733500bb3bc6e9dfcfd232e6750f96313abec5026a06e6026d654f7f3",
+        "ok": true
+      },
+      {
+        "role": "RunR",
+        "name": "AS_MH_Neutral_Run_Loop_RL",
+        "blendspace_coord_cm_s": [
+          0.0,
+          420.0
+        ],
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_RL.uasset",
+        "length_s": 2.433333,
+        "frames": "73",
+        "fps": "30.000000",
+        "skeleton_import": "metahuman_base_skel",
+        "enable_root_motion": "False",
+        "sync_markers": [
+          "L",
+          "R"
+        ],
+        "sha256": "465e486769a49a51a7147f07bb4a36ac25b03282b2922534a173898ffd6b24e2",
+        "ok": true
+      }
+    ],
+    "selected_count": 9,
+    "selected_all_ok": true,
+    "loop_marker_patterns_cyclic_ok": true,
+    "unused_preset_assets": [
+      "AS_MH_Neutral_Run_Start_B_Lfoot",
+      "AS_MH_Neutral_Run_Start_F_Lfoot",
+      "AS_MH_Neutral_Run_Start_LR_Lfoot",
+      "AS_MH_Neutral_Run_Start_RL_Rfoot",
+      "AS_MH_Neutral_Run_Stop_B_Rfoot",
+      "AS_MH_Neutral_Run_Stop_F_Lfoot",
+      "AS_MH_Neutral_Run_Stop_LR_Lfoot",
+      "AS_MH_Neutral_Run_Stop_RL_Rfoot",
+      "AS_MH_Neutral_Walk_Start_B_Lfoot",
+      "AS_MH_Neutral_Walk_Start_F_Rfoot",
+      "AS_MH_Neutral_Walk_Start_LR_Lfoot",
+      "AS_MH_Neutral_Walk_Start_RL_Rfoot",
+      "AS_MH_Neutral_Walk_Stop_B_Rfoot",
+      "AS_MH_Neutral_Walk_Stop_F_Lfoot",
+      "AS_MH_Neutral_Walk_Stop_LR_Lfoot",
+      "AS_MH_Neutral_Walk_Stop_RL_Rfoot"
+    ],
+    "problems": []
+  },
+  "boAssets": {
+    "checks": {
+      "blueprint": {
+        "path": "E:\\Projects\\ThreeBody\\Content\\Chaoge\\Cast\\MH_Bo_Optimized\\Bo_UE_Optimized_Low\\BP_Bo_UE_Optimized_Low.uasset",
+        "exists": true,
+        "bytes": 204524,
+        "sha256": "a09668a75372f661c2f2711fe546c6cd2bf6d3bc934649d599aefe573cf0c6e6"
+      },
+      "body_mesh": {
+        "path": "E:\\Projects\\ThreeBody\\Content\\Chaoge\\Cast\\MH_Bo_Optimized\\Bo_UE_Optimized_Low\\Body\\SKM_MHC_Bo_Candidate_BodyMesh.uasset",
+        "exists": true,
+        "bytes": 1202991,
+        "sha256": "e7f1dc5222eae9f8005de915c43e595458a367e9891a8d2e04e87ec6e9c06a95"
+      },
+      "face_mesh": {
+        "path": "E:\\Projects\\ThreeBody\\Content\\Chaoge\\Cast\\MH_Bo_Optimized\\Bo_UE_Optimized_Low\\Face\\SKM_MHC_Bo_Candidate_FaceMesh.uasset",
+        "exists": true,
+        "bytes": 901318,
+        "sha256": "21c00865fdacaafc8c632743a9f7684263be8384e4d2afc18226151a15862218"
+      },
+      "outfits_mesh": {
+        "path": "E:\\Projects\\ThreeBody\\Content\\Chaoge\\Cast\\MH_Bo_Optimized\\Bo_UE_Optimized_Low\\Clothing\\MHC_Bo_Candidate_Outfits.uasset",
+        "exists": true,
+        "bytes": 4866084,
+        "sha256": "e5473d562a9f5bfaf561b4531f6eff5e6e151aee6728f1d1320de8e1a7862fad"
+      },
+      "wardrobe_material": {
+        "path": "E:\\Projects\\ThreeBody\\Content\\Chaoge\\Wardrobe\\M_BoWardrobe.uasset",
+        "exists": true,
+        "bytes": 19592,
+        "sha256": "996934bf981a4bf2a2f4f55a54388344914d0bbcb2d33863a53a5513ad5b105a"
+      },
+      "bo_skeleton": {
+        "path": "E:\\Projects\\ThreeBody\\Content\\Chaoge\\Cast\\MH_Bo_Optimized\\Common\\Female\\Medium\\NormalWeight\\Body\\metahuman_base_skel.uasset",
+        "exists": true,
+        "bytes": 82913,
+        "sha256": "b4e2afa1432c0a08e9f7f1820f6a9e799b2c9a4818a836ed457949ffcd99918f"
+      }
+    },
+    "candidate_engine_asset_paths": [
+      {
+        "asset_path": "/MetaHumanCharacter/Optional/Animation/TemplateAnimations/Technical_Loops/Idle/mhc_mh001_fmn_b_idle.mhc_mh001_fmn_b_idle",
+        "disk_file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\TemplateAnimations\\Technical_Loops\\Idle\\mhc_mh001_fmn_b_idle.uasset",
+        "exists": true
+      },
+      {
+        "asset_path": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_B.AS_MH_Neutral_Run_Loop_B",
+        "disk_file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_B.uasset",
+        "exists": true
+      },
+      {
+        "asset_path": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_F.AS_MH_Neutral_Run_Loop_F",
+        "disk_file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_F.uasset",
+        "exists": true
+      },
+      {
+        "asset_path": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_LR.AS_MH_Neutral_Run_Loop_LR",
+        "disk_file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_LR.uasset",
+        "exists": true
+      },
+      {
+        "asset_path": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Run_Loop_RL.AS_MH_Neutral_Run_Loop_RL",
+        "disk_file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_RL.uasset",
+        "exists": true
+      },
+      {
+        "asset_path": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Stand_Idle_Loop.AS_MH_Neutral_Stand_Idle_Loop",
+        "disk_file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Stand_Idle_Loop.uasset",
+        "exists": true
+      },
+      {
+        "asset_path": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_B.AS_MH_Neutral_Walk_Loop_B",
+        "disk_file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_B.uasset",
+        "exists": true
+      },
+      {
+        "asset_path": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_F.AS_MH_Neutral_Walk_Loop_F",
+        "disk_file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_F.uasset",
+        "exists": true
+      },
+      {
+        "asset_path": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_LR.AS_MH_Neutral_Walk_Loop_LR",
+        "disk_file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_LR.uasset",
+        "exists": true
+      },
+      {
+        "asset_path": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_Loop_RL.AS_MH_Neutral_Walk_Loop_RL",
+        "disk_file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_RL.uasset",
+        "exists": true
+      }
+    ],
+    "candidate_game_asset_paths": [
+      {
+        "asset_path": "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/BP_Bo_UE_Optimized_Low.BP_Bo_UE_Optimized_Low_C",
+        "disk_file": "E:\\Projects\\ThreeBody\\Content\\Chaoge\\Cast\\MH_Bo_Optimized\\Bo_UE_Optimized_Low\\BP_Bo_UE_Optimized_Low.uasset",
+        "exists": true
+      }
+    ],
+    "all_paths_exist": true
+  },
+  "engineApis": {
+    "files": {
+      "BlendSpace.h": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\BlendSpace.h",
+      "BlendSpace.cpp": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Private\\Animation\\BlendSpace.cpp",
+      "AnimationAsset.h": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimationAsset.h",
+      "AnimSingleNodeInstance.h": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSingleNodeInstance.h",
+      "AnimSingleNodeInstanceProxy.cpp": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Private\\Animation\\AnimSingleNodeInstanceProxy.cpp",
+      "SkeletalMeshComponent.h": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkeletalMeshComponent.h",
+      "SkeletalMeshComponent.cpp": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Private\\Components\\SkeletalMeshComponent.cpp",
+      "SkinnedMeshComponent.h": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkinnedMeshComponent.h",
+      "SkeletalMeshComponentPhysics.cpp": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Private\\PhysicsEngine\\PhysAnim.cpp",
+      "LaunchEngineLoop.cpp": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Launch\\Private\\LaunchEngineLoop.cpp",
+      "AnimSequenceBase.h": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSequenceBase.h",
+      "AnimSequence.h": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSequence.h"
+    },
+    "apis": [
+      {
+        "api": "UBlendSpace::SetSkeleton",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimationAsset.h",
+        "found": true,
+        "line": 1064
+      },
+      {
+        "api": "UBlendSpace::AddSample(sequence, coord)",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\BlendSpace.h",
+        "found": true,
+        "line": 679
+      },
+      {
+        "api": "UBlendSpace::ResampleData",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\BlendSpace.h",
+        "found": true,
+        "line": 796
+      },
+      {
+        "api": "UBlendSpace::IsRuntimeDataValidForSampleCount",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\BlendSpace.h",
+        "found": true,
+        "line": 751
+      },
+      {
+        "api": "UBlendSpace::GetNumberOfBlendSamples",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\BlendSpace.h",
+        "found": true,
+        "line": 699
+      },
+      {
+        "api": "UBlendSpace::GetSampleIndexWithMarkers",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\BlendSpace.h",
+        "found": true,
+        "line": 747
+      },
+      {
+        "api": "UBlendSpace::TargetWeightInterpolationSpeedPerSec",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\BlendSpace.h",
+        "found": true,
+        "line": 81
+      },
+      {
+        "api": "UBlendSpace::bTargetWeightInterpolationEaseInOut",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\BlendSpace.h",
+        "found": true,
+        "line": 946
+      },
+      {
+        "api": "UBlendSpace::BlendParameters UPROPERTY",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\BlendSpace.h",
+        "found": true,
+        "line": 1070
+      },
+      {
+        "api": "UBlendSpace::AddSample requires WITH_EDITOR",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\BlendSpace.h",
+        "found": true,
+        "line": 668
+      },
+      {
+        "api": "UAnimSingleNodeInstance::SetBlendSpacePosition",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSingleNodeInstance.h",
+        "found": true,
+        "line": 64
+      },
+      {
+        "api": "UAnimSingleNodeInstance::CurrentAsset UPROPERTY(Transient)",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSingleNodeInstance.h",
+        "found": true,
+        "line": 34
+      },
+      {
+        "api": "SingleNode evaluates BlendSpace -> GetAnimationPose",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Private\\Animation\\AnimSingleNodeInstanceProxy.cpp",
+        "found": true,
+        "line": 322
+      },
+      {
+        "api": "USkeletalMeshComponent::GetSingleNodeInstance",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkeletalMeshComponent.h",
+        "found": true,
+        "line": 1534
+      },
+      {
+        "api": "USkeletalMeshComponent::PlayAnimation(UAnimationAsset*,bool)",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkeletalMeshComponent.h",
+        "found": true,
+        "line": 1259
+      },
+      {
+        "api": "USkeletalMeshComponent::SetPlayRate",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkeletalMeshComponent.h",
+        "found": true,
+        "line": 1322
+      },
+      {
+        "api": "RegisterOnBoneTransformsFinalizedDelegate",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkeletalMeshComponent.h",
+        "found": true,
+        "line": 2880
+      },
+      {
+        "api": "UnregisterOnBoneTransformsFinalizedDelegate",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkeletalMeshComponent.h",
+        "found": true,
+        "line": 2881
+      },
+      {
+        "api": "OnBoneTransformsFinalizedMC.Broadcast in FinalizeBoneTransform",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Private\\Components\\SkeletalMeshComponent.cpp",
+        "found": true,
+        "line": 5168
+      },
+      {
+        "api": "FinalizeAnimationUpdate calls FinalizeBoneTransform",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Private\\PhysicsEngine\\PhysAnim.cpp",
+        "found": true,
+        "line": 470
+      },
+      {
+        "api": "CoreTicker::Tick runs at end-of-frame in LaunchEngineLoop",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Launch\\Private\\LaunchEngineLoop.cpp",
+        "found": true,
+        "line": 6238
+      },
+      {
+        "api": "UAnimSequenceBase::HasRootMotion",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSequenceBase.h",
+        "found": true,
+        "line": 185
+      },
+      {
+        "api": "UAnimSequence::HasRootMotion override",
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSequence.h",
+        "found": true,
+        "line": 408
+      }
+    ],
+    "access_checks": [
+      {
+        "check": "UBlendSpace class declaration export",
+        "pass": true
+      },
+      {
+        "check": "TargetWeightInterpolationSpeedPerSec in public section",
+        "pass": true
+      },
+      {
+        "check": "BlendParameters in protected section",
+        "pass": true
+      },
+      {
+        "check": "OnBoneTransformsFinalized delegate type declared",
+        "pass": true
+      }
+    ],
+    "all_found": true
+  }
+}

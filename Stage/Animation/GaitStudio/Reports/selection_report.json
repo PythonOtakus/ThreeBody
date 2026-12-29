@@ -1,0 +1,410 @@
+{
+  "ok": true,
+  "problems": [],
+  "motiontransfer_manifest_sha256": "027ae0916baef67faaee5c257c98ca609cd80017efa05e5c2720e42e51ac6da7",
+  "motiontransfer_clips": 42,
+  "extra_clips": 10,
+  "extra_tier_a": 6,
+  "extra_tier_b": 4,
+  "extra_staged_bytes": 9923073,
+  "notify_stub_union": [
+    "BP_AnimNotify_FoleyEvent_Run_L",
+    "BP_AnimNotify_FoleyEvent_Run_R",
+    "BP_AnimNotify_FoleyEvent_Scuff_R",
+    "BP_AnimNotify_FoleyEvent_Walk_L",
+    "BP_AnimNotify_FoleyEvent_Walk_R"
+  ],
+  "notify_union_covered_by_motiontransfer_plan": true,
+  "coverage": {
+    "idle": {
+      "candidates": [
+        "M_Relaxed_Stand_Idle_Loop",
+        "LookAtPOI_test_relaxed_idle_loop"
+      ],
+      "tier_a": [
+        "LookAtPOI_test_relaxed_idle_loop"
+      ],
+      "tier_b": [
+        "M_Relaxed_Stand_Idle_Loop"
+      ],
+      "has_tier_a": true
+    },
+    "walk_f": {
+      "candidates": [
+        "M_Relaxed_Walk_Loop_F",
+        "LookAtPOI_test_walk_loop"
+      ],
+      "tier_a": [
+        "LookAtPOI_test_walk_loop"
+      ],
+      "tier_b": [
+        "M_Relaxed_Walk_Loop_F"
+      ],
+      "has_tier_a": true
+    },
+    "run_f": {
+      "candidates": [
+        "M_Relaxed_Run_Loop_F",
+        "M_Neutral_Run_Loop_F",
+        "LookAtPOI_test_sprint_loop",
+        "M_Relaxed_Run_Loop_FL"
+      ],
+      "tier_a": [
+        "LookAtPOI_test_sprint_loop",
+        "M_Relaxed_Run_Loop_FL"
+      ],
+      "tier_b": [
+        "M_Relaxed_Run_Loop_F",
+        "M_Neutral_Run_Loop_F"
+      ],
+      "has_tier_a": true
+    },
+    "sprint_f": {
+      "candidates": [
+        "M_Relaxed_Sprint_Loop_F",
+        "M_Neutral_Sprint_Loop_F",
+        "LookAtPOI_test_sprint_loop",
+        "M_Neutral_Sprint_Loop_FL"
+      ],
+      "tier_a": [
+        "LookAtPOI_test_sprint_loop",
+        "M_Neutral_Sprint_Loop_FL"
+      ],
+      "tier_b": [
+        "M_Relaxed_Sprint_Loop_F",
+        "M_Neutral_Sprint_Loop_F"
+      ],
+      "has_tier_a": true
+    },
+    "fall": {
+      "candidates": [
+        "M_Relaxed_Jump_Loop_Fall"
+      ],
+      "tier_a": [
+        "M_Relaxed_Jump_Loop_Fall"
+      ],
+      "tier_b": [],
+      "has_tier_a": true
+    },
+    "crouch_idle": {
+      "candidates": [
+        "LookAtPOI_test_crouch_loop"
+      ],
+      "tier_a": [
+        "LookAtPOI_test_crouch_loop"
+      ],
+      "tier_b": [],
+      "has_tier_a": true
+    },
+    "crouch_walk": {
+      "candidates": [
+        "M_Neutral_Crouch_Loop_F",
+        "M_Relaxed_Crouch_Loop_F",
+        "M_Neutral_Crouch_Loop_FL"
+      ],
+      "tier_a": [
+        "M_Neutral_Crouch_Loop_FL"
+      ],
+      "tier_b": [
+        "M_Neutral_Crouch_Loop_F",
+        "M_Relaxed_Crouch_Loop_F"
+      ],
+      "has_tier_a": true
+    },
+    "jump_start": {
+      "candidates": [
+        "M_Relaxed_Jump_F_Start_Stand_Lfoot"
+      ],
+      "tier_a": [],
+      "tier_b": [
+        "M_Relaxed_Jump_F_Start_Stand_Lfoot"
+      ],
+      "has_tier_a": false
+    },
+    "land": {
+      "candidates": [
+        "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot"
+      ],
+      "tier_a": [],
+      "tier_b": [
+        "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot"
+      ],
+      "has_tier_a": false
+    }
+  },
+  "extra_staged": [
+    {
+      "id": "M_Neutral_Crouch_Loop_F",
+      "rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_F.uasset",
+      "bytes": 1054656,
+      "sha256": "d9e2f6383ae8942f9015831a33ceafe4dc5419908ec649b4d1749282da6dacc6",
+      "tier": "B",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "length_sec": 3.7,
+      "frames": 111,
+      "notifies": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ]
+    },
+    {
+      "id": "M_Relaxed_Crouch_Loop_F",
+      "rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Crouch_Loop_F.uasset",
+      "bytes": 1526472,
+      "sha256": "1e9501d01e5342eb830a7abcd8212a5a2f4157fe6b22faf08d7cdee2945a1616",
+      "tier": "B",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "Phase"
+      ],
+      "length_sec": 4.133333,
+      "frames": 124,
+      "notifies": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ]
+    },
+    {
+      "id": "M_Neutral_Walk_Loop_BL",
+      "rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_BL.uasset",
+      "bytes": 1079516,
+      "sha256": "c0de76353a05256377125263dbd3e618b4bf12287a715c46929abfe9b2653c58",
+      "tier": "A",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "length_sec": 4.033333,
+      "frames": 121,
+      "notifies": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ]
+    },
+    {
+      "id": "M_Neutral_Walk_Loop_BR",
+      "rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_BR.uasset",
+      "bytes": 1079478,
+      "sha256": "90cae993043a5487755c7c381703cd177071d2c6e91214f580baff6157b934ea",
+      "tier": "A",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "length_sec": 4.033333,
+      "frames": 121,
+      "notifies": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ]
+    },
+    {
+      "id": "M_Neutral_Run_Loop_FR",
+      "rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_FR.uasset",
+      "bytes": 767561,
+      "sha256": "2a272705007357eb19498e9a987f00e444bdb6d729bd44767e4cd8d3bc35d833",
+      "tier": "A",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "length_sec": 2.5,
+      "frames": 75,
+      "notifies": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ]
+    },
+    {
+      "id": "M_Neutral_Run_Loop_BL",
+      "rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_BL.uasset",
+      "bytes": 769139,
+      "sha256": "96f4cd552b14537a976b725fa3a04fa21ffe915666fe077623d62be1c9f7f5d2",
+      "tier": "A",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "length_sec": 2.566667,
+      "frames": 77,
+      "notifies": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ]
+    },
+    {
+      "id": "M_Neutral_Run_Loop_BR",
+      "rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_BR.uasset",
+      "bytes": 746053,
+      "sha256": "a14818e3a5a91aeb82092891515ad10039a868848fbec951fa55bb0d74318e5d",
+      "tier": "A",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "length_sec": 2.566667,
+      "frames": 77,
+      "notifies": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ]
+    },
+    {
+      "id": "M_Neutral_Run_Loop_F",
+      "rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_F.uasset",
+      "bytes": 767191,
+      "sha256": "4c2886f9a2c3e1693fe54c5d9fc20772120dee38b83908302cad5cc8db52db79",
+      "tier": "B",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "length_sec": 2.5,
+      "frames": 75,
+      "notifies": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ]
+    },
+    {
+      "id": "M_Neutral_Sprint_Loop_F",
+      "rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_F.uasset",
+      "bytes": 1069813,
+      "sha256": "39de01846329b0b23c6229ee40c48f5c32baaaf3783c7f2610a6354de952aad6",
+      "tier": "B",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "length_sec": 2.0,
+      "frames": 60,
+      "notifies": [
+        "BP_AnimNotify_FoleyEvent_Run_L"
+      ]
+    },
+    {
+      "id": "M_Neutral_Sprint_Loop_FR",
+      "rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_FR.uasset",
+      "bytes": 1063194,
+      "sha256": "cf27c51010dc26b6e3452ab619f65e91c06c8afc752728609df87f35b608f69a",
+      "tier": "A",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "length_sec": 2.0,
+      "frames": 60,
+      "notifies": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ]
+    }
+  ],
+  "roles": {
+    "idle": [
+      "M_Relaxed_Stand_Idle_Loop",
+      "LookAtPOI_test_relaxed_idle_loop"
+    ],
+    "walk_f": [
+      "M_Relaxed_Walk_Loop_F",
+      "LookAtPOI_test_walk_loop"
+    ],
+    "walk_fl": [
+      "M_Relaxed_Walk_Loop_FL"
+    ],
+    "walk_fr": [
+      "M_Relaxed_Walk_Loop_FR"
+    ],
+    "walk_bl": [
+      "M_Neutral_Walk_Loop_BL"
+    ],
+    "walk_br": [
+      "M_Neutral_Walk_Loop_BR"
+    ],
+    "walk_b": [
+      "M_Neutral_Walk_Loop_B"
+    ],
+    "run_f": [
+      "M_Relaxed_Run_Loop_F",
+      "M_Neutral_Run_Loop_F",
+      "LookAtPOI_test_sprint_loop",
+      "M_Relaxed_Run_Loop_FL"
+    ],
+    "run_fl": [
+      "M_Relaxed_Run_Loop_FL",
+      "M_Relaxed_Run_Loop_F"
+    ],
+    "run_fr": [
+      "M_Neutral_Run_Loop_FR",
+      "M_Relaxed_Run_Loop_F"
+    ],
+    "run_bl": [
+      "M_Neutral_Run_Loop_BL"
+    ],
+    "run_br": [
+      "M_Neutral_Run_Loop_BR"
+    ],
+    "run_b": [
+      "M_Neutral_Run_Loop_B"
+    ],
+    "sprint_f": [
+      "M_Relaxed_Sprint_Loop_F",
+      "M_Neutral_Sprint_Loop_F",
+      "LookAtPOI_test_sprint_loop",
+      "M_Neutral_Sprint_Loop_FL"
+    ],
+    "sprint_fl": [
+      "M_Neutral_Sprint_Loop_FL",
+      "LookAtPOI_test_sprint_loop"
+    ],
+    "sprint_fr": [
+      "M_Neutral_Sprint_Loop_FR",
+      "M_Relaxed_Sprint_Loop_F",
+      "LookAtPOI_test_sprint_loop"
+    ],
+    "fall": [
+      "M_Relaxed_Jump_Loop_Fall"
+    ],
+    "crouch_idle": [
+      "LookAtPOI_test_crouch_loop"
+    ],
+    "crouch_walk": [
+      "M_Neutral_Crouch_Loop_F",
+      "M_Relaxed_Crouch_Loop_F",
+      "M_Neutral_Crouch_Loop_FL"
+    ],
+    "jump_start": [
+      "M_Relaxed_Jump_F_Start_Stand_Lfoot"
+    ],
+    "land": [
+      "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot"
+    ]
+  }
+}

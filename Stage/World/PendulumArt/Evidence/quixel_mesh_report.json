@@ -1,0 +1,309 @@
+{
+  "schema": "pendulumart_quixel_mesh_report_v1",
+  "stage": "PendulumArt",
+  "generator": "Scripts/extract_quixel_meshes.py",
+  "generated_local": "2026-12-22T19:13:24+08:00",
+  "note": "Real Quixel Megascans FMeshDescription payloads extracted read-only from Stage/Fab/DarkRuinsSample; no generated geometry.",
+  "meshes": [
+    {
+      "id": "Bob",
+      "kind": "boulder",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Beach_Boulder_ukopeijs/SM_Beach_Boulder_ukopeijs_01_N1.uasset",
+      "payload_index": 0,
+      "payload_method": 3,
+      "payload_raw_bytes": 4286447,
+      "intermediate": "Work/intermediate_glb/SM_OpeningArt_Bob.raw.glb",
+      "intermediate_bytes": 2024492,
+      "intermediate_sha256": "ef11cb5d60d2b66c85f55f1b254619c66824e5232fab98984bc2bb8c197e2e05",
+      "raw_triangles": 18734,
+      "raw_vertices": 9369,
+      "raw_vertex_instances": 56202,
+      "render_vertices": 56202,
+      "glb": {
+        "bytes": 2024492,
+        "vertices": 56202,
+        "indices": 56202,
+        "triangles": 18734
+      },
+      "transform": {
+        "raw_min": [
+          -96.6627,
+          -92.3046,
+          -13.165
+        ],
+        "raw_max": [
+          99.4917,
+          76.4455,
+          105.9929
+        ],
+        "raw_size": [
+          196.1544,
+          168.7501,
+          119.1579
+        ],
+        "base_height_cm": 119.1579,
+        "winding_flipped": false,
+        "normal_agreement": {
+          "positive": 18734,
+          "negative": 0,
+          "ratio": 1.0
+        },
+        "pivot_shift_cm": [
+          1.4145,
+          -7.9295,
+          -13.165
+        ],
+        "normalized_bounds_m": {
+          "min": [
+            -0.98077,
+            0.0,
+            -0.84375
+          ],
+          "max": [
+            0.98077,
+            1.19158,
+            0.84375
+          ],
+          "size": [
+            1.96154,
+            1.19158,
+            1.6875
+          ]
+        },
+        "normalized_height_cm": 119.1579
+      },
+      "timings": {
+        "load": 0.0,
+        "decompress": 0.03,
+        "parse": 0.4,
+        "arrays": 0.08,
+        "total": 0.55
+      }
+    },
+    {
+      "id": "WoodBeam",
+      "kind": "beam",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Worn_Wooden_Beam_tgmsdc0fa/SM_Worn_Wooden_Beam_tgmsdc0fa_01_N1.uasset",
+      "payload_index": 0,
+      "payload_method": 3,
+      "payload_raw_bytes": 69747762,
+      "intermediate": "Work/intermediate_glb/SM_OpeningArt_WoodBeam.raw.glb",
+      "intermediate_bytes": 32400820,
+      "intermediate_sha256": "48d462498d9897fb61c85a29576a55b32dc4e75ab9b299ccaecf426494e5cc17",
+      "raw_triangles": 299996,
+      "raw_vertices": 150000,
+      "raw_vertex_instances": 899988,
+      "render_vertices": 899988,
+      "glb": {
+        "bytes": 32400820,
+        "vertices": 899988,
+        "indices": 899988,
+        "triangles": 299996
+      },
+      "transform": {
+        "raw_min": [
+          -12.571,
+          -19.6382,
+          -109.2623
+        ],
+        "raw_max": [
+          11.5286,
+          10.8916,
+          138.2487
+        ],
+        "raw_size": [
+          24.0996,
+          30.5298,
+          247.511
+        ],
+        "base_height_cm": 247.511,
+        "winding_flipped": false,
+        "normal_agreement": {
+          "positive": 299717,
+          "negative": 279,
+          "ratio": 0.9991
+        },
+        "pivot_shift_cm": [
+          -0.5212,
+          -4.3733,
+          -109.2623
+        ],
+        "normalized_bounds_m": {
+          "min": [
+            -0.1205,
+            0.0,
+            -0.15265
+          ],
+          "max": [
+            0.1205,
+            2.47511,
+            0.15265
+          ],
+          "size": [
+            0.241,
+            2.47511,
+            0.3053
+          ]
+        },
+        "normalized_height_cm": 247.511
+      },
+      "timings": {
+        "load": 0.0,
+        "decompress": 0.49,
+        "parse": 7.65,
+        "arrays": 1.62,
+        "total": 10.61
+      }
+    },
+    {
+      "id": "WoodPole",
+      "kind": "pole",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Pole_ueqfdi0ga/SM_Old_Wooden_Pole_ueqfdi0ga_01_N1.uasset",
+      "payload_index": 0,
+      "payload_method": 3,
+      "payload_raw_bytes": 6248333,
+      "intermediate": "Work/intermediate_glb/SM_OpeningArt_WoodPole.raw.glb",
+      "intermediate_bytes": 2945320,
+      "intermediate_sha256": "2313308d61e8a50aaefec4a54f56a9e4b83df0349dd07cc02c2763d5ecd22679",
+      "raw_triangles": 27260,
+      "raw_vertices": 13574,
+      "raw_vertex_instances": 81780,
+      "render_vertices": 81780,
+      "glb": {
+        "bytes": 2945320,
+        "vertices": 81780,
+        "indices": 81780,
+        "triangles": 27260
+      },
+      "transform": {
+        "raw_min": [
+          -11.5698,
+          -236.2318,
+          -2.5381
+        ],
+        "raw_max": [
+          10.7355,
+          236.5802,
+          15.4946
+        ],
+        "raw_size": [
+          22.3053,
+          472.812,
+          18.0327
+        ],
+        "base_height_cm": 18.0327,
+        "winding_flipped": false,
+        "normal_agreement": {
+          "positive": 27250,
+          "negative": 10,
+          "ratio": 0.9996
+        },
+        "pivot_shift_cm": [
+          -0.4171,
+          0.1742,
+          -2.5381
+        ],
+        "normalized_bounds_m": {
+          "min": [
+            -0.11153,
+            0.0,
+            -2.36406
+          ],
+          "max": [
+            0.11153,
+            0.18033,
+            2.36406
+          ],
+          "size": [
+            0.22305,
+            0.18033,
+            4.72812
+          ]
+        },
+        "normalized_height_cm": 18.0327
+      },
+      "timings": {
+        "load": 0.0,
+        "decompress": 0.05,
+        "parse": 0.66,
+        "arrays": 0.18,
+        "total": 0.96
+      }
+    },
+    {
+      "id": "RopeCoil",
+      "kind": "coil",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Rope_Coil_vcsoddfs/SM_Rope_Coil_vcsoddfs_00_N1.uasset",
+      "payload_index": 0,
+      "payload_method": 3,
+      "payload_raw_bytes": 228902717,
+      "intermediate": "Work/intermediate_glb/SM_OpeningArt_RopeCoil.raw.glb",
+      "intermediate_bytes": 108001264,
+      "intermediate_sha256": "62a5090cf20d8a83bc680531b1d6e498993ba90ce8178f6530ec0de20c1182aa",
+      "raw_triangles": 1000000,
+      "raw_vertices": 500359,
+      "raw_vertex_instances": 3000000,
+      "render_vertices": 3000000,
+      "glb": {
+        "bytes": 108001264,
+        "vertices": 3000000,
+        "indices": 3000000,
+        "triangles": 1000000
+      },
+      "transform": {
+        "raw_min": [
+          -8.9777,
+          -9.06,
+          -11.832
+        ],
+        "raw_max": [
+          8.9149,
+          9.049,
+          11.726
+        ],
+        "raw_size": [
+          17.8926,
+          18.109,
+          23.558
+        ],
+        "base_height_cm": 23.558,
+        "winding_flipped": false,
+        "normal_agreement": {
+          "positive": 997973,
+          "negative": 2027,
+          "ratio": 0.998
+        },
+        "pivot_shift_cm": [
+          -0.0314,
+          -0.0055,
+          -11.832
+        ],
+        "normalized_bounds_m": {
+          "min": [
+            -0.08946,
+            0.0,
+            -0.09055
+          ],
+          "max": [
+            0.08946,
+            0.23558,
+            0.09055
+          ],
+          "size": [
+            0.17893,
+            0.23558,
+            0.18109
+          ]
+        },
+        "normalized_height_cm": 23.558
+      },
+      "timings": {
+        "load": 0.0,
+        "decompress": 1.62,
+        "parse": 24.71,
+        "arrays": 6.37,
+        "total": 43.96
+      }
+    }
+  ]
+}

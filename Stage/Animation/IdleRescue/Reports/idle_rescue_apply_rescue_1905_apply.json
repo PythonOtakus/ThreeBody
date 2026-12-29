@@ -1,0 +1,879 @@
+{
+  "mode": "apply",
+  "run_id": "rescue_1905_apply",
+  "utc": "2026-12-22T11:04:32Z",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "checks": {
+    "abp_exists": true,
+    "bs_exists": true,
+    "native_idle_exists": true,
+    "mt_idle_exists": true,
+    "native_idle_skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "native_idle_length_sec": 7.5667,
+    "pie_world_present": false
+  },
+  "before": {
+    "bs": {
+      "path": "/Game/Guard/GaitStudio/BS_GuardGaitStand.BS_GuardGaitStand",
+      "class": "BlendSpace",
+      "num_samples": 22,
+      "sample_index_with_markers": 9,
+      "marker_based_sync": true,
+      "loop": true,
+      "runtime_data_valid": true,
+      "axes": [
+        {
+          "index": 0,
+          "display_name": "Direction",
+          "min": -180.0,
+          "max": 180.0,
+          "grid_num": 8,
+          "snap_to_grid": true,
+          "wrap_input": false
+        },
+        {
+          "index": 1,
+          "display_name": "Speed",
+          "min": 0.0,
+          "max": 900.0,
+          "grid_num": 9,
+          "snap_to_grid": false,
+          "wrap_input": false
+        }
+      ],
+      "samples": [
+        {
+          "index": 0,
+          "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "animation_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "dir": -180.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 1,
+          "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "animation_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "dir": -135.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 2,
+          "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "animation_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "dir": -90.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 3,
+          "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "animation_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "dir": -45.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 4,
+          "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "animation_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "dir": 0.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 5,
+          "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "animation_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "dir": 45.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 6,
+          "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "animation_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "dir": 90.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 7,
+          "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "animation_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "dir": 135.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 8,
+          "animation": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "animation_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "dir": 180.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 9,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP.LookAtPOI_test_walk_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP",
+          "dir": -135.0,
+          "speed": 230.0,
+          "z": 0.0,
+          "rate_scale": 1.3494,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 10,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP.LookAtPOI_test_walk_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP",
+          "dir": -45.0,
+          "speed": 230.0,
+          "z": 0.0,
+          "rate_scale": 1.3494,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 11,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP.LookAtPOI_test_walk_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP",
+          "dir": 0.0,
+          "speed": 230.0,
+          "z": 0.0,
+          "rate_scale": 1.3494,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 12,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP.LookAtPOI_test_walk_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP",
+          "dir": 45.0,
+          "speed": 230.0,
+          "z": 0.0,
+          "rate_scale": 1.3494,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 13,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP.LookAtPOI_test_walk_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP",
+          "dir": 135.0,
+          "speed": 230.0,
+          "z": 0.0,
+          "rate_scale": 1.3494,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 14,
+          "animation": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_BL_SP.M_Relaxed_Run_Loop_BL_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_BL_SP",
+          "dir": -135.0,
+          "speed": 435.0,
+          "z": 0.0,
+          "rate_scale": 1.1229,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 15,
+          "animation": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_FL_SP.M_Relaxed_Run_Loop_FL_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_FL_SP",
+          "dir": -45.0,
+          "speed": 435.0,
+          "z": 0.0,
+          "rate_scale": 1.1229,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 16,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP.LookAtPOI_test_sprint_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP",
+          "dir": 0.0,
+          "speed": 435.0,
+          "z": 0.0,
+          "rate_scale": 0.75,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 17,
+          "animation": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_FR_SP.M_Relaxed_Run_Loop_FR_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_FR_SP",
+          "dir": 45.0,
+          "speed": 435.0,
+          "z": 0.0,
+          "rate_scale": 1.1229,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 18,
+          "animation": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_BR_SP.M_Relaxed_Run_Loop_BR_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_BR_SP",
+          "dir": 135.0,
+          "speed": 435.0,
+          "z": 0.0,
+          "rate_scale": 1.1229,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 19,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP.LookAtPOI_test_sprint_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP",
+          "dir": -45.0,
+          "speed": 810.0,
+          "z": 0.0,
+          "rate_scale": 1.1201,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 20,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP.LookAtPOI_test_sprint_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP",
+          "dir": 0.0,
+          "speed": 810.0,
+          "z": 0.0,
+          "rate_scale": 1.1201,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 21,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP.LookAtPOI_test_sprint_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP",
+          "dir": 45.0,
+          "speed": 810.0,
+          "z": 0.0,
+          "rate_scale": 1.1201,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        }
+      ],
+      "idle_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "idle_animations": [
+        "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+        "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop"
+      ],
+      "non_idle_indices": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "abp": {
+      "path": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource",
+      "class": "AnimBlueprint",
+      "sequence_players": [
+        {
+          "index": 0,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_1.Idle.AnimGraphNode_SequencePlayer_1",
+          "sequence": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "sequence_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "role": "idle"
+        },
+        {
+          "index": 1,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_1.Jump.AnimGraphNode_SequencePlayer_1",
+          "sequence": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.MM_Jump",
+          "sequence_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump",
+          "role": "jump"
+        },
+        {
+          "index": 2,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_2.Fall Loop.AnimGraphNode_SequencePlayer_3",
+          "sequence": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall.MT_M_Relaxed_Jump_Loop_Fall",
+          "sequence_pkg": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall",
+          "role": "fall"
+        },
+        {
+          "index": 3,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_3.Land.AnimGraphNode_SequencePlayer_4",
+          "sequence": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.MM_Land",
+          "sequence_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land",
+          "role": "land"
+        }
+      ],
+      "controlrig_nodes": [
+        {
+          "index": 0,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_ControlRig_0",
+          "alpha": 0.0
+        }
+      ],
+      "blendspace_nodes": [
+        {
+          "index": 0,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_2.Walk / Run.AnimGraphNode_BlendSpacePlayer_0",
+          "blend_space": "/Game/Guard/GaitStudio/BS_GuardGaitStand.BS_GuardGaitStand",
+          "blend_space_pkg": "/Game/Guard/GaitStudio/BS_GuardGaitStand"
+        }
+      ],
+      "idle_nodes": [
+        {
+          "index": 0,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_1.Idle.AnimGraphNode_SequencePlayer_1",
+          "sequence": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+          "sequence_pkg": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "role": "idle"
+        }
+      ],
+      "role_counts": {
+        "idle": 1,
+        "jump": 1,
+        "fall": 1,
+        "land": 1
+      }
+    },
+    "files": {
+      "bs": {
+        "package": "/Game/Guard/GaitStudio/BS_GuardGaitStand",
+        "path": "E:\\Projects\\ThreeBody\\Content\\Guard\\GaitStudio\\BS_GuardGaitStand.uasset",
+        "rel": "Content/Guard/GaitStudio/BS_GuardGaitStand.uasset",
+        "exists": true,
+        "bytes": 46350,
+        "sha256": "9760f3177b8e13efb93b9ae356916436fbd16862e464ca5e92785c3659778e9e",
+        "mtime_ns": 1797935050438427800
+      },
+      "abp": {
+        "package": "/Game/Guard/GaitStudio/ABP_GuardGaitSource",
+        "path": "E:\\Projects\\ThreeBody\\Content\\Guard\\GaitStudio\\ABP_GuardGaitSource.uasset",
+        "rel": "Content/Guard/GaitStudio/ABP_GuardGaitSource.uasset",
+        "exists": true,
+        "bytes": 396031,
+        "sha256": "6c451164dce506440e6dad72869c06e2ac57fdd781430cbc0e8cff22c57c9c89",
+        "mtime_ns": 1797934440808810200
+      }
+    }
+  },
+  "needs_change": {
+    "bs": true,
+    "abp": true
+  },
+  "after": {
+    "bs": {
+      "path": "/Game/Guard/GaitStudio/BS_GuardGaitStand.BS_GuardGaitStand",
+      "class": "BlendSpace",
+      "num_samples": 22,
+      "sample_index_with_markers": 9,
+      "marker_based_sync": true,
+      "loop": true,
+      "runtime_data_valid": true,
+      "axes": [
+        {
+          "index": 0,
+          "display_name": "Direction",
+          "min": -180.0,
+          "max": 180.0,
+          "grid_num": 8,
+          "snap_to_grid": true,
+          "wrap_input": false
+        },
+        {
+          "index": 1,
+          "display_name": "Speed",
+          "min": 0.0,
+          "max": 900.0,
+          "grid_num": 9,
+          "snap_to_grid": false,
+          "wrap_input": false
+        }
+      ],
+      "samples": [
+        {
+          "index": 0,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "animation_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "dir": -180.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 1,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "animation_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "dir": -135.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 2,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "animation_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "dir": -90.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 3,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "animation_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "dir": -45.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 4,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "animation_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "dir": 0.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 5,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "animation_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "dir": 45.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 6,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "animation_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "dir": 90.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 7,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "animation_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "dir": 135.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 8,
+          "animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "animation_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "dir": 180.0,
+          "speed": 0.0,
+          "z": 0.0,
+          "rate_scale": 1.0,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 9,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP.LookAtPOI_test_walk_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP",
+          "dir": -135.0,
+          "speed": 230.0,
+          "z": 0.0,
+          "rate_scale": 1.3494,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 10,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP.LookAtPOI_test_walk_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP",
+          "dir": -45.0,
+          "speed": 230.0,
+          "z": 0.0,
+          "rate_scale": 1.3494,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 11,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP.LookAtPOI_test_walk_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP",
+          "dir": 0.0,
+          "speed": 230.0,
+          "z": 0.0,
+          "rate_scale": 1.3494,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 12,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP.LookAtPOI_test_walk_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP",
+          "dir": 45.0,
+          "speed": 230.0,
+          "z": 0.0,
+          "rate_scale": 1.3494,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 13,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP.LookAtPOI_test_walk_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_walk_loop_SP",
+          "dir": 135.0,
+          "speed": 230.0,
+          "z": 0.0,
+          "rate_scale": 1.3494,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 14,
+          "animation": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_BL_SP.M_Relaxed_Run_Loop_BL_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_BL_SP",
+          "dir": -135.0,
+          "speed": 435.0,
+          "z": 0.0,
+          "rate_scale": 1.1229,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 15,
+          "animation": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_FL_SP.M_Relaxed_Run_Loop_FL_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_FL_SP",
+          "dir": -45.0,
+          "speed": 435.0,
+          "z": 0.0,
+          "rate_scale": 1.1229,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 16,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP.LookAtPOI_test_sprint_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP",
+          "dir": 0.0,
+          "speed": 435.0,
+          "z": 0.0,
+          "rate_scale": 0.75,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 17,
+          "animation": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_FR_SP.M_Relaxed_Run_Loop_FR_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_FR_SP",
+          "dir": 45.0,
+          "speed": 435.0,
+          "z": 0.0,
+          "rate_scale": 1.1229,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 18,
+          "animation": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_BR_SP.M_Relaxed_Run_Loop_BR_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/M_Relaxed_Run_Loop_BR_SP",
+          "dir": 135.0,
+          "speed": 435.0,
+          "z": 0.0,
+          "rate_scale": 1.1229,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 19,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP.LookAtPOI_test_sprint_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP",
+          "dir": -45.0,
+          "speed": 810.0,
+          "z": 0.0,
+          "rate_scale": 1.1201,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 20,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP.LookAtPOI_test_sprint_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP",
+          "dir": 0.0,
+          "speed": 810.0,
+          "z": 0.0,
+          "rate_scale": 1.1201,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        },
+        {
+          "index": 21,
+          "animation": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP.LookAtPOI_test_sprint_loop_SP",
+          "animation_pkg": "/Game/Guard/GaitStudio/Anims/LookAtPOI_test_sprint_loop_SP",
+          "dir": 45.0,
+          "speed": 810.0,
+          "z": 0.0,
+          "rate_scale": 1.1201,
+          "mirror": false,
+          "single_frame": false,
+          "frame_index_to_sample": 0
+        }
+      ],
+      "idle_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "idle_animations": [
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle"
+      ],
+      "non_idle_indices": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "abp": {
+      "path": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource",
+      "class": "AnimBlueprint",
+      "sequence_players": [
+        {
+          "index": 0,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_1.Idle.AnimGraphNode_SequencePlayer_1",
+          "sequence": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "sequence_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "role": "idle"
+        },
+        {
+          "index": 1,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_1.Jump.AnimGraphNode_SequencePlayer_1",
+          "sequence": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.MM_Jump",
+          "sequence_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump",
+          "role": "jump"
+        },
+        {
+          "index": 2,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_2.Fall Loop.AnimGraphNode_SequencePlayer_3",
+          "sequence": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall.MT_M_Relaxed_Jump_Loop_Fall",
+          "sequence_pkg": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall",
+          "role": "fall"
+        },
+        {
+          "index": 3,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_1.Main States.AnimStateNode_3.Land.AnimGraphNode_SequencePlayer_4",
+          "sequence": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.MM_Land",
+          "sequence_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land",
+          "role": "land"
+        }
+      ],
+      "controlrig_nodes": [
+        {
+          "index": 0,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_ControlRig_0",
+          "alpha": 0.0
+        }
+      ],
+      "blendspace_nodes": [
+        {
+          "index": 0,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_2.Walk / Run.AnimGraphNode_BlendSpacePlayer_0",
+          "blend_space": "/Game/Guard/GaitStudio/BS_GuardGaitStand.BS_GuardGaitStand",
+          "blend_space_pkg": "/Game/Guard/GaitStudio/BS_GuardGaitStand"
+        }
+      ],
+      "idle_nodes": [
+        {
+          "index": 0,
+          "node_name": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource:AnimGraph.AnimGraphNode_StateMachine_0.Locomotion.AnimStateNode_1.Idle.AnimGraphNode_SequencePlayer_1",
+          "sequence": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "sequence_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "role": "idle"
+        }
+      ],
+      "role_counts": {
+        "idle": 1,
+        "jump": 1,
+        "fall": 1,
+        "land": 1
+      }
+    },
+    "files": {
+      "bs": {
+        "package": "/Game/Guard/GaitStudio/BS_GuardGaitStand",
+        "path": "E:\\Projects\\ThreeBody\\Content\\Guard\\GaitStudio\\BS_GuardGaitStand.uasset",
+        "rel": "Content/Guard/GaitStudio/BS_GuardGaitStand.uasset",
+        "exists": true,
+        "bytes": 46370,
+        "sha256": "adcc4bb5293a56b0f6479be369f0a7cc024d9e12cf6373091395b55ee71ad1ce",
+        "mtime_ns": 1797937472451757600
+      },
+      "abp": {
+        "package": "/Game/Guard/GaitStudio/ABP_GuardGaitSource",
+        "path": "E:\\Projects\\ThreeBody\\Content\\Guard\\GaitStudio\\ABP_GuardGaitSource.uasset",
+        "rel": "Content/Guard/GaitStudio/ABP_GuardGaitSource.uasset",
+        "exists": true,
+        "bytes": 395951,
+        "sha256": "4419dfef854f7fe16c76ac6ea23e73eb76ecb8fb93c8cc7a73091edbd8e0a646",
+        "mtime_ns": 1797937472637842000
+      }
+    }
+  },
+  "changed": {
+    "bs": true,
+    "abp": true
+  },
+  "applied_changes": {
+    "bs_idle_samples": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "abp_idle_player": {
+      "from": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop",
+      "to": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle"
+    }
+  },
+  "already_applied": false
+}

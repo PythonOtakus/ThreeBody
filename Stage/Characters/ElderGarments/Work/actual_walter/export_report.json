@@ -1,0 +1,13 @@
+{
+  "stage": "readonly_export_wenwang_body",
+  "project": "E:\\Projects\\ThreeBody",
+  "success": true,
+  "wrote_assets": 0,
+  "mesh": "/Game/Chaoge/Cast/MH_Wenwang_Optimized/Wenwang_UE_Optimized_Low/Body/SKM_MHC_Wenwang_Candidate_BodyMesh",
+  "skeleton": "/Game/Chaoge/Cast/MH_Wenwang_Optimized/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel.metahuman_base_skel",
+  "fbx": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Work\\actual_walter\\SKM_MHC_Wenwang_Candidate_BodyMesh_READONLY.fbx",
+  "fbx_bytes": 683520,
+  "fbx_sha256": "5aadbc2e358922558cbfc0a4680eff22682c180061c630432f1cbe6261986bbc",
+  "export_return": true,
+  "note": "Read-only export: no .uasset was saved or modified."
+}

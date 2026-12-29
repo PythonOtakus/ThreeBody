@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "pass": "ADVENTURE_NEXT",
+  "applicable": "基于改前 ThreeBodyGameMode.cpp/ThreeBodyGameModeBox.inl 基线哈希；若其他会话已改动这两文件，请人工三方合并或显式 --force（先备份）。",
+  "naming": "ThreeBody",
+  "targets": [
+    {
+      "dest": "Source/ThreeBody/ThreeBodyGameMode.cpp",
+      "overlay": "Source/ThreeBody/ThreeBodyGameMode.cpp",
+      "kind": "replace",
+      "baseline_sha256": "A2A2A3D4DDA8EF8AD3E778543934D836EB49589EFA7212D4B1310121DF742259",
+      "overlay_sha256": "18A0DADF1281DCC632732B152996C94E84D1AEDB469382BB56C853BBC6856411"
+    },
+    {
+      "dest": "Source/ThreeBody/ThreeBodyGameModeBox.inl",
+      "overlay": "Source/ThreeBody/ThreeBodyGameModeBox.inl",
+      "kind": "replace",
+      "baseline_sha256": "4360AD8C904D236C8F46AFF3EEFDBACAA27FC823B93575CBB57D0070C563A25A",
+      "overlay_sha256": "84AF61C4C0E7766F2AB440DC60A076EEB493D65B1709452076C71A4E6437B4B3"
+    },
+    {
+      "dest": "Source/ThreeBody/ThreeBodyAdventureNext.inl",
+      "overlay": "Source/ThreeBody/ThreeBodyAdventureNext.inl",
+      "kind": "new",
+      "baseline_sha256": null,
+      "overlay_sha256": "6029C16C73B5E00A4202AE85273D880EEEAAF669A91016240399B5A49F477299"
+    },
+    {
+      "dest": "Content/Data/threebody-adventure-next.json",
+      "overlay": "Content/Data/threebody-adventure-next.json",
+      "kind": "new",
+      "baseline_sha256": null,
+      "overlay_sha256": "DF3C7F96BF2C09C0544FA43D7F9EFFC1C0DE40143CA3D44DFAD350E4EDB826EA"
+    }
+  ]
+}

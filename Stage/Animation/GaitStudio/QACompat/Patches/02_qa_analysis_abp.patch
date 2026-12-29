@@ -1,0 +1,46 @@
+--- a/Tools/LocomotionQA/qa_analysis.py
++++ b/Tools/LocomotionQA/qa_analysis.py
+@@ -1198,12 +1198,21 @@
+         acheck("%s: captured frames during real sharp turn" % tid, int(v.get("mainFrames") or 0) >= 5, {"mainFrames": v.get("mainFrames")})
+         acheck("%s: actor yaw rotated > 60%% of requested angle" % tid,
+                (m.get("actorYawChangeDeg") or 0) > (0.6 * (m.get("turnDegRequested") or 90)), {"actorYawChangeDeg": m.get("actorYawChangeDeg"), "requested": m.get("turnDegRequested")})
++    _logs_head = summary.get("logs") or {}
++    _gait_ready = bool(_logs_head.get("gaitReady"))
+     if jump:
+         acheck("jump: airborne (isFalling) observed with plausible airtime and landing recovery",
+                (jump.get("airborneEstimatedS") or 0) > 0.35 and jump.get("landingSampleWall") is not None,
+                {"airborneEstimatedS": jump.get("airborneEstimatedS"), "maxFeetClearanceCm": jump.get("maxFeetClearanceCm"), "animOrder": jump.get("animAssetOrder")})
+-        acheck("jump: Jump + Fall + Land native animation assets observed", all(
+-            any(k in a for a in (jump.get("animAssetOrder") or [])) for k in ("Jump", "Fall", "Land")), jump.get("animAssetOrder"))
++        if _gait_ready:
++            _jstates = set(_logs_head.get("stateKeysInSlice") or _logs_head.get("statesInSlice") or [])
++            _jroles = set(_logs_head.get("gaitRoles") or [])
++            acheck("jump: GaitStudio ABP air/land phases observed (HERO_STATE jump/fall/land + HERO_GAIT roles)",
++                   all(k in _jstates for k in ("jump", "fall", "land")) and bool(_jroles & {"air_jump", "air_fall", "land_overlay", "idle"}),
++                   {"states": sorted(_jstates), "gaitRoles": sorted(_jroles), "snapshotAnimOrder": jump.get("animAssetOrder")})
++        else:
++            acheck("jump: Jump + Fall + Land native animation assets observed", all(
++                any(k in a for a in (jump.get("animAssetOrder") or [])) for k in ("Jump", "Fall", "Land")), jump.get("animAssetOrder"))
+         vj = visual.get("jump", {})
+         acheck("jump: >=4 real frames captured", int(vj.get("mainFrames") or 0) >= 4, {"mainFrames": vj.get("mainFrames")})
+     if idle:
+@@ -1238,8 +1247,17 @@
+     need_assets = {"MM_Idle": "idle", "MF_Unarmed_Walk_Fwd": "walk", "MF_Unarmed_Jog_Fwd": "jog",
+                    "MM_Jump": "jump", "MM_Fall_Loop": "fall", "MM_Land": "land"}
+     missing_assets = [k for k in need_assets if not any(k in a for a in seen_assets)]
+-    acheck("sampled single-node animation assets cover idle/walk/jog/jump/fall/land", not missing_assets,
+-           {"seenAssets": seen_assets, "missing": missing_assets})
++    if logs.get("gaitReady"):
++        _need_roles = {"idle", "walk", "run", "sprint", "crouch_idle", "crouch_walk", "air_fall"}
++        _seen_roles = set(logs.get("gaitRoles") or [])
++        _missing_roles = sorted(_need_roles - _seen_roles)
++        acheck("GaitStudio ABP driver active; HERO_GAIT roles cover idle/walk/run/sprint/crouch/air",
++               not _missing_roles and not logs.get("gaitFallback"),
++               {"seenRoles": sorted(_seen_roles), "missing": _missing_roles, "fallback": logs.get("gaitFallback"),
++                "overlayTransitions": logs.get("gaitOverlayTransitions")})
++    else:
++        acheck("sampled single-node animation assets cover idle/walk/jog/jump/fall/land", not missing_assets,
++               {"seenAssets": seen_assets, "missing": missing_assets})
+     state_keys = set(logs.get("stateKeysInSlice") or logs.get("statesInSlice") or [])
+     missing_states = [k for k in qc.EXPECTED_LOG_ANIM_KEYS if k not in state_keys]
+     acheck("logs: HERO_STATE keys walk/jog/idle/jump/fall/land observed in this run slice", not missing_states,

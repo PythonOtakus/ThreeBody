@@ -1,0 +1,1156 @@
+{
+  "ok": true,
+  "passed": 160,
+  "total": 160,
+  "note": "Real selection manifests are used for layout/fallback checks; motion-report/overlay fixtures are synthetic and labelled synthetic (not measured UE data).",
+  "checks": [
+    {
+      "name": "real manifest has idle:M_Relaxed_Stand_Idle_Loop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Stand_Idle_Loop",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Stand_Idle_Loop",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Stand_Idle_Loop"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Stand_Idle_Loop",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "real manifest has idle:LookAtPOI_test_relaxed_idle_loop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest LookAtPOI_test_relaxed_idle_loop",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop"
+      }
+    },
+    {
+      "name": "tier matches manifest LookAtPOI_test_relaxed_idle_loop",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role idle has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has walk_f:M_Relaxed_Walk_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Walk_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_F",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_F"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Walk_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "real manifest has walk_f:LookAtPOI_test_walk_loop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest LookAtPOI_test_walk_loop",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop"
+      }
+    },
+    {
+      "name": "tier matches manifest LookAtPOI_test_walk_loop",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role walk_f has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has walk_fl:M_Relaxed_Walk_Loop_FL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Walk_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_FL",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_FL"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Walk_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role walk_fl has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has walk_fr:M_Relaxed_Walk_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Walk_Loop_FR",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_FR",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_FR"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Walk_Loop_FR",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role walk_fr has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has walk_bl:M_Neutral_Walk_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Walk_Loop_BL",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_BL",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_BL"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Walk_Loop_BL",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role walk_bl has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has walk_br:M_Neutral_Walk_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Walk_Loop_BR",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_BR",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_BR"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Walk_Loop_BR",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role walk_br has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has walk_b:M_Neutral_Walk_Loop_B",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Walk_Loop_B",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_B",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_B"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Walk_Loop_B",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "role walk_b has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has run_f:M_Relaxed_Run_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Run_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Run_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "real manifest has run_f:M_Neutral_Run_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Run_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_F",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_F"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Run_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "real manifest has run_f:LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop"
+      }
+    },
+    {
+      "name": "tier matches manifest LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "real manifest has run_f:M_Relaxed_Run_Loop_FL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Run_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Run_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role run_f has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has run_fl:M_Relaxed_Run_Loop_FL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Run_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Run_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "real manifest has run_fl:M_Relaxed_Run_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Run_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Run_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "role run_fl has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has run_fr:M_Neutral_Run_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Run_Loop_FR",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_FR",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_FR"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Run_Loop_FR",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "real manifest has run_fr:M_Relaxed_Run_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Run_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Run_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "role run_fr has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has run_bl:M_Neutral_Run_Loop_BL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Run_Loop_BL",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_BL",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_BL"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Run_Loop_BL",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role run_bl has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has run_br:M_Neutral_Run_Loop_BR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Run_Loop_BR",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_BR",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_BR"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Run_Loop_BR",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role run_br has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has run_b:M_Neutral_Run_Loop_B",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Run_Loop_B",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_B",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_B"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Run_Loop_B",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "role run_b has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has sprint_f:M_Relaxed_Sprint_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Sprint_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Sprint_Loop_F",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Sprint_Loop_F"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Sprint_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "real manifest has sprint_f:M_Neutral_Sprint_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Sprint_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_F",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_F"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Sprint_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "real manifest has sprint_f:LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop"
+      }
+    },
+    {
+      "name": "tier matches manifest LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "real manifest has sprint_f:M_Neutral_Sprint_Loop_FL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Sprint_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FL",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FL"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Sprint_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role sprint_f has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has sprint_fl:M_Neutral_Sprint_Loop_FL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Sprint_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FL",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FL"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Sprint_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "real manifest has sprint_fl:LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop"
+      }
+    },
+    {
+      "name": "tier matches manifest LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role sprint_fl has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has sprint_fr:M_Neutral_Sprint_Loop_FR",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Sprint_Loop_FR",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FR",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FR"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Sprint_Loop_FR",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "real manifest has sprint_fr:M_Relaxed_Sprint_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Sprint_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Sprint_Loop_F",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Sprint_Loop_F"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Sprint_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "real manifest has sprint_fr:LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop"
+      }
+    },
+    {
+      "name": "tier matches manifest LookAtPOI_test_sprint_loop",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role sprint_fr has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has fall:M_Relaxed_Jump_Loop_Fall",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Jump_Loop_Fall",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Jump_Loop_Fall",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role fall has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has crouch_idle:LookAtPOI_test_crouch_loop",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest LookAtPOI_test_crouch_loop",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop"
+      }
+    },
+    {
+      "name": "tier matches manifest LookAtPOI_test_crouch_loop",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role crouch_idle has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has crouch_walk:M_Neutral_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Crouch_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Loop_F",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Loop_F"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Crouch_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "real manifest has crouch_walk:M_Relaxed_Crouch_Loop_F",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Crouch_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Crouch_Loop_F",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Crouch_Loop_F"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Crouch_Loop_F",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "real manifest has crouch_walk:M_Neutral_Crouch_Loop_FL",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Neutral_Crouch_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Loop_FL",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Loop_FL"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Neutral_Crouch_Loop_FL",
+      "pass": true,
+      "detail": {
+        "map": "A",
+        "manifest": "A"
+      }
+    },
+    {
+      "name": "role crouch_walk has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has jump_start:M_Relaxed_Jump_F_Start_Stand_Lfoot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Jump_F_Start_Stand_Lfoot",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Start_Stand_Lfoot",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Start_Stand_Lfoot"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Jump_F_Start_Stand_Lfoot",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "role jump_start has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real manifest has land:M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "package matches manifest M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+      "pass": true,
+      "detail": {
+        "map": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+        "manifest": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot"
+      }
+    },
+    {
+      "name": "tier matches manifest M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+      "pass": true,
+      "detail": {
+        "map": "B",
+        "manifest": "B"
+      }
+    },
+    {
+      "name": "role land has no duplicate candidate packages",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "extra outputs disjoint from MotionTransfer selection outputs",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all-available resolves every required role",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "all-available BlendSpace plan has no problems",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no duplicate sample coordinates",
+      "pass": true,
+      "detail": 26
+    },
+    {
+      "name": "all directions on 45-degree grid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all speeds within [0,900]",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "idle row has 9 direction samples at speed 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "rate scales clamped to [0.75,1.35]",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "sprint sample rates capped <= 1.35 (no unbounded speed-up)",
+      "pass": true,
+      "detail": [
+        1.2462,
+        1.2462,
+        1.2462
+      ]
+    },
+    {
+      "name": "backward samples included when expansion B clips are available",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Tier-A-only resolves required ground roles via real fallbacks",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Tier-A idle is LookAtPOI clean loop",
+      "pass": true,
+      "detail": {
+        "idle": "LookAtPOI_test_relaxed_idle_loop",
+        "walk_f": "LookAtPOI_test_walk_loop",
+        "run_f": "LookAtPOI_test_sprint_loop",
+        "sprint_f": "LookAtPOI_test_sprint_loop",
+        "fall": "M_Relaxed_Jump_Loop_Fall",
+        "crouch_idle": "LookAtPOI_test_crouch_loop",
+        "crouch_walk": "M_Neutral_Crouch_Loop_FL"
+      }
+    },
+    {
+      "name": "Tier-A walk_f is LookAtPOI walk loop",
+      "pass": true,
+      "detail": {
+        "idle": "LookAtPOI_test_relaxed_idle_loop",
+        "walk_f": "LookAtPOI_test_walk_loop",
+        "run_f": "LookAtPOI_test_sprint_loop",
+        "sprint_f": "LookAtPOI_test_sprint_loop",
+        "fall": "M_Relaxed_Jump_Loop_Fall",
+        "crouch_idle": "LookAtPOI_test_crouch_loop",
+        "crouch_walk": "M_Neutral_Crouch_Loop_FL"
+      }
+    },
+    {
+      "name": "Tier-A sprint_f is LookAtPOI sprint loop",
+      "pass": true,
+      "detail": {
+        "idle": "LookAtPOI_test_relaxed_idle_loop",
+        "walk_f": "LookAtPOI_test_walk_loop",
+        "run_f": "LookAtPOI_test_sprint_loop",
+        "sprint_f": "LookAtPOI_test_sprint_loop",
+        "fall": "M_Relaxed_Jump_Loop_Fall",
+        "crouch_idle": "LookAtPOI_test_crouch_loop",
+        "crouch_walk": "M_Neutral_Crouch_Loop_FL"
+      }
+    },
+    {
+      "name": "Tier-A run_f uses clean Run FL / LookAtPOI fallback",
+      "pass": true,
+      "detail": {
+        "idle": "LookAtPOI_test_relaxed_idle_loop",
+        "walk_f": "LookAtPOI_test_walk_loop",
+        "run_f": "LookAtPOI_test_sprint_loop",
+        "sprint_f": "LookAtPOI_test_sprint_loop",
+        "fall": "M_Relaxed_Jump_Loop_Fall",
+        "crouch_idle": "LookAtPOI_test_crouch_loop",
+        "crouch_walk": "M_Neutral_Crouch_Loop_FL"
+      }
+    },
+    {
+      "name": "Tier-A crouch_walk uses pilot FL fallback (forward F is Tier B extra)",
+      "pass": true,
+      "detail": {
+        "idle": "LookAtPOI_test_relaxed_idle_loop",
+        "walk_f": "LookAtPOI_test_walk_loop",
+        "run_f": "LookAtPOI_test_sprint_loop",
+        "sprint_f": "LookAtPOI_test_sprint_loop",
+        "fall": "M_Relaxed_Jump_Loop_Fall",
+        "crouch_idle": "LookAtPOI_test_crouch_loop",
+        "crouch_walk": "M_Neutral_Crouch_Loop_FL"
+      }
+    },
+    {
+      "name": "Tier-A BlendSpace plan has no problems",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Tier-A plan skips optional backward straight samples",
+      "pass": true,
+      "detail": {
+        "skipped": 4
+      }
+    },
+    {
+      "name": "Tier-A plan still has walk/run/sprint rows",
+      "pass": true,
+      "detail": [
+        {
+          "role": "sprint_fl",
+          "role_requested": "sprint_fl",
+          "clip_id": "M_Neutral_Sprint_Loop_FL",
+          "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FL",
+          "direction": -45.0,
+          "speed": 810.0,
+          "rate_scale": 1.2462,
+          "natural_speed_cm_s": 650.0,
+          "speed_source": "default",
+          "fallback_used": false
+        },
+        {
+          "role": "sprint_f",
+          "role_requested": "sprint_f",
+          "clip_id": "LookAtPOI_test_sprint_loop",
+          "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+          "direction": 0.0,
+          "speed": 810.0,
+          "rate_scale": 1.2462,
+          "natural_speed_cm_s": 650.0,
+          "speed_source": "default",
+          "fallback_used": false
+        },
+        {
+          "role": "sprint_fr",
+          "role_requested": "sprint_fr",
+          "clip_id": "M_Neutral_Sprint_Loop_FR",
+          "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FR",
+          "direction": 45.0,
+          "speed": 810.0,
+          "rate_scale": 1.2462,
+          "natural_speed_cm_s": 650.0,
+          "speed_source": "default",
+          "fallback_used": false
+        }
+      ]
+    },
+    {
+      "name": "no outputs reports unresolved required roles",
+      "pass": true,
+      "detail": [
+        "required role unresolved: idle",
+        "required role unresolved: walk_f",
+        "required role unresolved: run_f",
+        "required role unresolved: sprint_f",
+        "required role unresolved: fall",
+        "required role unresolved: crouch_idle",
+        "required role unresolved: crouch_walk"
+      ]
+    },
+    {
+      "name": "synthetic: movedata_speed avg preferred",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "synthetic: pre_root fallback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "synthetic: contact-slide fallback averages both feet",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "synthetic: no speed -> None",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "synthetic: skipped status retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "synthetic: measured run natural speed drives RateScale (435/300 -> capped 1.35)",
+      "pass": true,
+      "detail": [
+        {
+          "role": "run_f",
+          "role_requested": "run_f",
+          "clip_id": "M_Relaxed_Run_Loop_F",
+          "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F",
+          "direction": 0.0,
+          "speed": 435.0,
+          "rate_scale": 1.35,
+          "natural_speed_cm_s": 300.0,
+          "speed_source": "movedata_speed_avg",
+          "fallback_used": false
+        }
+      ]
+    },
+    {
+      "name": "synthetic: low sprint natural speed still capped at 1.35",
+      "pass": true,
+      "detail": [
+        {
+          "role": "sprint_f",
+          "role_requested": "sprint_f",
+          "clip_id": "M_Relaxed_Sprint_Loop_F",
+          "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Sprint_Loop_F",
+          "direction": 0.0,
+          "speed": 810.0,
+          "rate_scale": 1.35,
+          "natural_speed_cm_s": 300.0,
+          "speed_source": "movedata_speed_avg",
+          "fallback_used": false
+        }
+      ]
+    },
+    {
+      "name": "synthetic: jump takeoff found near 0.333s",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "hold_sec": 0.283,
+        "takeoff_t": 0.333,
+        "blend_out_sec": 0.14,
+        "contact_curves": true,
+        "reason": "estimated_from_motion_report"
+      }
+    },
+    {
+      "name": "synthetic: jump samples without takeoff disabled",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "synthetic: land recovery hold in [0.45,1.5]",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "hold_sec": 0.667,
+        "recovery_t": 0.767,
+        "trough_t": 0.2,
+        "settled_pelvis_z": 95.0,
+        "blend_out_sec": 0.25,
+        "reason": "estimated_from_motion_report"
+      }
+    },
+    {
+      "name": "synthetic: short land report disabled",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

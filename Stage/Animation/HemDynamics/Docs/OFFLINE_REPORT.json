@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "pass": "HEM_DYNAMICS",
+  "generated_utc": "2026-12-22T07:01:24Z",
+  "elapsed_sec": 2.58,
+  "result": "PASS",
+  "passed": 49,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Baseline/control_hashes.json exists",
+      "pass": true,
+      "detail": "E:\\Projects\\ThreeBody\\Stage\\HemDynamics\\Baseline\\control_hashes.json"
+    },
+    {
+      "name": "Control files outside Stage/HemDynamics unchanged vs baseline",
+      "pass": true,
+      "detail": {
+        "files": 12,
+        "changed": []
+      }
+    },
+    {
+      "name": "ThreeBodyHeroGuardPass.inl matches baseline (patch applies to current tree)",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+        "expected": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+        "bytes": 80875
+      }
+    },
+    {
+      "name": "Required stage deliverables exist",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "Sidecar JSON parses & pass=HEM_DYNAMICS schema=1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sidecar presets cover asset_default/minimal/balanced/fast/robust",
+      "pass": true,
+      "detail": [
+        "asset_default",
+        "balanced",
+        "fast",
+        "minimal",
+        "robust"
+      ]
+    },
+    {
+      "name": "Sidecar default preset is balanced & diagnostics disabled",
+      "pass": true,
+      "detail": {
+        "preset": "balanced",
+        "diagnostics": {
+          "enable": false,
+          "note": "Diagnostic only: sets Body->bWaitForParallelClothTask=true and lets the optional ThreeBodyHemDynamics::Sample() hook append per-frame physical-particle vs PHYS_Guard leg-capsule metrics to Saved/HemDynamics/hem_cloth_diag.ndjson. Adds game-thread wait; keep false for normal play."
+        }
+      }
+    },
+    {
+      "name": "balanced preset equals validated wind0 + damping 0.12 + iterations 1 (no unvalidated extras)",
+      "pass": true,
+      "detail": {
+        "wind": {
+          "drag": [
+            0.0,
+            0.0
+          ],
+          "lift": [
+            0.0,
+            0.0
+          ],
+          "outer_drag": [
+            0.0,
+            0.0
+          ],
+          "outer_lift": [
+            0.0,
+            0.0
+          ],
+          "air_density_kg_m3": 1.225,
+          "wind_velocity_cm_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "damping": {
+          "coefficient": 0.12,
+          "local_coefficient": 0.0
+        },
+        "solver": {
+          "iterations": 1
+        }
+      }
+    },
+    {
+      "name": "asset_default preset has no tuning sections",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "minimal preset only zeroes wind (no damping/solver/collision)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fast preset = balanced + collision use_ccd=false",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "robust candidate has substeps=2, thickness=4.5, friction=0.12, anim stiffness [0.55,1.0], marked unvalidated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "All preset numeric values are within module clamps",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Sidecar contains no cloth-disable / hide / clip operations",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Module code has no reflection types / static state / direct plugin or forbidden calls",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "Module contains required UE5.9 reflection/API tokens",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "bWaitForParallelClothTask only set true inside diagnostics branch / read as inert guard",
+      "pass": true,
+      "detail": [
+        [
+          618,
+          "Body->bWaitForParallelClothTask = true;"
+        ],
+        [
+          675,
+          "if (!Body || !Body->bWaitForParallelClothTask) return;"
+        ]
+      ]
+    },
+    {
+      "name": "Module code braces/parens/brackets balanced",
+      "pass": true,
+      "detail": {
+        "remaining": 0
+      }
+    },
+    {
+      "name": "Core patch touches only module .inl, sidecar JSON, and 2 lines in ThreeBodyHeroGuardPass.inl",
+      "pass": true,
+      "detail": {
+        "files": [
+          "Content/Data/threebody-hem-dynamics.json",
+          "Source/ThreeBody/ThreeBodyHemDynamics.inl",
+          "Source/ThreeBody/ThreeBodyHeroGuardPass.inl"
+        ],
+        "src_added": [
+          "#include \"ThreeBodyHemDynamics.inl\"",
+          "\t\t\tThreeBodyHemDynamics::Apply(Body);"
+        ],
+        "src_removed": 0
+      }
+    },
+    {
+      "name": "Optional diagnostic patch adds only 1 Sample() call line",
+      "pass": true,
+      "detail": {
+        "files": [
+          "Source/ThreeBody/ThreeBodyHeroGuardPass.inl"
+        ],
+        "added": [
+          "\t\t\tThreeBodyHemDynamics::Sample(Body, Dt, TimeSeconds);"
+        ],
+        "removed": 0
+      }
+    },
+    {
+      "name": "git apply --check passes for core patch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "git apply --check passes for diag patch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Real Guard assets exist (SK_Guard / PHYS_Guard)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Module diagnostic capsule constants match real PHYS_Guard leg capsules",
+      "pass": true,
+      "detail": [
+        {
+          "bone": "thigh_l",
+          "max_diff_cm": 4.7e-07
+        },
+        {
+          "bone": "calf_l",
+          "max_diff_cm": 4.7e-07
+        },
+        {
+          "bone": "thigh_r",
+          "max_diff_cm": 2.1e-07
+        },
+        {
+          "bone": "calf_r",
+          "max_diff_cm": 4.7e-07
+        }
+      ]
+    },
+    {
+      "name": "Real Wuxia_Clothing physical mesh = 2352 verts / 4400 tris / area 10757 cm2",
+      "pass": true,
+      "detail": {
+        "vertices": 2352,
+        "triangles": 4400,
+        "area_cm2": 10757.32,
+        "area_m2": 1.0757
+      }
+    },
+    {
+      "name": "Real cloth mass & min-mass clamp computed from mesh density 0.35 kg/m2",
+      "pass": true,
+      "detail": {
+        "raw_total_kg": 0.3765,
+        "clamped_total_kg": 0.3853,
+        "clamped_vertices": 267
+      }
+    },
+    {
+      "name": "Real SK_Guard config has wind0 bug enablers (Drag/Lift Low 0.035, damping 0.05, iterations 2@60Hz, CCD on, thickness 3)",
+      "pass": true,
+      "detail": {
+        "Drag": {
+          "Low": 0.035,
+          "High": 1.0
+        },
+        "Lift": {
+          "Low": 0.035,
+          "High": 1.0
+        },
+        "Damping": 0.05,
+        "IterationCount": 2,
+        "SubdivisionCount": 1,
+        "CollisionThickness": 3.0,
+        "CCD": true
+      }
+    },
+    {
+      "name": "Real PHYS_Guard has 4 leg capsules and bone-local roundtrip is exact",
+      "pass": true,
+      "detail": {
+        "leg_capsules": 4,
+        "all_shapes": 23,
+        "max_roundtrip_err_cm": 1.4210854715202004e-14
+      }
+    },
+    {
+      "name": "Rest pose outer cloth clearance is positive (static asset not the cause)",
+      "pass": true,
+      "detail": {
+        "physical_mesh_min_cm": 1.9,
+        "inside_count": 0,
+        "near_within_3cm": 65
+      }
+    },
+    {
+      "name": "Aerodynamic lift estimate at 435 cm/s is material (~0.2g) and grows ~4x at 810 cm/s",
+      "pass": true,
+      "detail": {
+        "170": {
+          "relative_flow_cm_s_at_velocity_scale_0_75": 127.5,
+          "lift_normal_accel_cm_s2": 29.87,
+          "accel_g": 0.03
+        },
+        "435": {
+          "relative_flow_cm_s_at_velocity_scale_0_75": 326.2,
+          "lift_normal_accel_cm_s2": 195.58,
+          "accel_g": 0.199
+        },
+        "810": {
+          "relative_flow_cm_s_at_velocity_scale_0_75": 607.5,
+          "lift_normal_accel_cm_s2": 678.14,
+          "accel_g": 0.692
+        }
+      }
+    },
+    {
+      "name": "30fps time-dependent iteration math matches UE5.9 SolverFrequency=60Hz (1->2, 2->4)",
+      "pass": true,
+      "detail": {
+        "1": {
+          "config_iterations_at_60hz_reference": 1,
+          "effective_iterations_30fps": 2,
+          "effective_iterations_60fps": 1
+        },
+        "2": {
+          "config_iterations_at_60hz_reference": 2,
+          "effective_iterations_30fps": 4,
+          "effective_iterations_60fps": 2
+        },
+        "3": {
+          "config_iterations_at_60hz_reference": 3,
+          "effective_iterations_30fps": 6,
+          "effective_iterations_60fps": 3
+        },
+        "4": {
+          "config_iterations_at_60hz_reference": 4,
+          "effective_iterations_30fps": 8,
+          "effective_iterations_60fps": 4
+        }
+      }
+    },
+    {
+      "name": "Existing baseline clothpass01 evidence exists (iterations 4@30fps, sim ~8.43ms, PASS 58/58)",
+      "pass": true,
+      "detail": {
+        "interactor": {
+          "num_cloths": 1,
+          "kinematic_particles": 481,
+          "dynamic_particles": 1871,
+          "num_iterations": 4,
+          "num_substeps": 1,
+          "simulation_time_ms": 8.4296
+        },
+        "result": "PASS"
+      }
+    },
+    {
+      "name": "Existing tune_wind0 evidence recorded (iterations 4, no flip-up in hem_jog_side_L)",
+      "pass": true,
+      "detail": {
+        "interactor": {
+          "num_cloths": 1,
+          "kinematic_particles": 481,
+          "dynamic_particles": 1871,
+          "num_iterations": 4,
+          "num_substeps": 1,
+          "simulation_time_ms": 8.7456
+        },
+        "result": "FAIL",
+        "onlyFilter": [
+          "jog_front",
+          "jog_side_L",
+          "setup_close",
+          "sprint_front"
+        ]
+      }
+    },
+    {
+      "name": "Existing damp_iter1 experiment recorded (iterations 2, sim ~4.81ms)",
+      "pass": true,
+      "detail": {
+        "num_cloths": 1,
+        "kinematic_particles": 481,
+        "dynamic_particles": 1871,
+        "num_iterations": 2,
+        "num_substeps": 1,
+        "simulation_time_ms": 4.8142
+      }
+    },
+    {
+      "name": "Existing noccd experiment recorded (iterations 2, sim ~2.91ms; same-session caveat)",
+      "pass": true,
+      "detail": {
+        "num_cloths": 1,
+        "kinematic_particles": 481,
+        "dynamic_particles": 1871,
+        "num_iterations": 2,
+        "num_substeps": 1,
+        "simulation_time_ms": 2.909
+      }
+    },
+    {
+      "name": "Fresh-PIE tuned run PASS 58/58 with iterations 2, substeps 1, same particle counts, sim time <= 75% baseline",
+      "pass": true,
+      "detail": {
+        "interactor": {
+          "num_cloths": 1,
+          "kinematic_particles": 481,
+          "dynamic_particles": 1871,
+          "num_iterations": 2,
+          "num_substeps": 1,
+          "simulation_time_ms": 5.5965
+        },
+        "result": "PASS",
+        "screenshots": 103
+      }
+    },
+    {
+      "name": "Tuned run keeps 30fps frame pacing (~33.34 ms, est 29.99fps) and contact sheets for jog/sprint/crouch exist",
+      "pass": true,
+      "detail": {
+        "fps30": {
+          "capFps": 30,
+          "validFrameSamples": 43,
+          "frameMsMean": 33.3404,
+          "frameMsP95": 33.3335,
+          "gpuMsMean": 7.3562,
+          "gpuMsP95": 7.8469,
+          "estFps": 29.99,
+          "fpsSampleP05": 30.0
+        },
+        "sheets": [
+          "hem_crouch_walk_back.jpg",
+          "hem_jog_back.jpg",
+          "hem_jog_front.jpg",
+          "hem_jog_side_L.jpg",
+          "hem_jog_side_R.jpg",
+          "hem_sprint_back.jpg",
+          "hem_sprint_front.jpg",
+          "sheet_backlight_idle.jpg",
+          "sheet_backlit_jog_front.jpg",
+          "sheet_crouch_walk_back.jpg",
+          "sheet_default_hud.jpg",
+          "sheet_fps_cap0.jpg",
+          "sheet_fps_cap30.jpg",
+          "sheet_fps_cap60.jpg",
+          "sheet_idle_lit.jpg",
+          "sheet_jog_back.jpg",
+          "sheet_jog_front.jpg",
+          "sheet_jog_side_L.jpg",
+          "sheet_jog_side_R.jpg",
+          "sheet_jump.jpg",
+          "sheet_sprint_back.jpg",
+          "sheet_sprint_front.jpg",
+          "sheet_turn_180.jpg",
+          "sheet_turn_90.jpg"
+        ]
+      }
+    },
+    {
+      "name": "hem_diag.py --self-test passes",
+      "pass": true,
+      "detail": "hem_diag self-test PASS (clean/minor, penetrating run/ratio, per-leg attribution, empty input, synthetic capsule depth)"
+    },
+    {
+      "name": "hemdynamics_rt.py --self-test passes",
+      "pass": true,
+      "detail": "hemdynamics_rt self-test PASS config=E:\\Projects\\ThreeBody\\Stage\\HemDynamics\\Content\\Data\\threebody-hem-dynamics.json presets=asset_default,minimal,balanced,fast,robust"
+    },
+    {
+      "name": "hemdynamics_rt.py offline --list-presets works (balanced default listed)",
+      "pass": true,
+      "detail": "asset_default  rollback                             原包参数回退（仍启用布料，不创建任何 tuning 命令）\nminimal        validated_screenshot_same_session    最小改动：仅将内侧/外侧风阻与升力置零\nbalanced       validated_fresh_pie                  推荐默认：零风阻 + 阻尼 "
+    },
+    {
+      "name": "Installer dry-run makes no sandbox writes",
+      "pass": true,
+      "detail": {
+        "rc": 0,
+        "err": ""
+      }
+    },
+    {
+      "name": "Installer sandbox --apply writes module/JSON and exactly 1 include + 1 call",
+      "pass": true,
+      "detail": {
+        "rc": 0,
+        "out": "d\"\n    },\n    {\n      \"rel\": \"Source/ThreeBody/ThreeBodyHeroGuardPass.inl\",\n      \"action\": \"modify\",\n      \"new_sha256\": \"799d832b23b6d1079b5469138f5571832779f630f5ba4e7bcb751db1937cf838\"\n    }\n  ]\n}"
+      }
+    },
+    {
+      "name": "Installer creates hash backup + manifest inside sandbox backup root",
+      "pass": true,
+      "detail": [
+        "20261222_150124"
+      ]
+    },
+    {
+      "name": "Installer second --apply is idempotent (no changes)",
+      "pass": true,
+      "detail": "odyHeroGuardPass.inl hash differs from captured stage baseline (other session may have edited it); anchors still match.\"\n  ],\n  \"errors\": []\n}\nalready installed / no changes needed"
+    },
+    {
+      "name": "Installer --restore-backup restores baseline and removes newly added files",
+      "pass": true,
+      "detail": {
+        "rc": 0,
+        "out": "      \"action\": \"removed_new_file\"\n    },\n    {\n      \"rel\": \"Source/ThreeBody/ThreeBodyHeroGuardPass.inl\",\n      \"action\": \"restored\",\n      \"ok\": true\n    }\n  ],\n  \"errors\": []\n}"
+      }
+    },
+    {
+      "name": "Installer --with-diagnostics adds exactly 1 inert Sample() call",
+      "pass": true,
+      "detail": {
+        "rc": 0
+      }
+    },
+    {
+      "name": "Installer refuses overwriting differing existing sidecar JSON (exit 3)",
+      "pass": true,
+      "detail": {
+        "rc": 3
+      }
+    },
+    {
+      "name": "Patched source simulation preserves existing content (only 2 lines added; source length +N)",
+      "pass": true,
+      "detail": {
+        "added_bytes": 74
+      }
+    },
+    {
+      "name": "HemDynamics hook anchors are unique in GaitStudio motion-capture candidate (no hunk overlap; merge GaitStudio first)",
+      "pass": true,
+      "detail": {
+        "candidate": "E:\\Projects\\ThreeBody\\Stage\\GaitStudio\\Candidate\\Source\\ThreeBody\\ThreeBodyHeroGuardPass.inl",
+        "anchors": {
+          "include": 1,
+          "call": 1,
+          "diag": 1
+        }
+      }
+    }
+  ],
+  "boundaries": {
+    "ue_launched_or_operated": false,
+    "ue_mcp_used": false,
+    "compiled_or_live_coding": false,
+    "files_written_outside_stage": false
+  },
+  "notes": [
+    "Offline only: real assets and existing LocomotionQA outputs were read from disk; no Unreal Editor process, MCP, compilation, or PIE was used.",
+    "Existing runtime evidence was produced by the other/resident-editor session before this stage pass; fresh runtime validation of the merged module hook is still required.",
+    "Only balanced and minimal/fast variants have screenshot/runtime evidence (fast is same-session only); robust is an unvalidated candidate for future mocap/high-speed validation.",
+    "No true per-particle penetration numbers exist yet; merge optional diagnostic hook + enable diagnostics + run hem_diag.py for quantitative PHYS_Guard capsule metrics."
+  ]
+}

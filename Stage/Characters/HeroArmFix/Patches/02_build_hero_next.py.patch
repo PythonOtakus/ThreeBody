@@ -1,0 +1,113 @@
+diff --git a/Tools/HeroNext/build_hero_next.py b/Tools/HeroNext/build_hero_next.py
+index 0415802..ef38f25 100644
+--- a/Tools/HeroNext/build_hero_next.py
++++ b/Tools/HeroNext/build_hero_next.py
+@@ -2,8 +2,11 @@
+ # -*- coding: utf-8 -*-
+ """Deterministic config generator for ThreeBody HeroNext (traveler = Guard finished asset variant).
+ 
+-Only writes Stage/HeroNext/Content/Data/threebody-hero-next.json when run in the
+-staged tree (never touches Source/, existing Content/Data, Config/ or .uproject).
++HeroArmFix: uses finished /Game/Guard materials unchanged (no body/head/hair MID overrides,
++no hidden material slots) to keep complete forearm/bracer geometry and verified skin/hair.
++
++Only writes Stage/<stage>/Content/Data/threebody-hero-next.json when run in a staged tree
++(never touches Source/, existing Content/Data, Config/ or .uproject).
+ Asset paths are verified on disk; no Unreal Editor / MCP / compilation is used.
+ """
+ from __future__ import annotations
+@@ -119,10 +122,12 @@ def build_config() -> dict:
+         "truth": {
+             "role": "行旅者（海人）玩家外观独立变体：使用 /Game/Guard 的 Chinese Ancient Guard 成品（SK_Guard + SK_Guard_Head + 双 Groom + ABP_Guard 重定向），不是门卫实例",
+             "identity": "保留 Bo 追随者（MetaHuman）、周文王、主线/守卫 Pass01 原样；不修改 /Game/Guard 与任何既有资产",
+-            "variant": "隐藏武器槽（海人不配青铜剑）；以真实 MI_Guard_* 为父级创建 MID，并在运行时用 RenderTarget 仅重着色 BaseColor（B）纹理，保留原始 N/ARM；发丝/眉眼/肤色使用真实材质参数微调；另加蒙皮兜帽与背负皮卷小配件承接 bHeadCovered / bCarryingScroll 状态",
++            "variant": "HeroArmFix（仅数据修复）：Body/Head/Groom 不再创建 MID、不再覆盖头/发/衣料材质参数、不再隐藏任何身体材质槽，直接沿用 /Game/Guard 已验证成品材质（MI_Guard_Skirt/M_Transparent/MI_Guard_Pants/MI_Guard_Clo/MI_Guard_Weapon/MI_Guard_Misc、MI_Guard_Head/MI_Guard_Face_Eyelashes 及头部 6 槽、Groom 默认 MI_Guard_Hair）；保留已完成的 ProceduralMesh 兜帽/皮卷小配件（仅它们使用既有小尺寸调色 MID/RT）承接 bHeadCovered / bCarryingScroll 状态",
++            "arm_fix_reason": "SK_Guard 的材质槽 4（MI_Guard_Weapon / 槽名 M_weapon10）同时承载武器与前臂护臂网格；ShowMaterialSection(4,..,false) 按材质索引整体隐藏会连同前臂一起隐藏，造成袖口到手之间透明缺失。回归到未改动的成品材质槽（与 GuardPass01 一致）恢复完整前臂/护臂与武器",
++            "material_fix_reason": "旧配置用 MID 覆盖 MI_Guard_Head 的 Basecolor Global Saturation Post-Bake=0.95（材质函数 MF_skin_globalAdjustmentsPostBake 默认值为 0.0，属偏移量，0.95 导致肤色极端过饱和发红、阴影下发黑），并用 MID 覆盖 Hair 的 Color=(0.05,0.036,0.027)（成品 MI_Guard_Hair 为 (0.012286,0.006995,0.004025)，亮约 4 倍且偏暖导致头发发黄）；回归成品 MI_Guard_Head / MI_Guard_Face_Eyelashes / MI_Guard_Hair 原样",
+             "animation": "不依赖 ABP_Unarmed / BP_Guard / ControlRig；复用 GuardPass01 已实机验证的原生单节点播放路径：隐藏源网格 SKM_Quinn_Simple（回退 SKM_Manny_Simple）用 SetAnimationMode(AnimationSingleNode)+PlayAnimation 播放 MM_Idle / MF_Unarmed_Walk_Fwd / MF_Unarmed_Jog_Fwd / MM_Jump / MM_Fall_Loop / MM_Land，由 ABP_Guard 通过 ParentSkeletalMeshComponent 重定向到 SK_Guard；不做手工姿态采样/混合、不写组件空间姿态、不做程序化姿态叠加或腿 IK",
+             "loading": "BeginPlay 发起 FStreamableManager 异步加载，不含同步批量加载循环；未就绪时角色不显示旧几何体；离开 PIE 后无静态缓存/旧指针",
+-            "measured_offline_only": "所有资产/静态/补丁/模拟校验及离线 UBT/UAT 编译在本机离线完成；未启动或操作 UE，未运行 PIE，未做实机截图",
++            "measured_offline_only": "本阶段仅离线静态/数据/补丁/安装器校验；未启动或操作 UE，未运行 PIE，未做实机截图；修复效果需后续在常驻编辑器 PIE 实测确认",
+         },
+         "assets": assets,
+         "appearance": {
+@@ -130,69 +135,19 @@ def build_config() -> dict:
+             "source_mesh_yaw_offset_deg": -90.0,
+             "component_prefix": "HeroNext",
+             "materials": {
++                # HeroArmFix: finished-material mode (same material slots/MIs as verified GuardPass01).
++                # Empty lists keep the mesh defaults (no MID / no ShowMaterialSection / no RT tint on body,
++                # head or hair). Hair base "" disables the Groom HairMID override.
++                "mode": "finished_guard_defaults",
+                 "tint_enabled": True,
+                 "tint_resolution_default": 1024,
+-                "body_slots": [
+-                    {
+-                        "slot": "Guard_Clo",
+-                        "label": "Clo",
+-                        "base": "Clo",
+-                        "tint_color": [0.55, 1.35, 1.60],
+-                        "tint_resolution": 1024,
+-                    },
+-                    {
+-                        "slot": "Guard_Misc",
+-                        "label": "Misc",
+-                        "base": "Misc",
+-                        "tint_color": [1.15, 0.85, 0.65],
+-                        "tint_resolution": 1024,
+-                    },
+-                    {
+-                        "slot": "Guard_Pants",
+-                        "label": "Pants",
+-                        "base": "Pants",
+-                        "tint_color": [0.55, 0.65, 0.80],
+-                        "tint_resolution": 1024,
+-                    },
+-                    {
+-                        "slot": "Guard_Skirt",
+-                        "label": "Skirt",
+-                        "base": "Skirt",
+-                        "tint_color": [1.55, 0.75, 0.50],
+-                        "tint_resolution": 1024,
+-                    },
+-                ],
+-                "hidden_body_slots": [
+-                    {"slot": "Guard_Weapon", "label": "Weapon"},
+-                ],
+-                "head_slots": [
+-                    {
+-                        "slot": "Guard_Face_Eyelashes",
+-                        "label": "Eyelashes",
+-                        "base": "Eyelashes",
+-                        "scalars": {"HairMelanin": 0.90, "HairRedness": 0.15},
+-                        "vectors": {"HairColor": [0.050, 0.035, 0.025, 1.0]},
+-                    },
+-                    {
+-                        "slot": "Guard_Head",
+-                        "label": "Head",
+-                        "base": "Head",
+-                        "scalars": {
+-                            "Basecolor Global Value Post-Bake": 1.03,
+-                            "Basecolor Global Saturation Post-Bake": 0.95,
+-                            "HairMelanin": 0.92,
+-                            "HairRedness": 0.16,
+-                        },
+-                        "vectors": {},
+-                    },
+-                ],
++                "body_slots": [],
++                "hidden_body_slots": [],
++                "head_slots": [],
+                 "hair_groom": {
+-                    "base": "Hair",
+-                    "scalars": {"RoughnessN": 0.38},
+-                    "vectors": {
+-                        "Color": [0.050, 0.036, 0.027, 1.0],
+-                        "colorn": [0.075, 0.055, 0.040, 1.0],
+-                    },
++                    "base": "",
++                    "scalars": {},
++                    "vectors": {},
+                 },
+                 "accessories": {
+                     "cowl": {

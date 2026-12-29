@@ -1,0 +1,517 @@
+{
+  "status": "ok",
+  "start_time": "2026-12-23 03:25:48",
+  "steps": {
+    "textures": [
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Crate_D",
+        "created": true,
+        "kind": "D",
+        "expected_size": 2048,
+        "readback": {
+          "srgb": true,
+          "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Crate_N",
+        "created": true,
+        "kind": "N",
+        "expected_size": 2048,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP: 1>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Crate_R",
+        "created": true,
+        "kind": "R",
+        "expected_size": 1024,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_MASKS: 2>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeA_D",
+        "created": true,
+        "kind": "D",
+        "expected_size": 2048,
+        "readback": {
+          "srgb": true,
+          "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeA_N",
+        "created": true,
+        "kind": "N",
+        "expected_size": 2048,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP: 1>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeA_R",
+        "created": true,
+        "kind": "R",
+        "expected_size": 1024,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_MASKS: 2>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeB_D",
+        "created": true,
+        "kind": "D",
+        "expected_size": 2048,
+        "readback": {
+          "srgb": true,
+          "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeB_N",
+        "created": true,
+        "kind": "N",
+        "expected_size": 2048,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP: 1>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeB_R",
+        "created": true,
+        "kind": "R",
+        "expected_size": 1024,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_MASKS: 2>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchA_D",
+        "created": true,
+        "kind": "D",
+        "expected_size": 2048,
+        "readback": {
+          "srgb": true,
+          "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchA_N",
+        "created": true,
+        "kind": "N",
+        "expected_size": 2048,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP: 1>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchA_R",
+        "created": true,
+        "kind": "R",
+        "expected_size": 1024,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_MASKS: 2>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchB_D",
+        "created": true,
+        "kind": "D",
+        "expected_size": 1024,
+        "readback": {
+          "srgb": true,
+          "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchB_N",
+        "created": true,
+        "kind": "N",
+        "expected_size": 1024,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP: 1>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchB_R",
+        "created": true,
+        "kind": "R",
+        "expected_size": 512,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_MASKS: 2>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Grass_D",
+        "created": true,
+        "kind": "D",
+        "expected_size": 1024,
+        "readback": {
+          "srgb": true,
+          "compression_settings": "<TextureCompressionSettings.TC_DEFAULT: 0>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Grass_N",
+        "created": true,
+        "kind": "N",
+        "expected_size": 1024,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_NORMALMAP: 1>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD_NORMAL_MAP: 1>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Grass_R",
+        "created": true,
+        "kind": "R",
+        "expected_size": 512,
+        "readback": {
+          "srgb": false,
+          "compression_settings": "<TextureCompressionSettings.TC_MASKS: 2>",
+          "lod_group": "<TextureGroup.TEXTUREGROUP_WORLD: 0>",
+          "virtual_texture_streaming": false,
+          "flip_green_channel": false
+        }
+      }
+    ],
+    "meshes": [
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_CrateShell",
+        "created": true,
+        "expected_tris": 14104,
+        "info": {
+          "triangles_lod0": 14104,
+          "vertices_lod0": 11576,
+          "box_extent_cm": [
+            27.931,
+            48.983,
+            49.72
+          ],
+          "origin_cm": [
+            -2.006,
+            0.009,
+            49.849
+          ]
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_DeadTreeA",
+        "created": true,
+        "expected_tris": 29734,
+        "info": {
+          "triangles_lod0": 29734,
+          "vertices_lod0": 17143,
+          "box_extent_cm": [
+            107.5,
+            138.529,
+            310.544
+          ],
+          "origin_cm": [
+            -7.309,
+            4.225,
+            310.544
+          ]
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_DeadTreeB",
+        "created": true,
+        "expected_tris": 38507,
+        "info": {
+          "triangles_lod0": 38507,
+          "vertices_lod0": 24125,
+          "box_extent_cm": [
+            213.0,
+            149.509,
+            440.756
+          ],
+          "origin_cm": [
+            140.886,
+            -50.521,
+            440.756
+          ]
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_BranchA",
+        "created": true,
+        "expected_tris": 3200,
+        "info": {
+          "triangles_lod0": 3200,
+          "vertices_lod0": 3964,
+          "box_extent_cm": [
+            52.302,
+            9.019,
+            32.967
+          ],
+          "origin_cm": [
+            0.103,
+            -0.139,
+            32.994
+          ]
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_BranchB",
+        "created": true,
+        "expected_tris": 2400,
+        "info": {
+          "triangles_lod0": 2400,
+          "vertices_lod0": 2370,
+          "box_extent_cm": [
+            21.907,
+            11.985,
+            36.316
+          ],
+          "origin_cm": [
+            -0.158,
+            0.144,
+            36.433
+          ]
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassA",
+        "created": true,
+        "expected_tris": 1106,
+        "info": {
+          "triangles_lod0": 1106,
+          "vertices_lod0": 1247,
+          "box_extent_cm": [
+            8.52,
+            9.287,
+            17.196
+          ],
+          "origin_cm": [
+            0.0,
+            0.0,
+            17.196
+          ]
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassB",
+        "created": true,
+        "expected_tris": 851,
+        "info": {
+          "triangles_lod0": 851,
+          "vertices_lod0": 947,
+          "box_extent_cm": [
+            7.679,
+            6.979,
+            14.953
+          ],
+          "origin_cm": [
+            0.0,
+            0.0,
+            14.953
+          ]
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassC",
+        "created": true,
+        "expected_tris": 412,
+        "info": {
+          "triangles_lod0": 412,
+          "vertices_lod0": 464,
+          "box_extent_cm": [
+            5.265,
+            4.001,
+            12.002
+          ],
+          "origin_cm": [
+            0.0,
+            0.0,
+            12.002
+          ]
+        }
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassD",
+        "created": true,
+        "expected_tris": 488,
+        "info": {
+          "triangles_lod0": 488,
+          "vertices_lod0": 552,
+          "box_extent_cm": [
+            5.542,
+            3.83,
+            3.481
+          ],
+          "origin_cm": [
+            0.0,
+            0.0,
+            3.481
+          ]
+        }
+      }
+    ],
+    "parent_materials": {
+      "M_OpeningArt_UV": {
+        "status": "created",
+        "two_sided": false,
+        "nodes": 26,
+        "texture_params": [
+          "Tex_D",
+          "Tex_N",
+          "Tex_R"
+        ],
+        "scalar_params": [
+          "Brightness",
+          "NormalStrength",
+          "RoughnessScale",
+          "Specular",
+          "UVScale"
+        ],
+        "vector_params": [
+          "Tint"
+        ]
+      },
+      "M_OpeningArt_Foliage": {
+        "status": "created",
+        "two_sided": true,
+        "nodes": 26,
+        "texture_params": [
+          "Tex_D",
+          "Tex_N",
+          "Tex_R"
+        ],
+        "scalar_params": [
+          "Brightness",
+          "NormalStrength",
+          "RoughnessScale",
+          "Specular",
+          "UVScale"
+        ],
+        "vector_params": [
+          "Tint"
+        ]
+      },
+      "M_OpeningArt_Trim": {
+        "status": "created",
+        "nodes": 55,
+        "scalar_params": [
+          "Brightness",
+          "RoughnessScale",
+          "Specular",
+          "UVScale"
+        ],
+        "vector_params": [
+          "Tint"
+        ]
+      }
+    },
+    "material_instances": [
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Materials/MI_OpeningArt_CrateShell",
+        "status": "created",
+        "parent": "M_OpeningArt_UV"
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Materials/MI_OpeningArt_CrateTrim",
+        "status": "created",
+        "parent": "M_OpeningArt_Trim"
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Materials/MI_OpeningArt_DeadTreeA",
+        "status": "created",
+        "parent": "M_OpeningArt_UV"
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Materials/MI_OpeningArt_DeadTreeB",
+        "status": "created",
+        "parent": "M_OpeningArt_UV"
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Materials/MI_OpeningArt_BranchA",
+        "status": "created",
+        "parent": "M_OpeningArt_UV"
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Materials/MI_OpeningArt_BranchB",
+        "status": "created",
+        "parent": "M_OpeningArt_UV"
+      },
+      {
+        "asset": "/Game/Chaoge/OpeningArt/Materials/MI_OpeningArt_Grass",
+        "status": "created",
+        "parent": "M_OpeningArt_Foliage"
+      }
+    ]
+  },
+  "project_dir": "E:\\Projects\\ThreeBody",
+  "stage_dir": "E:\\Projects\\ThreeBody\\Stage\\OpeningArt",
+  "engine_version": "5.9.0-61469031+++UE5+Release-5.9",
+  "preflight": {
+    "textures": 18,
+    "meshes": 9,
+    "texture_bytes": 69206251,
+    "mesh_bytes": 2532200
+  },
+  "finished_at": "2026-12-23 03:26:11"
+}

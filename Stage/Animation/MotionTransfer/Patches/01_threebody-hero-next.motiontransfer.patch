@@ -1,0 +1,44 @@
+--- a/Content/Data/threebody-hero-next.json
++++ b/Content/Data/threebody-hero-next.json
+@@ -36,5 +36,5 @@
+       "idle": {
+         "label": "自然站立",
+-        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
++        "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Stand_Idle_Loop.MT_M_Relaxed_Stand_Idle_Loop",
+         "loop": true,
+         "natural_speed_cm_s": 0.0
+@@ -42,5 +42,5 @@
+       "walk": {
+         "label": "慢行/蹲行",
+-        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd.MF_Unarmed_Walk_Fwd",
++        "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_F.MT_M_Relaxed_Walk_Loop_F",
+         "loop": true,
+         "natural_speed_cm_s": 170.0
+@@ -48,5 +48,5 @@
+       "jog": {
+         "label": "赶路/奔跑",
+-        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.MF_Unarmed_Jog_Fwd",
++        "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F.MT_M_Relaxed_Run_Loop_F",
+         "loop": true,
+         "natural_speed_cm_s": 450.0
+@@ -54,5 +54,5 @@
+       "jump": {
+         "label": "起跳",
+-        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.MM_Jump",
++        "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Start_Stand_Lfoot.MT_M_Relaxed_Jump_F_Start_Stand_Lfoot",
+         "loop": false,
+         "natural_speed_cm_s": 0.0
+@@ -60,5 +60,5 @@
+       "fall": {
+         "label": "滞空",
+-        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop.MM_Fall_Loop",
++        "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall.MT_M_Relaxed_Jump_Loop_Fall",
+         "loop": true,
+         "natural_speed_cm_s": 0.0
+@@ -66,5 +66,5 @@
+       "land": {
+         "label": "落地缓冲",
+-        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.MM_Land",
++        "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot.MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+         "loop": false,
+         "natural_speed_cm_s": 0.0

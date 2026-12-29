@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>朝歌之路 · 整体地编优化设计图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1216px; height: 760px; overflow: hidden; background: #10151c; color: #e9e2d2; font-family: "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif; }
+  .page { width: 1600px; height: 1000px; zoom: 0.76; padding: 26px 30px 24px; background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(80,120,150,.22), transparent 60%),
+      radial-gradient(900px 500px at 100% 100%, rgba(168,120,64,.16), transparent 60%),
+      linear-gradient(145deg, #121922 0%, #0d1319 55%, #13171a 100%); display: flex; flex-direction: column; gap: 16px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid rgba(214,177,106,.38); padding-bottom: 12px; }
+  h1 { font-size: 31px; letter-spacing: 4px; color: #f1e4c8; font-weight: 600; text-shadow: 0 2px 18px rgba(214,177,106,.25); }
+  h1 span { color: #d6b16a; }
+  .sub { font-size: 13px; color: #a9b3bd; margin-top: 6px; letter-spacing: 1px; }
+  .stamp { text-align: right; font-size: 12px; color: #93a0ab; line-height: 1.7; }
+  .stamp b { color: #d6b16a; font-weight: 500; letter-spacing: 1px; }
+  .main { display: flex; gap: 18px; flex: 1; min-height: 0; }
+  .map-panel { width: 1012px; background: rgba(16,23,31,.82); border: 1px solid rgba(130,154,170,.25); border-radius: 10px; padding: 14px 16px 12px; display: flex; flex-direction: column; box-shadow: 0 12px 40px rgba(0,0,0,.35) inset; }
+  .map-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .map-title h2 { font-size: 15px; color: #d9c9a4; letter-spacing: 2px; font-weight: 600; }
+  .map-title .hint { font-size: 11px; color: #7f8c96; }
+  svg.map { width: 980px; height: 620px; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 6px; font-size: 11px; color: #9da8b2; align-items: center; }
+  .legend i { display: inline-block; width: 18px; height: 8px; border-radius: 4px; margin-right: 5px; vertical-align: middle; }
+  .legend .line { width: 22px; height: 0; border-top: 3px solid #d6b16a; border-radius: 0; }
+  .legend .dash { width: 22px; height: 0; border-top: 2px dashed #7ec8d6; border-radius: 0; }
+  .side { flex: 1; display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+  .card { background: rgba(20,28,37,.86); border: 1px solid rgba(130,154,170,.22); border-radius: 10px; padding: 11px 14px; }
+  .card h3 { font-size: 13px; color: #d6b16a; letter-spacing: 1.5px; margin-bottom: 7px; display: flex; align-items: center; gap: 7px; font-weight: 600; }
+  .card h3:before { content: ""; width: 4px; height: 13px; background: #d6b16a; border-radius: 2px; display: inline-block; }
+  .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 12px; line-height: 1.55; color: #c8d0d6; }
+  .principles b { color: #f0e3c4; font-weight: 600; }
+  .zones { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; font-size: 11px; line-height: 1.45; color: #b9c4cc; }
+  .zones div { display: flex; gap: 6px; align-items: flex-start; }
+  .zones em { font-style: normal; width: 16px; height: 16px; border-radius: 50%; font-size: 10px; line-height: 16px; text-align: center; color: #10151c; font-weight: 700; flex: 0 0 16px; margin-top: 1px; }
+  .zones b { color: #eee4ce; font-weight: 600; }
+  .assets { font-size: 11.5px; line-height: 1.65; color: #bfc9d0; }
+  .assets b { color: #f0e3c4; }
+  .assets .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; background: rgba(214,177,106,.14); color: #d6b16a; border: 1px solid rgba(214,177,106,.28); font-size: 10px; margin-right: 4px; }
+  .steps { display: grid; grid-template-columns: 1fr; gap: 5px; font-size: 11.5px; color: #c5ced5; line-height: 1.5; }
+  .steps b { color: #f0e3c4; }
+  .steps .num { display: inline-block; width: 17px; height: 17px; line-height: 17px; border-radius: 50%; background: #d6b16a; color: #10151c; text-align: center; font-size: 10px; font-weight: 700; margin-right: 5px; }
+  .palette { display: flex; gap: 6px; margin-top: 6px; }
+  .sw { flex: 1; border-radius: 5px; padding: 5px 6px; font-size: 10px; color: #10151c; font-weight: 600; line-height: 1.35; min-height: 48px; display: flex; flex-direction: column; justify-content: space-between; }
+  .sw small { font-weight: 500; opacity: .8; font-size: 9px; }
+  footer { font-size: 10.5px; color: #76838e; display: flex; justify-content: space-between; border-top: 1px solid rgba(130,154,170,.18); padding-top: 8px; }
+  .map text { font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>朝歌之路 · <span>整体地编优化设计图</span></h1>
+      <div class="sub">审美方向参考《燕云十六声》：山水骨架 · 三层景深 · 路径叙事 · 植被群落 · 暖冷光影 · 空气透视</div>
+    </div>
+    <div class="stamp"><b>MAP ART DIRECTION · V1</b><br>范围：A 灰白曙光 → H 干仓湖岸 · 1536m × 768m<br>约束：单套地表 / 玩法与碰撞不变 / 可回退</div>
+  </header>
+
+  <div class="main">
+    <div class="map-panel">
+      <div class="map-title"><h2>整体分区 · 地形骨架 · 植被与水系规划</h2><span class="hint">北 ↑ · 网格 64m · 金色=主线，青色虚线=下层冰沟，其余虚线=支线</span></div>
+      <svg class="map" id="map" viewBox="0 0 980 620" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="legend">
+        <span><i style="background:#d6b16a"></i>主线 A–H</span>
+        <span><i class="dash"></i>下层冰沟 / 支线</span>
+        <span><i style="background:#2f7f86"></i>湖泊湿地</span>
+        <span><i style="background:#4f6b72"></i>Iceland 山体屏障</span>
+        <span><i style="background:#d9a441;border-radius:50%"></i>银杏/秋林</span>
+        <span><i style="background:#6da25b;border-radius:50%"></i>竹/阔叶/灌木</span>
+        <span><i style="background:#3f7f6a;border-radius:50%"></i>桧柏/针叶</span>
+        <span><i style="background:#b9a45c;border-radius:50%"></i>芦苇/蕨类地被</span>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <h3>五条审美原则</h3>
+        <div class="principles">
+          <div><b>山水骨架先行</b>：每区一条主山脊 + 一条水系/冲沟 + 一条古道，岩石与建筑服从地形。</div>
+          <div><b>三层景深</b>：近景草石、中景林缘/残垣、远景低饱和山体；近实远虚。</div>
+          <div><b>路径即叙事</b>：弯路遮挡视线，转角与垭口布置路标小景，远处始终可见地标。</div>
+          <div><b>植被成群落</b>：按湿度/坡度成林、灌、草带，留 40% 裸土呼吸区，枯树降为点缀。</div>
+          <div><b>去沙漠化用色</b>：压降橙色饱和度，引入灰绿、赭石、青灰、冷蓝与暖金对比。</div>
+          <div><b>光影统一</b>：暖侧光 + 冷天光/阴影，薄雾拉开层次，人物与可交互区保持可读。</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>A–H 分区色彩脚本与地编策略</h3>
+        <div class="zones">
+          <div><em style="background:#c8d7e0">A</em><span><b>灰白曙光</b>：铅灰冷青 + 日出金边；苔草甸、霜岩，远山雪线作门阙。</span></div>
+          <div><em style="background:#a9b8c2">B</em><span><b>枯树火场</b>：青灰岩 + 冷白霜 + 锈木；枯树主景保留，边缘补桧柏/白桦林缘。</span></div>
+          <div><em style="background:#c9a06e">C</em><span><b>缩影岩</b>：暖赭 + 灰绿 + 暮紫阴影；岩檐地标，坡脚草甸与银杏/竹丛框景。</span></div>
+          <div><em style="background:#7fb7a2">D</em><span><b>石窗营地</b>：墨绿/青绿 + 水色银蓝；湿岸草甸、柳与芦苇，营地木色暖点。</span></div>
+          <div><em style="background:#d9b15e">E</em><span><b>双星台地</b>：秋金 + 冷蓝林影；台地银杏/枫林环抱，远山作为星盘背景。</span></div>
+          <div><em style="background:#c77b58">F</em><span><b>巨摆外环</b>：铁锈红岩 + 冷青深谷；桧柏林缘与崖缝灌草，突出巨摆剪影。</span></div>
+          <div><em style="background:#d8d2c2">G</em><span><b>王宫洞门</b>：盐白/灰岩 + 黑玄武；金字塔半埋冷黑质感，周边干草与风蚀台地。</span></div>
+          <div><em style="background:#7ea6b8">H</em><span><b>干仓湖岸</b>：湿泥灰褐 + 芦苇金 + 远水铅蓝；蒲草/干芦苇顺岸成带，柳与桤木封边。</span></div>
+        </div>
+        <div class="palette">
+          <div class="sw" style="background:#c8d7e0">霜灰蓝<small>A / B 高地</small></div>
+          <div class="sw" style="background:#c9a06e">暖赭石<small>C 岩檐</small></div>
+          <div class="sw" style="background:#7fb7a2">湿青绿<small>D 湖谷</small></div>
+          <div class="sw" style="background:#d9b15e">银杏金<small>E / 秋林</small></div>
+          <div class="sw" style="background:#c77b58">铁锈红<small>F 裂谷</small></div>
+          <div class="sw" style="background:#d8d2c2">盐白<small>G 王宫</small></div>
+          <div class="sw" style="background:#7ea6b8">远水蓝<small>H 湖岸</small></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>在线 Fab 资产补强（已启动安装）</h3>
+        <div class="assets">
+          <span class="tag">Quixel Megaplants · 免费</span>银杏、巨竹、日本桧柏、柳、银桦、黑桤木、蕨、蒲草、干芦苇、日本虎杖共 10 包，用于林缘、水岸与地被；<br>
+          <span class="tag">Iceland_Environment</span>14 个大型山体替换现有被拉长的锥形岩块，形成远景屏障；<br>
+          <span class="tag">现有 Megascans / OpeningArt</span>保留枯树主景、MS 岩石露头、木构与石窗地标，统一材质与比例。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>三步落地（先全局、后分区）</h3>
+        <div class="steps">
+          <div><span class="num">1</span><b>大气与地表重做</b>：降低橙色雾霾，建立冷天光/暖侧光与远山空气透视；地表调色为霜灰/赭石/灰绿/岩层混合，路区压暗压实。</div>
+          <div><span class="num">2</span><b>山体与植被骨架</b>：Iceland 山体环 + 清理巨型锥形岩块；按湿度/坡度成簇种植银杏、竹、桧柏、柳、芦苇、蕨与地被，留裸土呼吸区。</div>
+          <div><span class="num">3</span><b>路径与地标收口</b>：C 岩檐、D 营地、E 台地、F 巨摆、G 王宫、H 湖岸逐区做框景与路标小景；全部碰撞/任务点/存档不变。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>设计依据：环境美术三层景深/负空间/色彩脚本原则 · 燕云十六声山水意境参考 · doubao-cli 地编审美草案</span>
+    <span>性能边界：山体/树/草全部实例化并设剔除距离；不新增第二套地表；不改变玩法碰撞与任务坐标；可逐项回退</span>
+  </footer>
+</div>
+
+<script>
+const svg = document.getElementById('map');
+const W=980,H=620, X0=30, Y0=54, MW=920, MH=460;
+const sx = x => X0 + (x + 768) / 1536 * MW;
+const sy = z => Y0 + (z + 384) / 768 * MH;
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs={}, parent=svg, text=null){
+  const e=document.createElementNS(NS,tag);
+  for(const [k,v] of Object.entries(attrs)) e.setAttribute(k,v);
+  if(text!==null) e.textContent=text;
+  parent.appendChild(e); return e;
+}
+// defs
+const defs=el('defs');
+defs.innerHTML = `
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#172631"/><stop offset="0.5" stop-color="#263039"/><stop offset="1" stop-color="#332c27"/></linearGradient>
+<radialGradient id="lakeG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#48a7ad"/><stop offset="0.65" stop-color="#24707e"/><stop offset="1" stop-color="#143e4c"/></radialGradient>
+<filter id="blur18"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="blur9"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="mapclip"><rect x="${X0}" y="${Y0}" width="${MW}" height="${MH}" rx="6"/></clipPath>
+`;
+// map frame / bg
+el('rect',{x:X0,y:Y0,width:MW,height:MH,rx:6,fill:'url(#bg)',stroke:'#6b7b87','stroke-opacity':.55,'stroke-width':1});
+const g=el('g',{'clip-path':'url(#mapclip)'});
+// terrain color zones
+const zones=[
+ {x:-670,z:160,rx:250,ry:150,c:'#9db3bf',o:.36,label:'霜原'},
+ {x:-470,z:70,rx:220,ry:135,c:'#8b9a9c',o:.28,label:'冷灰岩'},
+ {x:-250,z:130,rx:230,ry:145,c:'#b78359',o:.34,label:'暖赭坡'},
+ {x:-30,z:-20,rx:210,ry:150,c:'#4f8a78',o:.34,label:'青谷'},
+ {x:225,z:-105,rx:180,ry:125,c:'#c59a45',o:.34,label:'秋林台'},
+ {x:455,z:-45,rx:185,ry:135,c:'#a75f45',o:.32,label:'赤岩谷'},
+ {x:655,z:-145,rx:180,ry:140,c:'#c9c2ae',o:.28,label:'盐白原'},
+ {x:480,z:-265,rx:200,ry:120,c:'#4d7e92',o:.30,label:'湖岸'},
+];
+for(const z of zones){ el('ellipse',{cx:sx(z.x),cy:sy(z.z),rx:z.rx*MW/1536,ry:z.ry*MH/768,fill:z.c,opacity:z.o,filter:'url(#blur18)'},g); }
+// subtle contour rings
+for(let i=0;i<7;i++){
+  el('path',{d:`M ${X0-20} ${Y0+60+i*62} C ${X0+220} ${Y0+20+i*62}, ${X0+430} ${Y0+105+i*56}, ${X0+640} ${Y0+55+i*64} S ${X0+930} ${Y0+25+i*62}, ${X0+960} ${Y0+85+i*62}`,fill:'none',stroke:'#d9e0e4',opacity:.045,'stroke-width':1.2},g);
+}
+// lakes
+function lake(cx,cz,rx,rz,label){
+  const px=sx(cx),py=sy(cz), prx=rx*MW/1536, pry=rz*MH/768;
+  el('ellipse',{cx:px,cy:py,rx:prx+8,ry:pry+8,fill:'#5d8f86',opacity:.18,filter:'url(#blur9)'},g);
+  el('ellipse',{cx:px,cy:py,rx:prx,ry:pry,fill:'url(#lakeG)',stroke:'#9ed3d2','stroke-opacity':.55,'stroke-width':1.2},g);
+  el('ellipse',{cx:px-6,cy:py-3,rx:prx*.55,ry:pry*.45,fill:'#8fd3cf',opacity:.16},g);
+  el('text',{x:px,y:py+4,'text-anchor':'middle',fill:'#d8f1ef','font-size':11,'letter-spacing':2},g,label);
+}
+lake(34,-66,94,42,'避热湖');
+lake(404,-291,102,43,'浸泡湖');
+// mountain ring (Iceland meshes) around edges
+function ridge(points, baseY, color, op){
+  let d=`M ${points[0][0]} ${baseY} `;
+  points.forEach(p=>{ d+=`L ${p[0]} ${p[1]} `; });
+  d+=`L ${points[points.length-1][0]} ${baseY} Z`;
+  el('path',{d,fill:color,opacity:op,stroke:'#0d141b','stroke-opacity':.5,'stroke-width':1},g);
+}
+// north range
+ridge([[20,54],[70,30],[120,40],[175,12],[225,34],[280,18],[340,38],[400,20],[455,36],[520,14],[575,34],[630,22],[690,40],[745,18],[800,36],[860,24],[920,42],[960,54]],54,'#3e5868',.72);
+ridge([[60,54],[125,34],[190,42],[250,28],[315,45],[380,32],[450,46],[515,28],[590,44],[655,30],[725,46],[790,32],[860,44],[930,54]],54,'#5a7582',.38);
+// west range
+ridge([[30,70],[16,120],[32,175],[14,235],[34,300],[18,360],[36,420],[20,480],[30,520]],520,'#45606e',.55);
+// east range
+ridge([[950,70],[965,130],[948,190],[966,255],[948,320],[965,385],[948,450],[962,505]],520,'#5b6d72',.50);
+// south range
+ridge([[30,520],[95,552],[160,536],[235,556],[305,540],[385,558],[470,540],[555,558],[635,538],[715,556],[795,540],[875,556],[950,520]],520,'#4a5960',.42);
+// labels for mountain range
+el('text',{x:sx(0),y:Y0+14,'text-anchor':'middle',fill:'#c7d6de','font-size':10,'letter-spacing':3,opacity:.8},g,'ICELAND 山体屏障 · 远景低饱和青灰');
+// routes
+const P = (x,z)=>[sx(x),sy(z)];
+const pathStr = pts => pts.map((p,i)=>(i?'L':'M')+' '+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join(' ');
+const gold=[[-704,204],[-656,183],[-610,104],[-538,126],[-496,92],[-436,40],[-386,104],[-338,107],[-284,156],[-262,73],[-167,16],[-120,45],[-56,24],[-6,-6],[64,4],[159,-69],[220,-102],[264,-47],[337,-56],[394,-7],[452,-54],[523,-92],[588,-77],[662,-154],[598,-193],[574,-256],[512,-272]];
+const lower=[[-284,156],[-210,209],[-124,167],[-90,84],[-56,24]];
+const ridgeRt=[[-56,24],[-135,-84],[14,-154],[97,-191],[220,-102]];
+const patrol=[[452,-54],[492,39],[611,3],[662,-154]];
+const ladder=[[-125,166],[-157,109],[-168,27]];
+const lakeRidge=[[93,-184],[-21,-112],[-74,-93],[-86,-45],[-59,-5]];
+const transport=[[512,-272],[403,-229],[362,-143],[441,-63]];
+el('path',{d:pathStr(lower),fill:'none',stroke:'#7ec8d6','stroke-width':2.4,'stroke-dasharray':'7 6',opacity:.9},g);
+el('path',{d:pathStr(ridgeRt),fill:'none',stroke:'#8fa6b4','stroke-width':2,'stroke-dasharray':'5 6',opacity:.75},g);
+el('path',{d:pathStr(patrol),fill:'none',stroke:'#8fa6b4','stroke-width':2,'stroke-dasharray':'5 6',opacity:.7},g);
+el('path',{d:pathStr(ladder),fill:'none',stroke:'#ede8d8','stroke-width':1.8,'stroke-dasharray':'3 5',opacity:.75},g);
+el('path',{d:pathStr(lakeRidge),fill:'none',stroke:'#ede8d8','stroke-width':1.8,'stroke-dasharray':'3 5',opacity:.55},g);
+el('path',{d:pathStr(transport),fill:'none',stroke:'#ede8d8','stroke-width':1.8,'stroke-dasharray':'3 5',opacity:.55},g);
+el('path',{d:pathStr(gold),fill:'none',stroke:'#d6b16a','stroke-width':7,opacity:.16,filter:'url(#glow)'},g);
+el('path',{d:pathStr(gold),fill:'none',stroke:'#d6b16a','stroke-width':3.1,opacity:.95,'stroke-linejoin':'round'},g);
+// mountain massif markers (planned Iceland mesh anchors)
+const massifs=[[-620,-330,36],[-420,-335,42],[-200,-330,34],[40,-335,40],[260,-332,36],[640,-338,34],[-650,330,34],[-430,338,40],[-180,338,32],[60,338,36],[300,335,34],[620,330,36]];
+for(const [x,z,r] of massifs){
+  const px=sx(x),py=sy(z);
+  el('path',{d:`M ${px-r*1.7} ${py+r*.55} L ${px-r*.7} ${py-r*.25} L ${px-r*.25} ${py+r*.05} L ${px} ${py-r*.75} L ${px+r*.35} ${py-r*.05} L ${px+r*.8} ${py-r*.3} L ${px+r*1.7} ${py+r*.55} Z`,fill:'#405b6b',opacity:.72,stroke:'#0e171e','stroke-width':1},g);
+  el('path',{d:`M ${px-r*.9} ${py+r*.5} L ${px} ${py-r*.75} L ${px+r*.75} ${py-r*.1} L ${px+r*.35} ${py-r*.05} L ${px-r*.15} ${py-r*.3} Z`,fill:'#93a7b0',opacity:.26},g);
+}
+// vegetation clusters (symbols + patches)
+function veg(x,z,n,color,kind='tree',spread=42){
+  const px=sx(x),py=sy(z);
+  // soft patch
+  el('ellipse',{cx:px,cy:py,rx:spread*1.15,ry:spread*.68,fill:color,opacity:.13,filter:'url(#blur9)'},g);
+  for(let i=0;i<n;i++){
+    const a=(i*2.39996+1.2), rr=Math.sqrt((i+.4)/n)*spread;
+    const tx=px+Math.cos(a)*rr, ty=py+Math.sin(a)*rr*.6;
+    if(kind==='tree'){
+      el('line',{x1:tx,y1:ty+4,x2:tx,y2:ty-3,stroke:'#3b3023','stroke-width':1.4},g);
+      el('circle',{cx:tx,cy:ty-4,r:4.6+(i%3)*.7,fill:color,opacity:.9,stroke:'#17211d','stroke-width':.7},g);
+      el('circle',{cx:tx-1.4,cy:ty-5.4,r:2.2,fill:'#ffffff',opacity:.14},g);
+    } else if(kind==='bamboo'){
+      for(let k=0;k<3;k++){
+        const bx=tx+(k-1)*3.2, bh=12+(i+k)%5;
+        el('line',{x1:bx,y1:ty+5,x2:bx+(k-1)*1.2,y2:ty-bh,stroke:color,'stroke-width':1.5,opacity:.92},g);
+        el('ellipse',{cx:bx+(k-1)*2,cy:ty-bh+2,rx:4.6,ry:2.1,fill:color,opacity:.82,transform:`rotate(${(k-1)*18} ${bx} ${ty-bh+2})`},g);
+      }
+    } else if(kind==='reed'){
+      for(let k=0;k<4;k++){
+        const rx=tx+(k-1.5)*2.6, rh=7+(i+k)%4;
+        el('line',{x1:rx,y1:ty+4,x2:rx+(k-1.5)*.8,y2:ty-rh,stroke:color,'stroke-width':1.1,opacity:.9},g);
+        if(k%2===0) el('ellipse',{cx:rx+(k-1.5)*.8,cy:ty-rh,rx:1.3,ry:3.2,fill:'#8c6b3f',opacity:.9},g);
+      }
+    } else if(kind==='fern'){
+      el('circle',{cx:tx,cy:ty,r:4.2+(i%2)*1.2,fill:color,opacity:.72},g);
+      el('circle',{cx:tx+2.2,cy:ty-1.4,r:2.6,fill:'#b7c07a',opacity:.5},g);
+    }
+  }
+}
+// A/B/C/D/E/F/G/H vegetation scripting
+veg(-690,190,10,'#b7c8cf', 'fern', 58);        // A frost meadow
+veg(-620,110,7,'#7c9a83','tree',42);            // B birch/cypress edges
+veg(-540,60,5,'#537c6e','tree',32);             // B conifers
+veg(-330,105,9,'#4f8f70','bamboo',46);          // C bamboo back-slope
+veg(-300,205,8,'#d9a441','tree',46);            // C ginkgo grove
+veg(-215,120,7,'#d9a441','tree',38);            // C/D golden frame
+veg(-120,55,7,'#4f8f70','bamboo',38);           // D bamboo grove behind camp
+veg(35,-18,9,'#9fbf8e','reed',55);              // D hot lake north reeds
+veg(85,-82,7,'#6da25b','tree',45);              // D lake east willow/alder
+veg(160,-118,10,'#d9a441','tree',52);           // E ginkgo / autumn
+veg(255,-70,8,'#d9a441','tree',46);             // E autumn grove
+veg(315,-160,6,'#3f7f6a','tree',40);            // E cypress
+veg(390,30,7,'#3f7f6a','tree',44);              // F cypress edge
+veg(515,-30,5,'#6b8f6e','fern',38);             // F dry grass / fern
+veg(590,-90,5,'#3f7f6a','tree',34);             // F ridge conifers
+veg(610,-200,4,'#a7a58c','fern',34);            // G salt scrub
+veg(470,-238,12,'#b9a45c','reed',66);           // H bulrush / dry reed
+veg(365,-265,8,'#6da25b','tree',46);            // H alder/willow
+veg(565,-300,7,'#6da25b','tree',42);            // H lakeside trees
+// zone badges
+const ZN=[
+ ['A','灰白曙光',-704,204,'#c8d7e0'],['B','枯树火场',-496,92,'#a9b8c2'],['C','缩影岩',-284,156,'#c9a06e'],['D','石窗营地',-56,24,'#7fb7a2'],
+ ['E','双星台地',224,-110,'#d9b15e'],['F','巨摆外环',452,-54,'#c77b58'],['G','王宫洞门',662,-154,'#d8d2c2'],['H','干仓湖岸',512,-272,'#7ea6b8']
+];
+for(const [letter,name,x,z,col] of ZN){
+  const px=sx(x),py=sy(z);
+  el('circle',{cx:px,cy:py,r:12.5,fill:col,stroke:'#10151c','stroke-width':2.2,filter:'url(#glow)'},g);
+  el('text',{x:px,y:py+4.2,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#10151c'},g,letter);
+  const lx=Math.min(Math.max(px, X0+50), X0+MW-50), ly=py+27;
+  el('rect',{x:lx-35,y:ly-12,width:70,height:18,rx:9,fill:'#0d141b',opacity:.78,stroke:col,'stroke-opacity':.55,'stroke-width':.8},g);
+  el('text',{x:lx,y:ly+1,'text-anchor':'middle','font-size':10.5,fill:'#efe6d3'},g,name);
+}
+// key landmark glyphs
+function glyph(x,z,type,color='#d6b16a'){
+  const px=sx(x),py=sy(z);
+  if(type==='shelter'){ el('path',{d:`M ${px-11} ${py+5} L ${px-8} ${py-3} L ${px+8} ${py-4} L ${px+11} ${py+4} L ${px+5} ${py+4} L ${px+5} ${py-1} L ${px-4} ${py-1} L ${px-4} ${py+5} Z`,fill:color,opacity:.9,stroke:'#10151c','stroke-width':.8},g); }
+  if(type==='arch'){ el('path',{d:`M ${px-9} ${py+6} L ${px-9} ${py-3} Q ${px} ${py-11} ${px+9} ${py-3} L ${px+9} ${py+6} L ${px+4} ${py+6} L ${px+4} ${py-2} Q ${px} ${py-5} ${px-4} ${py-2} L ${px-4} ${py+6} Z`,fill:color,opacity:.9,stroke:'#10151c','stroke-width':.8},g); }
+  if(type==='dial'){ el('circle',{cx:px,cy:py,r:9,fill:'none',stroke:color,'stroke-width':2},g); el('circle',{cx:px,cy:py,r:3,fill:color},g); }
+  if(type==='pend'){ el('line',{x1:px-11,y1:py-8,x2:px+11,y2:py-8,stroke:color,'stroke-width':2.2},g); el('line',{x1:px-7,y1:py-8,x2:px-7,y2:py+6,stroke:color,'stroke-width':1.6},g); el('line',{x1:px+7,y1:py-8,x2:px+7,y2:py+6,stroke:color,'stroke-width':1.6},g); el('circle',{cx:px,cy:py+3,r:3.6,fill:color},g); el('line',{x1:px,y1:py-8,x2:px,y2:py+1,stroke:color,'stroke-width':1.1},g); }
+  if(type==='pyramid'){ el('path',{d:`M ${px} ${py-12} L ${px+13} ${py+7} L ${px-13} ${py+7} Z`,fill:'#1d242b',stroke:color,'stroke-width':1.4},g); el('path',{d:`M ${px} ${py-12} L ${px+3} ${py+7} L ${px-13} ${py+7} Z`,fill:'#2d3942',opacity:.85},g); }
+  if(type==='store'){ el('rect',{x:px-10,y:py-6,width:20,height:12,rx:1,fill:'#3c3329',stroke:color,'stroke-width':1.3},g); el('path',{d:`M ${px-12} ${py-6} L ${px} ${py-12} L ${px+12} ${py-6} Z`,fill:color,opacity:.85},g); }
+}
+glyph(-297,149,'shelter'); glyph(-41,7,'arch'); glyph(224,-110,'dial'); glyph(452,-54,'pend'); glyph(676,-208,'pyramid'); glyph(512,-272,'store');
+// map border coordinates & scale
+el('rect',{x:X0,y:Y0,width:MW,height:MH,rx:6,fill:'none',stroke:'#8396a3','stroke-opacity':.65,'stroke-width':1.3},g);
+for(let x=-640;x<=640;x+=256){ const px=sx(x); el('line',{x1:px,y1:Y0,x2:px,y2:Y0+8,stroke:'#8ea0ac',opacity:.5},g); el('text',{x:px,y:Y0+MH+16,'text-anchor':'middle','font-size':9.5,fill:'#7e8d98'},g, (x>0?'+':'')+x+'m'); }
+for(let z=-320;z<=320;z+=160){ const py=sy(z); el('line',{x1:X0,y1:py,x2:X0+8,y2:py,stroke:'#8ea0ac',opacity:.5},g); el('text',{x:X0+12,y:py+3,'font-size':9.5,fill:'#7e8d98'},g, (z>0?'+':'')+z+'m'); }
+el('text',{x:X0+MW-8,y:Y0+MH+16,'text-anchor':'end','font-size':9.5,fill:'#7e8d98'},g,'世界范围 X[-768,768] · Z[-384,384]');
+// compass
+el('g',{transform:`translate(${X0+MW-30},${Y0+28})`},g).innerHTML='<circle r="15" fill="#0d141b" opacity=".72" stroke="#d6b16a" stroke-opacity=".5"/><path d="M0 -11 L4 3 L0 0 L-4 3 Z" fill="#d6b16a"/><text y="12" text-anchor="middle" font-size="8" fill="#d6b16a">N</text>';
+</script>
+</body>
+</html>

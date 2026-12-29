@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "preset": "",
+  "operator_confirmed": false,
+  "instructions": "Unarmed by default. The authorized operator must set preset to 'walter' or 'aoi' and operator_confirmed to true only after the user chooses. Scripts in this stage never log in, never upload, and never call cloud rigging/texture-source APIs.",
+  "preset_registry": {
+    "walter": {
+      "ue_preset": "/MetaHumanCharacter/Optional/Presets/Walter",
+      "engine_rel_file": "Engine/Plugins/MetaHuman/MetaHumanCharacter/Content/Optional/Presets/Walter.uasset",
+      "expected_bytes": 9999940,
+      "expected_sha256": "6d7ff0dbb85233284ed1981e88c956b048f820e3a0d5c37e36f011897cabfbb4",
+      "profile": "Age/weathered/hair+beard best: official older male preset, grey wavy hair + wavy goatee + wavy mustache; visibly non-East-Asian face; slim build (wardrobe fit needs resident inspection).",
+      "expected_source_grooms": [
+        "WI_Hair_S_BobLayered",
+        "WI_Goatee_L_Wavy",
+        "WI_Goatee_S_SoulpatchStrip",
+        "WI_Mustache_L_Wavy"
+      ]
+    },
+    "aoi": {
+      "ue_preset": "/MetaHumanCharacter/Optional/Presets/Aoi",
+      "engine_rel_file": "Engine/Plugins/MetaHuman/MetaHumanCharacter/Content/Optional/Presets/Aoi.uasset",
+      "expected_bytes": 9301192,
+      "expected_sha256": "9dad2cb4630a5ecdccc3cbc7bf6d4cf81b96662a2e690b4ec3e62f37893ca920",
+      "profile": "East-Asian male face with topknot/buns + long full beard + full mustache; middle-aged/stocky build closer to existing wardrobe fit; less wrinkled than the 50-65 target unless further aged in MetaHuman Creator before any user-authorized binding.",
+      "expected_source_grooms": [
+        "WI_Hair_S_UpdoBuns",
+        "WI_Beard_L_Full",
+        "WI_Mustache_L_Full"
+      ]
+    }
+  },
+  "cloud_binding": {
+    "authorized_in_this_stage": false,
+    "policy": "Local presets have has_face_dna_blendshapes=false and has_high_resolution_textures=false. Turning either preset into a buildable MetaHuman requires a separate user-authorized official binding + texture-source step (as was done for Bo only). This stage intentionally contains no code to perform or trigger that step."
+  }
+}

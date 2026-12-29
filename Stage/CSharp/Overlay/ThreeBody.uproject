@@ -1,0 +1,27 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "Games",
+	"Description": "朝歌之路：独立 UE5 第三人称 RPG 迁移工程（1536 x 768 m 外景、A-H 地标、双湖、金字塔、13 座同步巨摆、四天象与交互玩法）",
+	"Modules": [
+		{
+			"Name": "ThreeBody",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ProceduralMeshComponent",
+			"Enabled": true
+		},
+		{
+			"Name": "MetaHumanCharacter",
+			"Enabled": true
+		},
+		{
+			"Name": "UnrealSharp",
+			"Enabled": true
+		}
+	]
+}

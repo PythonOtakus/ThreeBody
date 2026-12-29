@@ -1,0 +1,199 @@
+{
+  "fbx": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Work\\actual_walter\\SKM_MHC_Wenwang_Candidate_BodyMesh_READONLY.fbx",
+  "objects": [
+    [
+      "root",
+      "ARMATURE"
+    ],
+    [
+      "SKM_MHC_Wenwang_Candidate_BodyMesh_LOD1",
+      "MESH"
+    ],
+    [
+      "SKM_MHC_Wenwang_Candidate_BodyMesh_LOD0",
+      "MESH"
+    ],
+    [
+      "SKM_MHC_Wenwang_Candidate_BodyMesh_LodGroup",
+      "EMPTY"
+    ],
+    [
+      "SKM_MHC_Wenwang_Candidate_BodyMesh",
+      "EMPTY"
+    ]
+  ],
+  "mesh_objects": [
+    [
+      "SKM_MHC_Wenwang_Candidate_BodyMesh_LOD1",
+      758,
+      1478
+    ],
+    [
+      "SKM_MHC_Wenwang_Candidate_BodyMesh_LOD0",
+      2760,
+      5468
+    ]
+  ],
+  "chosen_mesh": "SKM_MHC_Wenwang_Candidate_BodyMesh_LOD0",
+  "uv_filled": 2760,
+  "uv_sample": [
+    1.45,
+    0.018
+  ],
+  "uv_v_minmax": [
+    0.01,
+    0.988
+  ],
+  "vertex_groups": 92,
+  "vertex_groups_missing_in_bones": [],
+  "success": true,
+  "npz": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Work\\body_proxy\\body_proxy_walter_actual.npz",
+  "joint_count": 342,
+  "joint_names_first8": [
+    "root",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "spine_04",
+    "spine_05",
+    "neck_01"
+  ],
+  "vertex_count": 2760,
+  "triangle_count": 5468,
+  "max_influences": 7,
+  "bounds_min_m": [
+    -0.5134,
+    -0.0668,
+    -0.0003
+  ],
+  "bounds_max_m": [
+    0.5134,
+    0.2838,
+    1.367
+  ],
+  "key_joint_rest_positions": {
+    "root": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pelvis": [
+      0.0001,
+      0.025,
+      0.9464
+    ],
+    "spine_01": [
+      0.0001,
+      0.0247,
+      0.9846
+    ],
+    "spine_03": [
+      0.0001,
+      0.0471,
+      1.1229
+    ],
+    "neck_01": [
+      0.0001,
+      -0.0117,
+      1.5039
+    ],
+    "head": [
+      0.0001,
+      0.0123,
+      1.6183
+    ],
+    "thigh_l": [
+      -0.0921,
+      0.0273,
+      0.9385
+    ],
+    "calf_l": [
+      -0.112,
+      0.0185,
+      0.5116
+    ],
+    "foot_l": [
+      -0.1306,
+      0.0022,
+      0.0903
+    ],
+    "hand_r": [
+      0.4455,
+      0.1517,
+      1.0489
+    ]
+  },
+  "slices": {
+    "z0.50": {
+      "x": [
+        -0.171,
+        0.171
+      ],
+      "y": [
+        -0.047,
+        0.08
+      ]
+    },
+    "z0.80": {
+      "x": [
+        -0.176,
+        0.176
+      ],
+      "y": [
+        -0.036,
+        0.096
+      ]
+    },
+    "z0.95": {
+      "x": [
+        -0.513,
+        0.513
+      ],
+      "y": [
+        0.157,
+        0.284
+      ]
+    },
+    "z1.05": {
+      "x": [
+        -0.484,
+        0.487
+      ],
+      "y": [
+        0.078,
+        0.237
+      ]
+    },
+    "z1.15": {
+      "x": [
+        -0.418,
+        0.418
+      ],
+      "y": [
+        -0.048,
+        0.107
+      ]
+    },
+    "z1.25": {
+      "x": [
+        -0.337,
+        0.337
+      ],
+      "y": [
+        -0.057,
+        0.029
+      ]
+    },
+    "z1.35": {
+      "x": [
+        -0.262,
+        0.262
+      ],
+      "y": [
+        -0.055,
+        0.033
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "kind": "contact_motion_patch_manifest",
+ "files": [
+  {
+   "target": "Source/ThreeBody/ThreeBodyHeroGait.inl",
+   "expected": "Patches/expected/ThreeBodyHeroGait.inl",
+   "patch": "Patches/01_threebody_hero_gait_contact_motion.patch",
+   "pre_sha256": "1051f714fc129e6b12f0203f8b346af52a92a615ef82f34c7960d3a25ba4d1c6",
+   "pre_bytes": 25435,
+   "post_sha256": "f4df7ee07171c0b78ff09783500b5e7fcca58bdbb29a88b65e2a003c03380a91",
+   "post_bytes": 30367,
+   "patch_sha256": "b88bee1e36b8eb8eb73c93c43da95d3fe6f95726ec5756ca9f7d73d302cb162a",
+   "changed_lines": 255
+  },
+  {
+   "target": "Content/Data/threebody-hero-next.json",
+   "expected": "Patches/expected/threebody-hero-next.json",
+   "patch": "Patches/02_threebody_hero_next_abp_contact_motion.patch",
+   "pre_sha256": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114",
+   "pre_bytes": 9784,
+   "post_sha256": "4fe2003911090b29cd0affd896a178a0e30d947625f346ec02e887d3de6076df",
+   "post_bytes": 9868,
+   "patch_sha256": "d754f81d9e398390b46a317e12ef079d9574989fbba2b6a377fb796eee132108",
+   "changed_lines": 4
+  },
+  {
+   "target": "Saved/GaitStudio/runtime_tuning.json",
+   "expected": "Patches/expected/runtime_tuning.json",
+   "patch": "Patches/03_runtime_tuning_contact_motion.patch",
+   "pre_sha256": "bcb6a256b4fde1dee78d89c5ad7fe96d9010ed919ded353e6be13532b4c9ecca",
+   "pre_bytes": 2082,
+   "post_sha256": "161df94d3cdff0e3315a2a9baeb50784d36d4310575d35ce8ba1dfd44296fe48",
+   "post_bytes": 2227,
+   "patch_sha256": "1576c6dca6b2a92097c74dbe13393fc78bec9fd779aeec9e8e755734a0d76ef3",
+   "changed_lines": 20
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+﻿diff --git "a/Plugins\\UnrealSharp\\Source\\UnrealSharpManagedGlue\\Exporters\\EnumExporter.cs" "b/Stage\\CSharp\\Vendor\\UnrealSharp\\Source\\UnrealSharpManagedGlue\\Exporters\\EnumExporter.cs"
+index f0042df..b17bb99 100644
+--- "a/Plugins\\UnrealSharp\\Source\\UnrealSharpManagedGlue\\Exporters\\EnumExporter.cs"
++++ "b/Stage\\CSharp\\Vendor\\UnrealSharp\\Source\\UnrealSharpManagedGlue\\Exporters\\EnumExporter.cs"
+@@ -25,6 +25,9 @@ public static class EnumExporter
+         stringBuilder.DeclareType(enumObj, "enum", enumObj.GetStructName(), underlyingType, isPartial: false);
+         
+         int enumValuesCount = enumObj.EnumValues.Count;
++        long lastValue = 0;
++        bool hasLastValue = false;
++        long maxValue = UnderlyingEnumMaxValue(enumObj.UnderlyingType);
+         for (int i = 0; i < enumValuesCount; i++)
+         {
+             UhtEnumValue enumValue = enumObj.EnumValues[i];
+@@ -33,7 +36,37 @@ public static class EnumExporter
+             stringBuilder.AppendTooltip(toolTip);
+             
+             string cleanValueName = ScriptGeneratorUtilities.GetCleanEnumValueName(enumObj, enumValue);
+-            string value = enumValue.Value == -1 ? "," : $" = {enumValue.Value},";
++            string value;
++            if (enumValue.Value == -1)
++            {
++                // UHT reports -1 when an enumerator initializer is not a numeric literal (e.g. `Default = Auto`).
++                // UnrealSharp normally leaves the value implicit so C# increments it; if that increment would
++                // overflow the underlying type (e.g. byte after 255), reuse the previous value to keep valid,
++                // value-compatible C# glue instead of emitting an overflowing implicit enumerator.
++                if (hasLastValue && lastValue >= maxValue)
++                {
++                    value = $" = {lastValue},";
++                }
++                else
++                {
++                    value = ",";
++                    if (hasLastValue)
++                    {
++                        ++lastValue;
++                    }
++                    else
++                    {
++                        lastValue = 0;
++                        hasLastValue = true;
++                    }
++                }
++            }
++            else
++            {
++                value = $" = {enumValue.Value},";
++                lastValue = enumValue.Value;
++                hasLastValue = true;
++            }
+             
+             stringBuilder.AppendLine($"{cleanValueName}{value}");
+         }
+@@ -44,6 +77,24 @@ public static class EnumExporter
+         FileExporter.SaveGlueToDisk(enumObj, stringBuilder);
+     }
+ 
++    private static long UnderlyingEnumMaxValue(UhtEnumUnderlyingType underlyingType)
++    {
++        return underlyingType switch
++        {
++            UhtEnumUnderlyingType.Unspecified => int.MaxValue,
++            UhtEnumUnderlyingType.Uint8 => byte.MaxValue,
++            UhtEnumUnderlyingType.Int8 => sbyte.MaxValue,
++            UhtEnumUnderlyingType.Uint16 => ushort.MaxValue,
++            UhtEnumUnderlyingType.Int16 => short.MaxValue,
++            UhtEnumUnderlyingType.Int => int.MaxValue,
++            UhtEnumUnderlyingType.Int32 => int.MaxValue,
++            UhtEnumUnderlyingType.Uint32 => uint.MaxValue,
++            UhtEnumUnderlyingType.Int64 => long.MaxValue,
++            UhtEnumUnderlyingType.Uint64 => long.MaxValue,
++            _ => long.MaxValue
++        };
++    }
++
+     private static string UnderlyingEnumTypeToString(UhtEnumUnderlyingType underlyingType)
+     {
+         return underlyingType switch

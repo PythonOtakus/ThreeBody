@@ -1,0 +1,408 @@
+{
+  "generated": "2026-12-22 22:45:46",
+  "elapsed_s": 11.5,
+  "body_proxy": "m_tal_nrw.dna (official MetaHuman male tall normal-weight, 342 bones)",
+  "parts": [
+    {
+      "name": "EG_Robe_Upper",
+      "verts": 15627,
+      "tris": 27978,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_InnerCollar",
+      "verts": 448,
+      "tris": 896,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_Robe_BackFill",
+      "verts": 28,
+      "tris": 28,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_Sleeve_R_Ext",
+      "verts": 560,
+      "tris": 980,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_Rag_Cuff_R",
+      "verts": 108,
+      "tris": 72,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_Sleeve_L_Ext",
+      "verts": 544,
+      "tris": 952,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_Rag_Cuff_L",
+      "verts": 102,
+      "tris": 68,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_ArmWrap_R_0",
+      "verts": 562,
+      "tris": 1120,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_ArmWrap_R_1",
+      "verts": 474,
+      "tris": 944,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_WristCuff_R",
+      "verts": 290,
+      "tris": 576,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_ArmWrap_L_0",
+      "verts": 562,
+      "tris": 1120,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_ArmWrap_L_1",
+      "verts": 474,
+      "tris": 944,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_WristCuff_L",
+      "verts": 290,
+      "tris": 576,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_Skirt_Outer",
+      "verts": 11190,
+      "tris": 18852,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_Skirt_SidePanels",
+      "verts": 2368,
+      "tris": 4388,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_Trousers",
+      "verts": 3002,
+      "tris": 5286,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_Boots",
+      "verts": 1738,
+      "tris": 2980,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_FootCovers",
+      "verts": 908,
+      "tris": 1788,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_LegWrap_R_0",
+      "verts": 594,
+      "tris": 1184,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_LegWrap_R_1",
+      "verts": 530,
+      "tris": 1056,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_LegTie_R_0",
+      "verts": 218,
+      "tris": 432,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_LegTie_R_1",
+      "verts": 218,
+      "tris": 432,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_LegWrap_L_0",
+      "verts": 594,
+      "tris": 1184,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_LegWrap_L_1",
+      "verts": 530,
+      "tris": 1056,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_LegTie_L_0",
+      "verts": 218,
+      "tris": 432,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_LegTie_L_1",
+      "verts": 218,
+      "tris": 432,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_Sash",
+      "verts": 9799,
+      "tris": 16442,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_RopeBelt",
+      "verts": 5140,
+      "tris": 10208,
+      "materials": [
+        "M_Elder_Rope"
+      ]
+    },
+    {
+      "name": "EG_LeatherBelt",
+      "verts": 768,
+      "tris": 1536,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_BeltBuckle_Bronze",
+      "verts": 343,
+      "tris": 682,
+      "materials": [
+        "M_Elder_Bronze"
+      ]
+    },
+    {
+      "name": "EG_BoxStrap_R",
+      "verts": 770,
+      "tris": 1536,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_BoxTab_R_0",
+      "verts": 20,
+      "tris": 36,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_BoxTab_R_1",
+      "verts": 20,
+      "tris": 36,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_BoxStrap_L",
+      "verts": 770,
+      "tris": 1536,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_BoxTab_L_0",
+      "verts": 20,
+      "tris": 36,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_BoxTab_L_1",
+      "verts": 20,
+      "tris": 36,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_BoxMountRings_Bronze",
+      "verts": 1152,
+      "tris": 2304,
+      "materials": [
+        "M_Elder_Bronze"
+      ]
+    },
+    {
+      "name": "EG_Fur_Mantle_L",
+      "verts": 945,
+      "tris": 1768,
+      "materials": [
+        "M_Elder_FurPelt"
+      ]
+    },
+    {
+      "name": "EG_Fur_Mantle_R",
+      "verts": 945,
+      "tris": 1768,
+      "materials": [
+        "M_Elder_FurPelt"
+      ]
+    },
+    {
+      "name": "EG_Fur_Collar",
+      "verts": 1008,
+      "tris": 2016,
+      "materials": [
+        "M_Elder_FurPelt"
+      ]
+    },
+    {
+      "name": "EG_Fur_Tufts_L",
+      "verts": 8160,
+      "tris": 8704,
+      "materials": [
+        "M_Elder_FurPelt"
+      ]
+    },
+    {
+      "name": "EG_Fur_Tufts_R",
+      "verts": 8160,
+      "tris": 8704,
+      "materials": [
+        "M_Elder_FurPelt"
+      ]
+    },
+    {
+      "name": "EG_Fur_Tufts_Collar",
+      "verts": 3600,
+      "tris": 3840,
+      "materials": [
+        "M_Elder_FurPelt"
+      ]
+    },
+    {
+      "name": "EG_Trim_Cords",
+      "verts": 600,
+      "tris": 1172,
+      "materials": [
+        "M_Elder_Hemp"
+      ]
+    },
+    {
+      "name": "EG_Sword_Bronze",
+      "verts": 1210,
+      "tris": 2264,
+      "materials": [
+        "M_Elder_Bronze"
+      ]
+    },
+    {
+      "name": "EG_Sword_Grip",
+      "verts": 194,
+      "tris": 384,
+      "materials": [
+        "M_Elder_Wood"
+      ]
+    },
+    {
+      "name": "EG_Sword_Wrap",
+      "verts": 542,
+      "tris": 1080,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    },
+    {
+      "name": "EG_Sword_Hangers",
+      "verts": 504,
+      "tris": 1000,
+      "materials": [
+        "M_Elder_Leather"
+      ]
+    }
+  ],
+  "fbx": {
+    "joined_vertices": 87085,
+    "joined_polygons": 113711,
+    "materials": [
+      "M_Elder_Hemp",
+      "M_Elder_Leather",
+      "M_Elder_Rope",
+      "M_Elder_Bronze",
+      "M_Elder_FurPelt",
+      "M_Elder_Wood"
+    ],
+    "export_rotated_z_180_for_ue_body_alignment": true
+  },
+  "fbx_bytes": 6908204,
+  "total_parts": 48,
+  "total_verts": 87085,
+  "total_tris": 142844
+}

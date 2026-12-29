@@ -1,0 +1,1160 @@
+{
+  "tool": "CompanionFlow/simulate_loco.py",
+  "disclaimer": "OFFLINE CONTROL-MODEL SIMULATION ONLY. Not UE PIE / runtime measurement; real metrics come from measure_bo_follow.py in resident editor PIE.",
+  "constants_from_candidate": {
+    "BoWalkNaturalSpeedCmS": 170.0,
+    "BoRunNaturalSpeedCmS": 420.0,
+    "BoLocoInputRangeScale": 1.25,
+    "BoLocoMaxInputScale": 1.35,
+    "BoLocoAccelCmS2": 2600.0,
+    "BoLocoDecelCmS2": 3200.0,
+    "BoLocoEpsSpeedCmS": 20.0,
+    "BoLocoFacingTurnDegPerSec": 540.0,
+    "BoLocoFacingEasePerSec": 20.0,
+    "BoLocoTargetWeightSpeedPerSec": 12.0,
+    "BoLocoRunPlayRateMax": 1.35
+  },
+  "baseline_fingerprint": {
+    "threshold_speed_gt_120": true,
+    "moving_hold_enter_gt_0_12": true,
+    "moving_hold_cap_0_5": true,
+    "moving_hold_decay_2x": true,
+    "run_rate_denominator_420": true
+  },
+  "candidate": [
+    {
+      "dt": 0.03333333333333333,
+      "fps": 30.0,
+      "max_facing_rate_deg_s": 540.0,
+      "start_to_run_s": 0.1,
+      "start_to_98pct_input_s": 0.1333,
+      "stop1_to_idle_s": 0.1333,
+      "stop1_to_moving_false_s": 0.1333,
+      "stop2_to_idle_s": 0.1333,
+      "turn180_settle_s": 0.4,
+      "turn90_settle_s": 0.2333,
+      "idle_face_snap_settle_s": 0.4,
+      "max_input_cm_s": 435.0,
+      "play_rate_range": [
+        1.0,
+        1.0357
+      ],
+      "max_foot_sync_model_error_cm_s": 0.0,
+      "turn180_sequence": [
+        "walk/B@2.80s",
+        "run/L@2.90s",
+        "run/F@3.10s"
+      ],
+      "stop1_sequence": [
+        "walk/F@2.03s",
+        "idle/Idle@2.13s"
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "state",
+          "gait": "idle",
+          "dir": "Idle",
+          "input": 0.0,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 0.4,
+          "event": "state",
+          "gait": "walk",
+          "dir": "F",
+          "input": 86.67,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 0.5,
+          "event": "state",
+          "gait": "run",
+          "dir": "F",
+          "input": 346.67,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 2.0333,
+          "event": "state",
+          "gait": "walk",
+          "dir": "F",
+          "input": 261.67,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 2.1333,
+          "event": "state",
+          "gait": "idle",
+          "dir": "Idle",
+          "input": 1.67,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 2.8,
+          "event": "state",
+          "gait": "walk",
+          "dir": "B",
+          "input": 86.67,
+          "rate": 1.0,
+          "facing_err": 162.0
+        },
+        {
+          "t": 2.9,
+          "event": "state",
+          "gait": "run",
+          "dir": "L",
+          "input": 298.32,
+          "rate": 1.0,
+          "facing_err": 108.0
+        },
+        {
+          "t": 3.1,
+          "event": "state",
+          "gait": "run",
+          "dir": "F",
+          "input": 350.01,
+          "rate": 1.0,
+          "facing_err": 9.49
+        },
+        {
+          "t": 5.6333,
+          "event": "state",
+          "gait": "walk",
+          "dir": "F",
+          "input": 261.67,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 5.7333,
+          "event": "state",
+          "gait": "idle",
+          "dir": "Idle",
+          "input": 1.67,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 7.0,
+          "event": "teleport_reset",
+          "input": [
+            0.0,
+            0.0
+          ],
+          "facing_err": 0.0
+        }
+      ],
+      "frame_samples": [
+        {
+          "t": 0.0,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0333,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0667,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.1,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.1333,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.1667,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 7.3,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 270.0
+        },
+        {
+          "t": 7.3333,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 270.0
+        },
+        {
+          "t": 7.3667,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 270.0
+        },
+        {
+          "t": 7.4,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 270.0
+        }
+      ],
+      "all_finite": true
+    },
+    {
+      "dt": 0.016666666666666666,
+      "fps": 60.0,
+      "max_facing_rate_deg_s": 540.0,
+      "start_to_run_s": 0.1,
+      "start_to_98pct_input_s": 0.15,
+      "stop1_to_idle_s": 0.15,
+      "stop1_to_moving_false_s": 0.15,
+      "stop2_to_idle_s": 0.15,
+      "turn180_settle_s": 0.4,
+      "turn90_settle_s": 0.2333,
+      "idle_face_snap_settle_s": 0.4,
+      "max_input_cm_s": 435.0,
+      "play_rate_range": [
+        1.0,
+        1.0357
+      ],
+      "max_foot_sync_model_error_cm_s": 0.0,
+      "turn180_sequence": [
+        "walk/B@2.80s",
+        "walk/L@2.90s",
+        "run/L@2.92s",
+        "run/F@3.12s"
+      ],
+      "stop1_sequence": [
+        "walk/F@2.05s",
+        "idle/Idle@2.15s"
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "state",
+          "gait": "idle",
+          "dir": "Idle",
+          "input": 0.0,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 0.4,
+          "event": "state",
+          "gait": "walk",
+          "dir": "F",
+          "input": 43.33,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 0.5,
+          "event": "state",
+          "gait": "run",
+          "dir": "F",
+          "input": 303.33,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 2.05,
+          "event": "state",
+          "gait": "walk",
+          "dir": "F",
+          "input": 261.67,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 2.15,
+          "event": "state",
+          "gait": "idle",
+          "dir": "Idle",
+          "input": 1.67,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 2.8,
+          "event": "state",
+          "gait": "walk",
+          "dir": "B",
+          "input": 43.33,
+          "rate": 1.0,
+          "facing_err": 171.0
+        },
+        {
+          "t": 2.9,
+          "event": "state",
+          "gait": "walk",
+          "dir": "L",
+          "input": 271.77,
+          "rate": 1.0,
+          "facing_err": 117.0
+        },
+        {
+          "t": 2.9167,
+          "event": "state",
+          "gait": "run",
+          "dir": "L",
+          "input": 296.25,
+          "rate": 1.0,
+          "facing_err": 108.0
+        },
+        {
+          "t": 3.1167,
+          "event": "state",
+          "gait": "run",
+          "dir": "F",
+          "input": 347.05,
+          "rate": 1.0,
+          "facing_err": 9.93
+        },
+        {
+          "t": 5.65,
+          "event": "state",
+          "gait": "walk",
+          "dir": "F",
+          "input": 261.67,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 5.75,
+          "event": "state",
+          "gait": "idle",
+          "dir": "Idle",
+          "input": 1.67,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 7.0,
+          "event": "teleport_reset",
+          "input": [
+            0.0,
+            0.0
+          ],
+          "facing_err": 0.0
+        }
+      ],
+      "frame_samples": [
+        {
+          "t": 0.0,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0167,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0333,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.05,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0667,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0833,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 7.35,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 270.0
+        },
+        {
+          "t": 7.3667,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 270.0
+        },
+        {
+          "t": 7.3833,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 270.0
+        },
+        {
+          "t": 7.4,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 270.0
+        }
+      ],
+      "all_finite": true
+    },
+    {
+      "dt": 0.013875398917718886,
+      "fps": 72.07,
+      "max_facing_rate_deg_s": 540.0,
+      "start_to_run_s": 0.111,
+      "start_to_98pct_input_s": 0.1526,
+      "stop1_to_idle_s": 0.1527,
+      "stop1_to_moving_false_s": 0.1527,
+      "stop2_to_idle_s": 0.1526,
+      "turn180_settle_s": 0.4024,
+      "turn90_settle_s": 0.2359,
+      "idle_face_snap_settle_s": 0.4024,
+      "max_input_cm_s": 435.0,
+      "play_rate_range": [
+        1.0,
+        1.0357
+      ],
+      "max_foot_sync_model_error_cm_s": 0.0,
+      "turn180_sequence": [
+        "walk/B@2.82s",
+        "walk/L@2.91s",
+        "run/L@2.93s",
+        "run/F@3.12s"
+      ],
+      "stop1_sequence": [
+        "walk/F@2.05s",
+        "idle/Idle@2.15s"
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "state",
+          "gait": "idle",
+          "dir": "Idle",
+          "input": 0.0,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 0.4163,
+          "event": "state",
+          "gait": "walk",
+          "dir": "F",
+          "input": 72.15,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 0.5134,
+          "event": "state",
+          "gait": "run",
+          "dir": "F",
+          "input": 324.68,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 2.0536,
+          "event": "state",
+          "gait": "walk",
+          "dir": "F",
+          "input": 290.7,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 2.1507,
+          "event": "state",
+          "gait": "idle",
+          "dir": "Idle",
+          "input": 38.16,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 2.8167,
+          "event": "state",
+          "gait": "walk",
+          "dir": "B",
+          "input": 71.97,
+          "rate": 1.0,
+          "facing_err": 165.01
+        },
+        {
+          "t": 2.9138,
+          "event": "state",
+          "gait": "walk",
+          "dir": "L",
+          "input": 284.32,
+          "rate": 1.0,
+          "facing_err": 112.57
+        },
+        {
+          "t": 2.9277,
+          "event": "state",
+          "gait": "run",
+          "dir": "L",
+          "input": 302.82,
+          "rate": 1.0,
+          "facing_err": 105.07
+        },
+        {
+          "t": 3.122,
+          "event": "state",
+          "gait": "run",
+          "dir": "F",
+          "input": 346.18,
+          "rate": 1.0,
+          "facing_err": 9.93
+        },
+        {
+          "t": 5.6473,
+          "event": "state",
+          "gait": "walk",
+          "dir": "F",
+          "input": 290.7,
+          "rate": 1.0,
+          "facing_err": 0.0
+        },
+        {
+          "t": 5.7444,
+          "event": "state",
+          "gait": "idle",
+          "dir": "Idle",
+          "input": 38.16,
+          "rate": 1.0,
+          "facing_err": 0.0
+        }
+      ],
+      "frame_samples": [
+        {
+          "t": 0.0,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0139,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0278,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0416,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0555,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 0.0694,
+          "phase": 0,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": 0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": 0.0
+        },
+        {
+          "t": 7.354,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": -0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": -90.0
+        },
+        {
+          "t": 7.3678,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": -0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": -90.0
+        },
+        {
+          "t": 7.3817,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": -0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": -90.0
+        },
+        {
+          "t": 7.3956,
+          "phase": 7,
+          "speed": 0.0,
+          "input": 0.0,
+          "rate": 1.0,
+          "face_err": -0.0,
+          "bucket": "idle/Idle",
+          "moving": false,
+          "face_step_deg": 0.0,
+          "display_yaw": -90.0
+        }
+      ],
+      "all_finite": true
+    }
+  ],
+  "baseline_old_code": [
+    {
+      "dt": 0.03333333333333333,
+      "fps": 30.0,
+      "max_facing_rate_deg_s": 5400.0,
+      "max_facing_step_deg_per_frame": 180.0,
+      "start_delay_to_move_s": 0.1,
+      "stop1_to_idle_s": 0.1667,
+      "stop2_to_idle_s": 0.1667,
+      "stop1_in_place_full_rate_s": 0.1667,
+      "anim_pose_time_reset_on_every_switch": true,
+      "turn180_pose_pop_deg_per_frame": 180.0,
+      "events": [
+        {
+          "t": 0.5,
+          "event": "ANIM_SWITCH idle->move(seq Run_Loop_F, time reset 0)",
+          "rate": 1.036
+        },
+        {
+          "t": 2.1667,
+          "event": "ANIM_SWITCH move->idle(seq Idle, time reset 0)"
+        },
+        {
+          "t": 2.9,
+          "event": "ANIM_SWITCH idle->move(seq Run_Loop_F, time reset 0)",
+          "rate": 1.036
+        },
+        {
+          "t": 5.7667,
+          "event": "ANIM_SWITCH move->idle(seq Idle, time reset 0)"
+        }
+      ],
+      "frame_samples_on_stop": [
+        {
+          "t": 2.0,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.433
+        },
+        {
+          "t": 2.0333,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.367
+        },
+        {
+          "t": 2.0667,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.3
+        },
+        {
+          "t": 2.1,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.233
+        },
+        {
+          "t": 2.1333,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.167
+        },
+        {
+          "t": 2.1667,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": false,
+          "move_rate": 1.0,
+          "bucket": "idle",
+          "face_step_deg": 0.0,
+          "move_hold": 0.1
+        },
+        {
+          "t": 2.2,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": false,
+          "move_rate": 1.0,
+          "bucket": "idle",
+          "face_step_deg": 0.0,
+          "move_hold": 0.033
+        },
+        {
+          "t": 2.2333,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": false,
+          "move_rate": 1.0,
+          "bucket": "idle",
+          "face_step_deg": 0.0,
+          "move_hold": 0.0
+        }
+      ]
+    },
+    {
+      "dt": 0.016666666666666666,
+      "fps": 60.0,
+      "max_facing_rate_deg_s": 10800.0,
+      "max_facing_step_deg_per_frame": 180.0,
+      "start_delay_to_move_s": 0.1167,
+      "stop1_to_idle_s": 0.1833,
+      "stop2_to_idle_s": 0.1833,
+      "stop1_in_place_full_rate_s": 0.1833,
+      "anim_pose_time_reset_on_every_switch": true,
+      "turn180_pose_pop_deg_per_frame": 180.0,
+      "events": [
+        {
+          "t": 0.5167,
+          "event": "ANIM_SWITCH idle->move(seq Run_Loop_F, time reset 0)",
+          "rate": 1.036
+        },
+        {
+          "t": 2.1833,
+          "event": "ANIM_SWITCH move->idle(seq Idle, time reset 0)"
+        },
+        {
+          "t": 2.9167,
+          "event": "ANIM_SWITCH idle->move(seq Run_Loop_F, time reset 0)",
+          "rate": 1.036
+        },
+        {
+          "t": 5.7833,
+          "event": "ANIM_SWITCH move->idle(seq Idle, time reset 0)"
+        }
+      ],
+      "frame_samples_on_stop": [
+        {
+          "t": 2.0,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.467
+        },
+        {
+          "t": 2.0167,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.433
+        },
+        {
+          "t": 2.0333,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.4
+        },
+        {
+          "t": 2.05,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.367
+        },
+        {
+          "t": 2.0667,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.333
+        },
+        {
+          "t": 2.0833,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.3
+        },
+        {
+          "t": 2.1,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.267
+        },
+        {
+          "t": 2.1167,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.233
+        }
+      ]
+    },
+    {
+      "dt": 0.013875398917718886,
+      "fps": 72.07,
+      "max_facing_rate_deg_s": 12972.6,
+      "max_facing_step_deg_per_frame": 180.0,
+      "start_delay_to_move_s": 0.111,
+      "stop1_to_idle_s": 0.1804,
+      "stop2_to_idle_s": 0.1803,
+      "stop1_in_place_full_rate_s": 0.1665,
+      "anim_pose_time_reset_on_every_switch": true,
+      "turn180_pose_pop_deg_per_frame": 180.0,
+      "events": [
+        {
+          "t": 0.5134,
+          "event": "ANIM_SWITCH idle->move(seq Run_Loop_F, time reset 0)",
+          "rate": 1.036
+        },
+        {
+          "t": 2.1923,
+          "event": "ANIM_SWITCH move->idle(seq Idle, time reset 0)"
+        },
+        {
+          "t": 2.9138,
+          "event": "ANIM_SWITCH idle->move(seq Run_Loop_F, time reset 0)",
+          "rate": 1.036
+        },
+        {
+          "t": 5.786,
+          "event": "ANIM_SWITCH move->idle(seq Idle, time reset 0)"
+        }
+      ],
+      "frame_samples_on_stop": [
+        {
+          "t": 2.0258,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.444
+        },
+        {
+          "t": 2.0397,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.417
+        },
+        {
+          "t": 2.0536,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.389
+        },
+        {
+          "t": 2.0674,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.361
+        },
+        {
+          "t": 2.0813,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.333
+        },
+        {
+          "t": 2.0952,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.306
+        },
+        {
+          "t": 2.1091,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.278
+        },
+        {
+          "t": 2.1229,
+          "phase": 2,
+          "speed": 0.0,
+          "moving": true,
+          "move_rate": 0.85,
+          "bucket": "move",
+          "face_step_deg": 0.0,
+          "move_hold": 0.25
+        }
+      ]
+    }
+  ],
+  "weight_linearity": {
+    "checked_points": 65,
+    "max_barycentric_velocity_error_cm_s": 5.684515355781502e-14,
+    "foot_speed_equals_input_inside_hull": true,
+    "note": "inside sample diamond weighted sample velocity == input; at 435>420 weights clamp to RunF (420) and PlayRate 435/420 restores 435"
+  },
+  "checks": {
+    "all_finite_30_60_72": true,
+    "facing_rate_within_limit": true,
+    "facing_30fps_max_step_deg": 18.0,
+    "turn180_settle_le_0_50s_30fps": true,
+    "turn90_settle_le_0_30s_30fps": true,
+    "idle_face_snap_settle_le_0_50s_30fps": true,
+    "start_to_run_le_0_25s_30fps": true,
+    "stop_to_idle_le_0_25s_30fps": true,
+    "play_rate_within_bounds": true,
+    "foot_sync_model_error_zero": true,
+    "weight_barycentric_linearity": true,
+    "baseline_fingerprint_matches": true,
+    "candidate_better_stop_than_baseline_30fps": true,
+    "candidate_facing_rate_much_lower_than_baseline_30fps": true
+  },
+  "all_pass": true
+}

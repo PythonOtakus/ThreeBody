@@ -1,0 +1,118 @@
+{
+  "tool": "BoGarmentFit/build_garment_fit.py",
+  "createdAt": "2026-12-22 16:49:17",
+  "projectRoot": "E:\\Projects\\ThreeBody",
+  "blender": {
+    "exe": "E:\\Blender\\blender.exe",
+    "version": "Blender 5.2.2 LTS"
+  },
+  "baselineTarget": {
+    "rel": "Source/ThreeBody/ThreeBodyBoWardrobe.inl",
+    "bytes": 39214,
+    "sha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127"
+  },
+  "controlsAtSnapshot": {
+    "Source/ThreeBody/ThreeBodyBoWardrobe.inl": {
+      "exists": true,
+      "bytes": 39214,
+      "sha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127"
+    },
+    "Source/ThreeBody/ThreeBodyBoWardrobeData.inl": {
+      "exists": true,
+      "bytes": 912423,
+      "sha256": "96c943f0dd200f2d18e8ade56ea8843f3138f6e997f235acd2a821b1dd17b553"
+    },
+    "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl": {
+      "exists": true,
+      "bytes": 25142,
+      "sha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51"
+    },
+    "Source/ThreeBody/ThreeBodyWorldDirector.cpp": {
+      "exists": true,
+      "bytes": 79664,
+      "sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887"
+    },
+    "Source/ThreeBody/ThreeBodyWorldDirector.h": {
+      "exists": true,
+      "bytes": 7767,
+      "sha256": "b68424af2ff46035fb1c1e985982f432f2e320983488dd7aa106af125961f9a4"
+    },
+    "Source/ThreeBody/ThreeBodyGameMode.cpp": {
+      "exists": true,
+      "bytes": 141285,
+      "sha256": "18a0dadf1281dcc632732b152996c94e84d1aedb469382bb56c853bbc6856411"
+    },
+    "Source/ThreeBody/ThreeBody.Build.cs": {
+      "exists": true,
+      "bytes": 672,
+      "sha256": "729d65d74d4b6e9ef86f6f0437c844edee3f57200896c2156656cf7ec727e3a1"
+    },
+    "ThreeBody.uproject": {
+      "exists": true,
+      "bytes": 554,
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550"
+    },
+    "Content/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Body/SKM_MHC_Bo_Candidate_BodyMesh.uasset": {
+      "exists": true,
+      "bytes": 1202991,
+      "sha256": "e7f1dc5222eae9f8005de915c43e595458a367e9891a8d2e04e87ec6e9c06a95"
+    },
+    "Content/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Body/SKM_MHC_Bo_Candidate_BodyMesh_DNA.uasset": {
+      "exists": true,
+      "bytes": 438475,
+      "sha256": "4066bc170e82c526dbb7a639dfa378934a71c740c7c77a8ff9c469360230a32c"
+    },
+    "Content/Chaoge/Cast/MH_Bo_Optimized/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel.uasset": {
+      "exists": true,
+      "bytes": 82913,
+      "sha256": "b4e2afa1432c0a08e9f7f1820f6a9e799b2c9a4818a836ed457949ffcd99918f"
+    },
+    "Content/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Clothing/MHC_Bo_Candidate_Outfits.uasset": {
+      "exists": true,
+      "bytes": 4866084,
+      "sha256": "e5473d562a9f5bfaf561b4531f6eff5e6e151aee6728f1d1320de8e1a7862fad"
+    },
+    "Content/Chaoge/Wardrobe/M_BoWardrobe.uasset": {
+      "exists": true,
+      "bytes": 19592,
+      "sha256": "996934bf981a4bf2a2f4f55a54388344914d0bbcb2d33863a53a5513ad5b105a"
+    },
+    "Stage/Wardrobe/Docs/runtime_data_report.json": {
+      "exists": true,
+      "bytes": 22238,
+      "sha256": "dac887de1ab3c92f551eb053c6b4cd38ceb781262726a2df45bfab9fde752d9d"
+    },
+    "Stage/CompanionFlow/Baseline/Source/ThreeBody/ThreeBodyBoWardrobe.inl": {
+      "exists": true,
+      "bytes": 39214,
+      "sha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127"
+    },
+    "Stage/CompanionFlow/Candidate/Source/ThreeBody/ThreeBodyBoWardrobe.inl": {
+      "exists": true,
+      "bytes": 41239,
+      "sha256": "ff9c34b4c82a410981d1d426cd942b2117dfc107da9434f92c628f7ece815558"
+    },
+    "Stage/CompanionFlow/Patches/02_ThreeBodyBoWardrobe.sameframe.patch": {
+      "exists": true,
+      "bytes": 4545,
+      "sha256": "a42b9de495eaf2408f62451a32df5faf780581e3fc492564c02414d2d0e6ec7c"
+    },
+    "Stage/CompanionFlow/Patches/CompanionFlow_combined.patch": {
+      "exists": true,
+      "bytes": 28165,
+      "sha256": "50c62bd71215595e607a50ffe350b6776ef7c14229d1a209ddb189790573dd3e"
+    },
+    "Saved/ResidentReview/bo_fit_20261222/final_run2_reentry_summary.json": {
+      "exists": true,
+      "bytes": 102791,
+      "sha256": "de279a856ee30b899706c708906cc1b4007a9233c366eeb7270a4e9058930d13"
+    },
+    "Saved/ResidentReview/bo_fit_20261222/final_run1_summary.json": {
+      "exists": true,
+      "bytes": 102622,
+      "sha256": "20949fcf701ac86c73de014f7d2995f6c7d470be7e417a0ca6baf3ecbb961b14"
+    }
+  },
+  "weightDataRel": "Source/ThreeBody/ThreeBodyBoWardrobeData.inl",
+  "weightDataSha256": "96c943f0dd200f2d18e8ade56ea8843f3138f6e997f235acd2a821b1dd17b553"
+}

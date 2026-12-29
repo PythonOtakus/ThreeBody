@@ -1,0 +1,368 @@
+{
+  "schema": "pendulumart_texture_manifest_v1",
+  "generated_local": "2026-12-22T20:00:23+08:00",
+  "note": "Final textures copied from CC0 ambientCG downloads and Quixel scan-derived maps; no procedural pixels. DX normal maps are UE-native; Blender materials flip green for preview correctness.",
+  "textures": [
+    {
+      "name": "T_Pendulum_Stone_D.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Stone_D.jpg",
+      "bytes": 3686697,
+      "sha256": "e5e3f7c1dfe274e5b1e4bb2fc06d7fbda0fe9e06463bc74ce5f2cb2af7550b86",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Rock061",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rock061",
+      "source_relative": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_Color.jpg"
+    },
+    {
+      "name": "T_Pendulum_Stone_N.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Stone_N.jpg",
+      "bytes": 6581552,
+      "sha256": "d0033f04db040e374acc0a959ac98adb2e27bd4d8cbd18aa147e8db05000bdf5",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "ambientCG",
+      "source_asset": "Rock061",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rock061",
+      "source_relative": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_NormalDX.jpg"
+    },
+    {
+      "name": "T_Pendulum_Stone_R.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Stone_R.jpg",
+      "bytes": 2794938,
+      "sha256": "aba6b1656172044917273eb152644411e8cafb060222424ea899b2d6d7e97a13",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "format": "JPEG",
+      "role": "Roughness",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Rock061",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rock061",
+      "source_relative": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_Roughness.jpg"
+    },
+    {
+      "name": "T_Pendulum_Bob_D.png",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Bob_D.png",
+      "bytes": 5235397,
+      "sha256": "ead56d45587f36ce3e165f33a3ab04978c602e7c31f9b6d3a23645e15d27e673",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "Quixel Megascans (DarkRuinsSample)",
+      "source_asset": "Beach_Boulder_ukopeijs",
+      "license": "Fab/Quixel Megascans EULA (pre-ingested)",
+      "source_page": "https://www.fab.com/sellers/Quixel%20Megascans",
+      "source_relative": "SourceAssets/Quixel/Textures/T_Pendulum_Bob_D.png"
+    },
+    {
+      "name": "T_Pendulum_Bob_N.png",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Bob_N.png",
+      "bytes": 7269230,
+      "sha256": "40fa841908e3eadd1e212243ab88a0a8f7fd778a8892758c0ab3c5b00f07185b",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "Quixel Megascans (DarkRuinsSample)",
+      "source_asset": "Beach_Boulder_ukopeijs",
+      "license": "Fab/Quixel Megascans EULA (pre-ingested)",
+      "source_page": "https://www.fab.com/sellers/Quixel%20Megascans",
+      "source_relative": "SourceAssets/Quixel/Textures/T_Pendulum_Bob_N.png"
+    },
+    {
+      "name": "T_Pendulum_Bob_R.png",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Bob_R.png",
+      "bytes": 1204218,
+      "sha256": "32b10b3d257c049fab5ed9cac73cd87738027df6b8803cc3d33a769dc2987e25",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "role": "Roughness",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "Quixel Megascans (DarkRuinsSample)",
+      "source_asset": "Beach_Boulder_ukopeijs",
+      "license": "Fab/Quixel Megascans EULA (pre-ingested)",
+      "source_page": "https://www.fab.com/sellers/Quixel%20Megascans",
+      "source_relative": "SourceAssets/Quixel/Textures/T_Pendulum_Bob_R.png"
+    },
+    {
+      "name": "T_Pendulum_RopeCoil_D.png",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_RopeCoil_D.png",
+      "bytes": 6692504,
+      "sha256": "d77c32d8b9ae72ab992c4b16531c4a217a854d9f56f249eab7ec59baf31d3a20",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "Quixel Megascans (DarkRuinsSample)",
+      "source_asset": "Rope_Coil_vcsoddfs",
+      "license": "Fab/Quixel Megascans EULA (pre-ingested); Fab listing 8ec7aab4-8be8-442e-95ab-840a8fa32932 free",
+      "source_page": "https://www.fab.com/listings/8ec7aab4-8be8-442e-95ab-840a8fa32932",
+      "source_relative": "SourceAssets/Quixel/Textures/T_Pendulum_RopeCoil_D.png"
+    },
+    {
+      "name": "T_Pendulum_RopeCoil_N.png",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_RopeCoil_N.png",
+      "bytes": 8156085,
+      "sha256": "8b65bf8ccab222d4566812188df1334150d21eca3683e0a32627402e2af1b01f",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "Quixel Megascans (DarkRuinsSample)",
+      "source_asset": "Rope_Coil_vcsoddfs",
+      "license": "Fab/Quixel Megascans EULA (pre-ingested); Fab listing 8ec7aab4-8be8-442e-95ab-840a8fa32932 free",
+      "source_page": "https://www.fab.com/listings/8ec7aab4-8be8-442e-95ab-840a8fa32932",
+      "source_relative": "SourceAssets/Quixel/Textures/T_Pendulum_RopeCoil_N.png"
+    },
+    {
+      "name": "T_Pendulum_Rope_D.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Rope_D.jpg",
+      "bytes": 2590835,
+      "sha256": "aa86397f355b70a15931b8b90f4cee1cae9f1b6cbc768e7d36f2bffd1d31d33f",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Rope003",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rope003",
+      "source_relative": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_Color.jpg"
+    },
+    {
+      "name": "T_Pendulum_Rope_N.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Rope_N.jpg",
+      "bytes": 3659991,
+      "sha256": "ae1d1613b7651ebf647ebd0b9ea0e7281b721ae2630b9227d65b190f38a4a1d6",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "ambientCG",
+      "source_asset": "Rope003",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rope003",
+      "source_relative": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_NormalDX.jpg"
+    },
+    {
+      "name": "T_Pendulum_Rope_R.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Rope_R.jpg",
+      "bytes": 921935,
+      "sha256": "79319058ec516502062bae6f4b9599bd3fb1230c3edd5a51a700c0b7a74abb38",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "mode": "L",
+      "format": "JPEG",
+      "role": "Roughness",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Rope003",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rope003",
+      "source_relative": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_Roughness.jpg"
+    },
+    {
+      "name": "T_Pendulum_Wood_D.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Wood_D.jpg",
+      "bytes": 3327336,
+      "sha256": "c6d61f6bfd2537f7dcb8e4c2264f77e3d8fdfbca14dcf5ff7bade7637d2125b5",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "ambientCG (mirrored in ASSETMCP library at 1K)",
+      "source_asset": "Wood051",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Wood051",
+      "source_relative": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_Color.jpg"
+    },
+    {
+      "name": "T_Pendulum_Wood_N.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Wood_N.jpg",
+      "bytes": 6750741,
+      "sha256": "ba93c1a4611a705f8cf0b57d462a7dff90975ec55d4df6c03f86bb15dce6285b",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "ambientCG (mirrored in ASSETMCP library at 1K)",
+      "source_asset": "Wood051",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Wood051",
+      "source_relative": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_NormalDX.jpg"
+    },
+    {
+      "name": "T_Pendulum_Wood_R.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Wood_R.jpg",
+      "bytes": 2875502,
+      "sha256": "b4855f803bbbad6fbe8a78d514f453ba1c9989b2972775f46f835402de302b44",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "format": "JPEG",
+      "role": "Roughness",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "ambientCG (mirrored in ASSETMCP library at 1K)",
+      "source_asset": "Wood051",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Wood051",
+      "source_relative": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_Roughness.jpg"
+    },
+    {
+      "name": "T_Pendulum_Iron_D.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Iron_D.jpg",
+      "bytes": 6068466,
+      "sha256": "7a702c4b801d960140a302296adf6f65274e7de18125448269e540ac98be344b",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Metal041B",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Metal041B",
+      "source_relative": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_Color.jpg"
+    },
+    {
+      "name": "T_Pendulum_Iron_N.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Iron_N.jpg",
+      "bytes": 4461154,
+      "sha256": "9e980115abdd69afc04a0bc0e45541bb0e9f0621c0f13055d5845a01defc8377",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "ambientCG",
+      "source_asset": "Metal041B",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Metal041B",
+      "source_relative": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_NormalDX.jpg"
+    },
+    {
+      "name": "T_Pendulum_Iron_R.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Iron_R.jpg",
+      "bytes": 2591322,
+      "sha256": "6ee17a81fd5b16be3dba2854a1a7ca4a72332c64c349f274c85e9e19e6aa6793",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "format": "JPEG",
+      "role": "Roughness",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Metal041B",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Metal041B",
+      "source_relative": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_Roughness.jpg"
+    },
+    {
+      "name": "T_Pendulum_Iron_M.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Iron_M.jpg",
+      "bytes": 2695110,
+      "sha256": "77e1a13cd47a741d2643247a37ced6973c5435c04230f0376fbf87344787417e",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "format": "JPEG",
+      "role": "Metallic",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Metal041B",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Metal041B",
+      "source_relative": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_Metalness.jpg"
+    }
+  ],
+  "total_bytes": 77563013
+}

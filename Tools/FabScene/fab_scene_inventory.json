@@ -1,0 +1,530 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-21T21:20:57+08:00",
+  "tool": "Tools/FabScene/scan_fab_scene.py",
+  "scan_scope": [
+    "Content/**/*.uasset,*.umap",
+    "Stage/Fab/**",
+    "Stage/Fab/fab_library_cached_assets.json",
+    "C:/ProgramData/Epic/EpicGamesLauncher/VaultCache (dirs + FabLibrary/listings_v1.db read-only counts)",
+    "C:/ProgramData/Epic/EpicGamesLauncher/Data/Manifests/*.item (whitelisted fields only)",
+    "Engine/Content (counts + BasicShapes + Maps/Entry.umap)",
+    "Engine/Plugins/FX/Niagara, FX/NiagaraFluids, Experimental/PCGBiomeSample (content counts/tokens)",
+    "Config/DefaultEngine.ini (only GameDefaultMap/EditorStartupMap keys)",
+    "ThreeBody.uproject + Source runtime-builder evidence",
+    "Content/Data/chaoge-world.json + chaoge-terrain.bin"
+  ],
+  "project_content": {
+    "asset_count": 261,
+    "bytes": 661193908,
+    "umap_count": 0,
+    "cast_asset_count": 251,
+    "landed_assets": [
+      {
+        "id": "terrain_pbr_material",
+        "ue_path": "/Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR",
+        "disk_path": "Content/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR.uasset",
+        "exists": true,
+        "bytes": 60556,
+        "sha256": "d92970be1c8ec56d6f8352415ddf0c48da43deb8c0f67472feb64ac9d038c056",
+        "role": "已落地 Poly Haven CC0 岩石/砾石 PBR 材质；岩组 MID 复用其已有贴图（RockAmount=1、ZoneTint/TintStrength 等参数来自 Stage/Surface 导入报告与 ThreeBodyLandscape.cpp）",
+        "path_matches_disk": true
+      },
+      {
+        "id": "rock_diffuse",
+        "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_D",
+        "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Rock_D.uasset",
+        "exists": true,
+        "bytes": 3442019,
+        "sha256": "d5f1643020a5dc9870cd2ea710cf3fb8ba7f08ddecf0ecb064a6d7bf46ac772a",
+        "role": "已落地 rock_boulder_dry 2K Diffuse（地形材质已引用）",
+        "path_matches_disk": true
+      },
+      {
+        "id": "rock_normal",
+        "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_N",
+        "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Rock_N.uasset",
+        "exists": true,
+        "bytes": 3313252,
+        "sha256": "ae5110ee906d8759ca92b28672160ff969510e9c1717d2e9486a53065918427f",
+        "role": "已落地 rock_boulder_dry 2K Normal DX（地形材质已引用）",
+        "path_matches_disk": true
+      },
+      {
+        "id": "rock_roughness",
+        "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_R",
+        "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Rock_R.uasset",
+        "exists": true,
+        "bytes": 2711292,
+        "sha256": "71d53f259e986e615cd96770ba5687ff4fafd437ad917da45f83f464d193c086",
+        "role": "已落地 rock_boulder_dry 2K Rough（地形材质已引用）",
+        "path_matches_disk": true
+      },
+      {
+        "id": "gravel_diffuse",
+        "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_D",
+        "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Gravel_D.uasset",
+        "exists": true,
+        "bytes": 4102383,
+        "sha256": "c11c1a506f1ecfbf3703f80c392261f002df23b48534a7205eba97eea2742078",
+        "role": "已落地 sandy_gravel_02 2K Diffuse（地形材质已引用，供岩组材质上下文复用）",
+        "path_matches_disk": true
+      },
+      {
+        "id": "gravel_normal",
+        "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_N",
+        "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Gravel_N.uasset",
+        "exists": true,
+        "bytes": 5316166,
+        "sha256": "211046110330da4d64cc102c4e7aa6cf8ab3974a53536dd3a0d9156f0b7c3530",
+        "role": "已落地 sandy_gravel_02 2K Normal DX（地形材质已引用）",
+        "path_matches_disk": true
+      },
+      {
+        "id": "gravel_roughness",
+        "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_R",
+        "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Gravel_R.uasset",
+        "exists": true,
+        "bytes": 1736888,
+        "sha256": "5780312a86e82faac02b59f4c16263e0db7152213129e6fad491b9f1d1a7e063",
+        "role": "已落地 sandy_gravel_02 2K Rough（地形材质已引用）",
+        "path_matches_disk": true
+      },
+      {
+        "id": "terrain_blend_material",
+        "ue_path": "/Game/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_Blend",
+        "disk_path": "Content/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_Blend.uasset",
+        "exists": true,
+        "bytes": 83848,
+        "sha256": "07758637e1163b83b676b63e586bb91b5f699d12804f850971373f0ae9d58b26",
+        "role": "已落地地表混合材质（运行时可见地表使用；本工具不重建、不覆盖，仅登记真实存在）",
+        "path_matches_disk": true
+      },
+      {
+        "id": "flame_material",
+        "ue_path": "/Game/Chaoge/Fire/M_ChaogeFlame",
+        "disk_path": "Content/Chaoge/Fire/M_ChaogeFlame.uasset",
+        "exists": true,
+        "bytes": 12846,
+        "sha256": "e000efd7a6688102ff51b0c025512db346687d8c369eb854aa81eca3c9a24b30",
+        "role": "已落地火焰材质；现有 ThreeBodyWorldDirector 的 B 营火已在用（含 Tint/Intensity/OpacityScale），Perfect Fire VFX 缺失时保持原样、不伪造替代 Niagara",
+        "path_matches_disk": true
+      },
+      {
+        "id": "smoke_material",
+        "ue_path": "/Game/Chaoge/Fire/M_ChaogeSmoke",
+        "disk_path": "Content/Chaoge/Fire/M_ChaogeSmoke.uasset",
+        "exists": true,
+        "bytes": 12706,
+        "sha256": "722a1c63cd6ff8f342329d3147fe74062bcefc6a6d98c4a6493b944f6c376d09",
+        "role": "已落地烟尘材质；现有运行时火焰烟带已在用，缺失 Perfect Fire VFX 时保持原样",
+        "path_matches_disk": true
+      }
+    ],
+    "landed_missing": []
+  },
+  "stage_fab": {
+    "exists": true,
+    "files": [
+      {
+        "path": "Stage/Fab/Content/.gitkeep",
+        "bytes": 183
+      },
+      {
+        "path": "Stage/Fab/FAB_IMPORT_MANIFEST.md",
+        "bytes": 11666
+      },
+      {
+        "path": "Stage/Fab/fab_library_cached_assets.json",
+        "bytes": 18725
+      },
+      {
+        "path": "Stage/Fab/FabStaging.uproject",
+        "bytes": 213
+      }
+    ],
+    "content_files": [
+      "Stage/Fab/Content/.gitkeep"
+    ],
+    "content_asset_count": 0,
+    "catalog_cache": {
+      "path": "Stage/Fab/fab_library_cached_assets.json",
+      "bytes": 18725,
+      "source": "C:\\ProgramData\\Epic\\EpicGamesLauncher\\Data\\Catalog\\catcache.bin",
+      "note": "Epic Games Launcher local catalog cache decoded (base64 JSON, 476 items total, 91 type/asset). These are library/catalog entries, NOT downloaded files.",
+      "declared_count": 91,
+      "assets_len": 91
+    },
+    "target_entries_in_catalog": {
+      "mountain_tops": {
+        "title": "[FREE] Mountain Tops for Unreal Engine 5+",
+        "developer": "Arghanion's Puzzlebox",
+        "fabListingUid": "8cdfadfb-5fa6-4b4e-99db-1a02b01295c2",
+        "cachedItemId": "cd09fe3ce09141a9acfb294b29e6c9fe",
+        "present_in_cache": true
+      },
+      "perfect_fire_vfx": {
+        "title": "Perfect Fire VFX",
+        "developer": "Vefects",
+        "fabListingUid": "d2136c01-8d35-403f-a637-146e8173bdb3",
+        "cachedItemId": "6a60a866c89e4583bfed4f2d40a0900f",
+        "present_in_cache": true
+      }
+    },
+    "staging_uproject": {
+      "path": "Stage/Fab/FabStaging.uproject",
+      "engine_association": "5.9",
+      "has_modules": false,
+      "plugins_count": 0,
+      "description": "Fab staging project (content only, no code). Used to receive official Fab 'Add to Project' / Vault downloads."
+    },
+    "import_manifest_md": {
+      "path": "Stage/Fab/FAB_IMPORT_MANIFEST.md",
+      "bytes": 11666,
+      "sha256": "ab63ba8f9cf06fbf1b6ba59083b08986104904913bcd769b9231b54ea69ee876"
+    }
+  },
+  "vault_cache": {
+    "official_vault": "C:/ProgramData/Epic/EpicGamesLauncher/VaultCache",
+    "official_vault_exists": true,
+    "entries": [
+      {
+        "name": "FabLibrary",
+        "is_dir": true,
+        "bytes": 0
+      }
+    ],
+    "fab_library_db": {
+      "path": "C:/ProgramData/Epic/EpicGamesLauncher/VaultCache/FabLibrary/listings_v1.db",
+      "bytes": 53248,
+      "read_only": true,
+      "table_counts": {
+        "local_listing": 0,
+        "listing_acquisition": 0,
+        "download_meta": 0,
+        "tag": 0,
+        "format": 0,
+        "catalog": 0
+      },
+      "total_rows": 0,
+      "tables": [
+        "local_listing",
+        "listing_acquisition",
+        "download_meta",
+        "tag",
+        "format",
+        "catalog"
+      ],
+      "known_tables": {
+        "local_listing": 0,
+        "listing_acquisition": 0,
+        "download_meta": 0,
+        "tag": 0,
+        "format": 0,
+        "catalog": 0
+      }
+    },
+    "downloaded_package_dirs": [],
+    "alternate_vaults": [
+      {
+        "path": "C:/Users/Administrator/AppData/Local/EpicGames/EpicGamesLauncher/VaultCache",
+        "exists": false
+      },
+      {
+        "path": "C:/Users/Administrator/AppData/Roaming/Epic/UnrealEngineLauncher/VaultCache",
+        "exists": false
+      }
+    ]
+  },
+  "epic_manifests": {
+    "manifest_dir": "C:/ProgramData/Epic/EpicGamesLauncher/Data/Manifests",
+    "items": [
+      {
+        "AppName": "UE_5.9",
+        "DisplayName": "Unreal Engine",
+        "InstallLocation": "E:\\DevTools\\UE_5.9",
+        "bIsFab": false,
+        "bIsIncompleteInstall": false,
+        "FormatVersion": 0,
+        "file": "2EB739983D003F586993B95B5D7D5AA2.item"
+      },
+      {
+        "AppName": "QuixelBridge_5.9",
+        "DisplayName": "Quixel Bridge",
+        "InstallLocation": "E:\\DevTools\\UE_5.9",
+        "bIsFab": false,
+        "bIsIncompleteInstall": false,
+        "FormatVersion": 0,
+        "file": "A2CBAAFC57C9E7EFAC33F733CD8CB9CA.item"
+      },
+      {
+        "AppName": "FabPlugin_5.9",
+        "DisplayName": "Fab UE Plugin",
+        "InstallLocation": "E:\\DevTools\\UE_5.9",
+        "bIsFab": false,
+        "bIsIncompleteInstall": false,
+        "FormatVersion": 0,
+        "file": "BDCFB97DC4A5B580BB9720E75ABE695D.item"
+      }
+    ],
+    "engine_install_location": "E:\\DevTools\\UE_5.9"
+  },
+  "engine": {
+    "root": "E:/DevTools/UE_5.9",
+    "found": true,
+    "version": {
+      "major": 5,
+      "minor": 9,
+      "patch": 0,
+      "changelist": 61469031,
+      "branch": "++UE5+Release-5.9"
+    },
+    "content_asset_count": 5264,
+    "entry_map_exists": true,
+    "source_exists": true,
+    "basic_shapes": [
+      {
+        "name": "BasicShapeMaterial.uasset",
+        "bytes": 9557
+      },
+      {
+        "name": "BasicShapeMaterial_Inst.uasset",
+        "bytes": 9344
+      },
+      {
+        "name": "Cone.uasset",
+        "bytes": 29676
+      },
+      {
+        "name": "Cube.uasset",
+        "bytes": 16384
+      },
+      {
+        "name": "Cube1.uasset",
+        "bytes": 17176
+      },
+      {
+        "name": "Cylinder.uasset",
+        "bytes": 36719
+      },
+      {
+        "name": "M_Cube_WorldGridMaterial_8D67460644F5AEE976EC80B26230FFEB.uasset",
+        "bytes": 17547
+      },
+      {
+        "name": "Plane.uasset",
+        "bytes": 15046
+      },
+      {
+        "name": "Sphere.uasset",
+        "bytes": 61552
+      }
+    ],
+    "plugin_scans": {
+      "niagara_plugin_content": {
+        "exists": true,
+        "asset_count": 1157,
+        "token_hits": [],
+        "token_hits_total": 0
+      },
+      "niagara_fluids_content": {
+        "exists": true,
+        "asset_count": 530,
+        "token_hits": [
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid2D/Instances/M_2D_ColoredSmoke_Inst.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid2D/Instances/M_2D_SmokeFire_Inst.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid2D/M_2D_ColoredSmoke.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid2D/M_2D_SmokeFire.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid2D/M_Fluids_SimpleFire.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid2D/M_Fluids_SimpleSmoke.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid3D/Instances/MI_RayMarch_Fire_Ramps.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid3D/Instances/MI_RayMarch_Fire_Ramps_Color.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid3D/Instances/MI_RayMarch_Fire_Ramps_Tex.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid3D/Instances/M_RayMarch_Fire_Inst.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid3D/Instances/M_RayMarch_Smoke_Inst.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid3D/M_RayMarch_Fire.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid3D/M_RayMarch_Fire_AlbedoRamp.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid3D/M_RayMarch_Fire_Ramps.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Grid3D/M_RayMarch_Smoke.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/Instances/MI_RayMarch_Fire_Ramps.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/Instances/MI_RayMarch_Fire_Ramps_Tex.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/Instances/M_2D_SmokeFire_Inst.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/Instances/M_RayMarch_Fire_Inst.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/Instances/M_RayMarch_Smoke_Inst.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/M_2D_SmokeFire.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/M_Fluids_SimpleFire.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/M_Fluids_SimpleSmoke.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/M_RayMarch_Fire.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/M_RayMarch_Fire_AlbedoRamp.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/M_RayMarch_Fire_Ramps.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Materials/Staging/M_RayMarch_Smoke.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Meshes/FireSourceMesh.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Templates/Gas/2D/Emitters/Grid2D_Gas_SmokeFire_Emitter.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Templates/Gas/2D/Systems/Grid2D_Gas_MovingFire.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Templates/Gas/2D/Systems/Grid2D_Gas_Smoke.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Templates/Gas/2D/Systems/Grid2D_Gas_SmokeFire.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Templates/Gas/3D/Systems/Grid3D_Gas_ColoredFire.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Templates/Gas/3D/Systems/Grid3D_Gas_ColoredSmoke.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Templates/Gas/3D/Systems/Grid3D_Gas_Fire.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Templates/Gas/3D/Systems/Grid3D_Gas_Smoke.uasset",
+          "Engine/Plugins/FX/NiagaraFluids/Content/Templates/Gas/3D/Systems/Grid3D_MovingGridFire.uasset"
+        ],
+        "token_hits_total": 37
+      },
+      "pcg_biome_sample_content": {
+        "exists": true,
+        "asset_count": 235,
+        "token_hits": [
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/BiomeAssets/Child_Boulder.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/BiomeAssets/Child_Boulder2.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/BiomeAssets/Child_Boulder2_Transform.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/BiomeAssets/Child_Boulder_Transform.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/BiomeAssets/MountainForest.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/BiomeAssets/Runtime/GroundScatter/DesertGroundScatter_RuntimeRocks.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/BiomeAssets/Runtime/GroundScatter/MountainForestGroundScatter_Runtime.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/BiomeDefinitions/MountainForest.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/BiomeGenerators/BiomesGenerator_SG_Sampler_Rocks.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/BiomeGenerators/Shared_Rocks.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/Maps/BiomeSampleLevel_sharedassets/Mountain_LayerInfo.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/Materials/PCG_Rocks.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/Meshes/GPURuntime/PCG_Boulder_01_GPU.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/Meshes/PCG_Boulder_01.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/PCGAssemblies/L_BoulderMicroScattering_PCG.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/PCGAssemblies/Source/BoulderMicroScattering.uasset",
+          "Engine/Plugins/Experimental/PCGBiomeSample/Content/PCGAssemblies/Source/L_BoulderMicroScattering.umap"
+        ],
+        "token_hits_total": 17
+      }
+    },
+    "landed_engine_files": [
+      {
+        "id": "engine_basic_shapes",
+        "checks": [
+          {
+            "rel_path": "Engine/Content/BasicShapes/Cube.uasset",
+            "exists": true,
+            "bytes": 16384,
+            "sha256": "0647a386495c2a9a187e273a7f040eae635f25371023d4e360d82bffa52077c5"
+          },
+          {
+            "rel_path": "Engine/Content/BasicShapes/Sphere.uasset",
+            "exists": true,
+            "bytes": 61552,
+            "sha256": "0870a30b75af88e6117261b1ce6138ed90da85c90fde9fc39380705ab1870b61"
+          },
+          {
+            "rel_path": "Engine/Content/BasicShapes/Cylinder.uasset",
+            "exists": true,
+            "bytes": 36719,
+            "sha256": "0c98cd3b88eed9da47cda6412aadd8a3ded95339d3f90574adf5612c6365516a"
+          },
+          {
+            "rel_path": "Engine/Content/BasicShapes/BasicShapeMaterial.uasset",
+            "exists": true,
+            "bytes": 9557,
+            "sha256": "e707d63439f5df802115c7c1693e64e47e708fb619e581a2af2e1651466eeaa4"
+          }
+        ]
+      }
+    ],
+    "content_bytes": 349859792
+  },
+  "runtime_map": {
+    "map_keys": {
+      "GameDefaultMap": "/Engine/Maps/Entry",
+      "EditorStartupMap": "/Engine/Maps/Entry"
+    },
+    "uproject": {
+      "engine_association": "5.9",
+      "modules": [
+        "ThreeBody"
+      ],
+      "plugins": [
+        {
+          "name": "ProceduralMeshComponent",
+          "enabled": true
+        },
+        {
+          "name": "MetaHumanCharacter",
+          "enabled": true
+        },
+        {
+          "name": "UnrealSharp",
+          "enabled": true
+        }
+      ]
+    },
+    "source_evidence": {
+      "ThreeBodyGameMode.cpp": {
+        "AThreeBodyWorldDirector": true,
+        "BuildWorld()": true,
+        "SpawnActor<AThreeBodyWorldDirector>": true
+      },
+      "ThreeBodyWorldDirector.cpp": {
+        "void AThreeBodyWorldDirector::BuildWorld()": true,
+        "BuildTerrain()": true,
+        "BuildLandscapeDetail()": true,
+        "BuildFires()": true
+      },
+      "ThreeBodyLandscape.cpp": {
+        "BuildStrataOutcrops()": true,
+        "BuildScorchedEarth()": true,
+        "M_ChaogeTerrain_Blend": true,
+        "M_ChaogeTerrain_PBR": true
+      }
+    },
+    "content_umap_count": 0,
+    "notes": [
+      "Config 仅按白名单键读取 GameDefaultMap=/EditorStartupMap=，未读取其它行。"
+    ],
+    "content_umap_files": []
+  },
+  "data": {
+    "chaoge-world.json": {
+      "exists": true,
+      "bytes": 1908447,
+      "sha256": "6b88e2868a5ead66b809ebc758aabbc0e109acd980d418a9479eb2c9c04c2237"
+    },
+    "chaoge-terrain.bin": {
+      "exists": true,
+      "bytes": 527364,
+      "sha256": "1f8d6f12c618144f33f30cb35ff2db94068bff17ebfc543abe62f49e187f287a"
+    },
+    "summary": {
+      "fires": 22,
+      "boulders": 314,
+      "trees": 13,
+      "wood_pickups": 3,
+      "scroll_pickups": 10,
+      "gold_route_points": 27,
+      "fire0": {
+        "index": 0,
+        "x": -503,
+        "z": 86,
+        "ground": 23.9391,
+        "high": 0,
+        "y": 23.9391,
+        "style": "camp",
+        "styleId": 0,
+        "region": "B",
+        "initiallyLit": false,
+        "ignitable": true
+      }
+    }
+  },
+  "target_packages": {
+    "mountain_tops": {
+      "status": "not_installed_verified_offline",
+      "evidence": "VaultCache 数据库所有表 0 行、VaultCache 无下载素材目录、Stage/Fab/Content 0 个资产、工程 Content 无同名文件。",
+      "file_matches": [],
+      "in_catalog_cache": true
+    },
+    "perfect_fire_vfx": {
+      "status": "not_installed_verified_offline",
+      "evidence": "VaultCache 数据库所有表 0 行、VaultCache 无下载素材目录、Stage/Fab/Content 0 个资产、工程 Content 无同名文件。",
+      "file_matches": [],
+      "in_catalog_cache": true
+    }
+  },
+  "warnings": []
+}

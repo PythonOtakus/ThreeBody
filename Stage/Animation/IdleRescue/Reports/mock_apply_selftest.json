@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "tool": "Stage/IdleRescue/Tools/test_apply_with_mock.py",
+  "offline_only": true,
+  "uses_fake_unreal_module": true,
+  "real_assets_touched": false,
+  "ok": true,
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "name": "probe_ok",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "probe_detects_9_idle_samples",
+      "pass": true,
+      "detail": {
+        "bs_idle_samples_not_native": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "abp_idle_player_not_native": [
+          "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop"
+        ]
+      }
+    },
+    {
+      "name": "probe_detects_abp_idle_override",
+      "pass": true,
+      "detail": {
+        "bs_idle_samples_not_native": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "abp_idle_player_not_native": [
+          "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.MT_LookAtPOI_test_relaxed_idle_loop"
+        ]
+      }
+    },
+    {
+      "name": "apply_ok",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "apply_bs_22_samples_9_idle_native",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "apply_non_idle_untouched",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "apply_abp_idle_native",
+      "pass": true,
+      "detail": [
+        {
+          "index": 0,
+          "node_name": "/Game/Tmp/Seq_Idle.Seq_Idle",
+          "sequence": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+          "sequence_pkg": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+          "role": "idle"
+        }
+      ]
+    },
+    {
+      "name": "apply_abp_jump_land_fall_kept",
+      "pass": true,
+      "detail": {
+        "idle": "MM_Idle",
+        "jump": "MM_Jump",
+        "fall": "MT_M_Relaxed_Jump_Loop_Fall",
+        "land": "MM_Land"
+      }
+    },
+    {
+      "name": "apply_controlrig_alpha_kept_0",
+      "pass": true,
+      "detail": [
+        {
+          "index": 0,
+          "node_name": "/Game/Tmp/CR_FootIK.CR_FootIK",
+          "alpha": 0.0
+        }
+      ]
+    },
+    {
+      "name": "apply_marker_index_kept_9",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "apply_file_hashes_changed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "apply_ledger_written",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "post_probe_no_changes_needed",
+      "pass": true,
+      "detail": {
+        "bs_idle_samples_not_native": [],
+        "abp_idle_player_not_native": []
+      }
+    },
+    {
+      "name": "idempotent_apply_already_applied",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "rollback_ok",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "rollback_bs_idle_restored_mt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "rollback_abp_idle_restored_mt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "reapply_ok",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "rollback_refuses_on_concurrent_modification",
+      "pass": true,
+      "detail": [
+        "concurrent modification: bs sha256 0a1fa90efafa100994deafcbcee52c8cde9d9322bffbae018c6d650fa78d4db4 != ledger after c7ad9460b3f25693812921e67210a66cae84311dcbea2658e4bd7cf7ebe36298; refusing rollback (set IDLE_RESCUE_FORCE_ROLLBACK=1 to override)"
+      ]
+    },
+    {
+      "name": "rollback_force_overrides_guard",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

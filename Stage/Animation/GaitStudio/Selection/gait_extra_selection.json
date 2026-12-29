@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "name": "GaitStudio extra source clips (staged from read-only GASP 5.9 cache)",
+  "cache_content_root": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content",
+  "output_root": "/Game/Guard/MotionTransfer/Anims",
+  "naming": "MT_<source asset name> (identical to MotionTransfer)",
+  "clips": [
+    {
+      "id": "M_Neutral_Crouch_Loop_F",
+      "rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_F.uasset",
+      "category": "crouch",
+      "role": "crouch_walk_forward_main",
+      "note": "Forward crouch loop. High-value extra: pilot only selected the diagonal-left FL loop. Tier B preflight-gated.",
+      "sha256": "d9e2f6383ae8942f9015831a33ceafe4dc5419908ec649b4d1749282da6dacc6"
+    },
+    {
+      "id": "M_Relaxed_Crouch_Loop_F",
+      "rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Crouch_Loop_F.uasset",
+      "category": "crouch",
+      "role": "crouch_walk_forward_alt",
+      "note": "Relaxed forward crouch loop fallback. Tier B preflight-gated.",
+      "sha256": "1e9501d01e5342eb830a7abcd8212a5a2f4157fe6b22faf08d7cdee2945a1616"
+    },
+    {
+      "id": "M_Neutral_Walk_Loop_BL",
+      "rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_BL.uasset",
+      "category": "walk",
+      "role": "walk_back_diag_left",
+      "note": "Tier A backward-left walk loop (no PoseSearch import). Completes the 8-way direction ring with pilot FL/FR and extra BR.",
+      "sha256": "c0de76353a05256377125263dbd3e618b4bf12287a715c46929abfe9b2653c58"
+    },
+    {
+      "id": "M_Neutral_Walk_Loop_BR",
+      "rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_BR.uasset",
+      "category": "walk",
+      "role": "walk_back_diag_right",
+      "note": "Tier A backward-right walk loop.",
+      "sha256": "90cae993043a5487755c7c381703cd177071d2c6e91214f580baff6157b934ea"
+    },
+    {
+      "id": "M_Neutral_Run_Loop_FR",
+      "rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_FR.uasset",
+      "category": "run",
+      "role": "run_diag_right",
+      "note": "Tier A forward-right run loop (pilot selected only diagonal-left FL).",
+      "sha256": "2a272705007357eb19498e9a987f00e444bdb6d729bd44767e4cd8d3bc35d833"
+    },
+    {
+      "id": "M_Neutral_Run_Loop_BL",
+      "rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_BL.uasset",
+      "category": "run",
+      "role": "run_back_diag_left",
+      "note": "Tier A backward-left run loop.",
+      "sha256": "96f4cd552b14537a976b725fa3a04fa21ffe915666fe077623d62be1c9f7f5d2"
+    },
+    {
+      "id": "M_Neutral_Run_Loop_BR",
+      "rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_BR.uasset",
+      "category": "run",
+      "role": "run_back_diag_right",
+      "note": "Tier A backward-right run loop.",
+      "sha256": "a14818e3a5a91aeb82092891515ad10039a868848fbec951fa55bb0d74318e5d"
+    },
+    {
+      "id": "M_Neutral_Run_Loop_F",
+      "rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_F.uasset",
+      "category": "run",
+      "role": "run_forward_alt",
+      "note": "Neutral forward run loop (Tier B preflight; pilot's Relaxed F is the primary, LookAtPOI sprint is the Tier A fallback).",
+      "sha256": "4c2886f9a2c3e1693fe54c5d9fc20772120dee38b83908302cad5cc8db52db79"
+    },
+    {
+      "id": "M_Neutral_Sprint_Loop_F",
+      "rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_F.uasset",
+      "category": "sprint",
+      "role": "sprint_forward_alt",
+      "note": "Neutral forward sprint loop (Tier B preflight; expansion already carries Relaxed F, LookAtPOI sprint is the Tier A fallback).",
+      "sha256": "39de01846329b0b23c6229ee40c48f5c32baaaf3783c7f2610a6354de952aad6"
+    },
+    {
+      "id": "M_Neutral_Sprint_Loop_FR",
+      "rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_FR.uasset",
+      "category": "sprint",
+      "role": "sprint_diag_right",
+      "note": "Tier A forward-right sprint loop (pilot selected only diagonal-left FL).",
+      "sha256": "cf27c51010dc26b6e3452ab619f65e91c06c8afc752728609df87f35b608f69a"
+    }
+  ],
+  "totals": {
+    "clips": 10,
+    "tier_a": 6,
+    "tier_b": 4,
+    "bytes": 9923073
+  }
+}

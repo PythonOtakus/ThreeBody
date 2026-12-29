@@ -1,0 +1,103 @@
+{
+  "tool": "CompanionFlow/make_patches.py",
+  "createdAt": "2026-12-22T14:32:55",
+  "projectRoot": "E:\\Projects\\ThreeBody",
+  "targetBaseline": {
+    "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl": {
+      "baselineBytes": 25142,
+      "baselineSha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51",
+      "projectBytesAtSnapshot": 25142,
+      "projectSha256AtSnapshot": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51",
+      "matchesProjectAtSnapshot": true
+    },
+    "Source/ThreeBody/ThreeBodyBoWardrobe.inl": {
+      "baselineBytes": 39214,
+      "baselineSha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127",
+      "projectBytesAtSnapshot": 39214,
+      "projectSha256AtSnapshot": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127",
+      "matchesProjectAtSnapshot": true
+    }
+  },
+  "projectControls": {
+    "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl": {
+      "exists": true,
+      "bytes": 25142,
+      "sha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51"
+    },
+    "Source/ThreeBody/ThreeBodyBoWardrobe.inl": {
+      "exists": true,
+      "bytes": 39214,
+      "sha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127"
+    },
+    "Source/ThreeBody/ThreeBodyBoWardrobeData.inl": {
+      "exists": true,
+      "bytes": 912423,
+      "sha256": "96c943f0dd200f2d18e8ade56ea8843f3138f6e997f235acd2a821b1dd17b553"
+    },
+    "Source/ThreeBody/ThreeBodyWorldDirector.cpp": {
+      "exists": true,
+      "bytes": 79406,
+      "sha256": "0a86f848f85f2385d4714696c37d097ca96557ce51616ee7b2ba47eac6aeed26"
+    },
+    "Source/ThreeBody/ThreeBodyWorldDirector.h": {
+      "exists": true,
+      "bytes": 7767,
+      "sha256": "b68424af2ff46035fb1c1e985982f432f2e320983488dd7aa106af125961f9a4"
+    },
+    "Source/ThreeBody/ThreeBodyGuardPass01.inl": {
+      "exists": true,
+      "bytes": 59942,
+      "sha256": "ce8c595ec54158614c997f92488034beb0908eea7dce18114882b9ae8637be3b"
+    },
+    "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": {
+      "exists": true,
+      "bytes": 80875,
+      "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237"
+    },
+    "Source/ThreeBody/ThreeBodyGameMode.cpp": {
+      "exists": true,
+      "bytes": 141285,
+      "sha256": "18a0dadf1281dcc632732b152996c94e84d1aedb469382bb56c853bbc6856411"
+    },
+    "Source/ThreeBody/ThreeBody.Build.cs": {
+      "exists": true,
+      "bytes": 672,
+      "sha256": "729d65d74d4b6e9ef86f6f0437c844edee3f57200896c2156656cf7ec727e3a1"
+    },
+    "ThreeBody.uproject": {
+      "exists": true,
+      "bytes": 554,
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550"
+    },
+    "Content/Data/threebody-hero-next.json": {
+      "exists": true,
+      "bytes": 9784,
+      "sha256": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114"
+    },
+    "Content/Chaoge/Wardrobe/M_BoWardrobe.uasset": {
+      "exists": true,
+      "bytes": 19592,
+      "sha256": "996934bf981a4bf2a2f4f55a54388344914d0bbcb2d33863a53a5513ad5b105a"
+    },
+    "Content/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/BP_Bo_UE_Optimized_Low.uasset": {
+      "exists": true,
+      "bytes": 204524,
+      "sha256": "a09668a75372f661c2f2711fe546c6cd2bf6d3bc934649d599aefe573cf0c6e6"
+    },
+    "Content/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Body/SKM_MHC_Bo_Candidate_BodyMesh.uasset": {
+      "exists": true,
+      "bytes": 1202991,
+      "sha256": "e7f1dc5222eae9f8005de915c43e595458a367e9891a8d2e04e87ec6e9c06a95"
+    },
+    "Content/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Clothing/MHC_Bo_Candidate_Outfits.uasset": {
+      "exists": true,
+      "bytes": 4866084,
+      "sha256": "e5473d562a9f5bfaf561b4531f6eff5e6e151aee6728f1d1320de8e1a7862fad"
+    },
+    "Content/Chaoge/Cast/MH_Bo_Optimized/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel.uasset": {
+      "exists": true,
+      "bytes": 82913,
+      "sha256": "b4e2afa1432c0a08e9f7f1820f6a9e799b2c9a4818a836ed457949ffcd99918f"
+    }
+  }
+}

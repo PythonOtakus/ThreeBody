@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "terrainVertices": 131841,
+    "terrainTriangles": 262144,
+    "terrainChunks": 72,
+    "regions": 8,
+    "routes": 7,
+    "routePoints": 53,
+    "lakes": 2,
+    "lakeOutlinePoints": 96,
+    "floes": 190,
+    "pendulumCount": 13,
+    "ropeWorkers": 28,
+    "fires": 22,
+    "poles": 7,
+    "trees": 13,
+    "woodPickups": 3,
+    "scrollPickups": 10,
+    "boulders": 314,
+    "pyramidTiers": 8,
+    "pyramidVertices": 140,
+    "pyramidTriangles": 140,
+    "starSites": 2,
+    "skies": 4
+  },
+  "terrain": {
+    "cols": 513,
+    "rows": 257,
+    "minY": 4.3747,
+    "maxY": 144.6224
+  },
+  "routeLengthsM": {
+    "gold": 1946.4109,
+    "altLower": 345.3875,
+    "altRidge": 541.1292,
+    "altPatrol": 390.6393,
+    "unlockLadder": 148.1027,
+    "unlockRidge": 288.873,
+    "unlockTransport": 324.8806
+  },
+  "routeMaxSlope": {
+    "gold": 0.9485,
+    "altLower": 0.9747,
+    "altRidge": 0.6702,
+    "altPatrol": 0.1287,
+    "unlockLadder": 7.7165,
+    "unlockRidge": 0.4121,
+    "unlockTransport": 1.2372
+  },
+  "routeBlockedSamples": {
+    "gold": 0,
+    "altLower": 0,
+    "altRidge": 0,
+    "altPatrol": 0,
+    "unlockLadder": 3,
+    "unlockRidge": 0,
+    "unlockTransport": 0
+  },
+  "contentSha256": "dddefc576f9c2fcbeefd64903e075c298c65296fa289661041fa1a3a14a472c1",
+  "sourceSha256": "bf250325404d81a365c74257cc6d834b956d443bc894e96f7deb71bc4efcea15",
+  "toolSha256": "f83b163543b3c06cf41454ee5b927b42b50a847edab5e086dc592c418bbffcc0"
+}

@@ -1,0 +1,1778 @@
+{
+  "schema": "pendulumart_delivery_manifest_v1",
+  "generated_local": "2026-12-22T20:43:55+08:00",
+  "stage_root": "Stage/PendulumArt",
+  "task": "朝歌巨摆阵：石球/石塔/横梁/吊索/滑轮/拉绳真实资产替换准备（仅 Stage/PendulumArt 写入）",
+  "constraints_observed": [
+    "未启动/重启/关闭 UE 编辑器或游戏进程；未使用 UE/MCP/桌面操作；仅轻量离线 Python/Blender 后台。",
+    "未修改 Source/Content/Config/Tools/uproject/引擎/ASSETMCP 安装；仅生成补丁副本与工具。",
+    "未付费、未代选许可、未接受条款、未读取凭据、未 git 提交/清理。",
+    "未触碰 BuildFigureParts 拉绳甲士所在行（原第1140行内容逐字节保留，仅行号随插入后移至1164）。"
+  ],
+  "assets": [
+    {
+      "id": "SM_Pendulum_Bob",
+      "kind": "sculpted real-scan boulder",
+      "blend": "Stage/PendulumArt/Assets/Blend/01_Bob.blend",
+      "fbx": "Stage/PendulumArt/Assets/FBX/SM_Pendulum_Bob.fbx",
+      "tris": 30000,
+      "verts": 15002,
+      "material_slots": [
+        "M_PendulumBob"
+      ],
+      "dependencies": [
+        "T_Pendulum_Bob_D/N/R.png (Quixel Beach_Boulder_ukopeijs)"
+      ],
+      "actual_use": "摆锤可见石体：真实扫描 Beach_Boulder_ukopeijs 在 Blender 径向雕塑成饱满近球巨石；本地原点/最大半径=1m；运行时按 BobRadius(m) 缩放、置于 SwingRoot 下 (0,0,BobLocalY*100cm)，原生 UV0 随刚体旋转无滑动；视觉完全落在游戏扫掠球内。",
+      "source": "Quixel Megascans Beach_Boulder_ukopeijs（已入库 Stage/Fab/DarkRuinsSample）",
+      "fbx_roundtrip": {
+        "tris": 30000,
+        "uv_layers": [
+          "UVMap"
+        ]
+      }
+    },
+    {
+      "id": "SM_Pendulum_TowerA",
+      "kind": "load-bearing ashlar tower (battered)",
+      "blend": "Stage/PendulumArt/Assets/Blend/02_SM_Pendulum_TowerA.blend",
+      "fbx": "Stage/PendulumArt/Assets/FBX/SM_Pendulum_TowerA.fbx",
+      "tris": 30288,
+      "verts": 15652,
+      "material_slots": [
+        "M_PendulumStone",
+        "M_PendulumIron"
+      ],
+      "dependencies": [
+        "T_Pendulum_Stone_D/N/R.jpg (ambientCG Rock061 CC0)",
+        "T_Pendulum_Iron_D/N/R/M.jpg (ambientCG Metal041B CC0)",
+        "底座碎石=Beach_Boulder 扫描减速网格"
+      ],
+      "actual_use": "左右石塔：下宽上窄叠涩收分+柱头承托横梁；底宽约2.6m、身高20.9m、顶面=横梁底面；运行时均匀缩放 S=H/20，位置 x=±0.28H，塔顶与横梁底精确相接；原塔碰撞盒保留但隐藏渲染。",
+      "source": "ambientCG Rock061 / Metal041B (CC0) + Blender 砌块建模 + Quixel 底座岩块",
+      "fbx_roundtrip": {
+        "tris": 30288,
+        "uv_layers": [
+          "UVMap"
+        ]
+      }
+    },
+    {
+      "id": "SM_Pendulum_TowerB",
+      "kind": "load-bearing ashlar tower (battered)",
+      "blend": "Stage/PendulumArt/Assets/Blend/02_SM_Pendulum_TowerB.blend",
+      "fbx": "Stage/PendulumArt/Assets/FBX/SM_Pendulum_TowerB.fbx",
+      "tris": 30288,
+      "verts": 15652,
+      "material_slots": [
+        "M_PendulumStone",
+        "M_PendulumIron"
+      ],
+      "dependencies": [
+        "T_Pendulum_Stone_D/N/R.jpg (ambientCG Rock061 CC0)",
+        "T_Pendulum_Iron_D/N/R/M.jpg (ambientCG Metal041B CC0)",
+        "底座碎石=Beach_Boulder 扫描减速网格"
+      ],
+      "actual_use": "左右石塔：下宽上窄叠涩收分+柱头承托横梁；底宽约2.6m、身高20.9m、顶面=横梁底面；运行时均匀缩放 S=H/20，位置 x=±0.28H，塔顶与横梁底精确相接；原塔碰撞盒保留但隐藏渲染。",
+      "source": "ambientCG Rock061 / Metal041B (CC0) + Blender 砌块建模 + Quixel 底座岩块",
+      "fbx_roundtrip": {
+        "tris": 30288,
+        "uv_layers": [
+          "UVMap"
+        ]
+      }
+    },
+    {
+      "id": "SM_Pendulum_Lintel",
+      "kind": "stone lintel + rope coil + iron hanger",
+      "blend": "Stage/PendulumArt/Assets/Blend/03_Lintel.blend",
+      "fbx": "Stage/PendulumArt/Assets/FBX/SM_Pendulum_Lintel.fbx",
+      "tris": 18392,
+      "verts": 10136,
+      "material_slots": [
+        "M_PendulumStone",
+        "M_PendulumRope",
+        "M_PendulumIron",
+        "M_PendulumWood"
+      ],
+      "dependencies": [
+        "T_Pendulum_Stone_*",
+        "T_Pendulum_Rope_*",
+        "T_Pendulum_Iron_*",
+        "T_Pendulum_Wood_*"
+      ],
+      "actual_use": "顶部横梁（三块叠石+鞍座石箍+塔顶抱箍石+穿销）、9圈固定绳卷与2道捆扎、锻铁吊耳/轴销（物理枢轴位于原点）、木楔。横梁底面与两侧抱箍压在塔顶柱头上；运行时绕枢轴均匀缩放 S=H/20。",
+      "source": "ambientCG Rock061/Rope003/Metal041B/Wood051 (CC0) + Blender 建模",
+      "fbx_roundtrip": {
+        "tris": 18392,
+        "uv_layers": [
+          "UVMap"
+        ]
+      }
+    },
+    {
+      "id": "SM_Pendulum_SwingRig",
+      "kind": "rope bundle + under-stone cradle sling",
+      "blend": "Stage/PendulumArt/Assets/Blend/04_SwingRig.blend",
+      "fbx": "Stage/PendulumArt/Assets/FBX/SM_Pendulum_SwingRig.fbx",
+      "tris": 59488,
+      "verts": 33520,
+      "material_slots": [
+        "M_PendulumRope",
+        "M_PendulumStoneWear"
+      ],
+      "dependencies": [
+        "T_Pendulum_Rope_*",
+        "T_Pendulum_Stone_*"
+      ],
+      "actual_use": "吊索总成：顶部绕轴绳眼5圈、8根张紧三股纤维绳、2道环石腰箍与8处缠结、4道由对侧结点绕过石底托住巨石的U形吊兜、石底3圈捆扎、2道贴合石面的受力磨痕环；全部随 SwingRoot 同步摆动；贴合由扫描几何 BVH 射线+最小距离外推保证净空。",
+      "source": "ambientCG Rope003 (CC0) + Blender 建模；石面磨痕复用 Rock061；贴合对象=SM_Pendulum_Bob 扫描雕塑网格",
+      "fbx_roundtrip": {
+        "tris": 59488,
+        "uv_layers": [
+          "UVMap"
+        ]
+      }
+    },
+    {
+      "id": "SM_Pendulum_PulleyStand",
+      "kind": "worker pulley / pull rope",
+      "blend": "Stage/PendulumArt/Assets/Blend/05_PulleyStand.blend",
+      "fbx": "Stage/PendulumArt/Assets/FBX/SM_Pendulum_PulleyStand.fbx",
+      "tris": 27320,
+      "verts": 13839,
+      "material_slots": [
+        "M_PendulumWood",
+        "M_PendulumIron",
+        "M_PendulumRope",
+        "M_PendulumRopeCoil"
+      ],
+      "dependencies": [
+        "T_Pendulum_Wood_*",
+        "T_Pendulum_Iron_*",
+        "T_Pendulum_Rope_*",
+        "T_Pendulum_RopeCoil_*"
+      ],
+      "actual_use": "拉绳队滑轮架：真实扫描木柱/底枕/斜撑+车削带槽木滑轮+铁轴销/夹板/铁箍+3圈槽内绳与出绳段+2个真实扫描绳卷道具；站地原点，滑轮中心 z=1.12m，出绳顶 z=1.343m。",
+      "source": "Quixel Old_Wooden_Pole/Worn_Wooden_Beam/Rope_Coil（已入库）+ ambientCG Rope003/Metal041B/Wood051 (CC0) + Blender 建模",
+      "fbx_roundtrip": {
+        "tris": 27320,
+        "uv_layers": [
+          "UVMap"
+        ]
+      }
+    },
+    {
+      "id": "SM_Pendulum_RopeAnchor",
+      "kind": "worker pulley / pull rope",
+      "blend": "Stage/PendulumArt/Assets/Blend/06_RopeAnchor.blend",
+      "fbx": "Stage/PendulumArt/Assets/FBX/SM_Pendulum_RopeAnchor.fbx",
+      "tris": 5980,
+      "verts": 3074,
+      "material_slots": [
+        "M_PendulumWood",
+        "M_PendulumIron",
+        "M_PendulumRope"
+      ],
+      "dependencies": [
+        "T_Pendulum_Wood_*",
+        "T_Pendulum_Iron_*",
+        "T_Pendulum_Rope_*",
+        "T_Pendulum_RopeCoil_*"
+      ],
+      "actual_use": "拉绳终点地锚：扫描木桩+铁环+3圈绳结挂点 z=1.02m。",
+      "source": "Quixel Old_Wooden_Pole/Worn_Wooden_Beam/Rope_Coil（已入库）+ ambientCG Rope003/Metal041B/Wood051 (CC0) + Blender 建模",
+      "fbx_roundtrip": {
+        "tris": 5980,
+        "uv_layers": [
+          "UVMap"
+        ]
+      }
+    },
+    {
+      "id": "SM_PullRope_Short",
+      "kind": "worker pulley / pull rope",
+      "blend": "Stage/PendulumArt/Assets/Blend/07_PullRopeShort.blend",
+      "fbx": "Stage/PendulumArt/Assets/FBX/SM_PullRope_Short.fbx",
+      "tris": 1136,
+      "verts": 650,
+      "material_slots": [
+        "M_PendulumRope"
+      ],
+      "dependencies": [
+        "T_Pendulum_Wood_*",
+        "T_Pendulum_Iron_*",
+        "T_Pendulum_Rope_*",
+        "T_Pendulum_RopeCoil_*"
+      ],
+      "actual_use": "滑轮顶出口→甲士手位 的拉绳短段（标称2.02m，+Z，运行时沿Z按实际长度/2.02缩放，形变<~8%）。",
+      "source": "Quixel Old_Wooden_Pole/Worn_Wooden_Beam/Rope_Coil（已入库）+ ambientCG Rope003/Metal041B/Wood051 (CC0) + Blender 建模",
+      "fbx_roundtrip": {
+        "tris": 1136,
+        "uv_layers": [
+          "UVMap"
+        ]
+      }
+    },
+    {
+      "id": "SM_PullRope_Long",
+      "kind": "worker pulley / pull rope",
+      "blend": "Stage/PendulumArt/Assets/Blend/08_PullRopeLong.blend",
+      "fbx": "Stage/PendulumArt/Assets/FBX/SM_PullRope_Long.fbx",
+      "tris": 1392,
+      "verts": 794,
+      "material_slots": [
+        "M_PendulumRope"
+      ],
+      "dependencies": [
+        "T_Pendulum_Wood_*",
+        "T_Pendulum_Iron_*",
+        "T_Pendulum_Rope_*",
+        "T_Pendulum_RopeCoil_*"
+      ],
+      "actual_use": "甲士手位→端点地锚 的拉绳长段（标称2.71m，+Z，运行时沿Z按实际长度/2.71缩放）。",
+      "source": "Quixel Old_Wooden_Pole/Worn_Wooden_Beam/Rope_Coil（已入库）+ ambientCG Rope003/Metal041B/Wood051 (CC0) + Blender 建模",
+      "fbx_roundtrip": {
+        "tris": 1392,
+        "uv_layers": [
+          "UVMap"
+        ]
+      }
+    }
+  ],
+  "textures": [
+    {
+      "name": "T_Pendulum_Stone_D.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Stone_D.jpg",
+      "bytes": 3686697,
+      "sha256": "e5e3f7c1dfe274e5b1e4bb2fc06d7fbda0fe9e06463bc74ce5f2cb2af7550b86",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Rock061",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rock061",
+      "source_relative": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_Color.jpg"
+    },
+    {
+      "name": "T_Pendulum_Stone_N.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Stone_N.jpg",
+      "bytes": 6581552,
+      "sha256": "d0033f04db040e374acc0a959ac98adb2e27bd4d8cbd18aa147e8db05000bdf5",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "ambientCG",
+      "source_asset": "Rock061",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rock061",
+      "source_relative": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_NormalDX.jpg"
+    },
+    {
+      "name": "T_Pendulum_Stone_R.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Stone_R.jpg",
+      "bytes": 2794938,
+      "sha256": "aba6b1656172044917273eb152644411e8cafb060222424ea899b2d6d7e97a13",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "format": "JPEG",
+      "role": "Roughness",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Rock061",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rock061",
+      "source_relative": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_Roughness.jpg"
+    },
+    {
+      "name": "T_Pendulum_Bob_D.png",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Bob_D.png",
+      "bytes": 5235397,
+      "sha256": "ead56d45587f36ce3e165f33a3ab04978c602e7c31f9b6d3a23645e15d27e673",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "Quixel Megascans (DarkRuinsSample)",
+      "source_asset": "Beach_Boulder_ukopeijs",
+      "license": "Fab/Quixel Megascans EULA (pre-ingested)",
+      "source_page": "https://www.fab.com/sellers/Quixel%20Megascans",
+      "source_relative": "SourceAssets/Quixel/Textures/T_Pendulum_Bob_D.png"
+    },
+    {
+      "name": "T_Pendulum_Bob_N.png",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Bob_N.png",
+      "bytes": 7269230,
+      "sha256": "40fa841908e3eadd1e212243ab88a0a8f7fd778a8892758c0ab3c5b00f07185b",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "Quixel Megascans (DarkRuinsSample)",
+      "source_asset": "Beach_Boulder_ukopeijs",
+      "license": "Fab/Quixel Megascans EULA (pre-ingested)",
+      "source_page": "https://www.fab.com/sellers/Quixel%20Megascans",
+      "source_relative": "SourceAssets/Quixel/Textures/T_Pendulum_Bob_N.png"
+    },
+    {
+      "name": "T_Pendulum_Bob_R.png",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Bob_R.png",
+      "bytes": 1204218,
+      "sha256": "32b10b3d257c049fab5ed9cac73cd87738027df6b8803cc3d33a769dc2987e25",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "role": "Roughness",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "Quixel Megascans (DarkRuinsSample)",
+      "source_asset": "Beach_Boulder_ukopeijs",
+      "license": "Fab/Quixel Megascans EULA (pre-ingested)",
+      "source_page": "https://www.fab.com/sellers/Quixel%20Megascans",
+      "source_relative": "SourceAssets/Quixel/Textures/T_Pendulum_Bob_R.png"
+    },
+    {
+      "name": "T_Pendulum_RopeCoil_D.png",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_RopeCoil_D.png",
+      "bytes": 6692504,
+      "sha256": "d77c32d8b9ae72ab992c4b16531c4a217a854d9f56f249eab7ec59baf31d3a20",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "Quixel Megascans (DarkRuinsSample)",
+      "source_asset": "Rope_Coil_vcsoddfs",
+      "license": "Fab/Quixel Megascans EULA (pre-ingested); Fab listing 8ec7aab4-8be8-442e-95ab-840a8fa32932 free",
+      "source_page": "https://www.fab.com/listings/8ec7aab4-8be8-442e-95ab-840a8fa32932",
+      "source_relative": "SourceAssets/Quixel/Textures/T_Pendulum_RopeCoil_D.png"
+    },
+    {
+      "name": "T_Pendulum_RopeCoil_N.png",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_RopeCoil_N.png",
+      "bytes": 8156085,
+      "sha256": "8b65bf8ccab222d4566812188df1334150d21eca3683e0a32627402e2af1b01f",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "Quixel Megascans (DarkRuinsSample)",
+      "source_asset": "Rope_Coil_vcsoddfs",
+      "license": "Fab/Quixel Megascans EULA (pre-ingested); Fab listing 8ec7aab4-8be8-442e-95ab-840a8fa32932 free",
+      "source_page": "https://www.fab.com/listings/8ec7aab4-8be8-442e-95ab-840a8fa32932",
+      "source_relative": "SourceAssets/Quixel/Textures/T_Pendulum_RopeCoil_N.png"
+    },
+    {
+      "name": "T_Pendulum_Rope_D.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Rope_D.jpg",
+      "bytes": 2590835,
+      "sha256": "aa86397f355b70a15931b8b90f4cee1cae9f1b6cbc768e7d36f2bffd1d31d33f",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Rope003",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rope003",
+      "source_relative": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_Color.jpg"
+    },
+    {
+      "name": "T_Pendulum_Rope_N.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Rope_N.jpg",
+      "bytes": 3659991,
+      "sha256": "ae1d1613b7651ebf647ebd0b9ea0e7281b721ae2630b9227d65b190f38a4a1d6",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "ambientCG",
+      "source_asset": "Rope003",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rope003",
+      "source_relative": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_NormalDX.jpg"
+    },
+    {
+      "name": "T_Pendulum_Rope_R.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Rope_R.jpg",
+      "bytes": 921935,
+      "sha256": "79319058ec516502062bae6f4b9599bd3fb1230c3edd5a51a700c0b7a74abb38",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "mode": "L",
+      "format": "JPEG",
+      "role": "Roughness",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Rope003",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rope003",
+      "source_relative": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_Roughness.jpg"
+    },
+    {
+      "name": "T_Pendulum_Wood_D.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Wood_D.jpg",
+      "bytes": 3327336,
+      "sha256": "c6d61f6bfd2537f7dcb8e4c2264f77e3d8fdfbca14dcf5ff7bade7637d2125b5",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "ambientCG (mirrored in ASSETMCP library at 1K)",
+      "source_asset": "Wood051",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Wood051",
+      "source_relative": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_Color.jpg"
+    },
+    {
+      "name": "T_Pendulum_Wood_N.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Wood_N.jpg",
+      "bytes": 6750741,
+      "sha256": "ba93c1a4611a705f8cf0b57d462a7dff90975ec55d4df6c03f86bb15dce6285b",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "ambientCG (mirrored in ASSETMCP library at 1K)",
+      "source_asset": "Wood051",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Wood051",
+      "source_relative": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_NormalDX.jpg"
+    },
+    {
+      "name": "T_Pendulum_Wood_R.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Wood_R.jpg",
+      "bytes": 2875502,
+      "sha256": "b4855f803bbbad6fbe8a78d514f453ba1c9989b2972775f46f835402de302b44",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "format": "JPEG",
+      "role": "Roughness",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "ambientCG (mirrored in ASSETMCP library at 1K)",
+      "source_asset": "Wood051",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Wood051",
+      "source_relative": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_Roughness.jpg"
+    },
+    {
+      "name": "T_Pendulum_Iron_D.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Iron_D.jpg",
+      "bytes": 6068466,
+      "sha256": "7a702c4b801d960140a302296adf6f65274e7de18125448269e540ac98be344b",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "BaseColor",
+      "srgb": true,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Metal041B",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Metal041B",
+      "source_relative": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_Color.jpg"
+    },
+    {
+      "name": "T_Pendulum_Iron_N.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Iron_N.jpg",
+      "bytes": 4461154,
+      "sha256": "9e980115abdd69afc04a0bc0e45541bb0e9f0621c0f13055d5845a01defc8377",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "role": "Normal",
+      "srgb": false,
+      "normal_convention": "DX",
+      "provider": "ambientCG",
+      "source_asset": "Metal041B",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Metal041B",
+      "source_relative": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_NormalDX.jpg"
+    },
+    {
+      "name": "T_Pendulum_Iron_R.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Iron_R.jpg",
+      "bytes": 2591322,
+      "sha256": "6ee17a81fd5b16be3dba2854a1a7ca4a72332c64c349f274c85e9e19e6aa6793",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "format": "JPEG",
+      "role": "Roughness",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Metal041B",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Metal041B",
+      "source_relative": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_Roughness.jpg"
+    },
+    {
+      "name": "T_Pendulum_Iron_M.jpg",
+      "path": "Stage/PendulumArt/Assets/Textures/T_Pendulum_Iron_M.jpg",
+      "bytes": 2695110,
+      "sha256": "77e1a13cd47a741d2643247a37ced6973c5435c04230f0376fbf87344787417e",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "format": "JPEG",
+      "role": "Metallic",
+      "srgb": false,
+      "normal_convention": "-",
+      "provider": "ambientCG",
+      "source_asset": "Metal041B",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Metal041B",
+      "source_relative": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_Metalness.jpg"
+    }
+  ],
+  "provenance": [
+    {
+      "asset": "Beach_Boulder_ukopeijs (SM + T_D/N/R)",
+      "source": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Beach_Boulder_ukopeijs",
+      "provider": "Quixel Megascans (已入库)",
+      "license": "Fab/Quixel Megascans EULA（已入库资源，未下载/未代选许可）",
+      "used_for": "SM_Pendulum_Bob 高模基底与 T_Pendulum_Bob_D/N/R；石塔基座碎石减速网格",
+      "path_in_stage": "SourceAssets/Quixel/Textures/T_Pendulum_Bob_*; Work/intermediate_glb/SM_OpeningArt_Bob.raw.glb"
+    },
+    {
+      "asset": "Rope_Coil_vcsoddfs (SM + T_D/N)",
+      "source": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Rope_Coil_vcsoddfs (Fab listing 8ec7aab4-8be8-442e-95ab-840a8fa32932 免费)",
+      "provider": "Quixel Megascans (已入库；Fab 免费条目)",
+      "license": "Fab/Quixel Megascans EULA（已入库）",
+      "used_for": "SM_Pendulum_PulleyStand 两个真实扫描绳卷道具（原生UV0）及 T_Pendulum_RopeCoil_D/N",
+      "path_in_stage": "SourceAssets/Quixel/Textures/T_Pendulum_RopeCoil_*; Work/intermediate_glb/SM_OpeningArt_RopeCoil.raw.glb"
+    },
+    {
+      "asset": "Old_Wooden_Pole_ueqfdi0ga (SM)",
+      "source": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Pole_ueqfdi0ga",
+      "provider": "Quixel Megascans (已入库)",
+      "license": "Fab/Quixel Megascans EULA（已入库）",
+      "used_for": "滑轮架木柱、地锚木桩（减速重建模，盒投影UV）",
+      "path_in_stage": "Work/intermediate_glb/SM_OpeningArt_WoodPole.raw.glb"
+    },
+    {
+      "asset": "Worn_Wooden_Beam_tgmsdc0fa_01 (SM)",
+      "source": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Worn_Wooden_Beam_tgmsdc0fa",
+      "provider": "Quixel Megascans (已入库)",
+      "license": "Fab/Quixel Megascans EULA（已入库）",
+      "used_for": "滑轮架底枕木与斜撑木（减速重建模，盒投影UV）",
+      "path_in_stage": "Work/intermediate_glb/SM_OpeningArt_WoodBeam.raw.glb"
+    },
+    {
+      "asset": "ambientCG Rock061 (2K-JPG)",
+      "source": "https://ambientcg.com/a/Rock061",
+      "provider": "ambientCG",
+      "license": "CC0 1.0",
+      "used_for": "T_Pendulum_Stone_D/N/R：石塔砌块、横梁、石箍、磨痕环、绳卷材质（UE DX 法线；Blender 内翻绿预览）",
+      "path_in_stage": "SourceAssets/ambientCG/Rock061; Assets/Textures/T_Pendulum_Stone_*"
+    },
+    {
+      "asset": "ambientCG Rope003 (2K-JPG)",
+      "source": "https://ambientcg.com/a/Rope003",
+      "provider": "ambientCG",
+      "license": "CC0 1.0",
+      "used_for": "T_Pendulum_Rope_D/N/R：吊索、吊兜、绳卷、拉绳",
+      "path_in_stage": "SourceAssets/ambientCG/Rope003; Assets/Textures/T_Pendulum_Rope_*"
+    },
+    {
+      "asset": "ambientCG Wood051 (2K-JPG) + ASSETMCP 本地 1K 副本",
+      "source": "https://ambientcg.com/a/Wood051 ; E:\\Projects\\ASSETMCP\\assets\\realistic-materials-wood051",
+      "provider": "ambientCG / ASSETMCP 本地库",
+      "license": "CC0 1.0",
+      "used_for": "T_Pendulum_Wood_D/N/R：滑轮、楔块、木构件；ASSETMCP 1K 副本仅作来源凭证留存",
+      "path_in_stage": "SourceAssets/ambientCG/Wood051; SourceAssets/ASSETMCP/Wood051; Assets/Textures/T_Pendulum_Wood_*"
+    },
+    {
+      "asset": "ambientCG Metal041B (2K-JPG)",
+      "source": "https://ambientcg.com/a/Metal041B",
+      "provider": "ambientCG",
+      "license": "CC0 1.0",
+      "used_for": "T_Pendulum_Iron_D/N/R/M：吊耳、轴销、铁箍、抱箍穿销、滑轮轴与螺栓",
+      "path_in_stage": "SourceAssets/ambientCG/Metal041B; Assets/Textures/T_Pendulum_Iron_*"
+    },
+    {
+      "asset": "ambientCG Rock032 / Rock049 / Rope001, Quixel Limestone_Slab 提取纹理",
+      "source": "SourceAssets/ambientCG/Rock032|Rock049|Rope001; SourceAssets/Quixel/Textures/T_Pendulum_Stone_*（旧候选）",
+      "provider": "评测候选，未进入最终材质",
+      "license": "CC0 1.0 / 已入库 Quixel",
+      "used_for": "仅对比留档，未被任何最终 FBX/材质引用",
+      "path_in_stage": "SourceAssets/"
+    },
+    {
+      "asset": "Fab 付费候选 bbcfc774/38224747/d1ac80cf/8e93e740",
+      "source": "公开商品页核对（KRW 标价/需选许可）",
+      "provider": "Fab 第三方卖家",
+      "license": "付费/需代选许可 → 按约束未使用、未下载",
+      "used_for": "仅核对候选，未采用",
+      "path_in_stage": "-"
+    }
+  ],
+  "import_plan": {
+    "tool": "Stage/PendulumArt/Tools/import_pendulum_art_ue.py",
+    "config_in_ue": "Content/Data/threebody-pendulum-art.json -> /Game/Chaoge/PendulumArt",
+    "batches": [
+      {
+        "batch": 1,
+        "name": "textures",
+        "items": "18 x 2K PBR images -> /Game/Chaoge/PendulumArt/Textures (BC normal/masks/default, no VT, max 2048)",
+        "call": "mod.run_batch('textures')",
+        "approx_memory": "~90MB VRAM once streamed"
+      },
+      {
+        "batch": 2,
+        "name": "materials",
+        "items": "7 materials via MaterialEditingLibrary (D desat*tint / N strength / R scale+offset / M metal)",
+        "call": "mod.run_batch('materials')"
+      },
+      {
+        "batch": 3,
+        "name": "meshes",
+        "items": "9 FBX -> /Game/Chaoge/PendulumArt/Meshes; material slots by MESH_SLOTS; lightmap 64; no collision; optional 3-LOD attempt",
+        "call": "mod.run_batch('meshes')"
+      },
+      {
+        "batch": 4,
+        "name": "validate",
+        "items": "slot/material/LOD presence report",
+        "call": "mod.run_batch('validate')"
+      }
+    ],
+    "apply_runtime_patch": "python Stage/PendulumArt/Tools/apply_pendulum_art.py (dry-run) -> --execute (only after user approval; backs up to Stage/PendulumArt/Backups)",
+    "rollback": "python Stage/PendulumArt/Tools/rollback_pendulum_art.py --execute ; UE content removal via Tools/rollback_content_ue.py inside UE Python",
+    "max_fbx_preview_bytes": 6.3
+  },
+  "performance": {
+    "lod0_tris": {
+      "SM_Pendulum_TowerA": 30288,
+      "SM_Pendulum_TowerB": 30288,
+      "SM_Pendulum_Lintel": 18392,
+      "SM_Pendulum_SwingRig": 59488,
+      "SM_Pendulum_Bob": 30000,
+      "SM_Pendulum_PulleyStand": 27320
+    },
+    "per_pendulum_lod0_tris_nominal": 138168,
+    "all_13_lod0_tris_upper_bound": 2381168,
+    "new_component_count_max": "13*(2 tower + 1 lintel + 1 swingrig + 1 bob) + 7*(1 stand + 2 ropes + 1 anchor) = 93",
+    "texture_budget": "18 x 2K maps ~74MB source, ~130-180MB VRAM compressed; shared across all pendulums; no VT, no 4K/8K, no Nanite",
+    "cull_distances_cm": {
+      "tower": 16000,
+      "lintel": 14000,
+      "bob": 12000,
+      "swingRig": 12000,
+      "pulley": 6500,
+      "anchor": 4500,
+      "pullRope": 4500
+    },
+    "shadow_casters": "tower/lintel/bob yes; swingRig/rope/anchor no; pulley yes",
+    "low_spec_notes": "摆角/周期/同步完全沿用；如需进一步降载，可仅对 SwingRig 降 LOD 或缩短 cull_swing_cm；材质/资产缺失时逐摆回退原内置几何。"
+  },
+  "verification": {
+    "static": {
+      "ok": true,
+      "passed": 84,
+      "total": 84
+    },
+    "rollback_drill": {
+      "ok": true,
+      "restored_original_hash": true,
+      "new_files_removed": true
+    },
+    "previews_available": [
+      "01_hero_low_angle.png",
+      "02_lintel_saddle_closeup.png",
+      "03_bob_cradle_closeup.png",
+      "04_tower_bearing_closeup.png",
+      "05_tower_shaft_base_closeup.png",
+      "06_pulley_rig_closeup.png",
+      "07_wide_array.png"
+    ]
+  },
+  "file_inventory": {
+    "count": 201,
+    "total_bytes": 631383181,
+    "files": [
+      {
+        "rel": "Assets/Blend/00_PendulumArt_Master.blend",
+        "bytes": 5478666,
+        "sha256": "aee758320fb61728fd022026ba92f2d800919c1bcf09151b7d13cc108fdfee6d"
+      },
+      {
+        "rel": "Assets/Blend/01_Bob.blend",
+        "bytes": 1162214,
+        "sha256": "0d0eacf89a43872629cc8e2631851ec92d1c4c9a794ae3b7e76fe057d852e895"
+      },
+      {
+        "rel": "Assets/Blend/02_SM_Pendulum_TowerA.blend",
+        "bytes": 1165575,
+        "sha256": "04f6c66589d0e73b7afded0ed087435d68fce630aabf7abdc0e6e02b8d00034f"
+      },
+      {
+        "rel": "Assets/Blend/02_SM_Pendulum_TowerB.blend",
+        "bytes": 1165830,
+        "sha256": "ff835e0a2ba7292033fa6b955f5065d4755e5aaa4b29127d021d27e02b17c792"
+      },
+      {
+        "rel": "Assets/Blend/03_Lintel.blend",
+        "bytes": 438608,
+        "sha256": "752b3dff79e544a0479f2cad5fc4e58df9f256f824923aaeb005b3c845f5cdd8"
+      },
+      {
+        "rel": "Assets/Blend/04_SwingRig.blend",
+        "bytes": 1224590,
+        "sha256": "50e24a33ddbfd382d1dd4d6bfbd893b3f221b834927ba1fac88818f967098140"
+      },
+      {
+        "rel": "Assets/Blend/05_PulleyStand.blend",
+        "bytes": 1477876,
+        "sha256": "dd66cdd07cd29aae0fbbf2ee2bfa479bda1ba0ddcbcf24eb78b96f56202b7618"
+      },
+      {
+        "rel": "Assets/Blend/06_RopeAnchor.blend",
+        "bytes": 836348,
+        "sha256": "2c2f4225bc4dd43b0c0b343d9a74de4f66dac7a6d3e4a26b425d5c37101b1988"
+      },
+      {
+        "rel": "Assets/Blend/07_PullRopeShort.blend",
+        "bytes": 701317,
+        "sha256": "f9f8a7463a2673bb9f74ac78d3338cba7f71f3126f1894be34e9fa0931bb115f"
+      },
+      {
+        "rel": "Assets/Blend/08_PullRopeLong.blend",
+        "bytes": 706704,
+        "sha256": "97625f1c15f9509c3c537e8b33409ccd153a07159814019a976c630f4ec2f5c8"
+      },
+      {
+        "rel": "Assets/FBX/SM_Pendulum_Bob.fbx",
+        "bytes": 984508,
+        "sha256": "41936233615df87b40103087926517f7061231f45739f1d916374a98eb5d9e55"
+      },
+      {
+        "rel": "Assets/FBX/SM_Pendulum_Lintel.fbx",
+        "bytes": 459164,
+        "sha256": "fa7630fcf1839c01544a9648ce673d73f146e6972d2e26ff036c9f1c02ef247e"
+      },
+      {
+        "rel": "Assets/FBX/SM_Pendulum_PulleyStand.fbx",
+        "bytes": 1154828,
+        "sha256": "b3d1872c8d71398248ad4e31464a9e6c8de7a279e4c3e8eb4c126cbf26c3b3d9"
+      },
+      {
+        "rel": "Assets/FBX/SM_Pendulum_RopeAnchor.fbx",
+        "bytes": 256524,
+        "sha256": "394525815546e2258f9e2e8058f346e1687c6dcef930f778827bd80584a3d213"
+      },
+      {
+        "rel": "Assets/FBX/SM_Pendulum_SwingRig.fbx",
+        "bytes": 1490060,
+        "sha256": "f45cfccf1e91057f18dee5e2b004e5443f3b9b1f6a7b434f7d7c9318ffdd627d"
+      },
+      {
+        "rel": "Assets/FBX/SM_Pendulum_TowerA.fbx",
+        "bytes": 1100700,
+        "sha256": "e20deecc0c6b1465f9fe7bc45873cb46830d45f3053b101edf68e912387424c6"
+      },
+      {
+        "rel": "Assets/FBX/SM_Pendulum_TowerB.fbx",
+        "bytes": 1100204,
+        "sha256": "cb2a9183440fad30e33363e1c1c3a8798c3cad7138636e5f04f9e469f2fe3f60"
+      },
+      {
+        "rel": "Assets/FBX/SM_PullRope_Long.fbx",
+        "bytes": 49020,
+        "sha256": "da1c036fe56fb51ff1be2cfc2dee96ad4801dfce0fe39f8b41e950994328b160"
+      },
+      {
+        "rel": "Assets/FBX/SM_PullRope_Short.fbx",
+        "bytes": 42636,
+        "sha256": "59f58e5fa34d551c1ec8301a971ce3c3f774202cf5eed56e9b670386979457ff"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Bob_D.png",
+        "bytes": 5235397,
+        "sha256": "ead56d45587f36ce3e165f33a3ab04978c602e7c31f9b6d3a23645e15d27e673"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Bob_N.png",
+        "bytes": 7269230,
+        "sha256": "40fa841908e3eadd1e212243ab88a0a8f7fd778a8892758c0ab3c5b00f07185b"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Bob_R.png",
+        "bytes": 1204218,
+        "sha256": "32b10b3d257c049fab5ed9cac73cd87738027df6b8803cc3d33a769dc2987e25"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Iron_D.jpg",
+        "bytes": 6068466,
+        "sha256": "7a702c4b801d960140a302296adf6f65274e7de18125448269e540ac98be344b"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Iron_M.jpg",
+        "bytes": 2695110,
+        "sha256": "77e1a13cd47a741d2643247a37ced6973c5435c04230f0376fbf87344787417e"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Iron_N.jpg",
+        "bytes": 4461154,
+        "sha256": "9e980115abdd69afc04a0bc0e45541bb0e9f0621c0f13055d5845a01defc8377"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Iron_R.jpg",
+        "bytes": 2591322,
+        "sha256": "6ee17a81fd5b16be3dba2854a1a7ca4a72332c64c349f274c85e9e19e6aa6793"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Rope_D.jpg",
+        "bytes": 2590835,
+        "sha256": "aa86397f355b70a15931b8b90f4cee1cae9f1b6cbc768e7d36f2bffd1d31d33f"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Rope_N.jpg",
+        "bytes": 3659991,
+        "sha256": "ae1d1613b7651ebf647ebd0b9ea0e7281b721ae2630b9227d65b190f38a4a1d6"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Rope_R.jpg",
+        "bytes": 921935,
+        "sha256": "79319058ec516502062bae6f4b9599bd3fb1230c3edd5a51a700c0b7a74abb38"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_RopeCoil_D.png",
+        "bytes": 6692504,
+        "sha256": "d77c32d8b9ae72ab992c4b16531c4a217a854d9f56f249eab7ec59baf31d3a20"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_RopeCoil_N.png",
+        "bytes": 8156085,
+        "sha256": "8b65bf8ccab222d4566812188df1334150d21eca3683e0a32627402e2af1b01f"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Stone_D.jpg",
+        "bytes": 3686697,
+        "sha256": "e5e3f7c1dfe274e5b1e4bb2fc06d7fbda0fe9e06463bc74ce5f2cb2af7550b86"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Stone_N.jpg",
+        "bytes": 6581552,
+        "sha256": "d0033f04db040e374acc0a959ac98adb2e27bd4d8cbd18aa147e8db05000bdf5"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Stone_R.jpg",
+        "bytes": 2794938,
+        "sha256": "aba6b1656172044917273eb152644411e8cafb060222424ea899b2d6d7e97a13"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Wood_D.jpg",
+        "bytes": 3327336,
+        "sha256": "c6d61f6bfd2537f7dcb8e4c2264f77e3d8fdfbca14dcf5ff7bade7637d2125b5"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Wood_N.jpg",
+        "bytes": 6750741,
+        "sha256": "ba93c1a4611a705f8cf0b57d462a7dff90975ec55d4df6c03f86bb15dce6285b"
+      },
+      {
+        "rel": "Assets/Textures/T_Pendulum_Wood_R.jpg",
+        "bytes": 2875502,
+        "sha256": "b4855f803bbbad6fbe8a78d514f453ba1c9989b2972775f46f835402de302b44"
+      },
+      {
+        "rel": "Config/threebody-pendulum-art.json",
+        "bytes": 3855,
+        "sha256": "a8c711546ea89af7d6087786b517cbfe67c54ac339bf36faf33681d5ecbcbf2c"
+      },
+      {
+        "rel": "Docs/PENDULUMART_DELIVERY.md",
+        "bytes": 21682,
+        "sha256": "a0214246c9b18e6b4d7cc6ae8adc9a709a9b07154ea17644e75feaad0db72cd2"
+      },
+      {
+        "rel": "Evidence/asset_bob_report.json",
+        "bytes": 1910,
+        "sha256": "946a919a8615685b591a5d55d20345cdb33d42d17bf23cb21756fe19d24817b8"
+      },
+      {
+        "rel": "Evidence/asset_lintel_report.json",
+        "bytes": 1638,
+        "sha256": "2dd435a57ab6e5067c97900cd4fbf4e0930c59198d4ed5bcf8ce2fa0b41c83ee"
+      },
+      {
+        "rel": "Evidence/asset_pulley_report.json",
+        "bytes": 3713,
+        "sha256": "72a55bd9a4b1b163a71ba43682660df78b4a412d96c94fbae42699b265adf1fd"
+      },
+      {
+        "rel": "Evidence/asset_swingrig_report.json",
+        "bytes": 6443,
+        "sha256": "8f9d1f53d437f1ac295fd342e6172d6272ee8bc6a491904e119dd206c961d522"
+      },
+      {
+        "rel": "Evidence/asset_towers_report.json",
+        "bytes": 2155,
+        "sha256": "c455077ce3b3e891d652d102e1274f75212eab28d789e5325fb4709613524bea"
+      },
+      {
+        "rel": "Evidence/delivery_manifest.json",
+        "bytes": 69395,
+        "sha256": "68794037fe09fd20026cbceef7ad73a15bc5068ac934f9eabc8f4ea95d50c004"
+      },
+      {
+        "rel": "Evidence/fbx_roundtrip_report.json",
+        "bytes": 5488,
+        "sha256": "8ec2088a0a6410428f92935125779bfe7af9cbabf680ea4255f8a924659730e0"
+      },
+      {
+        "rel": "Evidence/finalize_log.txt",
+        "bytes": 3315,
+        "sha256": "94b6aef2b5082ec3a172b7cdb470de76635d3a2ab9c407b67c68dcae36a16cb9"
+      },
+      {
+        "rel": "Evidence/git_apply_check.txt",
+        "bytes": 502,
+        "sha256": "9ae9b28478d067f7e133488b451ca28592ce4e24c4ece3164150dfeed9c9863e"
+      },
+      {
+        "rel": "Evidence/import_tool_mock_report.json",
+        "bytes": 1137,
+        "sha256": "dfc7f7eed9fe0de7bb3d307c90b2dd3f1d0dce87842980c4e9a6106e04a58e41"
+      },
+      {
+        "rel": "Evidence/patch_report.json",
+        "bytes": 7495,
+        "sha256": "f63649fd0e033f27b81cdcf942415201c75d2bd8b47b009d8d31b1b117b0e550"
+      },
+      {
+        "rel": "Evidence/quixel_mesh_report.json",
+        "bytes": 8011,
+        "sha256": "b2e6cee3bf114fff753d28bd5f7e5aff2408a8506200dce47f420871292571b8"
+      },
+      {
+        "rel": "Evidence/quixel_texture_report.json",
+        "bytes": 8986,
+        "sha256": "89effe11a44983471345bf3362effb7beb2ee4089a4f99adc633aef0a80e815e"
+      },
+      {
+        "rel": "Evidence/rollback_drill_report.json",
+        "bytes": 702,
+        "sha256": "5b2dbae8e83989ae2d51f7a76ad1e980a2748f8352350f7da7432eaa4f7062ec"
+      },
+      {
+        "rel": "Evidence/static_verification_report.json",
+        "bytes": 9225,
+        "sha256": "b6e355a54d38e0d091d8ac63df0c889246a8ff4e83146dd476bea919ca9bb0e7"
+      },
+      {
+        "rel": "Evidence/texture_manifest.json",
+        "bytes": 13075,
+        "sha256": "9426467803439504ffe1382c0ab15988aecc42af53227bcaef4b1b64dff2e630"
+      },
+      {
+        "rel": "Governance/baseline_hashes.json",
+        "bytes": 12255,
+        "sha256": "ce74f48ced3bc9c446d5f9052bd464cbe8a0163a5321ee678a67eeebfa3a5195"
+      },
+      {
+        "rel": "Governance/external_changes.json",
+        "bytes": 774,
+        "sha256": "2dd2a23ebd5a846df22c17d4ea43ec8a4e5508b5abeb6ff684117981db588758"
+      },
+      {
+        "rel": "Governance/OWNED_ROOT.json",
+        "bytes": 218,
+        "sha256": "79d531e82f8f838113a39e155916925439c8de963bd5b960b1bc53d72c7700a7"
+      },
+      {
+        "rel": "Patch/Source/ThreeBody/ThreeBodyPendulumArt.inl",
+        "bytes": 22118,
+        "sha256": "469bdf24a2a5739e9f4df5715918b70d37f1a22ca1c9d804309e3571b2685a8d"
+      },
+      {
+        "rel": "Patch/Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+        "bytes": 80618,
+        "sha256": "ab59e3aecc64baafe3994bcd261cf8ba32aaa666cc06ad58f0dc7b3d6f867ecc"
+      },
+      {
+        "rel": "Patch/threebody_pendulum_art.patch",
+        "bytes": 28070,
+        "sha256": "135b9efbb388fbc7876dc429d8693758b2ef449171a93945fe648d9220b475d5"
+      },
+      {
+        "rel": "Previews/01_hero_low_angle.png",
+        "bytes": 986729,
+        "sha256": "36b5c5779d49caa63a0eea37fa9a226175abdc74d31944acef43124873ec3d17"
+      },
+      {
+        "rel": "Previews/02_lintel_saddle_closeup.png",
+        "bytes": 1436600,
+        "sha256": "37e9633da349df1ed9883886fb0f25fe596862c58f14bfefdba1c71c839a7ee2"
+      },
+      {
+        "rel": "Previews/03_bob_cradle_closeup.png",
+        "bytes": 1446438,
+        "sha256": "ba3061307ed83899cdfcd06cf107ee0b0006808311459cd9461c83aac7f071f3"
+      },
+      {
+        "rel": "Previews/04_tower_bearing_closeup.png",
+        "bytes": 1262452,
+        "sha256": "5434938ab08f8491417b1562cc919134758dc021fc3e10ae909a6773758a22d1"
+      },
+      {
+        "rel": "Previews/05_tower_shaft_base_closeup.png",
+        "bytes": 1487191,
+        "sha256": "9c90d372ba19bf238d2b907c56317d8dfde201068d89fdef7d4518e12971a600"
+      },
+      {
+        "rel": "Previews/06_pulley_rig_closeup.png",
+        "bytes": 1209313,
+        "sha256": "7106db66652ed7390a5d779867725d5871f7d6097e63387d7cd2c372a2fe3069"
+      },
+      {
+        "rel": "Previews/07_wide_array.png",
+        "bytes": 1204010,
+        "sha256": "bbc0a36eda61de0f4882f3c16c313226fe2b5a39825a8fc1f9f85e0aba8a6817"
+      },
+      {
+        "rel": "Scripts/01_prep_bob.py",
+        "bytes": 8776,
+        "sha256": "d549aa0283ec1ef396c6d807be0e7d2a2cedf3513097b2b19a816d1d96b662b6"
+      },
+      {
+        "rel": "Scripts/02_build_towers.py",
+        "bytes": 15579,
+        "sha256": "abf906869937700f9e42270cc3cee512ada4fadc339b9c57751cf2599bc336df"
+      },
+      {
+        "rel": "Scripts/03_build_lintel.py",
+        "bytes": 11821,
+        "sha256": "845c4dcfd15c6f2f45b8dfe8d20a78873e7338a023fd52320cc805a227bd5cab"
+      },
+      {
+        "rel": "Scripts/04_build_swing.py",
+        "bytes": 20116,
+        "sha256": "490c849e91fa864dc67285399869c42a25819d8c21380daf5dbbe604838d2f10"
+      },
+      {
+        "rel": "Scripts/05_build_pulley.py",
+        "bytes": 20257,
+        "sha256": "5a49b3652267223a9cc238b193936bfb3f45d4989a5c0c6d096433bd489d1d0c"
+      },
+      {
+        "rel": "Scripts/06_assemble_preview.py",
+        "bytes": 10503,
+        "sha256": "055334476741b77ff90bcf3460c6f601773678d7398f31a1b4425af65b1f83b9"
+      },
+      {
+        "rel": "Scripts/build_delivery_manifest.py",
+        "bytes": 15506,
+        "sha256": "929d0ec8189ae1d6a0312b9c4ecfc035c59956369433d10e2da5f4a9e4da57ae"
+      },
+      {
+        "rel": "Scripts/extract_quixel_meshes.py",
+        "bytes": 3733,
+        "sha256": "2eb8e75a2fe47e6b6b568b8d8a0f8d1ad21558cb323948f9a68d25d92769a905"
+      },
+      {
+        "rel": "Scripts/extract_quixel_textures.py",
+        "bytes": 5035,
+        "sha256": "bf581d576584dbfaeac407e16626d14d48e6348d1cc118698f0b7f067d3c3ac1"
+      },
+      {
+        "rel": "Scripts/fetch_sources.py",
+        "bytes": 6140,
+        "sha256": "4cfea728cf20300ccb24759ec005b9c7de6e0bb7693d2940a37613cd43caadcf"
+      },
+      {
+        "rel": "Scripts/finalize_after_recovery.py",
+        "bytes": 3543,
+        "sha256": "082794da2a27530b149337d35bc41118ad657eb010f81a028851750d1dad144b"
+      },
+      {
+        "rel": "Scripts/make_baseline.py",
+        "bytes": 6051,
+        "sha256": "feb86e99cb3f61e7e8442c161ec5412ea5ce5bd814122e8e1f4dd237358510e7"
+      },
+      {
+        "rel": "Scripts/make_patch_copies.py",
+        "bytes": 12216,
+        "sha256": "726c27a948b94ca95f309b2486cb246f2a8fd794cd55c7534804dd461c25bd0f"
+      },
+      {
+        "rel": "Scripts/pendulum_art_common.py",
+        "bytes": 32007,
+        "sha256": "f8aebe87ac9ce73e3839756f65073c28f5e1bd60684fef0f3026a709162f3aad"
+      },
+      {
+        "rel": "Scripts/prepare_textures.py",
+        "bytes": 6831,
+        "sha256": "de25fb082980c70f9f9093edd4c26f05719caa8eaa50a96e52debacf3b6fc886"
+      },
+      {
+        "rel": "Scripts/rollback_drill.py",
+        "bytes": 4081,
+        "sha256": "13faaeadc664f741a32908443f757653fcedf1c6f4dcfed39a322638e5bf2494"
+      },
+      {
+        "rel": "Scripts/test_import_tool_mock.py",
+        "bytes": 10586,
+        "sha256": "ced48f1c58354cd5ea2d67d8c99bbd7edf1a0b8dd8ea9ea216fc9af3c5e9d08b"
+      },
+      {
+        "rel": "Scripts/verify_pendulumart.py",
+        "bytes": 16154,
+        "sha256": "b1f722f4181e48887415dc599cdedfcafbc21d38846b3cad58031dc261987e58"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B.png",
+        "bytes": 394355,
+        "sha256": "9e5c7ae15b8ba6ef9b82d1a28b6f879f92dfb3bfafa5488625f27944afad9347"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG.blend",
+        "bytes": 1109380,
+        "sha256": "6cc532dd724df771afcfcf15bbd5a047fcabc0912c8091578396e47645ea790f"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG.mtlx",
+        "bytes": 2613,
+        "sha256": "01e984767c259c17e21ead870c05bcea2d9999d56cce2c6e1b967c6eafbcf528"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG.tres",
+        "bytes": 1008,
+        "sha256": "6d24faab51980020b961c75810edad34491bb0c226bd242be14abf80289ecd21"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG.usdc",
+        "bytes": 2961,
+        "sha256": "988da4d0afc70c1738814b31a5fcd3a8b32ef56e3ed12c61e46d2ace1673e7e6"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_Color.jpg",
+        "bytes": 6068466,
+        "sha256": "7a702c4b801d960140a302296adf6f65274e7de18125448269e540ac98be344b"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_Displacement.jpg",
+        "bytes": 2225914,
+        "sha256": "d7c3d69fdfb05ad34fb197048285417f9d6f037b1bb59a7c86d9d27b6a39613e"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_Metalness.jpg",
+        "bytes": 2695110,
+        "sha256": "77e1a13cd47a741d2643247a37ced6973c5435c04230f0376fbf87344787417e"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_NormalDX.jpg",
+        "bytes": 4461154,
+        "sha256": "9e980115abdd69afc04a0bc0e45541bb0e9f0621c0f13055d5845a01defc8377"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_NormalGL.jpg",
+        "bytes": 4459007,
+        "sha256": "1c8d676bdc5af2abb988ba72e9ff69a67548583558d244a81d9baaf1bbc02cd1"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Metal041B/Metal041B_2K-JPG_Roughness.jpg",
+        "bytes": 2591322,
+        "sha256": "6ee17a81fd5b16be3dba2854a1a7ca4a72332c64c349f274c85e9e19e6aa6793"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032.png",
+        "bytes": 372648,
+        "sha256": "d7a4f27c4feeb1c5f2fdededbb7fc31050c8e8d930cc9b4264eb4f8e6c3b4157"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032_2K-JPG.blend",
+        "bytes": 1109428,
+        "sha256": "bfdc05005cd7491bb45ddacab86ebb23e4ef79d33783946aa84bd04ba7db89fc"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032_2K-JPG.mtlx",
+        "bytes": 2242,
+        "sha256": "705636f2be19211488d6ead9b2a88c4864997fdefb6cac3bd014a12e06cee901"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032_2K-JPG.tres",
+        "bytes": 1010,
+        "sha256": "9f42fd336b6fc4b6bf6c4a220d0dd1abe937e0e4851722958cc40d132560f68d"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032_2K-JPG.usdc",
+        "bytes": 2996,
+        "sha256": "2f887a570c2b0775066bff2670d8eabdc8e5ef46376b237fe1ee22e457093040"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032_2K-JPG_AmbientOcclusion.jpg",
+        "bytes": 2081853,
+        "sha256": "cd893b4e784e24ca13b9a57ddc6d686273d55b6cad18503d242bd9daccea3dae"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032_2K-JPG_Color.jpg",
+        "bytes": 4680079,
+        "sha256": "dd2f8efc441b52b8a96ce6e03d03ffb130a589846fffd165aa60c2a22c6cc77f"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032_2K-JPG_Displacement.jpg",
+        "bytes": 856689,
+        "sha256": "4456cd56556386c921543c1cd72cd678bf7abbd7e0534638781b4bd05ed725d5"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032_2K-JPG_NormalDX.jpg",
+        "bytes": 10133034,
+        "sha256": "ca248152a88ad602dbe4a1be70ec90e54f717e9fe8f6333da108d7a3a246f70e"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032_2K-JPG_NormalGL.jpg",
+        "bytes": 10162170,
+        "sha256": "f09ae2be78e5b97c3754fd855362fe6f7df76af13b5b6d0c901245d2a111937a"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock032/Rock032_2K-JPG_Roughness.jpg",
+        "bytes": 2470337,
+        "sha256": "a50adc7310e64d68a4c9a93fd45e78f19441218f10342c934d888120f03053e6"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049.png",
+        "bytes": 450438,
+        "sha256": "3541bed5ff68bc472c18d41dc804321fed1bf41ff02eb31466ac660d57a5b121"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049_2K-JPG.blend",
+        "bytes": 1109012,
+        "sha256": "08967556e1b4135098d50a2d68ec3ff98af909243b28018fae17a15361cbcf6f"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049_2K-JPG.mtlx",
+        "bytes": 2242,
+        "sha256": "6224426a98fbcf13e5f4810c93ef9abd44868356d142080caed060c54250f924"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049_2K-JPG.tres",
+        "bytes": 1010,
+        "sha256": "82dff0a381b4c2fd685ad7cbae7e3b47b95096c4209578fce1639c791ee1575a"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049_2K-JPG.usdc",
+        "bytes": 2970,
+        "sha256": "ab4de789191a4de705ede18a4b6377592429735a494f1454a2b4961049cbce8f"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049_2K-JPG_AmbientOcclusion.jpg",
+        "bytes": 2055861,
+        "sha256": "b2a561598c9f454c3ad14e85377546d147640badb58e05c932cbc2346c1e6f3f"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049_2K-JPG_Color.jpg",
+        "bytes": 5446195,
+        "sha256": "390418ae8d58b19b0709f25ba4833c0c933ec70cd5701953b4e1f158dbdcc8e5"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049_2K-JPG_Displacement.jpg",
+        "bytes": 1079991,
+        "sha256": "2750c674d73cd4a1692ae9e3453cf3055de5835e850d1202d65221e46e1e6663"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049_2K-JPG_NormalDX.jpg",
+        "bytes": 9474537,
+        "sha256": "a0970cf52df9402b832ec685f24d22b9d4a9f09bb7d1d984330bcf832fca311f"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049_2K-JPG_NormalGL.jpg",
+        "bytes": 9467473,
+        "sha256": "8006b95e1c6150425364482d3d7e7fbafe263edfec179e1d48b6556d17d36b2e"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock049/Rock049_2K-JPG_Roughness.jpg",
+        "bytes": 2563100,
+        "sha256": "636d96e8f9ad93626c06d2c13e43aad1c63a8ed0565d132ad053516ae0e5fc39"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061.png",
+        "bytes": 336674,
+        "sha256": "4361fd060ecd5697a5027111e5587309338c1a59fb0e0eb8377ff4b0610bc06c"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG.blend",
+        "bytes": 1109428,
+        "sha256": "028b2620f2d02ffd838b90922d338dd886dd0aecadfb6425f9e9d3ca347efcea"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG.mtlx",
+        "bytes": 2242,
+        "sha256": "e80389f0cb0d65996b7367ba823757765829f7263560041ba3c8815947fb1e0d"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG.tres",
+        "bytes": 1010,
+        "sha256": "03e8f3760eee6ead2b3692c49f71556579a35c4a56738e0ae6f0e8c66ab0895c"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG.usdc",
+        "bytes": 2996,
+        "sha256": "d9fab6d99364c9e4f9d441abfcbdc8c44361ca6c24c71ea2fc8412ac23a87d52"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_AmbientOcclusion.jpg",
+        "bytes": 1775952,
+        "sha256": "fead7e9c5d537e3df056912959c0c32d8d1f248c50d3092955ba24a6a892adb7"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_Color.jpg",
+        "bytes": 3686697,
+        "sha256": "e5e3f7c1dfe274e5b1e4bb2fc06d7fbda0fe9e06463bc74ce5f2cb2af7550b86"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_Displacement.jpg",
+        "bytes": 725068,
+        "sha256": "946c300ab921f5f2bc7565f3ade124cab9486b91d6cf460663666f2df7de3e70"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_NormalDX.jpg",
+        "bytes": 6581552,
+        "sha256": "d0033f04db040e374acc0a959ac98adb2e27bd4d8cbd18aa147e8db05000bdf5"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_NormalGL.jpg",
+        "bytes": 6571324,
+        "sha256": "cfe36360a8c64bdcdcd8967aac03c46c3f51b5f02441ea60e678c1f050033cc7"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rock061/Rock061_2K-JPG_Roughness.jpg",
+        "bytes": 2794938,
+        "sha256": "aba6b1656172044917273eb152644411e8cafb060222424ea899b2d6d7e97a13"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001.png",
+        "bytes": 386702,
+        "sha256": "0e9a649339ed729d2d9c788d18c95a625fb8c1bcd77396a254a8478fa336d9a3"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001_2K-JPG.blend",
+        "bytes": 1109380,
+        "sha256": "1b142a3b07cf733e8397cf47c22baac4a66559fdaef6bc48431f3cb08d237197"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001_2K-JPG.mtlx",
+        "bytes": 2577,
+        "sha256": "71c674519c8ac266c6030b31ffb9d2e2ad2ca2033ba475b55ae3575cf9df7d88"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001_2K-JPG.tres",
+        "bytes": 998,
+        "sha256": "692ebd2dc1729644d5486ee5f7fbfff3dab1b45692d39bf75e77bb71ff10372c"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001_2K-JPG.usdc",
+        "bytes": 2960,
+        "sha256": "6338418fa30864dccb4704625d08a822788dbd1ff89982df4fb57c2a731edc2c"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001_2K-JPG_Color.jpg",
+        "bytes": 2109415,
+        "sha256": "b3c6341dd0dbda13747fa4c652eb53a3774900368899b89bb1286475a13a4808"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001_2K-JPG_Displacement.jpg",
+        "bytes": 627327,
+        "sha256": "14243258e34bbb32e1db03bc798785543e1bc0f9d1c0f7ff37e7f45a728bd5b8"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001_2K-JPG_Metalness.jpg",
+        "bytes": 8353,
+        "sha256": "b2875438bec606de909a3211fb014b5d9f58760e5f08edb5091a1e9f0ec65da6"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001_2K-JPG_NormalDX.jpg",
+        "bytes": 3540507,
+        "sha256": "a9c4ceef4ef13321ab2033f6716637cff7cc3e47b111a95cd6d792ba6af4fc3b"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001_2K-JPG_NormalGL.jpg",
+        "bytes": 3494870,
+        "sha256": "af23f9a1753b2eba9720df538378b6817e7c32f213872043c1c7f1c629f75827"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope001/Rope001_2K-JPG_Roughness.jpg",
+        "bytes": 901933,
+        "sha256": "73bfe960cf7210623b9c11fd8da1a090115dfa075d946d4bb3177de2cfb52cfb"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003.png",
+        "bytes": 405116,
+        "sha256": "1da1c782a7e523825784f403a878e0b8ecc7b87e6de60bb725ec1810cbf47457"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG.blend",
+        "bytes": 1109588,
+        "sha256": "007416f424417904222b5baa527aa11551ccaacefdd4a2ad7ff2c0d15fae35c1"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG.mtlx",
+        "bytes": 2577,
+        "sha256": "68b0cd3e12eb9429ec2d12d9079e7549862d3010f11cc56e19668dd480400d73"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG.tres",
+        "bytes": 998,
+        "sha256": "48ef08cbbc87004135188177f6fed5918254d2d61b290fb4ec5913b1c83b788e"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG.usdc",
+        "bytes": 2980,
+        "sha256": "2deb5ef7967c0d19cf67cde7a0a50e1596d3dcc9cb41e927ef4f36e3480ae799"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_Color.jpg",
+        "bytes": 2590835,
+        "sha256": "aa86397f355b70a15931b8b90f4cee1cae9f1b6cbc768e7d36f2bffd1d31d33f"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_Displacement.jpg",
+        "bytes": 633471,
+        "sha256": "d92acb53f9ce310b1d95751feb24b154c4e988a82de353f05da24eee958e19bb"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_Metalness.jpg",
+        "bytes": 8353,
+        "sha256": "b2875438bec606de909a3211fb014b5d9f58760e5f08edb5091a1e9f0ec65da6"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_NormalDX.jpg",
+        "bytes": 3659991,
+        "sha256": "ae1d1613b7651ebf647ebd0b9ea0e7281b721ae2630b9227d65b190f38a4a1d6"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_NormalGL.jpg",
+        "bytes": 3615406,
+        "sha256": "5d136f81c951202ffc3af224f0e63a7ed4cf8f2ba59b8f708376f5894757f0b8"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Rope003/Rope003_2K-JPG_Roughness.jpg",
+        "bytes": 921935,
+        "sha256": "79319058ec516502062bae6f4b9599bd3fb1230c3edd5a51a700c0b7a74abb38"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Wood051/Wood051.png",
+        "bytes": 278339,
+        "sha256": "d128ce328d97614d3c31b75491a89dd71f0579f607bfb79b7db2c3b68e4cf999"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG.blend",
+        "bytes": 1098996,
+        "sha256": "ac24e3a2e1f0c274babee333c4f189d67e801dde8150c2f832a6561ad4405a5e"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG.mtlx",
+        "bytes": 2242,
+        "sha256": "b5283385537cb5a17d9673d2a6902acbe23facca34a58edebf6f3a7573d65122"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG.tres",
+        "bytes": 800,
+        "sha256": "464314fb8dfb074feba4ff5e2b7da1dc1b0fa17903d970cc154bcddea582cb69"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG.usdc",
+        "bytes": 2882,
+        "sha256": "14724c5bc27100d6de0144e0368f975b1bda7a51cc59cd4d52e109878a6bdffd"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_Color.jpg",
+        "bytes": 3327336,
+        "sha256": "c6d61f6bfd2537f7dcb8e4c2264f77e3d8fdfbca14dcf5ff7bade7637d2125b5"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_Displacement.jpg",
+        "bytes": 2081970,
+        "sha256": "45d7ed4db0f22c37fa7c1f559083ecc364f760abdca8d0c65d16ead163de61c3"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_NormalDX.jpg",
+        "bytes": 6750741,
+        "sha256": "ba93c1a4611a705f8cf0b57d462a7dff90975ec55d4df6c03f86bb15dce6285b"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_NormalGL.jpg",
+        "bytes": 6731980,
+        "sha256": "3b175af16c417245ff8fa950de0f7dee6fc77804845825d7d5b988b30946e5e8"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/Wood051/Wood051_2K-JPG_Roughness.jpg",
+        "bytes": 2875502,
+        "sha256": "b4855f803bbbad6fbe8a78d514f453ba1c9989b2972775f46f835402de302b44"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/zips/Metal041B_2K-JPG.zip",
+        "bytes": 24013330,
+        "sha256": "5930fb7ed48e2e0ba4bd3749b689d966d0c7dc09a833e0f434a74d2acc92b024"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/zips/Rock032_2K-JPG.zip",
+        "bytes": 31874352,
+        "sha256": "0afa1ef1d9cf4b7cb159001395534634f0daf13b0025b00efe9cc0680328f8bd"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/zips/Rock049_2K-JPG.zip",
+        "bytes": 31654901,
+        "sha256": "34e0aca383744e3d62aee1cad83b933e7bc51308939d72aae05dbe060a7ebe5e"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/zips/Rock061_2K-JPG.zip",
+        "bytes": 23589857,
+        "sha256": "34d15ee39ed72be031adf88d6218e4ddbaf2e6560116ccb3a928e3b64a2228c3"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/zips/Rope001_2K-JPG.zip",
+        "bytes": 12187172,
+        "sha256": "598e49d2007e02e3d801050c33617e9359df4a91f94dfd98cb5dee36548ab9db"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/zips/Rope003_2K-JPG.zip",
+        "bytes": 12953452,
+        "sha256": "e3476ef7840b1ed18e69f29f6ab14dc3dabccd38c03c496ebc54693c51e2a2af"
+      },
+      {
+        "rel": "SourceAssets/ambientCG/zips/Wood051_2K-JPG.zip",
+        "bytes": 23152632,
+        "sha256": "ef50cd051a1d998bf2a03e243e991474415d948af6d4b76d291c937654c97d4b"
+      },
+      {
+        "rel": "SourceAssets/ASSETMCP/Wood051/Wood051_1K-JPG_Color.jpg",
+        "bytes": 871537,
+        "sha256": "f3c6c5456457e8d05c1fee4d2f186f41d0aea2b8a06859b69ce2934e11aa8798"
+      },
+      {
+        "rel": "SourceAssets/ASSETMCP/Wood051/Wood051_1K-JPG_Displacement.jpg",
+        "bytes": 604880,
+        "sha256": "a852d76befbdb66cf17f1b4a18663f4b1fb2c0de03929a4c74752a688e23ff10"
+      },
+      {
+        "rel": "SourceAssets/ASSETMCP/Wood051/Wood051_1K-JPG_NormalDX.jpg",
+        "bytes": 1586919,
+        "sha256": "d7150fef4d516fecfb2e48eb956aa2c8e52dd40802910fb78c40674d8cd29f0e"
+      },
+      {
+        "rel": "SourceAssets/ASSETMCP/Wood051/Wood051_1K-JPG_Roughness.jpg",
+        "bytes": 680793,
+        "sha256": "b5736b940d721b49922cb14eebd52fd34f134b7ef99331ecf28565ce40358098"
+      },
+      {
+        "rel": "SourceAssets/metadata/sources_manifest.json",
+        "bytes": 16930,
+        "sha256": "50d4d0652d79d206eb41cc661f4b09d76e4644c55185c376234f099d67f65d57"
+      },
+      {
+        "rel": "SourceAssets/Quixel/Textures/T_Pendulum_Bob_D.png",
+        "bytes": 5235397,
+        "sha256": "ead56d45587f36ce3e165f33a3ab04978c602e7c31f9b6d3a23645e15d27e673"
+      },
+      {
+        "rel": "SourceAssets/Quixel/Textures/T_Pendulum_Bob_N.png",
+        "bytes": 7269230,
+        "sha256": "40fa841908e3eadd1e212243ab88a0a8f7fd778a8892758c0ab3c5b00f07185b"
+      },
+      {
+        "rel": "SourceAssets/Quixel/Textures/T_Pendulum_Bob_R.png",
+        "bytes": 1204218,
+        "sha256": "32b10b3d257c049fab5ed9cac73cd87738027df6b8803cc3d33a769dc2987e25"
+      },
+      {
+        "rel": "SourceAssets/Quixel/Textures/T_Pendulum_RopeCoil_D.png",
+        "bytes": 6692504,
+        "sha256": "d77c32d8b9ae72ab992c4b16531c4a217a854d9f56f249eab7ec59baf31d3a20"
+      },
+      {
+        "rel": "SourceAssets/Quixel/Textures/T_Pendulum_RopeCoil_N.png",
+        "bytes": 8156085,
+        "sha256": "8b65bf8ccab222d4566812188df1334150d21eca3683e0a32627402e2af1b01f"
+      },
+      {
+        "rel": "SourceAssets/Quixel/Textures/T_Pendulum_Stone_D.png",
+        "bytes": 5000281,
+        "sha256": "9aa7c90ad5a8465b10e551745c94c406942ac5cf981aec3e145acddce7becb7d"
+      },
+      {
+        "rel": "SourceAssets/Quixel/Textures/T_Pendulum_Stone_N.png",
+        "bytes": 6785023,
+        "sha256": "3285eaa28ca955055caeca3a9d5a3b26e5fb805016847af2788b368a3becfe71"
+      },
+      {
+        "rel": "SourceAssets/Quixel/Textures/T_Pendulum_Stone_R.png",
+        "bytes": 1115416,
+        "sha256": "eaf108cd6e248da39ad4e5bbaf95eda5dd6b2a05a8ac2661cd866f366a1cc762"
+      },
+      {
+        "rel": "Tools/apply_pendulum_art.py",
+        "bytes": 4937,
+        "sha256": "57706eb05b1de5623bddd6f0cc9421e2da498609e59ed00fd25160576c51c60b"
+      },
+      {
+        "rel": "Tools/import_pendulum_art_ue.py",
+        "bytes": 23912,
+        "sha256": "08c9f3cbb9be9498a0295380f50dc4ca684e14a46c580466403bf984c1513ca6"
+      },
+      {
+        "rel": "Tools/rollback_content_ue.py",
+        "bytes": 1184,
+        "sha256": "ef8299b9fad21c59c46a596fa04bbbdbcf2a063625d50ceed7929b4dbad61097"
+      },
+      {
+        "rel": "Tools/rollback_pendulum_art.py",
+        "bytes": 2597,
+        "sha256": "555cdae8620af55cfb7b1ad39b341bae675b03e1528e47bb45b105f492d6ea70"
+      },
+      {
+        "rel": "Work/bob_tris.npy",
+        "bytes": 360128,
+        "sha256": "bc21bc0bdef1d104c8a5b6e2af54ad0d3b407b444b66be2dda131e9d4ec51cbb"
+      },
+      {
+        "rel": "Work/bob_verts.npy",
+        "bytes": 180152,
+        "sha256": "8b67c2737cf089aaaaac954ed3c95b6704856a33a57e77819c53fe774eaa5848"
+      },
+      {
+        "rel": "Work/inspect_orig.py",
+        "bytes": 338,
+        "sha256": "282b83eceeadbe4570e9e8c565f2a53813b8c18a3cad52478fedefba3e41ffcc"
+      },
+      {
+        "rel": "Work/intermediate_glb/SM_OpeningArt_Bob.raw.glb",
+        "bytes": 2024492,
+        "sha256": "ef11cb5d60d2b66c85f55f1b254619c66824e5232fab98984bc2bb8c197e2e05"
+      },
+      {
+        "rel": "Work/intermediate_glb/SM_OpeningArt_RopeCoil.raw.glb",
+        "bytes": 108001264,
+        "sha256": "62a5090cf20d8a83bc680531b1d6e498993ba90ce8178f6530ec0de20c1182aa"
+      },
+      {
+        "rel": "Work/intermediate_glb/SM_OpeningArt_WoodBeam.raw.glb",
+        "bytes": 32400820,
+        "sha256": "48d462498d9897fb61c85a29576a55b32dc4e75ab9b299ccaecf426494e5cc17"
+      },
+      {
+        "rel": "Work/intermediate_glb/SM_OpeningArt_WoodPole.raw.glb",
+        "bytes": 2945320,
+        "sha256": "2313308d61e8a50aaefec4a54f56a9e4b83df0349dd07cc02c2763d5ecd22679"
+      },
+      {
+        "rel": "Work/PreviewCandidates/beach_boulder_D.png",
+        "bytes": 1446265,
+        "sha256": "d7228062949669e22fb7a21ac4dcbd10d6d181e619211bd2565aed4d84a2a2c2"
+      },
+      {
+        "rel": "Work/PreviewCandidates/limestone_slab_D.png",
+        "bytes": 1320165,
+        "sha256": "2066ff51995ff58d36b13d9e56b3251018eb458df0474af92d14955e6622b03f"
+      },
+      {
+        "rel": "Work/PreviewCandidates/modular_ruins_wall_D.png",
+        "bytes": 1872015,
+        "sha256": "973368fb598c20b8f4c7b886b98bf085ebb23f45a977933a070b869313742e11"
+      },
+      {
+        "rel": "Work/PreviewCandidates/modular_ruins_wall_N.png",
+        "bytes": 1875791,
+        "sha256": "0856daeb21684a6980c122814d2fb08300f7fffe30b355fd8ab732f10c348f79"
+      },
+      {
+        "rel": "Work/PreviewCandidates/nordic_D.png",
+        "bytes": 2673982,
+        "sha256": "6b4a0dddf3739cb7ac26881decaf5381a2322e1750860b34a9ef15bce3ecfced"
+      },
+      {
+        "rel": "Work/PreviewCandidates/stone_structure_D.png",
+        "bytes": 2173427,
+        "sha256": "90214d4c02dcac7d573fbf9f358226477c766be90857aab64fcd18e84f855a17"
+      },
+      {
+        "rel": "Work/PreviewCandidates/worn_wood_D.png",
+        "bytes": 1902074,
+        "sha256": "c9db6815a6ec2903bc6790fba24f0341097b442e8c7903d53298bfba10d0c21a"
+      },
+      {
+        "rel": "Work/pycache_check.pyc",
+        "bytes": 5030,
+        "sha256": "0257b5dc224cf8dce29514d106dcc38f6e4b6a6828551d7ab6db688550c6571c"
+      }
+    ]
+  }
+}

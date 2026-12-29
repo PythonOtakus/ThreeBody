@@ -1,0 +1,573 @@
+{
+  "schema": 1,
+  "pass": "DARK_RUINS_PASS01",
+  "generated_by": "Tools/DarkRuinsPass01/build_dark_ruins_pass01.py",
+  "naming": "ThreeBody",
+  "truth": {
+    "source": "Dark Ruins Megascans Sample (Quixel, owned personal licence; copied complete to Stage/Fab/DarkRuinsSample)",
+    "selection": "仅 4 个轻量扫描网格（1 岩壁 + 1 开裂岩板 + 2 碎石，共 3.04 MiB；均保留原资产 4–5 级 LOD 与 Nanite 开关，未改网格）；不复制任何示例贴图/材质/VT/关卡/整包",
+    "material": "工程内新建轻量 UV0 PBR 材质 M_ChaogeDarkRuinsRock（复用已有 2K 岩石贴图 T_Chaoge_Rock_D/N/R）；原 /Game/MS/3D 路径下为轻量中继 MI，无大贴图、无虚拟纹理、无示例主材质依赖",
+    "hook": "ThreeBodyWorldDirector.cpp 包含 ThreeBodyDarkRuinsPass01.inl（Reset/Build/Tick），数据驱动；接近 G 洞门或 G 预览时懒加载，A–B 不加载",
+    "layout": "夹道式岩壁：两片 21m 长岩壁沿洞门外两侧展开（位于金字塔平面之外，避免与金字塔穿插），内侧面距平台 ≥0.45m、距卫士 ≥1.5m，碎石半埋于岩壁脚；无碰撞/无重叠/不参与导航/不挡金线；不进入 A–B 主线"
+  },
+  "assets": [
+    {
+      "id": "quarry_cliff",
+      "mesh": "/Game/MS/3D/Quarry_Cliff_ubhubhyda/Smart/SM_ubhubhyda_Smart_N1.SM_ubhubhyda_Smart_N1",
+      "relay_mi": "/Game/MS/3D/Quarry_Cliff_ubhubhyda/Smart/MI_ubhubhyda_Smart.MI_ubhubhyda_Smart",
+      "sample_origin": "MS/3D/Quarry_Cliff_ubhubhyda/Smart/SM_ubhubhyda_Smart_N1.uasset",
+      "tris_lod0": 4615,
+      "note": "风化采石场岩壁段（长 13.8m × 厚 5.6m × 高 6.6m，4 LOD，资产保留 Nanite 开关未改；原始软件贴图/VT 主材质未复制，改由工程 2K 岩石材质中继）。"
+    },
+    {
+      "id": "cracked_cliff",
+      "mesh": "/Game/MS/3D/Cracked_Nordic_Beach_Cliff_ulypfbkqa/SM_Cracked_Nordic_Beach_Cliff_ulypfbkqa_01_N1.SM_Cracked_Nordic_Beach_Cliff_ulypfbkqa_01_N1",
+      "relay_mi": "/Game/MS/3D/Cracked_Nordic_Beach_Cliff_ulypfbkqa/MI_Cracked_Nordic_Beach_Cliff_ulypfbkqa.MI_Cracked_Nordic_Beach_Cliff_ulypfbkqa",
+      "sample_origin": "MS/3D/Cracked_Nordic_Beach_Cliff_ulypfbkqa/SM_Cracked_Nordic_Beach_Cliff_ulypfbkqa_01_N1.uasset",
+      "tris_lod0": 5574,
+      "note": "开裂岩板/崩落岩块（3.2m × 5.7m × 1.0m 扁平体，5 LOD），半埋作崖脚崩落石板。"
+    },
+    {
+      "id": "rock_a",
+      "mesh": "/Game/MS/3D/Nordic_Beach_Rock_vgjjbfvmw/SM_Nordic_Beach_Rock_vgjjbfvmw_01_N1.SM_Nordic_Beach_Rock_vgjjbfvmw_01_N1",
+      "relay_mi": "/Game/MS/3D/Nordic_Beach_Rock_vgjjbfvmw/MI_Nordic_Beach_Rock_vgjjbfvmw.MI_Nordic_Beach_Rock_vgjjbfvmw",
+      "sample_origin": "MS/3D/Nordic_Beach_Rock_vgjjbfvmw/SM_Nordic_Beach_Rock_vgjjbfvmw_01_N1.uasset",
+      "tris_lod0": 446,
+      "note": "2K 扫描碎石 A（24×21×15cm，4 LOD，保留 Nanite 开关），运行时按 2–4× 缩放作崖脚碎石；不复制 14.8MB 原始法线。"
+    },
+    {
+      "id": "rock_b",
+      "mesh": "/Game/MS/3D/Nordic_Beach_Rock_vgjicivmw/SM_Nordic_Beach_Rock_vgjicivmw_01_N1.SM_Nordic_Beach_Rock_vgjicivmw_01_N1",
+      "relay_mi": "/Game/MS/3D/Nordic_Beach_Rock_vgjicivmw/MI_Nordic_Beach_Rock_vgjicivmw.MI_Nordic_Beach_Rock_vgjicivmw",
+      "sample_origin": "MS/3D/Nordic_Beach_Rock_vgjicivmw/SM_Nordic_Beach_Rock_vgjicivmw_01_N1.uasset",
+      "tris_lod0": 490,
+      "note": "2K 扫描碎石 B（27×19×17cm，4 LOD），与碎石 A 交替摆放；不复制 15.4MB 原始法线。"
+    }
+  ],
+  "performance": {
+    "preload_radius_cm": 14000.0,
+    "active_radius_cm": 14000.0,
+    "cull_distance_cm": 16000.0
+  },
+  "portal_center_cm": [
+    66065.0,
+    -14860.78,
+    3903.0
+  ],
+  "portal_frame": {
+    "x_m": 661.5,
+    "z_m": -151.9,
+    "normal": [
+      -0.25,
+      0.9683
+    ],
+    "lateral_axis": [
+      -0.9683,
+      -0.25
+    ],
+    "tangent_yaw_deg": -165.523,
+    "normal_yaw_deg": 104.477,
+    "platform_top_y_m": 37.88,
+    "platform_depth_m": [
+      0.7,
+      5.1
+    ],
+    "platform_half_width_m": 4.9
+  },
+  "rocks": [
+    {
+      "id": "cliff_flank_R",
+      "role": "夹道风化岩壁·右卫士侧（洞门左侧）",
+      "asset": "quarry_cliff",
+      "portal_depth_m": 1.5,
+      "portal_lateral_m": -10.1,
+      "loc_cm": [
+        67090.48,
+        -14792.26,
+        3747.58
+      ],
+      "rot_deg": [
+        0.0,
+        87.78,
+        0.0
+      ],
+      "scale": [
+        1.5,
+        1.12,
+        1.46
+      ],
+      "ground_m": 37.666,
+      "cast_shadow": true
+    },
+    {
+      "id": "cliff_flank_L",
+      "role": "夹道风化岩壁·左卫士侧（洞门右侧）",
+      "asset": "quarry_cliff",
+      "portal_depth_m": 1.5,
+      "portal_lateral_m": 10.1,
+      "loc_cm": [
+        65134.52,
+        -15297.26,
+        3742.34
+      ],
+      "rot_deg": [
+        0.0,
+        301.18,
+        0.0
+      ],
+      "scale": [
+        1.5,
+        1.12,
+        1.46
+      ],
+      "ground_m": 37.614,
+      "cast_shadow": true
+    },
+    {
+      "id": "slab_R",
+      "role": "崩落开裂岩板·右",
+      "asset": "cracked_cliff",
+      "portal_depth_m": 6.3,
+      "portal_lateral_m": -9.35,
+      "loc_cm": [
+        66897.86,
+        -14346.22,
+        3808.0
+      ],
+      "rot_deg": [
+        6.0,
+        289.78,
+        10.0
+      ],
+      "scale": [
+        1.05,
+        1.05,
+        1.35
+      ],
+      "ground_m": 37.73,
+      "cast_shadow": true
+    },
+    {
+      "id": "slab_L",
+      "role": "崩落开裂岩板·左",
+      "asset": "cracked_cliff",
+      "portal_depth_m": 4.4,
+      "portal_lateral_m": 9.9,
+      "loc_cm": [
+        65081.38,
+        -15011.45,
+        3790.29
+      ],
+      "rot_deg": [
+        -5.0,
+        271.18,
+        -8.0
+      ],
+      "scale": [
+        0.98,
+        0.98,
+        1.22
+      ],
+      "ground_m": 37.601,
+      "cast_shadow": true
+    },
+    {
+      "id": "rb_R_01",
+      "role": "崖脚碎石",
+      "asset": "rock_b",
+      "portal_depth_m": 1.9,
+      "portal_lateral_m": -6.2,
+      "loc_cm": [
+        66702.85,
+        -14851.02,
+        3777.31
+      ],
+      "rot_deg": [
+        8.0,
+        24.0,
+        -10.0
+      ],
+      "scale": [
+        3.4,
+        3.4,
+        3.4
+      ],
+      "ground_m": 37.653,
+      "cast_shadow": true
+    },
+    {
+      "id": "rb_R_02",
+      "role": "崖脚碎石",
+      "asset": "rock_a",
+      "portal_depth_m": 0.92,
+      "portal_lateral_m": -5.88,
+      "loc_cm": [
+        66696.36,
+        -14953.92,
+        3773.75
+      ],
+      "rot_deg": [
+        -10.0,
+        133.0,
+        6.0
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ground_m": 37.642,
+      "cast_shadow": true
+    },
+    {
+      "id": "rb_R_03",
+      "role": "崖脚碎石",
+      "asset": "rock_a",
+      "portal_depth_m": 2.82,
+      "portal_lateral_m": -6.88,
+      "loc_cm": [
+        66745.69,
+        -14744.94,
+        3778.74
+      ],
+      "rot_deg": [
+        5.0,
+        250.0,
+        14.0
+      ],
+      "scale": [
+        3.8,
+        3.8,
+        3.8
+      ],
+      "ground_m": 37.666,
+      "cast_shadow": false
+    },
+    {
+      "id": "rb_R_04",
+      "role": "崖脚碎石",
+      "asset": "rock_b",
+      "portal_depth_m": 1.42,
+      "portal_lateral_m": -6.88,
+      "loc_cm": [
+        66780.69,
+        -14880.5,
+        3779.28
+      ],
+      "rot_deg": [
+        -6.0,
+        78.0,
+        -8.0
+      ],
+      "scale": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "ground_m": 37.651,
+      "cast_shadow": true
+    },
+    {
+      "id": "rb_R_05",
+      "role": "崖脚碎石",
+      "asset": "rock_a",
+      "portal_depth_m": 3.62,
+      "portal_lateral_m": -7.38,
+      "loc_cm": [
+        66774.11,
+        -14654.98,
+        3778.02
+      ],
+      "rot_deg": [
+        10.0,
+        190.0,
+        3.0
+      ],
+      "scale": [
+        3.2,
+        3.2,
+        3.2
+      ],
+      "ground_m": 37.678,
+      "cast_shadow": false
+    },
+    {
+      "id": "rb_R_06",
+      "role": "崖脚碎石",
+      "asset": "rock_b",
+      "portal_depth_m": 2.42,
+      "portal_lateral_m": -7.48,
+      "loc_cm": [
+        66813.79,
+        -14768.67,
+        3781.39
+      ],
+      "rot_deg": [
+        -8.0,
+        310.0,
+        -12.0
+      ],
+      "scale": [
+        4.2,
+        4.2,
+        4.2
+      ],
+      "ground_m": 37.665,
+      "cast_shadow": true
+    },
+    {
+      "id": "rb_R_07",
+      "role": "崖脚碎石",
+      "asset": "rock_a",
+      "portal_depth_m": 4.52,
+      "portal_lateral_m": -7.58,
+      "loc_cm": [
+        66770.97,
+        -14562.83,
+        3778.55
+      ],
+      "rot_deg": [
+        6.0,
+        45.0,
+        9.0
+      ],
+      "scale": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "ground_m": 37.69,
+      "cast_shadow": false
+    },
+    {
+      "id": "rb_R_08",
+      "role": "崖脚碎石",
+      "asset": "rock_b",
+      "portal_depth_m": 3.22,
+      "portal_lateral_m": -5.88,
+      "loc_cm": [
+        66638.86,
+        -14731.21,
+        3774.86
+      ],
+      "rot_deg": [
+        0.0,
+        160.0,
+        0.0
+      ],
+      "scale": [
+        2.4,
+        2.4,
+        2.4
+      ],
+      "ground_m": 37.664,
+      "cast_shadow": false
+    },
+    {
+      "id": "rb_L_01",
+      "role": "崖脚碎石",
+      "asset": "rock_a",
+      "portal_depth_m": 1.82,
+      "portal_lateral_m": 6.18,
+      "loc_cm": [
+        65506.09,
+        -15168.27,
+        3771.98
+      ],
+      "rot_deg": [
+        -7.0,
+        140.0,
+        11.0
+      ],
+      "scale": [
+        3.2,
+        3.2,
+        3.2
+      ],
+      "ground_m": 37.618,
+      "cast_shadow": true
+    },
+    {
+      "id": "rb_L_02",
+      "role": "崖脚碎石",
+      "asset": "rock_b",
+      "portal_depth_m": 0.86,
+      "portal_lateral_m": 5.82,
+      "loc_cm": [
+        65564.95,
+        -15252.23,
+        3771.64
+      ],
+      "rot_deg": [
+        8.0,
+        265.0,
+        -6.0
+      ],
+      "scale": [
+        2.8,
+        2.8,
+        2.8
+      ],
+      "ground_m": 37.617,
+      "cast_shadow": true
+    },
+    {
+      "id": "rb_L_03",
+      "role": "崖脚碎石",
+      "asset": "rock_b",
+      "portal_depth_m": 2.62,
+      "portal_lateral_m": 6.78,
+      "loc_cm": [
+        65427.99,
+        -15105.81,
+        3774.36
+      ],
+      "rot_deg": [
+        -4.0,
+        20.0,
+        -13.0
+      ],
+      "scale": [
+        3.6,
+        3.6,
+        3.6
+      ],
+      "ground_m": 37.616,
+      "cast_shadow": false
+    },
+    {
+      "id": "rb_L_04",
+      "role": "崖脚碎石",
+      "asset": "rock_a",
+      "portal_depth_m": 1.32,
+      "portal_lateral_m": 6.78,
+      "loc_cm": [
+        65460.49,
+        -15231.68,
+        3773.83
+      ],
+      "rot_deg": [
+        8.0,
+        95.0,
+        5.0
+      ],
+      "scale": [
+        3.8,
+        3.8,
+        3.8
+      ],
+      "ground_m": 37.617,
+      "cast_shadow": true
+    },
+    {
+      "id": "rb_L_05",
+      "role": "崖脚碎石",
+      "asset": "rock_b",
+      "portal_depth_m": 3.52,
+      "portal_lateral_m": 7.18,
+      "loc_cm": [
+        65366.76,
+        -15028.66,
+        3775.55
+      ],
+      "rot_deg": [
+        -9.0,
+        205.0,
+        -4.0
+      ],
+      "scale": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "ground_m": 37.614,
+      "cast_shadow": false
+    },
+    {
+      "id": "rb_L_06",
+      "role": "崖脚碎石",
+      "asset": "rock_a",
+      "portal_depth_m": 2.24,
+      "portal_lateral_m": 7.34,
+      "loc_cm": [
+        65383.27,
+        -15156.6,
+        3774.34
+      ],
+      "rot_deg": [
+        7.0,
+        330.0,
+        10.0
+      ],
+      "scale": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "ground_m": 37.616,
+      "cast_shadow": true
+    },
+    {
+      "id": "rb_L_07",
+      "role": "崖脚碎石",
+      "asset": "rock_b",
+      "portal_depth_m": 4.42,
+      "portal_lateral_m": 7.38,
+      "loc_cm": [
+        65324.89,
+        -14946.51,
+        3772.19
+      ],
+      "rot_deg": [
+        -5.0,
+        60.0,
+        -7.0
+      ],
+      "scale": [
+        3.2,
+        3.2,
+        3.2
+      ],
+      "ground_m": 37.609,
+      "cast_shadow": false
+    },
+    {
+      "id": "rb_L_08",
+      "role": "崖脚碎石",
+      "asset": "rock_a",
+      "portal_depth_m": 3.12,
+      "portal_lateral_m": 5.82,
+      "loc_cm": [
+        65508.45,
+        -15033.39,
+        3769.5
+      ],
+      "rot_deg": [
+        0.0,
+        175.0,
+        5.0
+      ],
+      "scale": [
+        2.4,
+        2.4,
+        2.4
+      ],
+      "ground_m": 37.618,
+      "cast_shadow": false
+    }
+  ],
+  "validation": {
+    "rock_count": 20,
+    "cliff_count": 2,
+    "slab_count": 2,
+    "rubble_count": 16,
+    "mesh_payload_bytes": 3186228,
+    "instances_tris_lod0_sum": 27866,
+    "collision_components": 0,
+    "new_textures": 0,
+    "virtual_textures": 0,
+    "min_platform_edge_gap_m": 0.533,
+    "min_gold_route_clearance_m": 1.651,
+    "min_guard_clearance_m": 1.398
+  }
+}

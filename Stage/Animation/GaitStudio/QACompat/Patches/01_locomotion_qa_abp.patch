@@ -1,0 +1,67 @@
+--- a/Tools/LocomotionQA/locomotion_qa.py
++++ b/Tools/LocomotionQA/locomotion_qa.py
+@@ -229,9 +229,13 @@
+     try:
+         inst = src.get_anim_instance()
+         if inst is not None:
+-            a = inst.get_animation_asset()
+-            out["sourceAnimAsset"] = a.get_path_name() if a else None
+-            out["sourceAnimLength"] = round(float(inst.get_length()), 3)
++            if hasattr(inst, "get_animation_asset"):
++                a = inst.get_animation_asset()
++                out["sourceAnimAsset"] = a.get_path_name() if a else None
++                out["sourceAnimLength"] = round(float(inst.get_length()), 3)
++            else:
++                out["sourceAnimAsset"] = None
++                out["sourceAnimClass"] = inst.get_class().get_name()
+     except Exception as exc:
+         out["sourceAnim_err"] = str(exc)[:160]
+ # Lighting snapshot
+@@ -316,8 +320,11 @@
+ try:
+     inst = src.get_anim_instance() if src is not None else None
+     if inst is not None:
+-        a = inst.get_animation_asset()
+-        anim = a.get_name() if a else None
++        if hasattr(inst, "get_animation_asset"):
++            a = inst.get_animation_asset()
++            anim = a.get_name() if a else None
++        else:
++            anim = inst.get_class().get_name()
+ except Exception:
+     anim = "ERR"
+ try:
+@@ -452,8 +459,11 @@
+         if c.get_name() == "HeroNext_Source":
+             try:
+                 inst = c.get_anim_instance()
+-                a = inst.get_animation_asset() if inst is not None else None
+-                anim = a.get_path_name() if a is not None else None
++                if inst is not None and hasattr(inst, "get_animation_asset"):
++                    a = inst.get_animation_asset()
++                    anim = a.get_path_name() if a is not None else None
++                elif inst is not None:
++                    anim = inst.get_class().get_name()
+             except Exception:
+                 anim = None
+ json.dumps({"world": w is not None, "hero": hero is not None, "body": body is not None, "anim": anim})
+@@ -1324,7 +1334,19 @@
+         all_hero = full_txt.splitlines()
+         last_build = max((i for i, ln in enumerate(all_hero) if "ThreeBodyHeroNext: HERO_BUILD" in ln), default=-1)
+         session_hero_lines = [ln for ln in all_hero[last_build - 12 if last_build >= 0 else 0:] if "ThreeBodyHeroNext" in ln]
++        gait_lines_all = [ln for ln in (log_slice + "\n" + "\n".join(session_hero_lines)).splitlines()
++                          if ("HERO_GAIT " in ln or "HERO_GAIT_READY" in ln or "HERO_GAIT_FALLBACK" in ln)]
++        gait_ready_ok = any(("HERO_GAIT_READY" in ln and "driver=abp" in ln) for ln in gait_lines_all)
++        gait_fallback_seen = any("HERO_GAIT_FALLBACK" in ln for ln in gait_lines_all)
++        gait_roles_seen = sorted(set(re.findall(r"HERO_GAIT driver=\w+ role=([a-z_]+)", "\n".join(gait_lines_all))))
++        _gait_overlays = re.findall(r"HERO_GAIT driver=\w+ role=[a-z_]+ overlay=([a-z_]+)", "\n".join(gait_lines_all))
++        gait_overlay_switches = sum(1 for _a, _b in zip(_gait_overlays, _gait_overlays[1:]) if _a != _b)
+         log_summary = {
++            "gaitReady": gait_ready_ok,
++            "gaitFallback": gait_fallback_seen,
++            "gaitRoles": gait_roles_seen,
++            "gaitOverlayTransitions": gait_overlay_switches,
++            "gaitLines": gait_lines_all[-40:],
+             "sliceBytes": len(log_slice.encode("utf-8", "replace")),
+             "sliceLines": len(log_slice.splitlines()),
+             "heroLinesInSlice": len(hero_lines),

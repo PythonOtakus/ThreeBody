@@ -1,0 +1,37 @@
+{
+  "ThreeBodyGameModeBox.inl": {
+    "rel": "Source/ThreeBody/ThreeBodyGameModeBox.inl",
+    "base_sha256": "84af61c4c0e7766f2ab440dc60a076eeb493d65b1709452076c71a4e6437b4b3",
+    "patched_sha256": "2229cca40cb48df44e0049da2010759f0eb0bffeba3c448fb7269793b532187e",
+    "base_bytes": 48520,
+    "base_mtime_ns": 1797890890421272200,
+    "replacements": [
+      "include OpeningArt inl",
+      "AttachCrateShell + trim MID override",
+      "skip procedural top lid/straps when shell active",
+      "frame columns/beam cover cut edge",
+      "orientation mark z on scan lid"
+    ]
+  },
+  "ThreeBodyWorldDirector.cpp": {
+    "rel": "Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+    "base_sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887",
+    "patched_sha256": "3f9731bf4e78cc3b58410e81584ea4b4ec7bb71408c50c57906f6a0693a2b565",
+    "base_bytes": 79664,
+    "base_mtime_ns": 1797921880852370400,
+    "replacements": [
+      "include OpeningArt inl",
+      "Reset in BuildWorld",
+      "Build scan grass at end",
+      "scanned dry branch cluster hook (fallback preserved)",
+      "scanned trees hook with original collision loop preserved",
+      "scanned wood pickup hook in CreateBundleRoot (scroll untouched)"
+    ]
+  },
+  "ThreeBodyOpeningArt.inl": {
+    "rel": "Source/ThreeBody/ThreeBodyOpeningArt.inl",
+    "sha256": "f8a2d0e1c11c8f01468ad7dfd54dc16d20822f8d02b9f021b04b9c02ea873d78",
+    "bytes": 27125,
+    "note": "new standalone private inl (no UCLASS/UPROPERTY/static UObject)"
+  }
+}

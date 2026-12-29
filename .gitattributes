@@ -6,6 +6,9 @@
 *.zip binary
 *.ico binary
 
-# Embedded base64 asset bundles: keep them out of diffs and language stats
-assets/*.js linguist-generated=true -diff
-docs/media/reels14.js linguist-generated=true -diff
+# Preserve bytes of small runtime data. Web has its own attributes.
+*.bin binary
+*.rgb binary
+*.indices binary
+*.vertices binary
+/Manifests/SHA256.tsv text eol=lf linguist-generated=true

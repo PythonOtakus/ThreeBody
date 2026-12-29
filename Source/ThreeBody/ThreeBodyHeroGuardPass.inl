@@ -1,0 +1,1966 @@
+﻿#pragma once
+
+// 行旅者（海人）外观 Next：以 /Game/Guard 的 Chinese Ancient Guard 成品作为独立行旅者变体。
+// 仅由 ThreeBodyHeroAppearance.cpp 包含；不含任何反射类型/头文件布局改动，Live Coding 友好。
+// 配置：Content/Data/threebody-hero-next.json。
+// 约束：
+//   - 不改 ThreeBodyGuardPass01、Bo、文王、GameMode、PlayerController、Config、uproject；
+//   - 所有 UObject 仅由本实例的 FGCObject 持有，异步回调只捕获 TWeakObjectPtr，无全局静态缓存；
+//   - 4GB 显存：异步加载 21 个轻量主选引用（不含整包/示例关卡/ABP_Unarmed/ControlRig），
+//     关闭 ChaosCloth 与 Groom 模拟/投影，运行时 RenderTarget 仅用于 4 个衣料槽的低开销重着色；
+//   - 禁止 T 姿：隐藏源网格复用 GuardPass01 已验证的 UE 原生 AnimationSingleNode 播放既有示例动作，
+//     经 ABP_Guard 重定向到守卫骨架后，在显示网格上应用双脚 IK。
+#include "ThreeBodyFootIK.h"
+
+#include "CoreMinimal.h"
+#include "ThreeBody.h"
+#include "ThreeBodyLandscape.h"
+#include "ThreeBodyCharacter.h"
+#include "ThreeBodyGameMode.h"
+#include "ThreeBodyHeroAppearance.h"
+#include "Engine/World.h"
+#include "Engine/SkeletalMesh.h"
+#include "Engine/SkinnedAssetCommon.h"
+#include "Engine/Texture.h"
+#include "Engine/TextureRenderTarget2D.h"
+#include "TextureResource.h"
+#include "Rendering/SkeletalMeshRenderData.h"
+#include "Rendering/SkeletalMeshLODRenderData.h"
+#include "Animation/AnimSequence.h"
+#include "Animation/AnimInstance.h"
+#include "Animation/AnimTypes.h"
+#include "Animation/AnimMontage.h"
+#include "Misc/PackageName.h"
+#include "AnimationRuntime.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Components/SceneComponent.h"
+#include "Components/PrimitiveComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "Materials/MaterialInterface.h"
+#include "Materials/MaterialInstance.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialParameters.h"
+#include "ProceduralMeshComponent.h"
+#include "CanvasItem.h"
+#include "CanvasTypes.h"
+#include "Engine/StreamableManager.h"
+#include "UObject/GCObject.h"
+#include "UObject/Object.h"
+#include "UObject/SoftObjectPath.h"
+#include "UObject/UObjectGlobals.h"
+#include "UObject/UnrealType.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Misc/App.h"
+#include "HAL/PlatformTime.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
+
+namespace ThreeBodyHeroGuard
+{
+	// ------------------------------------------------------------------ 基础数学
+	FORCEINLINE float Smooth01(float X)
+	{
+		X = FMath::Clamp(X, 0.0f, 1.0f);
+		return X * X * (3.0f - 2.0f * X);
+	}
+
+	FORCEINLINE FString NormalizeObjectPath(const FString& InPath)
+	{
+		FString P = InPath;
+		if (P.IsEmpty()) return P;
+		const int32 Slash = P.Find(TEXT("/"), ESearchCase::IgnoreCase, ESearchDir::FromEnd);
+		const FString Leaf = (Slash != INDEX_NONE) ? P.Mid(Slash + 1) : P;
+		if (!Leaf.Contains(TEXT(".")))
+		{
+			P = P + TEXT(".") + Leaf;
+		}
+		return P;
+	}
+
+	// ------------------------------------------------------------------ JSON 辅助
+	inline bool ReadStr(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, FString& Out)
+	{
+		return Obj.IsValid() && Obj->TryGetStringField(Key, Out);
+	}
+
+	inline bool ReadNum(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, float& Out)
+	{
+		double V = 0.0;
+		if (Obj.IsValid() && Obj->TryGetNumberField(Key, V))
+		{
+			Out = static_cast<float>(V);
+			return true;
+		}
+		return false;
+	}
+
+	inline bool ReadInt(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, int32& Out)
+	{
+		double V = 0.0;
+		if (Obj.IsValid() && Obj->TryGetNumberField(Key, V))
+		{
+			Out = FMath::RoundToInt(V);
+			return true;
+		}
+		return false;
+	}
+
+	inline bool ReadBool(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, bool& Out)
+	{
+		return Obj.IsValid() && Obj->TryGetBoolField(Key, Out);
+	}
+
+	inline bool ReadColor(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, FLinearColor& Out, bool bRequireAlpha = false)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
+		if (!Obj.IsValid() || !Obj->TryGetArrayField(Key, Arr) || !Arr || Arr->Num() < 3) return false;
+		if (bRequireAlpha && Arr->Num() < 4) return false;
+		const float R = static_cast<float>((*Arr)[0]->AsNumber());
+		const float G = static_cast<float>((*Arr)[1]->AsNumber());
+		const float B = static_cast<float>((*Arr)[2]->AsNumber());
+		const float A = (Arr->Num() >= 4) ? static_cast<float>((*Arr)[3]->AsNumber()) : 1.0f;
+		Out = FLinearColor(R, G, B, A);
+		return true;
+	}
+
+	inline bool ReadVec3(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, FVector& Out)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
+		if (!Obj.IsValid() || !Obj->TryGetArrayField(Key, Arr) || !Arr || Arr->Num() < 3) return false;
+		Out = FVector((*Arr)[0]->AsNumber(), (*Arr)[1]->AsNumber(), (*Arr)[2]->AsNumber());
+		return true;
+	}
+
+	// GaitStudio 原生运动驱动（非反射，同一编译单元内包含；不新增反射类型/头文件布局）。
+#include "ThreeBodyHeroGait.inl"
+
+	// ------------------------------------------------------------------ 配置结构
+	struct FGroomSpec
+	{
+		FString Name;
+		FString AssetPath;
+		FString BindingPath;
+	};
+
+	struct FAnimSpec
+	{
+		FString Key;
+		FString Label;
+		FString Path;
+		bool bLoop = true;
+		float FallbackNaturalSpeed = 0.0f;
+	};
+
+	struct FParamScalar
+	{
+		FName Name;
+		float Value = 0.0f;
+	};
+
+	struct FParamVector
+	{
+		FName Name;
+		FLinearColor Value = FLinearColor::White;
+	};
+
+	struct FBodySlotSpec
+	{
+		FString Slot;
+		FString Label;
+		FString Base;
+		FLinearColor Tint = FLinearColor::White;
+		int32 Resolution = 1024;
+	};
+
+	struct FHiddenSlotSpec
+	{
+		FString Slot;
+		FString Label;
+	};
+
+	struct FHeadSlotSpec
+	{
+		FString Slot;
+		FString Label;
+		FString Base;
+		TArray<FParamScalar> Scalars;
+		TArray<FParamVector> Vectors;
+	};
+
+	struct FHairMatSpec
+	{
+		FString Base;
+		TArray<FParamScalar> Scalars;
+		TArray<FParamVector> Vectors;
+	};
+
+	struct FAccMatSpec
+	{
+		FString Base;
+		FLinearColor Tint = FLinearColor::White;
+		int32 Resolution = 256;
+	};
+
+	struct FExprConfig
+	{
+		bool bEnabled = true;
+		float BlinkInterval = 4.8f;
+		float BlinkSeconds = 0.13f;
+		float BrowDown = 0.015f;
+		float EyeSquint = 0.010f;
+		float MouthPress = 0.008f;
+		float ActionGain = 1.8f;
+	};
+
+	struct FAnimConfig
+	{
+		int32 CalibrateSamples = 24;
+		float CalibrateStanceHeightCm = 6.0f;
+		float WalkFallback = 170.0f;
+		float JogFallback = 450.0f;
+		float NaturalMin = 60.0f;
+		float NaturalMax = 1100.0f;
+		float IdleSpeedIn = 90.0f;
+		float WalkToJogLo = 250.0f;
+		float WalkToJogHi = 435.0f;
+		float WalkRateMin = 0.60f;
+		float WalkRateMax = 2.20f;
+		float JogRateMin = 0.65f;
+		float JogRateMax = 2.10f;
+		float JumpToFallVel = -60.0f;
+		float AirBlendRate = 12.0f;
+		float AirCrossfadeSec = 0.12f;
+		float AnimSpeedDampRate = 10.0f;
+		float LandFadeStart = 0.58f;
+		float LandFadeEnd = 0.95f;
+		float CrouchBlendRate = 10.0f;
+		float CrouchDrop = 54.0f;
+		float CrouchLeanDeg = 48.0f;
+		float CrouchBack = 9.0f;
+		float CrouchWiden = 6.0f;
+		float MaxCrouchDrop = 58.0f;
+		float PickupDrop = 34.0f;
+		float PickupLeanDeg = 58.0f;
+		float PickupDuration = 0.85f;
+		float StrikeDrop = 14.0f;
+		float StrikeLeanDeg = 24.0f;
+		float StrikeDuration = 0.70f;
+		float BowLeanDeg = 16.0f;
+		float BowDuration = 0.65f;
+		float CoverDuration = 0.55f;
+		float ActionBlendIn = 0.14f;
+		float ActionBlendOut = 0.20f;
+	};
+
+	struct FPerfConfig
+	{
+		bool bAsyncLoad = true;
+		int32 BodyForcedLod = 2;
+		int32 HeadForcedLod = 2;
+		bool bBodyCastShadow = true;
+		bool bHeadCastShadow = true;
+		bool bGroomCastShadow = false;
+		bool bDisableCloth = true;
+		bool bGroomSimulation = false;
+		bool bHideUntilReady = true;
+		int32 MaxTintResolution = 1024;
+	};
+
+	struct FConfig
+	{
+		bool bValid = false;
+		FString SourcePath;
+		FString SourceMesh;
+		FString SourceFallbackMesh;
+		FString BodyMesh;
+		FString HeadMesh;
+		FString AnimBlueprint;
+		FString AnimBlueprintAsset;
+		TArray<FGroomSpec> Grooms;
+		TMap<FString, FAnimSpec> Anims;
+		TMap<FString, FString> MaterialBases;
+		FString ComponentPrefix = TEXT("HeroNext");
+		float Scale = 1.0f;
+		float SourceYawOffsetDeg = -90.0f;
+		bool bTintEnabled = true;
+		TArray<FBodySlotSpec> BodySlots;
+		TArray<FHiddenSlotSpec> HiddenBodySlots;
+		TArray<FHeadSlotSpec> HeadSlots;
+		FHairMatSpec HairMat;
+		FAccMatSpec CowlMat;
+		FAccMatSpec ScrollWrapMat;
+		FAccMatSpec ScrollStrapMat;
+		FVector CowlPivotOffset = FVector(0.0f, -1.0f, 2.0f);
+		FVector ScrollPivotOffset = FVector(0.0f, -16.0f, 0.0f);
+		bool bCowlCastShadow = false;
+		bool bScrollCastShadow = true;
+		FPerfConfig Perf;
+		FExprConfig Expr;
+		FAnimConfig Anim;
+	};
+
+	inline void ReadScalars(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, TArray<FParamScalar>& Out)
+	{
+		const TSharedPtr<FJsonObject>* Child = nullptr;
+		if (!Obj.IsValid() || !Obj->TryGetObjectField(Key, Child) || !Child || !Child->IsValid()) return;
+		for (const auto& Pair : (*Child)->Values)
+		{
+			const float V = static_cast<float>(Pair.Value.IsValid() ? Pair.Value->AsNumber() : 0.0f);
+			FParamScalar P;
+			P.Name = FName(*Pair.Key);
+			P.Value = V;
+			Out.Add(P);
+		}
+	}
+
+	inline void ReadVectors(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, TArray<FParamVector>& Out)
+	{
+		const TSharedPtr<FJsonObject>* Child = nullptr;
+		if (!Obj.IsValid() || !Obj->TryGetObjectField(Key, Child) || !Child || !Child->IsValid()) return;
+		for (const auto& Pair : (*Child)->Values)
+		{
+			const TArray<TSharedPtr<FJsonValue>>* Arr = nullptr;
+			if (!Pair.Value.IsValid() || !Pair.Value->TryGetArray(Arr) || !Arr || Arr->Num() < 3) continue;
+			FParamVector P;
+			P.Name = FName(*Pair.Key);
+			P.Value = FLinearColor(
+				static_cast<float>((*Arr)[0]->AsNumber()),
+				static_cast<float>((*Arr)[1]->AsNumber()),
+				static_cast<float>((*Arr)[2]->AsNumber()),
+				Arr->Num() >= 4 ? static_cast<float>((*Arr)[3]->AsNumber()) : 1.0f);
+			Out.Add(P);
+		}
+	}
+
+	inline void ReadAccMat(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, FAccMatSpec& Out)
+	{
+		const TSharedPtr<FJsonObject>* Child = nullptr;
+		if (!Obj.IsValid() || !Obj->TryGetObjectField(Key, Child) || !Child || !Child->IsValid()) return;
+		ReadStr(*Child, TEXT("base"), Out.Base);
+		ReadColor(*Child, TEXT("tint_color"), Out.Tint);
+		ReadInt(*Child, TEXT("tint_resolution"), Out.Resolution);
+	}
+
+	inline bool LoadConfig(FConfig& Out)
+	{
+		Out = FConfig();
+		const FString Path = FPaths::ProjectContentDir() / TEXT("Data/threebody-hero-next.json");
+		Out.SourcePath = FPaths::ConvertRelativePathToFull(Path);
+		FString Text;
+		FFileHelper::LoadFileToString(Text, *Path);
+		auto ConfigInput = MakeShared<FJsonObject>();
+		ConfigInput->SetStringField(TEXT("mode"), TEXT("config"));
+		ConfigInput->SetStringField(TEXT("section"), TEXT("hero-next"));
+		ConfigInput->SetStringField(TEXT("source"), Text);
+		FString Json;
+		if (!FThreeBodyFireRulesBridge::QueryGameplay(TEXT("sceneRuntime"), ConfigInput, Json) || Json.IsEmpty())
+		{
+			UE_LOG(LogThreeBody, Error, TEXT("ThreeBodyHeroNext: CFG_ERR unavailable path=%s"), *Out.SourcePath);
+			return false;
+		}
+		TSharedPtr<FJsonObject> Root;
+		const TSharedRef<TJsonReader<TCHAR>> Reader = TJsonReaderFactory<TCHAR>::Create(Json);
+		if (!FJsonSerializer::Deserialize(Reader, Root) || !Root.IsValid())
+		{
+			UE_LOG(LogThreeBody, Error, TEXT("ThreeBodyHeroNext: CFG_ERR response_invalid path=%s"), *Out.SourcePath);
+			return false;
+		}
+		FString Reason;
+		Root->TryGetStringField(TEXT("reason"), Reason);
+		if (Reason == TEXT("missing"))
+		{
+			UE_LOG(LogThreeBody, Error, TEXT("ThreeBodyHeroNext: CFG_ERR missing path=%s"), *Out.SourcePath);
+		}
+		else if (Reason == TEXT("invalid"))
+		{
+			UE_LOG(LogThreeBody, Error, TEXT("ThreeBodyHeroNext: CFG_ERR parse_failed path=%s"), *Out.SourcePath);
+		}
+		else if (Reason == TEXT("pass"))
+		{
+			UE_LOG(LogThreeBody, Error, TEXT("ThreeBodyHeroNext: CFG_ERR pass mismatch path=%s"), *Out.SourcePath);
+		}
+
+		const TSharedPtr<FJsonObject>* AssetsObj = nullptr;
+		if (!Root->TryGetObjectField(TEXT("assets"), AssetsObj) || !AssetsObj || !AssetsObj->IsValid()) return false;
+		ReadStr(*AssetsObj, TEXT("source_mesh"), Out.SourceMesh);
+		ReadStr(*AssetsObj, TEXT("source_fallback_mesh"), Out.SourceFallbackMesh);
+		ReadStr(*AssetsObj, TEXT("body_mesh"), Out.BodyMesh);
+		ReadStr(*AssetsObj, TEXT("head_mesh"), Out.HeadMesh);
+		ReadStr(*AssetsObj, TEXT("anim_blueprint"), Out.AnimBlueprint);
+		ReadStr(*AssetsObj, TEXT("anim_blueprint_asset"), Out.AnimBlueprintAsset);
+		const TArray<TSharedPtr<FJsonValue>>* GroomArr = nullptr;
+		if ((*AssetsObj)->TryGetArrayField(TEXT("grooms"), GroomArr) && GroomArr)
+		{
+			for (const TSharedPtr<FJsonValue>& Val : *GroomArr)
+			{
+				const TSharedPtr<FJsonObject> Obj = Val.IsValid() ? Val->AsObject() : nullptr;
+				if (!Obj.IsValid()) continue;
+				FGroomSpec G;
+				ReadStr(Obj, TEXT("name"), G.Name);
+				ReadStr(Obj, TEXT("asset"), G.AssetPath);
+				ReadStr(Obj, TEXT("binding"), G.BindingPath);
+				Out.Grooms.Add(MoveTemp(G));
+			}
+		}
+		const TCHAR* AnimNames[] = { TEXT("idle"), TEXT("walk"), TEXT("jog"), TEXT("jump"), TEXT("fall"), TEXT("land") };
+		const TSharedPtr<FJsonObject>* AllAnimsObj = nullptr;
+		if ((*AssetsObj)->TryGetObjectField(TEXT("animations"), AllAnimsObj) && AllAnimsObj && AllAnimsObj->IsValid())
+		{
+			for (const TCHAR* Key : AnimNames)
+			{
+				const TSharedPtr<FJsonObject>* AObj = nullptr;
+				if (!(*AllAnimsObj)->TryGetObjectField(Key, AObj) || !AObj || !AObj->IsValid()) continue;
+				FAnimSpec S;
+				S.Key = Key;
+				ReadStr(*AObj, TEXT("label"), S.Label);
+				ReadStr(*AObj, TEXT("path"), S.Path);
+				ReadBool(*AObj, TEXT("loop"), S.bLoop);
+				ReadNum(*AObj, TEXT("natural_speed_cm_s"), S.FallbackNaturalSpeed);
+				const FString KeyCopy = S.Key;
+				Out.Anims.Add(KeyCopy, MoveTemp(S));
+			}
+		}
+		const TSharedPtr<FJsonObject>* BaseObj = nullptr;
+		if ((*AssetsObj)->TryGetObjectField(TEXT("material_bases"), BaseObj) && BaseObj && BaseObj->IsValid())
+		{
+			for (const auto& Pair : (*BaseObj)->Values)
+			{
+				const FString P = Pair.Value.IsValid() ? Pair.Value->AsString() : FString();
+				Out.MaterialBases.Add(FString(*Pair.Key), P);
+			}
+		}
+
+		const TSharedPtr<FJsonObject>* AppObj = nullptr;
+		if (Root->TryGetObjectField(TEXT("appearance"), AppObj) && AppObj && AppObj->IsValid())
+		{
+			ReadStr(*AppObj, TEXT("component_prefix"), Out.ComponentPrefix);
+			ReadNum(*AppObj, TEXT("scale"), Out.Scale);
+			ReadNum(*AppObj, TEXT("source_mesh_yaw_offset_deg"), Out.SourceYawOffsetDeg);
+
+			const TSharedPtr<FJsonObject>* MatObj = nullptr;
+			if ((*AppObj)->TryGetObjectField(TEXT("materials"), MatObj) && MatObj && MatObj->IsValid())
+			{
+				ReadBool(*MatObj, TEXT("tint_enabled"), Out.bTintEnabled);
+				const TArray<TSharedPtr<FJsonValue>>* BodyArr = nullptr;
+				if ((*MatObj)->TryGetArrayField(TEXT("body_slots"), BodyArr) && BodyArr)
+				{
+					for (const TSharedPtr<FJsonValue>& Val : *BodyArr)
+					{
+						const TSharedPtr<FJsonObject> Obj = Val.IsValid() ? Val->AsObject() : nullptr;
+						if (!Obj.IsValid()) continue;
+						FBodySlotSpec S;
+						ReadStr(Obj, TEXT("slot"), S.Slot);
+						ReadStr(Obj, TEXT("label"), S.Label);
+						ReadStr(Obj, TEXT("base"), S.Base);
+						ReadColor(Obj, TEXT("tint_color"), S.Tint);
+						ReadInt(Obj, TEXT("tint_resolution"), S.Resolution);
+						Out.BodySlots.Add(MoveTemp(S));
+					}
+				}
+				const TArray<TSharedPtr<FJsonValue>>* HideArr = nullptr;
+				if ((*MatObj)->TryGetArrayField(TEXT("hidden_body_slots"), HideArr) && HideArr)
+				{
+					for (const TSharedPtr<FJsonValue>& Val : *HideArr)
+					{
+						const TSharedPtr<FJsonObject> Obj = Val.IsValid() ? Val->AsObject() : nullptr;
+						if (!Obj.IsValid()) continue;
+						FHiddenSlotSpec S;
+						ReadStr(Obj, TEXT("slot"), S.Slot);
+						ReadStr(Obj, TEXT("label"), S.Label);
+						Out.HiddenBodySlots.Add(MoveTemp(S));
+					}
+				}
+				const TArray<TSharedPtr<FJsonValue>>* HeadArr = nullptr;
+				if ((*MatObj)->TryGetArrayField(TEXT("head_slots"), HeadArr) && HeadArr)
+				{
+					for (const TSharedPtr<FJsonValue>& Val : *HeadArr)
+					{
+						const TSharedPtr<FJsonObject> Obj = Val.IsValid() ? Val->AsObject() : nullptr;
+						if (!Obj.IsValid()) continue;
+						FHeadSlotSpec S;
+						ReadStr(Obj, TEXT("slot"), S.Slot);
+						ReadStr(Obj, TEXT("label"), S.Label);
+						ReadStr(Obj, TEXT("base"), S.Base);
+						ReadScalars(Obj, TEXT("scalars"), S.Scalars);
+						ReadVectors(Obj, TEXT("vectors"), S.Vectors);
+						Out.HeadSlots.Add(MoveTemp(S));
+					}
+				}
+				const TSharedPtr<FJsonObject>* HairObj = nullptr;
+				if ((*MatObj)->TryGetObjectField(TEXT("hair_groom"), HairObj) && HairObj && HairObj->IsValid())
+				{
+					ReadStr(*HairObj, TEXT("base"), Out.HairMat.Base);
+					ReadScalars(*HairObj, TEXT("scalars"), Out.HairMat.Scalars);
+					ReadVectors(*HairObj, TEXT("vectors"), Out.HairMat.Vectors);
+				}
+				const TSharedPtr<FJsonObject>* AccMatObj = nullptr;
+				if ((*MatObj)->TryGetObjectField(TEXT("accessories"), AccMatObj) && AccMatObj && AccMatObj->IsValid())
+				{
+					ReadAccMat(*AccMatObj, TEXT("cowl"), Out.CowlMat);
+					ReadAccMat(*AccMatObj, TEXT("scroll_wrap"), Out.ScrollWrapMat);
+					ReadAccMat(*AccMatObj, TEXT("scroll_strap"), Out.ScrollStrapMat);
+				}
+			}
+			const TSharedPtr<FJsonObject>* AccObj = nullptr;
+			if ((*AppObj)->TryGetObjectField(TEXT("accessories"), AccObj) && AccObj && AccObj->IsValid())
+			{
+				const TSharedPtr<FJsonObject>* CowlObj = nullptr;
+				if ((*AccObj)->TryGetObjectField(TEXT("cowl"), CowlObj) && CowlObj && CowlObj->IsValid())
+				{
+					ReadVec3(*CowlObj, TEXT("pivot_offset_cm"), Out.CowlPivotOffset);
+					ReadBool(*CowlObj, TEXT("cast_shadow"), Out.bCowlCastShadow);
+				}
+				const TSharedPtr<FJsonObject>* ScrollObj = nullptr;
+				if ((*AccObj)->TryGetObjectField(TEXT("scroll"), ScrollObj) && ScrollObj && ScrollObj->IsValid())
+				{
+					ReadVec3(*ScrollObj, TEXT("pivot_offset_cm"), Out.ScrollPivotOffset);
+					ReadBool(*ScrollObj, TEXT("cast_shadow"), Out.bScrollCastShadow);
+				}
+			}
+		}
+
+		const TSharedPtr<FJsonObject>* PerfObj = nullptr;
+		if (Root->TryGetObjectField(TEXT("performance"), PerfObj) && PerfObj && PerfObj->IsValid())
+		{
+			ReadBool(*PerfObj, TEXT("async_load"), Out.Perf.bAsyncLoad);
+			ReadInt(*PerfObj, TEXT("body_forced_lod"), Out.Perf.BodyForcedLod);
+			ReadInt(*PerfObj, TEXT("head_forced_lod"), Out.Perf.HeadForcedLod);
+			ReadBool(*PerfObj, TEXT("body_cast_shadow"), Out.Perf.bBodyCastShadow);
+			ReadBool(*PerfObj, TEXT("head_cast_shadow"), Out.Perf.bHeadCastShadow);
+			ReadBool(*PerfObj, TEXT("groom_cast_shadow"), Out.Perf.bGroomCastShadow);
+			ReadBool(*PerfObj, TEXT("disable_cloth"), Out.Perf.bDisableCloth);
+			ReadBool(*PerfObj, TEXT("groom_simulation"), Out.Perf.bGroomSimulation);
+			ReadBool(*PerfObj, TEXT("hide_until_ready"), Out.Perf.bHideUntilReady);
+			ReadInt(*PerfObj, TEXT("max_tint_resolution"), Out.Perf.MaxTintResolution);
+		}
+
+		const TSharedPtr<FJsonObject>* ExprObj = nullptr;
+		if (Root->TryGetObjectField(TEXT("expression"), ExprObj) && ExprObj && ExprObj->IsValid())
+		{
+			ReadBool(*ExprObj, TEXT("enabled"), Out.Expr.bEnabled);
+			ReadNum(*ExprObj, TEXT("blink_interval_sec"), Out.Expr.BlinkInterval);
+			ReadNum(*ExprObj, TEXT("blink_seconds"), Out.Expr.BlinkSeconds);
+			ReadNum(*ExprObj, TEXT("brow_down"), Out.Expr.BrowDown);
+			ReadNum(*ExprObj, TEXT("eye_squint"), Out.Expr.EyeSquint);
+			ReadNum(*ExprObj, TEXT("mouth_press"), Out.Expr.MouthPress);
+			ReadNum(*ExprObj, TEXT("action_gain"), Out.Expr.ActionGain);
+		}
+
+		const TSharedPtr<FJsonObject>* AnimCfg = nullptr;
+		if (Root->TryGetObjectField(TEXT("animation"), AnimCfg) && AnimCfg && AnimCfg->IsValid())
+		{
+			FAnimConfig& A = Out.Anim;
+			ReadInt(*AnimCfg, TEXT("calibrate_samples"), A.CalibrateSamples);
+			ReadNum(*AnimCfg, TEXT("calibrate_stance_height_cm"), A.CalibrateStanceHeightCm);
+			ReadNum(*AnimCfg, TEXT("walk_natural_speed_fallback"), A.WalkFallback);
+			ReadNum(*AnimCfg, TEXT("jog_natural_speed_fallback"), A.JogFallback);
+			ReadNum(*AnimCfg, TEXT("natural_speed_min_cm_s"), A.NaturalMin);
+			ReadNum(*AnimCfg, TEXT("natural_speed_max_cm_s"), A.NaturalMax);
+			ReadNum(*AnimCfg, TEXT("idle_speed_in_cm_s"), A.IdleSpeedIn);
+			ReadNum(*AnimCfg, TEXT("walk_to_jog_speed_lo_cm_s"), A.WalkToJogLo);
+			ReadNum(*AnimCfg, TEXT("walk_to_jog_speed_hi_cm_s"), A.WalkToJogHi);
+			ReadNum(*AnimCfg, TEXT("walk_playrate_min"), A.WalkRateMin);
+			ReadNum(*AnimCfg, TEXT("walk_playrate_max"), A.WalkRateMax);
+			ReadNum(*AnimCfg, TEXT("jog_playrate_min"), A.JogRateMin);
+			ReadNum(*AnimCfg, TEXT("jog_playrate_max"), A.JogRateMax);
+			ReadNum(*AnimCfg, TEXT("jump_to_fall_velocity_cm_s"), A.JumpToFallVel);
+			ReadNum(*AnimCfg, TEXT("air_blend_rate"), A.AirBlendRate);
+			ReadNum(*AnimCfg, TEXT("air_crossfade_sec"), A.AirCrossfadeSec);
+			ReadNum(*AnimCfg, TEXT("anim_speed_damp_rate"), A.AnimSpeedDampRate);
+			ReadNum(*AnimCfg, TEXT("land_fade_start_ratio"), A.LandFadeStart);
+			ReadNum(*AnimCfg, TEXT("land_fade_end_ratio"), A.LandFadeEnd);
+			ReadNum(*AnimCfg, TEXT("crouch_blend_rate"), A.CrouchBlendRate);
+			ReadNum(*AnimCfg, TEXT("crouch_drop_cm"), A.CrouchDrop);
+			ReadNum(*AnimCfg, TEXT("crouch_lean_deg"), A.CrouchLeanDeg);
+			ReadNum(*AnimCfg, TEXT("crouch_back_cm"), A.CrouchBack);
+			ReadNum(*AnimCfg, TEXT("crouch_widen_cm"), A.CrouchWiden);
+			ReadNum(*AnimCfg, TEXT("max_crouch_drop_cm"), A.MaxCrouchDrop);
+			ReadNum(*AnimCfg, TEXT("pickup_drop_cm"), A.PickupDrop);
+			ReadNum(*AnimCfg, TEXT("pickup_lean_deg"), A.PickupLeanDeg);
+			ReadNum(*AnimCfg, TEXT("pickup_duration"), A.PickupDuration);
+			ReadNum(*AnimCfg, TEXT("strike_drop_cm"), A.StrikeDrop);
+			ReadNum(*AnimCfg, TEXT("strike_lean_deg"), A.StrikeLeanDeg);
+			ReadNum(*AnimCfg, TEXT("strike_duration"), A.StrikeDuration);
+			ReadNum(*AnimCfg, TEXT("bow_lean_deg"), A.BowLeanDeg);
+			ReadNum(*AnimCfg, TEXT("bow_duration"), A.BowDuration);
+			ReadNum(*AnimCfg, TEXT("cover_duration"), A.CoverDuration);
+			ReadNum(*AnimCfg, TEXT("action_blend_in"), A.ActionBlendIn);
+			ReadNum(*AnimCfg, TEXT("action_blend_out"), A.ActionBlendOut);
+		}
+
+		Root->TryGetBoolField(TEXT("valid"), Out.bValid);
+		return Out.bValid;
+	}
+
+	// ------------------------------------------------------------------ 静态参考骨 / 日志辅助
+	inline bool GetRefBoneComponentTransform(const USkeletalMesh* Mesh, FName BoneName, FTransform& OutTransform)
+	{
+		if (!Mesh || BoneName.IsNone()) return false;
+		const FReferenceSkeleton& Ref = Mesh->GetRefSkeleton();
+		const int32 Bone = Ref.FindBoneIndex(BoneName);
+		if (Bone == INDEX_NONE) return false;
+		const TArray<FTransform>& RefPose = Ref.GetRefBonePose();
+		TArray<FTransform> CS;
+		CS.SetNum(RefPose.Num());
+		FAnimationRuntime::FillUpComponentSpaceTransforms(Ref, TArrayView<const FTransform>(RefPose.GetData(), RefPose.Num()), CS);
+		if (!CS.IsValidIndex(Bone)) return false;
+		OutTransform = CS[Bone];
+		return true;
+	}
+
+	inline const TCHAR* ActionKindName(int32 Kind)
+	{
+		switch (Kind)
+		{
+		case 1: return TEXT("pickup");
+		case 2: return TEXT("strike");
+		case 3: return TEXT("bow");
+		case 4: return TEXT("cover");
+		default: return TEXT("none");
+		}
+	}
+
+	// ------------------------------------------------------------------ 运行时实现
+	struct FGroomLoaded
+	{
+		FString Name;
+		FString AssetPath;
+		FString BindingPath;
+		UObject* GroomAsset = nullptr;
+		UObject* BindingAsset = nullptr;
+	};
+
+	struct FLoadedAssets
+	{
+		USkeletalMesh* SourceMesh = nullptr;
+		USkeletalMesh* BodyMesh = nullptr;
+		USkeletalMesh* HeadMesh = nullptr;
+		UClass* AnimBlueprintClass = nullptr;
+		UObject* AnimBlueprintAsset = nullptr;
+		TArray<FGroomLoaded> Grooms;
+		TMap<FString, UAnimSequence*> Anims;
+		TMap<FString, UMaterialInterface*> MaterialBases;
+	};
+
+	struct FGMSnapshot
+	{
+		bool bValid = false;
+		int32 JournalNum = 0;
+		int32 Wood = 0;
+		int32 Strikes = 0;
+		bool bFireLit = false;
+		bool bCarrying = false;
+		int32 Delivered = 0;
+		bool bHeadCovered = false;
+		int32 Prophecy = 0;
+		int32 Observe = 0;
+		bool bFollowerRevived = false;
+	};
+
+	inline FGMSnapshot ReadGameModeSnapshot(UWorld* World)
+	{
+		FGMSnapshot S;
+		if (!World) return S;
+		AThreeBodyGameMode* GM = Cast<AThreeBodyGameMode>(World->GetAuthGameMode());
+		if (!GM) return S;
+		S.bValid = true;
+		S.JournalNum = GM->GetJournal().Num();
+		S.Wood = GM->GetWoodCount();
+		S.Strikes = GM->GetFireStrikeCount();
+		S.bFireLit = GM->IsFireLit();
+		S.bCarrying = GM->IsCarryingScroll();
+		S.Delivered = GM->GetDeliveredScrolls();
+		S.bHeadCovered = GM->IsHeadCovered();
+		S.Prophecy = GM->GetProphecyStage();
+		S.Observe = GM->GetObserveCount();
+		S.bFollowerRevived = GM->IsFollowerRevived();
+		return S;
+	}
+
+	inline void HeroOnAsyncLoadComplete(UThreeBodyHeroAppearance* App);
+
+	struct FHeroImpl : public FGCObject
+	{
+		AThreeBodyCharacter* Owner = nullptr;
+		UWorld* World = nullptr;
+		FConfig Config;
+		FLoadedAssets Assets;
+		FGaitRuntime Gait;
+		TArray<TObjectPtr<UObject>> GCObjects;
+		TSharedPtr<FStreamableHandle> LoadHandle;
+		FStreamableManager Streamable;
+
+		USceneComponent* VisualRoot = nullptr;
+		USkeletalMeshComponent* Source = nullptr;
+		USkeletalMeshComponent* Body = nullptr;
+		USkeletalMeshComponent* Head = nullptr;
+		UProceduralMeshComponent* Cowl = nullptr;
+		UProceduralMeshComponent* Scroll = nullptr;
+		TArray<USceneComponent*> Grooms;
+		UMaterialInstanceDynamic* HairMID = nullptr;
+		UMaterialInstanceDynamic* CowlMID = nullptr;
+		UMaterialInstanceDynamic* ScrollWrapMID = nullptr;
+		UMaterialInstanceDynamic* ScrollStrapMID = nullptr;
+
+		bool bInitialized = false;
+		bool bLoadRequested = false;
+		bool bLoadDone = false;
+		bool bAssetsReady = false;
+		bool bVisualBuilt = false;
+		bool bDestroyed = false;
+		bool bLoggedReadyWait = false;
+
+		float NaturalWalk = 170.0f;
+		float NaturalJog = 450.0f;
+		float JumpLen = 0.6f;
+		float FallLen = 0.8f;
+		float LandLen = 0.6f;
+		int32 VisualTriCount = 0;
+		int32 VisualSectionCount = 0;
+
+		// 运动状态（仅驱动原生单节点序列选择与日志）
+		float JumpTime = 0.0f;
+		float FallTime = 0.0f;
+		float LandTime = 0.0f;
+		float AirWeight = 0.0f;
+		int32 AirMode = 0; // 0 ground, 1 jump, 2 fall, 3 land
+		FString CurrentAnimKey;
+		float CurrentAnimRate = 1.0f;
+		float AnimSpeed = 0.0f;
+		float CrouchAlpha = 0.0f;
+		int32 ActionKind = 0;
+		float ActionTime = 0.0f;
+		float ActionDuration = 0.0f;
+		bool bWasAirborne = false;
+		bool bGMInit = false;
+		FGMSnapshot LastGM;
+		FString LastStateKey;
+		bool bLastCrouched = false;
+		bool bLastCovered = false;
+		bool bLastCarrying = false;
+		bool bLoggedCrouchState = false;
+		bool bLoggedCoverState = false;
+		bool bLoggedCarryState = false;
+
+		// 表情
+		bool bMorphResolved = false;
+		FName MorphBlinkL;
+		FName MorphBlinkR;
+		FName MorphBrowL;
+		FName MorphBrowR;
+		FName MorphSquintL;
+		FName MorphSquintR;
+		FName MorphMouthL;
+		FName MorphMouthR;
+		float ExprSeed = 0.0f;
+		bool bLoggedExprBlink = false;
+
+		virtual ~FHeroImpl() override = default;
+
+		virtual void AddReferencedObjects(FReferenceCollector& Collector) override
+		{
+			for (TObjectPtr<UObject>& Obj : GCObjects)
+			{
+				if (Obj) Collector.AddReferencedObject(Obj);
+			}
+		}
+
+		virtual FString GetReferencerName() const override
+		{
+			return TEXT("ThreeBodyHeroNextGC");
+		}
+
+		template <typename T>
+		T* LoadAsset(const FString& Path)
+		{
+			if (Path.IsEmpty()) return nullptr;
+			T* Obj = LoadObject<T>(nullptr, *NormalizeObjectPath(Path));
+			if (Obj) GCObjects.AddUnique(static_cast<UObject*>(Obj));
+			return Obj;
+		}
+
+		// ---------------------------------------------------------------- 生命周期
+		bool Initialize(UThreeBodyHeroAppearance* App, AThreeBodyCharacter* InOwner)
+		{
+			if (bInitialized) return true;
+			Owner = InOwner;
+			World = InOwner ? InOwner->GetWorld() : nullptr;
+			if (!LoadConfig(Config))
+			{
+				UE_LOG(LogThreeBody, Error, TEXT("ThreeBodyHeroNext: INIT_FAILED config_invalid"));
+				return false;
+			}
+			Gait.LoadTuning();
+			bInitialized = true;
+			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: INIT prefix=%s body=%s head=%s source=%s grooms=%d anims=%d tint=%d async=%d"),
+				*Config.ComponentPrefix, *Config.BodyMesh, *Config.HeadMesh, *Config.SourceMesh, Config.Grooms.Num(), Config.Anims.Num(),
+				Config.bTintEnabled ? 1 : 0, Config.Perf.bAsyncLoad ? 1 : 0);
+			RequestLoad(App);
+			return true;
+		}
+
+		FString ComponentName(const TCHAR* Suffix) const
+		{
+			return FString::Printf(TEXT("%s_%s"), *Config.ComponentPrefix, Suffix);
+		}
+
+		void RequestLoad(UThreeBodyHeroAppearance* App)
+		{
+			if (bLoadRequested || !Config.bValid) return;
+			bLoadRequested = true;
+			const double Start = FPlatformTime::Seconds();
+			TArray<FSoftObjectPath> Paths;
+			auto AddPath = [&Paths](const FString& Path)
+			{
+				if (Path.IsEmpty()) return;
+				Paths.AddUnique(FSoftObjectPath(NormalizeObjectPath(Path)));
+			};
+			AddPath(Config.SourceMesh);
+			AddPath(Config.BodyMesh);
+			AddPath(Config.HeadMesh);
+			AddPath(Config.AnimBlueprintAsset);
+			for (const FGroomSpec& G : Config.Grooms)
+			{
+				AddPath(G.AssetPath);
+				AddPath(G.BindingPath);
+			}
+			for (const auto& Pair : Config.Anims)
+			{
+				AddPath(Pair.Value.Path);
+			}
+			for (const auto& Pair : Config.MaterialBases)
+			{
+				AddPath(Pair.Value);
+			}
+			Gait.AppendLoadPaths(Paths);
+			LoadStartSeconds = Start;
+			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_LOAD_REQUEST async=%d targets=%d config=%s"),
+				Config.Perf.bAsyncLoad ? 1 : 0, Paths.Num(), *Config.SourcePath);
+			if (Config.Perf.bAsyncLoad)
+			{
+				TWeakObjectPtr<UThreeBodyHeroAppearance> WeakApp(App);
+				LoadHandle = Streamable.RequestAsyncLoad(Paths, [WeakApp]()
+				{
+					if (WeakApp.IsValid())
+					{
+						HeroOnAsyncLoadComplete(WeakApp.Get());
+					}
+				}, 0, false, false, TEXT("ThreeBodyHeroNext"));
+			}
+			if (!LoadHandle.IsValid())
+			{
+				// 极端兜底：异步管理器不可用时同步加载，仅发生一次；正常路径不会进入。
+				UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_ASYNC_UNAVAILABLE fallback=sync"));
+				OnAsyncLoadComplete(App);
+			}
+		}
+
+		double LoadStartSeconds = 0.0;
+
+		void OnAsyncLoadComplete(UThreeBodyHeroAppearance* App)
+		{
+			(void)App;
+			if (bDestroyed || bLoadDone) return;
+			bLoadDone = true;
+			const double ElapsedMs = (FPlatformTime::Seconds() - LoadStartSeconds) * 1000.0;
+			Assets = FLoadedAssets();
+			USkeletalMesh* SourceMesh = LoadAsset<USkeletalMesh>(Config.SourceMesh);
+			if (SourceMesh)
+			{
+				const FReferenceSkeleton& Ref = SourceMesh->GetRefSkeleton();
+				const bool bUsable = Ref.GetRawBoneNum() >= 20 && Ref.FindBoneIndex(FName(TEXT("pelvis"))) != INDEX_NONE
+					&& Ref.FindBoneIndex(FName(TEXT("spine_03"))) != INDEX_NONE && Ref.FindBoneIndex(FName(TEXT("hand_l"))) != INDEX_NONE
+					&& Ref.FindBoneIndex(FName(TEXT("head"))) != INDEX_NONE;
+				if (!bUsable)
+				{
+					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_SOURCE_UNUSABLE primary=%s trying_fallback=%s"), *Config.SourceMesh, *Config.SourceFallbackMesh);
+					SourceMesh = nullptr;
+				}
+			}
+			if (!SourceMesh && !Config.SourceFallbackMesh.IsEmpty())
+			{
+				SourceMesh = LoadAsset<USkeletalMesh>(Config.SourceFallbackMesh);
+			}
+			Assets.SourceMesh = SourceMesh;
+			Assets.BodyMesh = LoadAsset<USkeletalMesh>(Config.BodyMesh);
+			Assets.HeadMesh = LoadAsset<USkeletalMesh>(Config.HeadMesh);
+			Assets.AnimBlueprintAsset = LoadAsset<UObject>(Config.AnimBlueprintAsset);
+			Assets.AnimBlueprintClass = LoadClass<UAnimInstance>(nullptr, *NormalizeObjectPath(Config.AnimBlueprint));
+			if (Assets.AnimBlueprintClass) GCObjects.AddUnique(static_cast<UObject*>(Assets.AnimBlueprintClass));
+
+			for (const FGroomSpec& Spec : Config.Grooms)
+			{
+				FGroomLoaded G;
+				G.Name = Spec.Name;
+				G.AssetPath = Spec.AssetPath;
+				G.BindingPath = Spec.BindingPath;
+				G.GroomAsset = LoadAsset<UObject>(Spec.AssetPath);
+				G.BindingAsset = LoadAsset<UObject>(Spec.BindingPath);
+				if (G.GroomAsset && G.BindingAsset) Assets.Grooms.Add(MoveTemp(G));
+				else UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_GROOM_MISSING name=%s"), *Spec.Name);
+			}
+			for (const auto& Pair : Config.Anims)
+			{
+				UAnimSequence* Seq = LoadAsset<UAnimSequence>(Pair.Value.Path);
+				if (Seq)
+				{
+					Assets.Anims.Add(Pair.Key, Seq);
+					UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ANIM_READY key=%s anim=%s length=%.3fs loop=%d"),
+						*Pair.Key, *Seq->GetPathName(), Seq->GetPlayLength(), Pair.Value.bLoop ? 1 : 0);
+				}
+				else
+				{
+					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_ANIM_MISSING key=%s path=%s"), *Pair.Key, *Pair.Value.Path);
+				}
+			}
+			for (const auto& Pair : Config.MaterialBases)
+			{
+				UMaterialInterface* MI = LoadAsset<UMaterialInterface>(Pair.Value);
+				if (MI) Assets.MaterialBases.Add(Pair.Key, MI);
+				else UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MI_MISSING key=%s path=%s"), *Pair.Key, *Pair.Value);
+			}
+
+			// GaitStudio：仅从同一异步加载批次解析可选 ABP/蹲伏蒙太奇资产；缺失或失败不影响现有外观就绪。
+			Gait.ResolveAssets(Assets.SourceMesh, GCObjects, [this](const FString& Path, bool bClass) -> UObject*
+			{
+				if (bClass)
+				{
+					UClass* Cls = LoadClass<UAnimInstance>(nullptr, *NormalizeObjectPath(Path));
+					if (Cls) GCObjects.AddUnique(static_cast<UObject*>(Cls));
+					return Cls;
+				}
+				UAnimSequence* Seq = LoadObject<UAnimSequence>(nullptr, *NormalizeObjectPath(Path));
+				if (Seq) GCObjects.AddUnique(static_cast<UObject*>(Seq));
+				return Seq;
+			});
+
+			const bool bBodyOk = Assets.BodyMesh && Assets.BodyMesh->GetRefSkeleton().GetRawBoneNum() >= 50
+				&& Assets.BodyMesh->GetRefSkeleton().FindBoneIndex(FName(TEXT("head"))) != INDEX_NONE;
+			const bool bHeadOk = Assets.HeadMesh && Assets.HeadMesh->GetRefSkeleton().GetRawBoneNum() >= 50;
+			const bool bSourceOk = Assets.SourceMesh != nullptr;
+			bAssetsReady = bBodyOk && bHeadOk && bSourceOk && Assets.AnimBlueprintClass != nullptr
+				&& Assets.Anims.Contains(TEXT("idle")) && Assets.Anims.Contains(TEXT("walk")) && Assets.Anims.Contains(TEXT("jog"));
+			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_LOAD_DONE elapsed_ms=%.1f ready=%d source=%s source_bones=%d body=%s body_bones=%d body_lods=%d head=%s head_bones=%d head_lods=%d head_morphs=%d abp=%s grooms=%d/%d anims=%d mi_bases=%d"),
+				ElapsedMs, bAssetsReady ? 1 : 0,
+				Assets.SourceMesh ? *Assets.SourceMesh->GetPathName() : TEXT("None"), Assets.SourceMesh ? Assets.SourceMesh->GetRefSkeleton().GetRawBoneNum() : 0,
+				Assets.BodyMesh ? *Assets.BodyMesh->GetPathName() : TEXT("None"), Assets.BodyMesh ? Assets.BodyMesh->GetRefSkeleton().GetRawBoneNum() : 0, Assets.BodyMesh ? Assets.BodyMesh->GetLODNum() : 0,
+				Assets.HeadMesh ? *Assets.HeadMesh->GetPathName() : TEXT("None"), Assets.HeadMesh ? Assets.HeadMesh->GetRefSkeleton().GetRawBoneNum() : 0, Assets.HeadMesh ? Assets.HeadMesh->GetLODNum() : 0,
+				Assets.HeadMesh ? Assets.HeadMesh->GetMorphTargets().Num() : 0,
+				Assets.AnimBlueprintClass ? *Assets.AnimBlueprintClass->GetPathName() : TEXT("None"),
+				Assets.Grooms.Num(), Config.Grooms.Num(), Assets.Anims.Num(), Assets.MaterialBases.Num());
+			if (!bAssetsReady)
+			{
+				UE_LOG(LogThreeBody, Error, TEXT("ThreeBodyHeroNext: HERO_LOAD_ERROR body_ok=%d head_ok=%d source_ok=%d abp_ok=%d"), bBodyOk ? 1 : 0, bHeadOk ? 1 : 0, bSourceOk ? 1 : 0, Assets.AnimBlueprintClass ? 1 : 0);
+				return;
+			}
+
+			// 复用 GuardPass01 已验证的源网格原生单节点播放：不手工采样/混合姿态，不写组件空间姿态。
+			NaturalWalk = FMath::Clamp(Config.Anim.WalkFallback, Config.Anim.NaturalMin, Config.Anim.NaturalMax);
+			NaturalJog = FMath::Clamp(Config.Anim.JogFallback, Config.Anim.NaturalMin, Config.Anim.NaturalMax);
+			if (UAnimSequence* JumpSeq = Assets.Anims.FindRef(FString(TEXT("jump")))) JumpLen = FMath::Max(0.05f, JumpSeq->GetPlayLength());
+			if (UAnimSequence* FallSeq = Assets.Anims.FindRef(FString(TEXT("fall")))) FallLen = FMath::Max(0.05f, FallSeq->GetPlayLength());
+			if (UAnimSequence* LandSeq = Assets.Anims.FindRef(FString(TEXT("land")))) LandLen = FMath::Max(0.05f, LandSeq->GetPlayLength());
+			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_CALIB walk_natural_cm_s=%.1f jog_natural_cm_s=%.1f jump_len=%.2fs fall_len=%.2fs land_len=%.2fs mode=fallback_native"),
+				NaturalWalk, NaturalJog, JumpLen, FallLen, LandLen);
+			// 组件装配与 RenderTarget 调色留到下一次角色 Tick 中执行，避免在加载回调内重入渲染资源。
+		}
+
+		// ---------------------------------------------------------------- 材质
+		inline bool TrySetScalar(UMaterialInstanceDynamic* MID, FName Name, float Value)
+		{
+			if (!MID || Name.IsNone()) return false;
+			const FHashedMaterialParameterInfo Info(Name);
+			float Old = 0.0f;
+			if (!MID->GetScalarParameterValue(Info, Old)) return false;
+			MID->SetScalarParameterValue(Name, Value);
+			return true;
+		}
+
+		inline bool TrySetVector(UMaterialInstanceDynamic* MID, FName Name, const FLinearColor& Value)
+		{
+			if (!MID || Name.IsNone()) return false;
+			const FHashedMaterialParameterInfo Info(Name);
+			FLinearColor Old = FLinearColor::White;
+			if (!MID->GetVectorParameterValue(Info, Old)) return false;
+			MID->SetVectorParameterValue(Name, Value);
+			return true;
+		}
+
+		UTextureRenderTarget2D* MakeTintedBaseColor(UThreeBodyHeroAppearance* App, UTexture* SrcTex, const FLinearColor& Tint, int32 Res, const TCHAR* Label)
+		{
+			if (!App || !SrcTex || !World || !FApp::CanEverRender()) return nullptr;
+			FTextureResource* SrcRes = SrcTex->GetResource();
+			if (!SrcRes) return nullptr;
+			const int32 Size = FMath::Clamp(Res, 64, FMath::Clamp(Config.Perf.MaxTintResolution, 64, 2048));
+			UTextureRenderTarget2D* RT = NewObject<UTextureRenderTarget2D>(App);
+			if (!RT) return nullptr;
+			RT->RenderTargetFormat = RTF_RGBA8_SRGB;
+			RT->ClearColor = FLinearColor::Black;
+			RT->bAutoGenerateMips = false;
+			RT->InitAutoFormat(Size, Size);
+			RT->UpdateResourceImmediate(true);
+			FTextureRenderTargetResource* RTRes = RT->GameThread_GetRenderTargetResource();
+			if (!RTRes)
+			{
+				UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_TINT_FAIL label=%s reason=rt_resource"), Label);
+				return nullptr;
+			}
+			FCanvas Canvas(RTRes, nullptr, World, World->GetFeatureLevel());
+			FCanvasTileItem Tile(FVector2D(0.0f, 0.0f), SrcRes, FVector2D(Size, Size), FVector2D(0.0f, 0.0f), FVector2D(1.0f, 1.0f), Tint);
+			Tile.BlendMode = SE_BLEND_Opaque;
+			Canvas.DrawItem(Tile);
+			Canvas.Flush_GameThread();
+			GCObjects.AddUnique(static_cast<UObject*>(RT));
+			return RT;
+		}
+
+		UMaterialInstanceDynamic* CreateVariantMID(UThreeBodyHeroAppearance* App, const FString& BaseKey, const FLinearColor* Tint, int32 Res, const TCHAR* Label, bool bAllowTint)
+		{
+			UMaterialInterface** FoundBase = Assets.MaterialBases.Find(BaseKey);
+			UMaterialInterface* Base = FoundBase ? *FoundBase : nullptr;
+			if (!Base)
+			{
+				UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MAT_MISSING base=%s label=%s"), *BaseKey, Label);
+				return nullptr;
+			}
+			if (!App) return nullptr;
+			UMaterialInstanceDynamic* MID = UMaterialInstanceDynamic::Create(Base, App);
+			if (!MID) return nullptr;
+			GCObjects.AddUnique(static_cast<UObject*>(MID));
+			App->MaterialInstances.AddUnique(MID);
+			if (bAllowTint && Config.bTintEnabled && Tint)
+			{
+				UTexture* SrcTex = nullptr;
+				const FHashedMaterialParameterInfo BaseInfo(FName(TEXT("B")));
+				if (MID->GetTextureParameterValue(BaseInfo, SrcTex) && SrcTex)
+				{
+					if (UTextureRenderTarget2D* RT = MakeTintedBaseColor(App, SrcTex, *Tint, Res, Label))
+					{
+						MID->SetTextureParameterValue(FName(TEXT("B")), RT);
+						UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_TINT label=%s base=%s res=%d color=(%.2f,%.2f,%.2f) src=%s"),
+							Label, *Base->GetName(), FMath::Clamp(Res, 64, Config.Perf.MaxTintResolution), Tint->R, Tint->G, Tint->B, *SrcTex->GetName());
+						return MID;
+					}
+					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_TINT_FALLBACK label=%s base=%s reason=rt_unavailable"), Label, *Base->GetName());
+				}
+				else
+				{
+					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_TINT_FALLBACK label=%s base=%s reason=basecolor_param_B_missing"), Label, *Base->GetName());
+				}
+			}
+			return MID;
+		}
+
+		inline int32 FindMaterialSlot(const USkeletalMesh* Mesh, const FString& Needle) const
+		{
+			if (!Mesh) return INDEX_NONE;
+			const TArray<FSkeletalMaterial>& Mats = Mesh->GetMaterials();
+			for (int32 I = 0; I < Mats.Num(); ++I)
+			{
+				const FString MatName = Mats[I].MaterialInterface ? Mats[I].MaterialInterface->GetName() : FString();
+				const FString SlotName = Mats[I].MaterialSlotName.ToString();
+				if (MatName.Contains(Needle, ESearchCase::IgnoreCase) || SlotName.Contains(Needle, ESearchCase::IgnoreCase))
+				{
+					return I;
+				}
+			}
+			return INDEX_NONE;
+		}
+
+		void SetupBodyMaterials(UThreeBodyHeroAppearance* App)
+		{
+			if (!Body || !Assets.BodyMesh || !App) return;
+			for (const FBodySlotSpec& Spec : Config.BodySlots)
+			{
+				const int32 Slot = FindMaterialSlot(Assets.BodyMesh, Spec.Slot);
+				if (Slot == INDEX_NONE)
+				{
+					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MAT_SKIP target=Body slot=%s reason=not_found"), *Spec.Slot);
+					continue;
+				}
+				const FLinearColor Tint = Spec.Tint;
+				if (UMaterialInstanceDynamic* MID = CreateVariantMID(App, Spec.Base, &Tint, Spec.Resolution, *Spec.Label, true))
+				{
+					Body->SetMaterial(Slot, MID);
+					UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_MAT target=Body slot=%s index=%d mid=%s base=%s"), *Spec.Slot, Slot, *MID->GetName(), *Spec.Base);
+				}
+			}
+			for (const FHiddenSlotSpec& Hide : Config.HiddenBodySlots)
+			{
+				const int32 Slot = FindMaterialSlot(Assets.BodyMesh, Hide.Slot);
+				if (Slot == INDEX_NONE)
+				{
+					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_HIDDEN_SLOT_MISS label=%s slot=%s"), *Hide.Label, *Hide.Slot);
+					continue;
+				}
+				const FSkeletalMeshLODInfo* LODInfo = Assets.BodyMesh->GetLODInfo(0);
+				if (LODInfo && LODInfo->LODMaterialMap.Num() > 0)
+				{
+					for (int32 S = 0; S < LODInfo->LODMaterialMap.Num(); ++S)
+					{
+						const int32 Mapped = LODInfo->LODMaterialMap[S];
+						if (Mapped == INDEX_NONE || Mapped == Slot)
+						{
+							Body->ShowMaterialSection(Slot, S, false, 0);
+						}
+					}
+				}
+				else
+				{
+					Body->ShowMaterialSection(Slot, 0, false, 0);
+				}
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_HIDDEN_SLOT target=Body label=%s index=%d hidden=1"), *Hide.Label, Slot);
+			}
+		}
+
+		void SetupHeadAndHairMaterials(UThreeBodyHeroAppearance* App)
+		{
+			if (!Head || !Assets.HeadMesh || !App) return;
+			for (const FHeadSlotSpec& Spec : Config.HeadSlots)
+			{
+				const int32 Slot = FindMaterialSlot(Assets.HeadMesh, Spec.Slot);
+				if (Slot == INDEX_NONE)
+				{
+					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_MAT_SKIP target=Head slot=%s reason=not_found"), *Spec.Slot);
+					continue;
+				}
+				UMaterialInstanceDynamic* MID = CreateVariantMID(App, Spec.Base, nullptr, 64, *Spec.Label, false);
+				if (!MID) continue;
+				int32 AppliedS = 0;
+				for (const FParamScalar& P : Spec.Scalars)
+				{
+					if (TrySetScalar(MID, P.Name, P.Value)) ++AppliedS;
+				}
+				int32 AppliedV = 0;
+				for (const FParamVector& P : Spec.Vectors)
+				{
+					if (TrySetVector(MID, P.Name, P.Value)) ++AppliedV;
+				}
+				Head->SetMaterial(Slot, MID);
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_MAT target=Head slot=%s index=%d mid=%s base=%s scalars=%d/%d vectors=%d/%d"),
+					*Spec.Slot, Slot, *MID->GetName(), *Spec.Base, AppliedS, Spec.Scalars.Num(), AppliedV, Spec.Vectors.Num());
+			}
+			if (!Config.HairMat.Base.IsEmpty())
+			{
+				HairMID = CreateVariantMID(App, Config.HairMat.Base, nullptr, 64, TEXT("Hair"), false);
+				if (HairMID)
+				{
+					int32 AppliedS = 0;
+					for (const FParamScalar& P : Config.HairMat.Scalars)
+					{
+						if (TrySetScalar(HairMID, P.Name, P.Value)) ++AppliedS;
+					}
+					int32 AppliedV = 0;
+					for (const FParamVector& P : Config.HairMat.Vectors)
+					{
+						if (TrySetVector(HairMID, P.Name, P.Value)) ++AppliedV;
+					}
+					int32 Assigned = 0;
+					for (USceneComponent* G : Grooms)
+					{
+						UPrimitiveComponent* GPrim = Cast<UPrimitiveComponent>(G);
+						if (!GPrim) continue;
+						const int32 NumMats = FMath::Max(1, GPrim->GetNumMaterials());
+						for (int32 M = 0; M < NumMats; ++M)
+						{
+							GPrim->SetMaterial(M, HairMID);
+							++Assigned;
+						}
+					}
+					UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_MAT target=Hair mid=%s base=%s scalars=%d/%d vectors=%d/%d slots=%d"),
+						*HairMID->GetName(), *Config.HairMat.Base, AppliedS, Config.HairMat.Scalars.Num(), AppliedV, Config.HairMat.Vectors.Num(), Assigned);
+				}
+			}
+		}
+
+		// ---------------------------------------------------------------- 配件（兜帽 / 皮卷）
+		struct FMeshSection
+		{
+			TArray<FVector> Verts;
+			TArray<int32> Tris;
+			TArray<FVector> Hints;
+			TArray<FVector2D> UVs;
+		};
+
+		static void AddTriOriented(FMeshSection& S, int32 A, int32 B, int32 C, const FVector& Outward)
+		{
+			if (A == B || B == C || A == C) return;
+			const FVector P0 = S.Verts[A];
+			const FVector Front = FVector::CrossProduct(S.Verts[C] - P0, S.Verts[B] - P0);
+			if (Front.SizeSquared() < 1.0e-10f) return;
+			if (FVector::DotProduct(Front, Outward) < 0.0f) Swap(B, C);
+			S.Tris.Add(A); S.Tris.Add(B); S.Tris.Add(C);
+		}
+
+		static void AddQuadOriented(FMeshSection& S, int32 A, int32 B, int32 C, int32 D, const FVector& Outward)
+		{
+			AddTriOriented(S, A, B, C, Outward);
+			AddTriOriented(S, A, C, D, Outward);
+		}
+
+		static void AddCylinderSection(FMeshSection& S, const FVector& P0, const FVector& P1, float R0, float R1, int32 Sides, float UOffset = 0.0f)
+		{
+			FVector Axis = P1 - P0;
+			if (!Axis.Normalize()) return;
+			const FVector Ref = FMath::Abs(Axis.Z) < 0.9f ? FVector::UpVector : FVector::RightVector;
+			FVector U = FVector::CrossProduct(Axis, Ref);
+			if (!U.Normalize()) U = FVector::ForwardVector;
+			const FVector V = FVector::CrossProduct(Axis, U).GetSafeNormal();
+			const int32 Base = S.Verts.Num();
+			for (int32 J = 0; J <= Sides; ++J)
+			{
+				const float A = (2.0f * UE_PI) * static_cast<float>(J) / static_cast<float>(Sides);
+				const FVector Radial = U * FMath::Cos(A) + V * FMath::Sin(A);
+				const float Uv = static_cast<float>(J) / static_cast<float>(Sides);
+				S.Verts.Add(P0 + Radial * R0);
+				S.UVs.Add(FVector2D(UOffset + Uv, 0.0f));
+				S.Hints.Add(Radial);
+				S.Verts.Add(P1 + Radial * R1);
+				S.UVs.Add(FVector2D(UOffset + Uv, 1.0f));
+				S.Hints.Add(Radial);
+			}
+			for (int32 J = 0; J < Sides; ++J)
+			{
+				const int32 A = Base + J * 2;
+				const int32 Bv = A + 1;
+				const int32 C = A + 3;
+				const int32 D = A + 2;
+				const FVector H = (S.Hints[A] + S.Hints[Bv] + S.Hints[C] + S.Hints[D]).GetSafeNormal();
+				AddQuadOriented(S, A, Bv, C, D, H);
+			}
+			const int32 Cap0 = S.Verts.Num();
+			S.Verts.Add(P0); S.UVs.Add(FVector2D(UOffset + 0.5f, 0.5f)); S.Hints.Add(-Axis);
+			for (int32 J = 0; J < Sides; ++J)
+			{
+				const int32 A = Base + J * 2;
+				const int32 Bv = Base + ((J + 1) % Sides) * 2;
+				AddTriOriented(S, Cap0, A, Bv, -Axis);
+			}
+			const int32 Cap1 = S.Verts.Num();
+			S.Verts.Add(P1); S.UVs.Add(FVector2D(UOffset + 0.5f, 0.5f)); S.Hints.Add(Axis);
+			for (int32 J = 0; J < Sides; ++J)
+			{
+				const int32 A = Base + J * 2 + 1;
+				const int32 Bv = Base + ((J + 1) % Sides) * 2 + 1;
+				AddTriOriented(S, Cap1, A, Bv, Axis);
+			}
+		}
+
+		static int32 CountMeshTriangles(const USkeletalMesh* Mesh)
+		{
+			if (!Mesh) return 0;
+			const FSkeletalMeshRenderData* RD = Mesh->GetResourceForRendering();
+			if (!RD || RD->LODRenderData.Num() <= 0) return 0;
+			int32 Tris = 0;
+			for (const FSkelMeshRenderSection& Sec : RD->LODRenderData[0].RenderSections)
+			{
+				Tris += static_cast<int32>(Sec.NumTriangles);
+			}
+			return Tris;
+		}
+
+		static void FinalizeSectionMesh(const FMeshSection& S, TArray<FVector>& OutVerts, TArray<int32>& OutTris, TArray<FVector>& OutNormals,
+			TArray<FVector2D>& OutUVs, TArray<FLinearColor>& OutColors, TArray<FProcMeshTangent>& OutTangents, int32& InOutTris)
+		{
+			OutVerts = S.Verts;
+			OutTris = S.Tris;
+			OutUVs = S.UVs;
+			OutNormals.Init(FVector::ZeroVector, OutVerts.Num());
+			for (int32 I = 0; I + 2 < OutTris.Num(); I += 3)
+			{
+				const int32 A = OutTris[I], B = OutTris[I + 1], C = OutTris[I + 2];
+				const FVector N = FVector::CrossProduct(OutVerts[C] - OutVerts[A], OutVerts[B] - OutVerts[A]);
+				OutNormals[A] += N; OutNormals[B] += N; OutNormals[C] += N;
+			}
+			for (FVector& N : OutNormals)
+			{
+				if (!N.Normalize()) N = FVector::UpVector;
+			}
+			OutColors.Init(FLinearColor::White, OutVerts.Num());
+			OutTangents.Init(FProcMeshTangent(1.0f, 0.0f, 0.0f), OutVerts.Num());
+			InOutTris += OutTris.Num() / 3;
+		}
+
+		void CommitSection(UProceduralMeshComponent* Comp, int32 SectionIdx, const FMeshSection& S, UMaterialInterface* Mat)
+		{
+			if (!Comp || S.Verts.Num() < 3 || S.Tris.Num() < 3) return;
+			TArray<FVector> Verts, Normals;
+			TArray<int32> Tris;
+			TArray<FVector2D> UVs;
+			TArray<FLinearColor> Colors;
+			TArray<FProcMeshTangent> Tangents;
+			FinalizeSectionMesh(S, Verts, Tris, Normals, UVs, Colors, Tangents, VisualTriCount);
+			Comp->CreateMeshSection_LinearColor(SectionIdx, Verts, Tris, Normals, UVs, Colors, Tangents, false, false);
+			if (Mat) Comp->SetMaterial(SectionIdx, Mat);
+			++VisualSectionCount;
+		}
+
+		UProceduralMeshComponent* MakeAccessoryComponent(const FString& Name, USceneComponent* Parent, FName SocketName, bool bCastShadow)
+		{
+			if (!Owner || !Parent) return nullptr;
+			UProceduralMeshComponent* C = NewObject<UProceduralMeshComponent>(Owner, FName(*Name));
+			if (!C) return nullptr;
+			C->SetMobility(EComponentMobility::Movable);
+			C->SetupAttachment(Parent, SocketName);
+			C->bUseAsyncCooking = false;
+			C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			C->SetGenerateOverlapEvents(false);
+			C->SetSimulatePhysics(false);
+			C->SetEnableGravity(false);
+			C->SetCanEverAffectNavigation(false);
+			C->SetCastShadow(bCastShadow);
+			C->SetReceivesDecals(false);
+			C->RegisterComponent();
+			C->AttachToComponent(Parent, FAttachmentTransformRules::KeepRelativeTransform, SocketName);
+			AppOwnedAdd(C);
+			return C;
+		}
+
+		TArray<UActorComponent*> PendingOwned; // 仅用于构建期临时收集，Build 结束写入 App->OwnedVisuals
+		void AppOwnedAdd(UActorComponent* Comp) { if (Comp) PendingOwned.Add(Comp); }
+
+		void BuildAccessories(UThreeBodyHeroAppearance* App)
+		{
+			if (!App || !Body || !Head || !Owner) return;
+			const FLinearColor CowlTint = Config.CowlMat.Tint;
+			CowlMID = CreateVariantMID(App, Config.CowlMat.Base, &CowlTint, Config.CowlMat.Resolution, TEXT("Cowl"), true);
+			const FLinearColor WrapTint = Config.ScrollWrapMat.Tint;
+			ScrollWrapMID = CreateVariantMID(App, Config.ScrollWrapMat.Base, &WrapTint, Config.ScrollWrapMat.Resolution, TEXT("ScrollWrap"), true);
+			const FLinearColor StrapTint = Config.ScrollStrapMat.Tint;
+			ScrollStrapMID = CreateVariantMID(App, Config.ScrollStrapMat.Base, &StrapTint, Config.ScrollStrapMat.Resolution, TEXT("ScrollStrap"), true);
+
+			// 兜帽：围绕头部的后侧/顶部斗篷壳，正面留脸；外层+内衬双面壳。
+			Cowl = MakeAccessoryComponent(ComponentName(TEXT("Cowl")), Head, FName(TEXT("head")), Config.bCowlCastShadow);
+			if (Cowl)
+			{
+				const int32 Cols = 13, Rows = 8;
+				const float Radius[Rows] = { 4.2f, 10.5f, 14.5f, 16.0f, 17.0f, 21.0f, 25.5f, 28.0f };
+				const float Zs[Rows] = { 35.0f, 31.0f, 22.0f, 10.0f, -3.0f, -12.0f, -21.0f, -28.0f };
+				const float RyMul[Rows] = { 1.0f, 1.08f, 1.08f, 1.06f, 1.08f, 1.08f, 1.04f, 1.0f };
+				FMeshSection OuterSec, InnerSec;
+				auto BuildShell = [&](FMeshSection& S, float Offset, bool bReverse)
+				{
+					const int32 Base = S.Verts.Num();
+					TArray<FVector> NormalsHint;
+					NormalsHint.Reserve(Cols * Rows);
+					for (int32 R = 0; R < Rows; ++R)
+					{
+						const float V = static_cast<float>(R) / static_cast<float>(Rows - 1);
+						const float GapDeg = FMath::Lerp(10.0f, 62.0f, Smooth01((V - 0.12f) / 0.48f));
+						const float StartDeg = 90.0f + GapDeg;
+						const float EndDeg = 90.0f + 360.0f - GapDeg;
+						for (int32 C = 0; C < Cols; ++C)
+						{
+							const float U = static_cast<float>(C) / static_cast<float>(Cols - 1);
+							const float Theta = FMath::DegreesToRadians(FMath::Lerp(StartDeg, EndDeg, U));
+							const float Rx = Radius[R] + Offset;
+							const float Ry = Radius[R] * RyMul[R] + Offset;
+							const FVector P(FMath::Cos(Theta) * Rx, FMath::Sin(Theta) * Ry, Zs[R]);
+							S.Verts.Add(P);
+							S.UVs.Add(FVector2D(U * 2.0f, V * 2.0f));
+							NormalsHint.Add(FVector(FMath::Cos(Theta), FMath::Sin(Theta), 0.25f).GetSafeNormal());
+							S.Hints.Add(NormalsHint.Last());
+						}
+					}
+					for (int32 R = 0; R + 1 < Rows; ++R)
+					{
+						for (int32 C = 0; C + 1 < Cols; ++C)
+						{
+							const int32 A = Base + R * Cols + C;
+							const int32 Bv = A + 1;
+							const int32 D = A + Cols;
+							const int32 Cc = D + 1;
+							const FVector H = (S.Hints[A] + S.Hints[Bv] + S.Hints[Cc] + S.Hints[D]).GetSafeNormal();
+							if (bReverse) AddQuadOriented(S, A, D, Cc, Bv, -H);
+							else AddQuadOriented(S, A, Bv, Cc, D, H);
+						}
+					}
+				};
+				BuildShell(OuterSec, 0.0f, false);
+				BuildShell(InnerSec, -0.35f, true);
+				CommitSection(Cowl, 0, OuterSec, CowlMID);
+				CommitSection(Cowl, 1, InnerSec, CowlMID);
+				// 以 build 时头骨参考位置为锚，放到头部骨上；之后随头部/身体动画运动。
+				FTransform HeadRef = FTransform::Identity;
+				const bool bHeadRefOk = GetRefBoneComponentTransform(Assets.HeadMesh, FName(TEXT("head")), HeadRef);
+				const FVector PivotComp = (bHeadRefOk ? HeadRef.GetLocation() : FVector::ZeroVector) + Config.CowlPivotOffset;
+				const FVector WorldLoc = Head->GetComponentTransform().TransformPosition(PivotComp);
+				Cowl->SetWorldLocationAndRotation(WorldLoc, Head->GetComponentRotation(), false, nullptr, ETeleportType::TeleportPhysics);
+				Cowl->SetVisibility(false, true);
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ACCESSORY name=Cowl sections=%d tris=%d parent=%s socket=head"),
+					Cowl->GetNumSections(), VisualTriCount, *Head->GetName());
+			}
+
+			// 背负皮卷：斜跨后腰/肩背的卷体 + 两道束带；仅 bCarryingScroll 时显示。
+			Scroll = MakeAccessoryComponent(ComponentName(TEXT("Scroll")), Body, FName(TEXT("spine_04")), Config.bScrollCastShadow);
+			if (Scroll)
+			{
+				FMeshSection WrapSec, StrapSec;
+				const FVector P0(-20.0f, -2.0f, 18.0f);
+				const FVector P1(20.0f, -2.0f, -14.0f);
+				const FVector Dir = (P1 - P0).GetSafeNormal();
+				AddCylinderSection(WrapSec, P0, P1, 4.6f, 4.6f, 10);
+				AddCylinderSection(StrapSec, P0 + Dir * 12.0f - Dir * 1.6f, P0 + Dir * 12.0f + Dir * 1.6f, 4.95f, 4.95f, 10);
+				AddCylinderSection(StrapSec, P0 + Dir * 28.0f - Dir * 1.6f, P0 + Dir * 28.0f + Dir * 1.6f, 4.95f, 4.95f, 10);
+				CommitSection(Scroll, 0, WrapSec, ScrollWrapMID);
+				CommitSection(Scroll, 1, StrapSec, ScrollStrapMID);
+				FTransform SpineRef = FTransform::Identity;
+				const bool bSpineRefOk = GetRefBoneComponentTransform(Assets.BodyMesh, FName(TEXT("spine_04")), SpineRef);
+				const FVector PivotComp = (bSpineRefOk ? SpineRef.GetLocation() : FVector::ZeroVector) + Config.ScrollPivotOffset;
+				const FVector WorldLoc = Body->GetComponentTransform().TransformPosition(PivotComp);
+				Scroll->SetWorldLocationAndRotation(WorldLoc, Body->GetComponentRotation(), false, nullptr, ETeleportType::TeleportPhysics);
+				Scroll->SetVisibility(false, true);
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ACCESSORY name=Scroll sections=%d tris=%d parent=%s socket=spine_04"),
+					Scroll->GetNumSections(), VisualTriCount, *Body->GetName());
+			}
+		}
+
+		// ---------------------------------------------------------------- 组装
+		static UClass* FindGroomComponentClass()
+		{
+			UClass* Cls = FindObject<UClass>(nullptr, TEXT("/Script/HairStrandsCore.GroomComponent"));
+			if (!Cls) Cls = LoadObject<UClass>(nullptr, TEXT("/Script/HairStrandsCore.GroomComponent"));
+			return Cls;
+		}
+
+		int32 ApplyForcedLod(USkeletalMeshComponent* Comp, int32 Requested, const TCHAR* Label)
+		{
+			if (!Comp) return 0;
+			const int32 NumLods = FMath::Max(1, Comp->GetNumLODs());
+			int32 Applied = 0;
+			if (Requested > 0)
+			{
+				Applied = FMath::Clamp(Requested, 1, NumLods);
+				Comp->SetForcedLOD(Applied);
+			}
+			else
+			{
+				Comp->SetForcedLOD(0);
+			}
+			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_LOD comp=%s lods=%d requested=%d applied=%d"), Label, NumLods, Requested, Applied);
+			return Applied;
+		}
+
+		static FName FindMorphName(USkeletalMesh* Mesh, const FString& Suffix)
+		{
+			if (!Mesh) return NAME_None;
+			const TArray<FString> Names = Mesh->K2_GetAllMorphTargetNames();
+			for (const FString& N : Names)
+			{
+				if (N.Equals(Suffix, ESearchCase::IgnoreCase) || N.EndsWith(Suffix, ESearchCase::IgnoreCase) || N.Contains(Suffix))
+				{
+					return FName(*N);
+				}
+			}
+			return NAME_None;
+		}
+
+		void ResolveMorphs()
+		{
+			bMorphResolved = false;
+			if (!Head || !Assets.HeadMesh) return;
+			MorphBlinkL = FindMorphName(Assets.HeadMesh, TEXT("EyeBlinkLeft"));
+			MorphBlinkR = FindMorphName(Assets.HeadMesh, TEXT("EyeBlinkRight"));
+			MorphBrowL = FindMorphName(Assets.HeadMesh, TEXT("BrowDownLeft"));
+			MorphBrowR = FindMorphName(Assets.HeadMesh, TEXT("BrowDownRight"));
+			MorphSquintL = FindMorphName(Assets.HeadMesh, TEXT("EyeSquintLeft"));
+			MorphSquintR = FindMorphName(Assets.HeadMesh, TEXT("EyeSquintRight"));
+			MorphMouthL = FindMorphName(Assets.HeadMesh, TEXT("MouthPressLeft"));
+			MorphMouthR = FindMorphName(Assets.HeadMesh, TEXT("MouthPressRight"));
+			int32 Resolved = 0;
+			for (FName N : { MorphBlinkL, MorphBlinkR, MorphBrowL, MorphBrowR, MorphSquintL, MorphSquintR, MorphMouthL, MorphMouthR })
+			{
+				if (N != NAME_None) ++Resolved;
+			}
+			bMorphResolved = Resolved > 0;
+			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_EXPR_SETUP resolved=%d/8 head_morphs=%d"), Resolved, Assets.HeadMesh->GetMorphTargets().Num());
+		}
+
+		void TryBuildVisuals(UThreeBodyHeroAppearance* App)
+		{
+			if (bVisualBuilt || !bAssetsReady || bDestroyed || !Owner || !World || !App) return;
+			const double Start = FPlatformTime::Seconds();
+			PendingOwned.Reset();
+			VisualTriCount = CountMeshTriangles(Assets.BodyMesh) + CountMeshTriangles(Assets.HeadMesh);
+			VisualSectionCount = (Assets.BodyMesh ? Assets.BodyMesh->GetMaterials().Num() : 0) + (Assets.HeadMesh ? Assets.HeadMesh->GetMaterials().Num() : 0);
+
+			UCapsuleComponent* Capsule = Owner->GetCapsuleComponent();
+			VisualRoot = NewObject<USceneComponent>(Owner, FName(*ComponentName(TEXT("VisualRoot"))));
+			VisualRoot->SetMobility(EComponentMobility::Movable);
+			if (Capsule) VisualRoot->SetupAttachment(Capsule);
+			VisualRoot->RegisterComponent();
+			VisualRoot->SetRelativeLocation(FVector(0.0f, 0.0f, -(Capsule ? Capsule->GetScaledCapsuleHalfHeight() : 88.0f)));
+			PendingOwned.Add(VisualRoot);
+
+			Source = NewObject<USkeletalMeshComponent>(Owner, FName(*ComponentName(TEXT("Source"))));
+			Source->SetMobility(EComponentMobility::Movable);
+			Source->SetupAttachment(VisualRoot);
+			Source->SetSkeletalMeshAsset(Assets.SourceMesh);
+			Source->SetRelativeLocationAndRotation(FVector::ZeroVector, FRotator(0.0f, Config.SourceYawOffsetDeg, 0.0f));
+			Source->SetRelativeScale3D(FVector(Config.Scale, Config.Scale, Config.Scale));
+			Source->bAllowClothActors = false;
+			Source->bDisableClothSimulation = true;
+			Source->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Source->SetGenerateOverlapEvents(false);
+			Source->SetSimulatePhysics(false);
+			Source->SetEnableGravity(false);
+			Source->SetCanEverAffectNavigation(false);
+			Source->SetReceivesDecals(false);
+			Source->SetCastShadow(false);
+			Source->bEnableUpdateRateOptimizations = false;
+			Source->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+			Source->RegisterComponent();
+			Source->SetVisibility(false, false);
+			Source->SetHiddenInGame(true, false);
+			Source->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+			PendingOwned.Add(Source);
+
+			Body = NewObject<USkeletalMeshComponent>(Owner, FName(*ComponentName(TEXT("Body"))));
+			Body->SetMobility(EComponentMobility::Movable);
+			Body->SetupAttachment(Source);
+			Body->SetSkeletalMeshAsset(Assets.BodyMesh);
+			Body->SetRelativeLocationAndRotation(FVector::ZeroVector, FRotator::ZeroRotator);
+			Body->bAllowClothActors = !Config.Perf.bDisableCloth;
+			Body->bDisableClothSimulation = Config.Perf.bDisableCloth;
+			Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Body->SetGenerateOverlapEvents(false);
+			Body->SetSimulatePhysics(false);
+			Body->SetEnableGravity(false);
+			Body->SetCanEverAffectNavigation(false);
+			Body->SetReceivesDecals(false);
+			Body->SetCastShadow(Config.Perf.bBodyCastShadow);
+			Body->bEnableUpdateRateOptimizations = false;
+			Body->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+			Body->RegisterComponent();
+			Body->AddTickPrerequisiteActor(Owner);
+			Body->AddTickPrerequisiteComponent(Source);
+			Body->SetAnimInstanceClass(Assets.AnimBlueprintClass);
+			ThreeBodyFootIK::Attach(Body,true);
+			PendingOwned.Add(Body);
+			const int32 BodyForced = ApplyForcedLod(Body, Config.Perf.BodyForcedLod, TEXT("Body"));
+
+			Head = NewObject<USkeletalMeshComponent>(Owner, FName(*ComponentName(TEXT("Head"))));
+			Head->SetMobility(EComponentMobility::Movable);
+			Head->SetupAttachment(Body);
+			Head->SetSkeletalMeshAsset(Assets.HeadMesh);
+			Head->SetRelativeLocationAndRotation(FVector::ZeroVector, FRotator::ZeroRotator);
+			Head->bAllowClothActors = false;
+			Head->bDisableClothSimulation = true;
+			Head->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Head->SetGenerateOverlapEvents(false);
+			Head->SetSimulatePhysics(false);
+			Head->SetEnableGravity(false);
+			Head->SetCanEverAffectNavigation(false);
+			Head->SetReceivesDecals(false);
+			Head->SetCastShadow(Config.Perf.bHeadCastShadow);
+			Head->bEnableUpdateRateOptimizations = false;
+			Head->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+			Head->RegisterComponent();
+			Head->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+			Head->SetAnimation(nullptr);
+			Head->SetLeaderPoseComponent(Body, true, true);
+			Head->AddTickPrerequisiteComponent(Body);
+			PendingOwned.Add(Head);
+			const int32 HeadForced = ApplyForcedLod(Head, Config.Perf.HeadForcedLod, TEXT("Head"));
+
+			Grooms.Reset();
+			UClass* GroomClass = FindGroomComponentClass();
+			if (GroomClass)
+			{
+				FObjectPropertyBase* GroomAssetProp = FindFProperty<FObjectPropertyBase>(GroomClass, FName(TEXT("GroomAsset")));
+				FObjectPropertyBase* BindingProp = FindFProperty<FObjectPropertyBase>(GroomClass, FName(TEXT("BindingAsset")));
+				for (int32 I = 0; I < Assets.Grooms.Num(); ++I)
+				{
+					const FGroomLoaded& SrcGroom = Assets.Grooms[I];
+					USceneComponent* Groom = NewObject<USceneComponent>(Owner, GroomClass, FName(*FString::Printf(TEXT("%s_Groom%d"), *Config.ComponentPrefix, I)));
+					if (!Groom) continue;
+					Groom->SetMobility(EComponentMobility::Movable);
+					Groom->SetupAttachment(Head);
+					if (GroomAssetProp) GroomAssetProp->SetObjectPropertyValue_InContainer(Groom, SrcGroom.GroomAsset);
+					if (BindingProp) BindingProp->SetObjectPropertyValue_InContainer(Groom, SrcGroom.BindingAsset);
+					if (FStructProperty* SimProp = FindFProperty<FStructProperty>(GroomClass, FName(TEXT("SimulationSettings"))))
+					{
+						void* SimPtr = SimProp->ContainerPtrToValuePtr<void>(Groom);
+						if (FBoolProperty* OverrideProp = FindFProperty<FBoolProperty>(SimProp->Struct, FName(TEXT("bOverrideSettings"))))
+						{
+							OverrideProp->SetPropertyValue_InContainer(SimPtr, true);
+						}
+						if (FStructProperty* SolverProp = FindFProperty<FStructProperty>(SimProp->Struct, FName(TEXT("SolverSettings"))))
+						{
+							void* SolverPtr = SolverProp->ContainerPtrToValuePtr<void>(SimPtr);
+							if (FBoolProperty* EnableProp = FindFProperty<FBoolProperty>(SolverProp->Struct, FName(TEXT("bEnableSimulation"))))
+							{
+								EnableProp->SetPropertyValue_InContainer(SolverPtr, Config.Perf.bGroomSimulation);
+							}
+						}
+					}
+					if (UPrimitiveComponent* Prim = Cast<UPrimitiveComponent>(Groom))
+					{
+						Prim->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+						Prim->SetGenerateOverlapEvents(false);
+						Prim->SetSimulatePhysics(false);
+						Prim->SetEnableGravity(false);
+						Prim->SetCanEverAffectNavigation(false);
+						Prim->SetReceivesDecals(false);
+						Prim->SetCastShadow(Config.Perf.bGroomCastShadow);
+					}
+					Groom->RegisterComponent();
+					Groom->AddTickPrerequisiteComponent(Head);
+					Grooms.Add(Groom);
+					PendingOwned.Add(Groom);
+				}
+			}
+			else
+			{
+				UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_GROOM_CLASS_MISSING /Script/HairStrandsCore.GroomComponent"));
+			}
+
+			SetupBodyMaterials(App);
+			SetupHeadAndHairMaterials(App);
+			BuildAccessories(App);
+			ResolveMorphs();
+			ExprSeed = 0.37f;
+
+			for (UActorComponent* Comp : PendingOwned) App->OwnedVisuals.AddUnique(Comp);
+			PendingOwned.Reset();
+			App->VisualRoot = VisualRoot;
+			bVisualBuilt = true;
+
+			// GaitStudio：优先挂载原生派生 AnimBlueprint（ABP_Unarmed 状态机/BlendSpace/DefaultSlot/FootIK）；
+			// 资产缺失或实例初始化失败时回退到 GuardPass01 已验证的原生单节点路径。
+			CurrentAnimKey.Reset();
+			CurrentAnimRate = 1.0f;
+			if (Gait.TryActivateAbpDriver(Source))
+			{
+				CurrentAnimKey = TEXT("idle");
+				CurrentAnimRate = 1.0f;
+			}
+			else
+			{
+				ApplyNativeAnimation(TEXT("idle"), 1.0f, true);
+			}
+			ApplyVisibility(App);
+
+			const double ElapsedMs = (FPlatformTime::Seconds() - Start) * 1000.0;
+			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_BUILD built_ms=%.1f prefix=%s root=%s source=%s source_visible=0 body=%s body_lods=%d body_forced=%d cloth_disabled=%d head=%s leader=%s head_morphs=%d grooms=%d groom_sim=%d variant=%s"),
+				ElapsedMs, *Config.ComponentPrefix,
+				*VisualRoot->GetName(), *Source->GetName(),
+				*Body->GetName(), Body->GetNumLODs(), BodyForced,
+				(Body->bDisableClothSimulation && !Body->bAllowClothActors) ? 1 : 0,
+				*Head->GetName(), Head->LeaderPoseComponent.IsValid() ? *Head->LeaderPoseComponent->GetName() : TEXT("None"),
+				Assets.HeadMesh ? Assets.HeadMesh->GetMorphTargets().Num() : 0,
+				Grooms.Num(), Config.Perf.bGroomSimulation ? 1 : 0, TEXT("traveler_variant"));
+		}
+
+		// ---------------------------------------------------------------- 可见性
+		void ApplyVisibility(UThreeBodyHeroAppearance* App)
+		{
+			if (!App || !bVisualBuilt) return;
+			const bool bShown = App->bShown;
+			const bool bCovered = App->bDesiredHeadCovered;
+			const bool bCarrying = App->bDesiredCarrying;
+			if (VisualRoot) VisualRoot->SetVisibility(bShown, true);
+			if (!bShown && Gait.bActive)
+			{
+				Gait.ResetRuntime(Source);
+			}
+			if (Source)
+			{
+				// 源网格始终隐藏，只作为重定向源 tick；显示时启用原生动画求值，隐藏/飞行观景时停 tick。
+				Source->SetVisibility(false, false);
+				Source->SetHiddenInGame(true, false);
+				Source->SetComponentTickEnabled(bShown);
+			}
+			if (Body)
+			{
+				Body->SetVisibility(bShown, true);
+				Body->SetComponentTickEnabled(bShown);
+			}
+			if (Head)
+			{
+				Head->SetVisibility(bShown, true);
+				Head->SetComponentTickEnabled(bShown);
+			}
+			for (USceneComponent* G : Grooms)
+			{
+				if (!G) continue;
+				G->SetVisibility(bShown && !bCovered, true);
+				G->SetComponentTickEnabled(bShown && !bCovered);
+			}
+			if (Cowl) Cowl->SetVisibility(bShown && bCovered, true);
+			if (Scroll) Scroll->SetVisibility(bShown && bCarrying, true);
+			if (bShown != bLastShownLogged)
+			{
+				bLastShownLogged = bShown;
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_SHOWN shown=%d"), bShown ? 1 : 0);
+			}
+			if (bCovered != bLastCovered)
+			{
+				bLastCovered = bCovered;
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_HEAD_COVER on=%d cowl=%d grooms_visible=%d"), bCovered ? 1 : 0, (Cowl && bShown && bCovered) ? 1 : 0, (bShown && !bCovered) ? 1 : 0);
+			}
+			if (bCarrying != bLastCarrying)
+			{
+				bLastCarrying = bCarrying;
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_CARRY on=%d scroll=%d"), bCarrying ? 1 : 0, (Scroll && bShown && bCarrying) ? 1 : 0);
+			}
+		}
+		bool bLastShownLogged = true;
+
+		// ---------------------------------------------------------------- 状态更新 / 原生单节点动作切换
+		void ResetState()
+		{
+			Gait.ResetRuntime(Source);
+			JumpTime = 0.0f; FallTime = 0.0f; LandTime = 0.0f;
+			AirWeight = 0.0f; AirMode = 0; AnimSpeed = 0.0f; CrouchAlpha = 0.0f;
+			ActionKind = 0; ActionTime = 0.0f; ActionDuration = 0.0f;
+			bWasAirborne = false; bGMInit = false; LastGM = FGMSnapshot();
+			LastStateKey.Reset();
+			bLastCrouched = false; bLastCovered = false; bLastCarrying = false;
+			bLoggedCrouchState = false; bLoggedCoverState = false; bLoggedCarryState = false;
+			CurrentAnimKey.Reset();
+			CurrentAnimRate = 1.0f;
+		}
+
+		// 复用 GuardPass01 已验证路径：源网格只做 UE 原生 AnimationSingleNode 播放既有 AnimSequence，
+		// 由源网格自身 tick 求值、ABP_Guard 重定向；不构造/复制/混合 FCompactPose，不写组件空间姿态。
+		bool ApplyNativeAnimation(const FString& DesiredKey, float PlayRate, bool bLog)
+		{
+			if (!Source || bDestroyed) return false;
+			FString Key = DesiredKey;
+			UAnimSequence* const* Found = Assets.Anims.Find(Key);
+			UAnimSequence* Seq = (Found && *Found) ? *Found : nullptr;
+			if (!Seq)
+			{
+				Key = TEXT("idle");
+				Found = Assets.Anims.Find(Key);
+				Seq = (Found && *Found) ? *Found : nullptr;
+			}
+			if (!Seq) return false;
+			const FAnimSpec* Spec = Config.Anims.Find(Key);
+			const bool bLoop = Spec ? Spec->bLoop : (Key != TEXT("jump") && Key != TEXT("land"));
+			const float Rate = FMath::Clamp(PlayRate, 0.1f, 4.0f);
+			const bool bChanged = (Key != CurrentAnimKey);
+			if (bChanged)
+			{
+				Source->SetAnimationMode(EAnimationMode::AnimationSingleNode);
+				Source->PlayAnimation(Seq, bLoop);
+				Source->SetPlayRate(Rate);
+				CurrentAnimKey = Key;
+				CurrentAnimRate = Rate;
+				if (bLog)
+				{
+					UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ANIM key=%s anim=%s loop=%d rate=%.2f length=%.2fs"),
+						*Key, *Seq->GetPathName(), bLoop ? 1 : 0, Rate, Seq->GetPlayLength());
+				}
+			}
+			else if (!FMath::IsNearlyEqual(CurrentAnimRate, Rate, 0.01f))
+			{
+				CurrentAnimRate = Rate;
+				Source->SetPlayRate(Rate);
+			}
+			return bChanged;
+		}
+
+		void Update(UThreeBodyHeroAppearance* App, float DeltaSeconds, float TimeSeconds, bool bCrouched, bool bAirborne, float VerticalVelocity, bool bCarrying, bool bHeadCovered)
+		{
+			if (bDestroyed || !App || !Owner) return;
+			if (!bLoadDone)
+			{
+				if (!bLoggedReadyWait)
+				{
+					bLoggedReadyWait = true;
+					UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_WAIT_LOAD async_pending hide_until_ready=1"));
+				}
+				return;
+			}
+			if (!bAssetsReady) return;
+			if (!bVisualBuilt)
+			{
+				TryBuildVisuals(App);
+				if (!bVisualBuilt) return;
+			}
+			const float Dt = FMath::Clamp(DeltaSeconds, 0.0f, 0.05f);
+
+			// 脚底根节点随胶囊半高调整：蹲伏时胶囊中心下移但脚底保持在地面。
+			if (VisualRoot)
+			{
+				const float HalfH = Owner->GetCapsuleComponent() ? Owner->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() : 88.0f;
+				const FVector Feet = Owner->GetActorLocation() - FVector(0,0,HalfH);
+				const float Depth=ThreeBodyIceDepth(Owner);
+                const float OldLift = VisualRoot->GetRelativeLocation().Z + HalfH + Depth;
+				const float Lift = bAirborne ? FMath::FInterpTo(OldLift, 0.f, Dt, 18.f)
+					: ThreeBodyLand::FootingLiftCm(Feet, Owner->GetVelocity().Size2D()>100 ? .35f : 2.2f, OldLift, Dt);
+				VisualRoot->SetRelativeLocation(FVector(0.0f, 0.0f, -HalfH + Lift - Depth));
+			}
+
+			// 运动学输入
+			const FVector Vel = Owner->GetVelocity();
+			const float Speed = Vel.Size2D();
+			const FGMSnapshot Snap = ReadGameModeSnapshot(World);
+			auto PoseInput = MakeShared<FJsonObject>();
+			PoseInput->SetBoolField(TEXT("air"), bAirborne);
+			PoseInput->SetBoolField(TEXT("was"), bWasAirborne);
+			PoseInput->SetNumberField(TEXT("mode"), AirMode);
+			PoseInput->SetNumberField(TEXT("dt"), Dt);
+			PoseInput->SetNumberField(TEXT("vz"), VerticalVelocity);
+			PoseInput->SetNumberField(TEXT("threshold"), Config.Anim.JumpToFallVel);
+			PoseInput->SetNumberField(TEXT("jump"), JumpTime);
+			PoseInput->SetNumberField(TEXT("fall"), FallTime);
+			PoseInput->SetNumberField(TEXT("land"), LandTime);
+			PoseInput->SetNumberField(TEXT("jumpLen"), JumpLen);
+			PoseInput->SetNumberField(TEXT("fallLen"), FallLen);
+			PoseInput->SetNumberField(TEXT("landLen"), LandLen);
+			PoseInput->SetNumberField(TEXT("fade"), Config.Anim.LandFadeEnd);
+			PoseInput->SetNumberField(TEXT("weight"), AirWeight);
+			PoseInput->SetNumberField(TEXT("airRate"), Config.Anim.AirBlendRate);
+			PoseInput->SetNumberField(TEXT("rawSpeed"), Speed);
+			PoseInput->SetNumberField(TEXT("speedRate"), Config.Anim.AnimSpeedDampRate);
+			PoseInput->SetNumberField(TEXT("crouchAlpha"), CrouchAlpha);
+			PoseInput->SetNumberField(TEXT("crouchRate"), Config.Anim.CrouchBlendRate);
+			PoseInput->SetBoolField(TEXT("crouched"), bCrouched);
+			TArray<TSharedPtr<FJsonValue>> ExpressionSamples;
+			const float ExprValues[] = {TimeSeconds, ExprSeed, Config.Expr.ActionGain, Config.Expr.BrowDown,
+				Config.Expr.EyeSquint, Config.Expr.MouthPress, Config.Expr.BlinkInterval, Config.Expr.BlinkSeconds};
+			for (float V : ExprValues) ExpressionSamples.Add(MakeShared<FJsonValueNumber>(V));
+			PoseInput->SetArrayField(TEXT("expr"), ExpressionSamples);
+			PoseInput->SetNumberField(TEXT("kind"), ActionKind);
+			PoseInput->SetNumberField(TEXT("duration"), ActionDuration);
+			PoseInput->SetNumberField(TEXT("time"), ActionTime);
+			PoseInput->SetBoolField(TEXT("valid"), bGMInit && Snap.bValid);
+			PoseInput->SetNumberField(TEXT("speed"), AnimSpeed);
+			PoseInput->SetNumberField(TEXT("idle"), Config.Anim.IdleSpeedIn);
+			PoseInput->SetNumberField(TEXT("lo"), Config.Anim.WalkToJogLo);
+			PoseInput->SetNumberField(TEXT("hi"), Config.Anim.WalkToJogHi);
+			PoseInput->SetNumberField(TEXT("jogSpeed"), NaturalJog);
+			PoseInput->SetNumberField(TEXT("walkSpeed"), NaturalWalk);
+			PoseInput->SetNumberField(TEXT("jogMin"), Config.Anim.JogRateMin);
+			PoseInput->SetNumberField(TEXT("jogMax"), Config.Anim.JogRateMax);
+			PoseInput->SetNumberField(TEXT("walkMin"), Config.Anim.WalkRateMin);
+			PoseInput->SetNumberField(TEXT("walkMax"), Config.Anim.WalkRateMax);
+			auto EncodeSnapshot=[](const FGMSnapshot& Value)
+			{
+				TArray<TSharedPtr<FJsonValue>> Data;
+				const int32 Fields[]={Value.bCarrying,Value.Wood,Value.Delivered,Value.Strikes,Value.bFireLit,
+					Value.bHeadCovered,Value.JournalNum,Value.Prophecy,Value.Observe,Value.bFollowerRevived};
+				for (int32 V:Fields) Data.Add(MakeShared<FJsonValueNumber>(V));
+				return Data;
+			};
+			PoseInput->SetArrayField(TEXT("now"),EncodeSnapshot(Snap));
+			PoseInput->SetArrayField(TEXT("last"),EncodeSnapshot(LastGM));
+			TArray<TSharedPtr<FJsonValue>> LengthSamples;
+			for (float V:{Config.Anim.PickupDuration,Config.Anim.StrikeDuration,Config.Anim.BowDuration,Config.Anim.CoverDuration})
+				LengthSamples.Add(MakeShared<FJsonValueNumber>(V));
+			PoseInput->SetArrayField(TEXT("lengths"),LengthSamples);
+			FString PoseReply;
+			TArray<FString> PoseParts;
+			if (!FThreeBodyFireRulesBridge::QueryGameplay(TEXT("pose"),PoseInput,PoseReply)
+				|| PoseReply.ParseIntoArray(PoseParts,TEXT("|"),false)!=20) return;
+			float DataOut[20]{};
+			for (int32 I=0; I<20; ++I)
+			{
+				if (I==8 || I==9) continue;
+				if (!LexTryParseString(DataOut[I],*PoseParts[I]) || !FMath::IsFinite(DataOut[I])) return;
+			}
+			AirMode=static_cast<int32>(DataOut[0]);
+			JumpTime=DataOut[1]; FallTime=DataOut[2]; LandTime=DataOut[3]; AirWeight=DataOut[4];
+			bWasAirborne=bAirborne;
+			ActionKind=static_cast<int32>(DataOut[5]);
+			ActionTime=DataOut[6]; ActionDuration=DataOut[7];
+			if (PoseParts[8]!=TEXT("none"))
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ACTION kind=%s why=%s duration=%.2f"), ActionKindName(ActionKind), *PoseParts[8], ActionDuration);
+			LastGM=Snap;
+			bGMInit=Snap.bValid;
+			const FString& Key=PoseParts[9];
+			const float PlayRate=DataOut[10], IdleW=DataOut[11], WalkW=DataOut[12], JogW=DataOut[13];
+			AnimSpeed = DataOut[14];
+			CrouchAlpha = DataOut[15];
+			if (bCrouched != bLastCrouched)
+			{
+				bLastCrouched = bCrouched;
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_CROUCH on=%d"), bCrouched ? 1 : 0);
+			}
+
+			// 交互事件触发（只读现有 GameMode 状态，保留动作状态/日志，不修改玩法）
+			if (Gait.bActive)
+			{
+				const FString PerformanceEvent=Owner->Tags.Remove(TEXT("TB.P2.Talk"))>0 ? FString(TEXT("talk")) : PoseParts[8];
+				if (!Gait.UpdateAbp(Source, Owner, Dt, Speed, Vel.Z, bAirborne, bCrouched, TimeSeconds, PerformanceEvent))
+				{
+					// AnimInstance 意外丢失：停用并回退原单节点路径，避免空引用/白模。
+					UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyHeroNext: HERO_GAIT_FALLBACK reason=instance_lost path=legacy"));
+					Gait.Deactivate(Source);
+					CurrentAnimKey.Reset();
+					ApplyNativeAnimation(Key, PlayRate, false);
+				}
+			}
+			else
+			{
+				ApplyNativeAnimation(Key, PlayRate, false);
+			}
+
+			// 状态日志（供离线/实机探针验证动作切换）
+			if (Key != LastStateKey)
+			{
+				LastStateKey = Key;
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_STATE key=%s speed=%.1f air=%d air_w=%.2f idle_w=%.2f walk_w=%.2f jog_w=%.2f crouch=%.2f action=%s(%.2f)"),
+					*Key, Speed, bAirborne ? 1 : 0, AirWeight, IdleW, WalkW, JogW, CrouchAlpha, ActionKindName(ActionKind), ActionTime);
+			}
+
+			// 表情 Morph（原生 MorphTarget）
+			UpdateExpression(TimeSeconds, DataOut[16], DataOut[17], DataOut[18], DataOut[19]);
+		}
+
+		void UpdateExpression(float TimeSeconds, float Brow, float Squint, float Mouth, float Blink)
+		{
+			if (!Config.Expr.bEnabled || !Head || !bMorphResolved) return;
+			if (MorphBlinkL != NAME_None) Head->SetMorphTarget(MorphBlinkL, Blink, false);
+			if (MorphBlinkR != NAME_None) Head->SetMorphTarget(MorphBlinkR, Blink, false);
+			if (MorphBrowL != NAME_None) Head->SetMorphTarget(MorphBrowL, Brow, false);
+			if (MorphBrowR != NAME_None) Head->SetMorphTarget(MorphBrowR, Brow, false);
+			if (MorphSquintL != NAME_None) Head->SetMorphTarget(MorphSquintL, Squint, false);
+			if (MorphSquintR != NAME_None) Head->SetMorphTarget(MorphSquintR, Squint, false);
+			if (MorphMouthL != NAME_None) Head->SetMorphTarget(MorphMouthL, Mouth, false);
+			if (MorphMouthR != NAME_None) Head->SetMorphTarget(MorphMouthR, Mouth, false);
+			if (!bLoggedExprBlink && Blink > 0.55f)
+			{
+				bLoggedExprBlink = true;
+				UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_EXPR_BLINK time=%.2f blink=%.2f brow=%.3f squint=%.3f mouth=%.3f action=%s"),
+					TimeSeconds, Blink, Brow, Squint, Mouth, ActionKindName(ActionKind));
+			}
+		}
+
+		void Shutdown(UThreeBodyHeroAppearance* App)
+		{
+			if (bDestroyed) return;
+			bDestroyed = true;
+			const bool bHadHandle = LoadHandle.IsValid();
+			if (LoadHandle.IsValid())
+			{
+				LoadHandle->CancelHandle();
+				LoadHandle->ReleaseHandle();
+				LoadHandle.Reset();
+			}
+			UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_RELEASE built=%d objects=%d async_handle=%d"),
+				bVisualBuilt ? 1 : 0, GCObjects.Num(), bHadHandle ? 1 : 0);
+			Gait.Shutdown();
+			GCObjects.Reset();
+			Assets = FLoadedAssets();
+			PendingOwned.Reset();
+			CurrentAnimKey.Reset();
+			CurrentAnimRate = 1.0f;
+			VisualRoot = nullptr; Source = nullptr; Body = nullptr; Head = nullptr; Cowl = nullptr; Scroll = nullptr;
+			Grooms.Reset();
+			HairMID = nullptr; CowlMID = nullptr; ScrollWrapMID = nullptr; ScrollStrapMID = nullptr;
+			Owner = nullptr; World = nullptr;
+			if (App)
+			{
+				App->VisualRoot = nullptr;
+			}
+		}
+	};
+} // namespace ThreeBodyHeroGuard

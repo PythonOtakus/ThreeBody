@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "pass": "SKIRT_AUDIT",
+  "mode": "stage",
+  "projectRoot": "E:\\Projects\\ThreeBody",
+  "candidateRoot": "E:\\Projects\\ThreeBody\\Stage\\SkirtAudit",
+  "completedAt": "2026-12-22T13:40:10",
+  "passed": 89,
+  "failed": 0,
+  "failures": [],
+  "hashes": {
+    "baseline": {
+      "Content/Data/threebody-hero-next.json": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe",
+      "Tools/HeroNext/build_hero_next.py": "d4a692896899d61cff97da7257ce637fc9610f6569b949c3bf07cb708f043ae0",
+      "Tools/HeroNext/verify_hero_next.py": "3c4136d21449c902ef784d401aaf5b047ffda66d7264476152f77749d6524f20",
+      "Tools/HeroNext/review_hero_next.py": "4224f2a2e1c559008663afa1ec12ca894c0bb431743f832722f79155126583f6",
+      "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+      "Source/ThreeBody/ThreeBodyHeroAppearance.cpp": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122",
+      "Source/ThreeBody/ThreeBodyHeroAppearance.h": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c",
+      "Source/ThreeBody/ThreeBodyCharacter.cpp": "d9a0a6463bff4dad45b16052d3f2dca96a310b13758e5d9524dfd0464a947f4d",
+      "Source/ThreeBody/ThreeBodyCharacter.h": "41b0cb43ba270f2edbd55bc5ebe01aed3fa9e27f3c5008e36694a628fb5c4d34"
+    },
+    "candidate": {
+      "Content/Data/threebody-hero-next.json": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114",
+      "Tools/HeroNext/build_hero_next.py": "0833fab0239335798f1c2abb9f5457881e99ba589c21da5116dcaf5c49ccd39a",
+      "Tools/HeroNext/verify_hero_next.py": "0df0b1bc8e9bc43c40b224f80dae3c0875d86cb8c99fa0f7d6f07b6e9ffb7a6f",
+      "Tools/HeroNext/review_hero_next.py": "d40fa55204f041f513660d2c01dced435ac8a7ffd1cbaffa2e679d36555d6324",
+      "Tools/SkirtAudit/uasset_cloth.py": "8a3f5bef77669fad9b41ceb4f27513af34bd85cd0151f5ac6d5dc503e1820534",
+      "Tools/SkirtAudit/gait_probe.py": "fbf96e71ca54c5bf621b1570fe19ab8fde85e578415b8c4fd5bdad80e06a5c0b",
+      "Tools/SkirtAudit/install_skirtaudit.py": "b7b59495ce7267b3102144277546a25467cd2799ae5f1eda487044395ef3400a",
+      "Tools/SkirtAudit/verify_skirtaudit.py": "0254724db50f400c794cbe079466ad6158c36f2d6c4b622fac479e3b2899eb39"
+    },
+    "controls": {
+      "Source/ThreeBody/ThreeBodyGuardPass01.inl": "ce8c595ec54158614c997f92488034beb0908eea7dce18114882b9ae8637be3b",
+      "Content/Data/threebody-guard-pass01.json": "e9ffa9cd0203ca4970ed9979f5e2b7f3f1ef403e6aacac76b71bb610d1dae9db",
+      "Content/Guard/Characters/Guard/SK_Guard.uasset": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+      "Content/Guard/Characters/Guard/PHYS_Guard.uasset": "4e907fc7751d96877165cc9d2d97f07da491d2b091a45aa72830e409ec4a8ff4",
+      "Content/Guard/Characters/Guard/SK_Guard_Head.uasset": "9126e1e9acc1e0d77a7260ac627a0edd4d9af568d5c02d3a84b651a8251b93d9",
+      "Content/Guard/Materials/MI_Guard_Head.uasset": "eeb82348c4dd79a881a74102d2e476b0cd8e4701ecedea3a59dc55d32b66ab50",
+      "Content/Guard/Materials/MI_Guard_Hair.uasset": "5256acd6b826dddce1a7086c1b7743590bca29260f8d9eb8132d80c907126bdb",
+      "Content/Guard/Materials/MI_Guard_Face_Eyelashes.uasset": "dc48c432ae6fba9fda7ba6a92963690855cdb1db383d9408d81d4c94fe20d8d7",
+      "ThreeBody.uproject": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550",
+      "Tools/HeroNext/simulate_motion.py": "b54915ce19c0241e0da5f819a8b0d56642c93a8f33f59a99f3b38e343717ebf6",
+      "Tools/HeroNext/install_hero_next.py": "64ae19ca7fa2c2f0850c74abef96deb98b479e8ee93cdf628abe6f6ca9651406",
+      "Tools/OpenEditor.ps1": "297eb11d5dcb545c7a6aeeb7934b8c8869054b7caefaa8ed190853dab0b4423d",
+      "Tools/verify_ue_static.py": "94fb7b9f7cb384c791fb5db04b46d83bb252e07420080a1408a4c0a521fa4c30"
+    }
+  },
+  "evidenceSummary": {
+    "sk_guard_sections": 6,
+    "sk_guard_vertices": 77632,
+    "sk_guard_triangles": 125362,
+    "section0_vertices": 11218,
+    "section0_cloth_mappings": [
+      56090
+    ],
+    "cloth_asset_guid": "3327ce3a5f3f7845ac0df51ae3f6d182",
+    "cloth_physical_vertices": 2352,
+    "cloth_physical_triangles": 4400,
+    "cloth_max_distance": {
+      "min": 0.0,
+      "max": 100.0,
+      "zeros": 273,
+      "positive": 2079,
+      "mean": 65.9369
+    },
+    "chaos_cloth_overrides": {
+      "bUseBendingElements": true,
+      "CollisionThickness": 3.0,
+      "FrictionCoefficient": 0.0,
+      "bUseCCD": true,
+      "DampingCoefficient": 0.05,
+      "AnimDriveStiffness": {
+        "Low": 0.4
+      }
+    },
+    "chaos_shared_overrides": {
+      "IterationCount": 2
+    },
+    "phys_guard_bodies": 22,
+    "phys_guard_shapes": 23,
+    "leg_capsules": [
+      {
+        "bone": "thigh_l",
+        "a": [
+          8.68106193229718,
+          4.662398429841614,
+          91.83407109001851
+        ],
+        "b": [
+          11.238860242452176,
+          5.154559855645026,
+          67.72436464353686
+        ],
+        "radius": 9.75,
+        "length": 24.25,
+        "radius_cm": 9.75
+      },
+      {
+        "bone": "calf_l",
+        "a": [
+          12.61350977266972,
+          3.4406119492745257,
+          63.39571646852606
+        ],
+        "b": [
+          17.742818054449895,
+          1.0848227570697033,
+          14.218583023881774
+        ],
+        "radius": 10.0,
+        "length": 49.5,
+        "radius_cm": 10.0
+      },
+      {
+        "bone": "thigh_r",
+        "a": [
+          -8.376387197911352,
+          5.20033925808284,
+          91.80335285611427
+        ],
+        "b": [
+          -10.761871297365584,
+          4.514753422537787,
+          67.6807091852114
+        ],
+        "radius": 9.75,
+        "length": 24.25,
+        "radius_cm": 9.75
+      },
+      {
+        "bone": "calf_r",
+        "a": [
+          -13.496874213982151,
+          0.8444961869857639,
+          60.65212431721313
+        ],
+        "b": [
+          -18.082168550311003,
+          -1.2614409693433435,
+          16.690748035949788
+        ],
+        "radius": 10.5,
+        "length": 44.25,
+        "radius_cm": 10.5
+      }
+    ],
+    "rest_clearance": {
+      "cloth_physical_mesh": {
+        "points": 2352,
+        "min_cm": 1.9,
+        "median_cm": 8.049,
+        "p95_cm": 17.371,
+        "max_cm": 21.335,
+        "penetrating_gt_0cm": 0,
+        "near_within_3cm": 65,
+        "near_within_2cm": 5
+      },
+      "render_section0_MI_Guard_Skirt": {
+        "points": 11218,
+        "min_cm": 0.98,
+        "median_cm": 8.196,
+        "p95_cm": 15.095,
+        "max_cm": 21.259,
+        "penetrating_gt_0cm": 0,
+        "near_within_3cm": 405,
+        "near_within_2cm": 91
+      },
+      "render_section1_M_Transparent": {
+        "points": 2369,
+        "min_cm": 1.9,
+        "median_cm": 8.1,
+        "p95_cm": 17.391,
+        "max_cm": 21.335,
+        "penetrating_gt_0cm": 0,
+        "near_within_3cm": 65,
+        "near_within_2cm": 5
+      },
+      "render_section2_MI_Guard_Pants_leg_dominated": {
+        "points": 2894,
+        "min_cm": -9.515,
+        "median_cm": -1.662,
+        "p95_cm": 2.936,
+        "max_cm": 8.099,
+        "penetrating_gt_0cm": 2116,
+        "near_within_3cm": 2756,
+        "near_within_2cm": 2616
+      },
+      "render_section2_MI_Guard_Pants_leg_weight_gt_0_5": {
+        "points": 2891,
+        "min_cm": -9.515,
+        "median_cm": -1.669,
+        "p95_cm": 2.9,
+        "max_cm": 8.099,
+        "penetrating_gt_0cm": 2116,
+        "near_within_3cm": 2756,
+        "near_within_2cm": 2616
+      },
+      "render_section0_leg_weight_gt_0_3": {
+        "points": 1384,
+        "min_cm": 1.119,
+        "median_cm": 7.449,
+        "p95_cm": 9.766,
+        "max_cm": 11.033,
+        "penetrating_gt_0cm": 0,
+        "near_within_3cm": 92,
+        "near_within_2cm": 31
+      }
+    }
+  },
+  "notes": [
+    "Offline only: no UE/MCP/PIE/Live Coding/compile executed.",
+    "Core merge fix is the JSON switch performance.disable_cloth=false; C++/assets/animation/lighting untouched.",
+    "Real in-PIE cloth activation and visual clearance must be verified later via review_hero_next.py + gait_probe.py."
+  ]
+}

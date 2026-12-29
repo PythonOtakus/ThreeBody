@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "prefix_len_m": 273.133,
+  "trail_s0_m": 10.0,
+  "trail_s1_m": 261.133,
+  "hero_rock_count": 39,
+  "pebble_count": 340,
+  "total_instances": 379,
+  "new_mesh_files": 9,
+  "new_mesh_bytes": 8602125,
+  "hero_asset_counts": {
+    "quarry_cliff": 1,
+    "cracked_cliff": 7,
+    "rock_a": 0,
+    "rock_b": 0,
+    "iceland_assembly": 8,
+    "iceland_plates": 8,
+    "boulder_a": 4,
+    "boulder_b": 5,
+    "boulder_c": 3,
+    "pebble_c": 0,
+    "pebble_d": 0,
+    "quarry_ridge": 2,
+    "coastal_cliff": 1
+  },
+  "pebble_asset_counts": {
+    "rock_a": 112,
+    "rock_b": 116,
+    "pebble_c": 66,
+    "pebble_d": 46
+  },
+  "pebble_apron_placed": 202,
+  "pebble_clusters": [
+    {
+      "kind": "route_side",
+      "S": 12.5,
+      "lat": 4.1,
+      "requested": 4,
+      "placed": 4
+    },
+    {
+      "kind": "route_side",
+      "S": 20.5,
+      "lat": 4.8,
+      "requested": 5,
+      "placed": 4
+    },
+    {
+      "kind": "route_side",
+      "S": 29.0,
+      "lat": 6.1,
+      "requested": 6,
+      "placed": 6
+    },
+    {
+      "kind": "route_side",
+      "S": 39.0,
+      "lat": -4.9,
+      "requested": 5,
+      "placed": 4
+    },
+    {
+      "kind": "route_side",
+      "S": 47.5,
+      "lat": 4.3,
+      "requested": 5,
+      "placed": 5
+    },
+    {
+      "kind": "route_side",
+      "S": 57.0,
+      "lat": 5.1,
+      "requested": 6,
+      "placed": 4
+    },
+    {
+      "kind": "route_side",
+      "S": 66.0,
+      "lat": -4.8,
+      "requested": 4,
+      "placed": 4
+    },
+    {
+      "kind": "route_side",
+      "S": 74.0,
+      "lat": 5.3,
+      "requested": 5,
+      "placed": 5
+    },
+    {
+      "kind": "route_side",
+      "S": 84.0,
+      "lat": -5.1,
+      "requested": 6,
+      "placed": 6
+    },
+    {
+      "kind": "route_side",
+      "S": 91.0,
+      "lat": 8.6,
+      "requested": 5,
+      "placed": 2
+    },
+    {
+      "kind": "route_side",
+      "S": 100.0,
+      "lat": -5.0,
+      "requested": 5,
+      "placed": 4
+    },
+    {
+      "kind": "route_side",
+      "S": 111.0,
+      "lat": 6.3,
+      "requested": 6,
+      "placed": 4
+    },
+    {
+      "kind": "route_side",
+      "S": 121.0,
+      "lat": 8.8,
+      "requested": 4,
+      "placed": 2
+    },
+    {
+      "kind": "route_side",
+      "S": 132.0,
+      "lat": -5.3,
+      "requested": 5,
+      "placed": 5
+    },
+    {
+      "kind": "route_side",
+      "S": 143.0,
+      "lat": 5.0,
+      "requested": 7,
+      "placed": 3
+    },
+    {
+      "kind": "route_side",
+      "S": 155.0,
+      "lat": 8.3,
+      "requested": 4,
+      "placed": 3
+    },
+    {
+      "kind": "route_side",
+      "S": 168.0,
+      "lat": -5.2,
+      "requested": 5,
+      "placed": 3
+    },
+    {
+      "kind": "route_side",
+      "S": 179.0,
+      "lat": 5.9,
+      "requested": 6,
+      "placed": 5
+    },
+    {
+      "kind": "route_side",
+      "S": 191.0,
+      "lat": 8.7,
+      "requested": 4,
+      "placed": 2
+    },
+    {
+      "kind": "route_side",
+      "S": 204.0,
+      "lat": -5.4,
+      "requested": 5,
+      "placed": 3
+    },
+    {
+      "kind": "route_side",
+      "S": 216.0,
+      "lat": 5.7,
+      "requested": 7,
+      "placed": 7
+    },
+    {
+      "kind": "route_side",
+      "S": 229.0,
+      "lat": 8.4,
+      "requested": 4,
+      "placed": 4
+    },
+    {
+      "kind": "route_side",
+      "S": 241.0,
+      "lat": -5.2,
+      "requested": 5,
+      "placed": 4
+    },
+    {
+      "kind": "route_side",
+      "S": 252.0,
+      "lat": 5.6,
+      "requested": 6,
+      "placed": 6
+    },
+    {
+      "kind": "wall_scree",
+      "S": 96.0,
+      "lat": 8.9,
+      "requested": 6,
+      "placed": 6
+    },
+    {
+      "kind": "wall_scree",
+      "S": 114.0,
+      "lat": 9.4,
+      "requested": 7,
+      "placed": 7
+    },
+    {
+      "kind": "wall_scree",
+      "S": 139.0,
+      "lat": 8.5,
+      "requested": 6,
+      "placed": 6
+    },
+    {
+      "kind": "wall_scree",
+      "S": 171.0,
+      "lat": 9.6,
+      "requested": 7,
+      "placed": 7
+    },
+    {
+      "kind": "wall_scree",
+      "S": 209.0,
+      "lat": 8.8,
+      "requested": 6,
+      "placed": 6
+    },
+    {
+      "kind": "wall_scree",
+      "S": 240.0,
+      "lat": 8.7,
+      "requested": 7,
+      "placed": 7
+    }
+  ],
+  "approx_lod0_tris_known_assets": 200033,
+  "approx_tris_note": "Only meshes with prior measured tri counts (quarry/cracked/rock_a/rock_b) are counted; new scans are <=2.6 MB N1 LOD packages and use HISM LODs.",
+  "min_route_gap_hero_m": 3.72,
+  "min_route_gap_pebble_m": 1.55,
+  "min_trail_gap_hero_m": 1.96,
+  "min_trail_gap_pebble_m": 1.75,
+  "left_side_empty_until_s_m": 58.0,
+  "footprint_decal": {
+    "trails": 2,
+    "segments": 4,
+    "decals": 8,
+    "band_width_m": 0.84,
+    "tile_length_m": 16.0,
+    "phase_m": {
+      "Leader": [
+        9.182,
+        13.726,
+        9.158,
+        6.836
+      ],
+      "Follower": [
+        13.062,
+        0.178,
+        0.244,
+        0.15
+      ]
+    },
+    "endpoint_ink_clearance_m": {
+      "Leader": [
+        0.1547,
+        0.1138,
+        0.1301,
+        0.2597
+      ],
+      "Follower": [
+        0.1351,
+        0.1376,
+        0.0724,
+        0.1664
+      ]
+    },
+    "stripes": [
+      "Leader 0.842 m",
+      "Follower 0.727 m"
+    ]
+  }
+}

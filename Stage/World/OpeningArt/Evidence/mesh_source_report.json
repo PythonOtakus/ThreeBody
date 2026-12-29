@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "stage": "OpeningArt",
+  "generator": "Scripts/extract_meshes.py",
+  "note": "Extracted from original scan FMeshDescription payloads; no geometry generated.",
+  "meshes": [
+    {
+      "id": "Crate",
+      "kind": "crate",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Crate_vkgrchzga/SM_Old_Wooden_Crate_vkgrchzga_01_N1.uasset",
+      "payload_index": 0,
+      "payload_method": 3,
+      "payload_raw_bytes": 228594306,
+      "intermediate": ".work/intermediate_glb/SM_OpeningArt_Crate.raw.glb",
+      "intermediate_bytes": 108001248,
+      "intermediate_sha256": "dafff0c5e674414fa0acf9b5a3c79b102537524809f4cd76296370c877a64e81",
+      "raw_triangles": 1000000,
+      "raw_vertices": 499978,
+      "raw_vertex_instances": 3000000,
+      "render_vertices": 3000000,
+      "glb": {
+        "bytes": 108001248,
+        "vertices": 3000000,
+        "indices": 3000000,
+        "triangles": 1000000
+      },
+      "transform": {
+        "raw_min": [
+          -38.2176,
+          -21.5606,
+          -0.603
+        ],
+        "raw_max": [
+          37.814,
+          22.5153,
+          44.5535
+        ],
+        "raw_size": [
+          76.0316,
+          44.076,
+          45.1565
+        ],
+        "base_height_cm": 45.1565,
+        "winding_flipped": false,
+        "normal_agreement": {
+          "positive": 998884,
+          "negative": 1116,
+          "ratio": 0.9989
+        },
+        "pivot_shift_cm": [
+          -0.2018,
+          0.4773,
+          -0.603
+        ],
+        "normalized_bounds_m": {
+          "min": [
+            -0.38016,
+            0.0,
+            -0.22038
+          ],
+          "max": [
+            0.38016,
+            0.45157,
+            0.22038
+          ],
+          "size": [
+            0.76032,
+            0.45157,
+            0.44076
+          ]
+        },
+        "normalized_height_cm": 45.1565
+      },
+      "timings": {
+        "load": 0.0,
+        "decompress": 2.25,
+        "parse": 35.99,
+        "arrays": 8.52,
+        "total": 51.27
+      }
+    },
+    {
+      "id": "CrateLid",
+      "kind": "crate",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Crate_vkgrchzga/SM_Old_Wooden_Crate_vkgrchzga_02_N1.uasset",
+      "payload_index": 0,
+      "payload_method": 3,
+      "payload_raw_bytes": 228608018,
+      "intermediate": ".work/intermediate_glb/SM_OpeningArt_CrateLid.raw.glb",
+      "intermediate_bytes": 108001260,
+      "intermediate_sha256": "11e4505de0591a8941c305f08f19d378cbfdd2f924bce94cc72e556b287690cf",
+      "raw_triangles": 1000000,
+      "raw_vertices": 499988,
+      "raw_vertex_instances": 3000000,
+      "render_vertices": 3000000,
+      "glb": {
+        "bytes": 108001260,
+        "vertices": 3000000,
+        "indices": 3000000,
+        "triangles": 1000000
+      },
+      "transform": {
+        "raw_min": [
+          -38.3668,
+          0.0,
+          -4.7254
+        ],
+        "raw_max": [
+          38.3668,
+          42.73,
+          4.7254
+        ],
+        "raw_size": [
+          76.7337,
+          42.73,
+          9.4507
+        ],
+        "base_height_cm": 9.4507,
+        "winding_flipped": false,
+        "normal_agreement": {
+          "positive": 999726,
+          "negative": 274,
+          "ratio": 0.9997
+        },
+        "pivot_shift_cm": [
+          0.0,
+          21.365,
+          -4.7254
+        ],
+        "normalized_bounds_m": {
+          "min": [
+            -0.38367,
+            0.0,
+            -0.21365
+          ],
+          "max": [
+            0.38367,
+            0.09451,
+            0.21365
+          ],
+          "size": [
+            0.76734,
+            0.09451,
+            0.4273
+          ]
+        },
+        "normalized_height_cm": 9.4507
+      },
+      "timings": {
+        "load": 0.0,
+        "decompress": 2.0,
+        "parse": 25.65,
+        "arrays": 6.04,
+        "total": 37.95
+      }
+    },
+    {
+      "id": "BranchA",
+      "kind": "branch",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pcsvQ/SM_Tree_Branch_pcsvQ_00_N1.uasset",
+      "payload_index": 0,
+      "payload_method": 3,
+      "payload_raw_bytes": 228478151,
+      "intermediate": ".work/intermediate_glb/SM_OpeningArt_BranchA.raw.glb",
+      "intermediate_bytes": 107990132,
+      "intermediate_sha256": "543a188e0bfdd3e084fb48b2824a68fd8306ac6f9f742ec9e51f7c8f5ba82e0a",
+      "raw_triangles": 999897,
+      "raw_vertices": 499998,
+      "raw_vertex_instances": 2999691,
+      "render_vertices": 2999691,
+      "glb": {
+        "bytes": 107990132,
+        "vertices": 2999691,
+        "indices": 2999691,
+        "triangles": 999897
+      },
+      "transform": {
+        "raw_min": [
+          -40.2352,
+          -9.1811,
+          -3.5238
+        ],
+        "raw_max": [
+          64.7648,
+          9.2487,
+          62.8165
+        ],
+        "raw_size": [
+          105.0,
+          18.4298,
+          66.3403
+        ],
+        "base_height_cm": 66.3403,
+        "winding_flipped": false,
+        "normal_agreement": {
+          "positive": 999067,
+          "negative": 830,
+          "ratio": 0.9992
+        },
+        "pivot_shift_cm": [
+          12.2648,
+          0.0338,
+          -3.5238
+        ],
+        "normalized_bounds_m": {
+          "min": [
+            -0.525,
+            0.0,
+            -0.09215
+          ],
+          "max": [
+            0.525,
+            0.6634,
+            0.09215
+          ],
+          "size": [
+            1.05,
+            0.6634,
+            0.1843
+          ]
+        },
+        "normalized_height_cm": 66.3403
+      },
+      "timings": {
+        "load": 0.0,
+        "decompress": 1.86,
+        "parse": 31.43,
+        "arrays": 7.78,
+        "total": 45.19
+      }
+    },
+    {
+      "id": "BranchB",
+      "kind": "branch",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pbbau/SM_Tree_Branch_pbbau_00_N1.uasset",
+      "payload_index": 0,
+      "payload_method": 3,
+      "payload_raw_bytes": 228464212,
+      "intermediate": ".work/intermediate_glb/SM_OpeningArt_BranchB.raw.glb",
+      "intermediate_bytes": 107993484,
+      "intermediate_sha256": "be2ac012da7d7dadea6e7980090a5723508e5e96cfe3b03846219fa0e06f10aa",
+      "raw_triangles": 999928,
+      "raw_vertices": 499999,
+      "raw_vertex_instances": 2999784,
+      "render_vertices": 2999784,
+      "glb": {
+        "bytes": 107993484,
+        "vertices": 2999784,
+        "indices": 2999784,
+        "triangles": 999928
+      },
+      "transform": {
+        "raw_min": [
+          -29.4754,
+          -10.6085,
+          -0.0587
+        ],
+        "raw_max": [
+          14.5246,
+          13.3128,
+          72.7898
+        ],
+        "raw_size": [
+          44.0,
+          23.9213,
+          72.8484
+        ],
+        "base_height_cm": 72.8484,
+        "winding_flipped": false,
+        "normal_agreement": {
+          "positive": 999820,
+          "negative": 108,
+          "ratio": 0.9999
+        },
+        "pivot_shift_cm": [
+          -7.4754,
+          1.3521,
+          -0.0587
+        ],
+        "normalized_bounds_m": {
+          "min": [
+            -0.22,
+            0.0,
+            -0.11961
+          ],
+          "max": [
+            0.22,
+            0.72848,
+            0.11961
+          ],
+          "size": [
+            0.44,
+            0.72848,
+            0.23921
+          ]
+        },
+        "normalized_height_cm": 72.8484
+      },
+      "timings": {
+        "load": 0.0,
+        "decompress": 1.82,
+        "parse": 27.85,
+        "arrays": 5.09,
+        "total": 38.2
+      }
+    }
+  ]
+}

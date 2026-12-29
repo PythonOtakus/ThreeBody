@@ -1,0 +1,439 @@
+--- a/Source/ThreeBody/ThreeBodyHeroGait.inl
++++ b/Source/ThreeBody/ThreeBodyHeroGait.inl
+@@ -24,6 +24,8 @@
+ 	float CrouchWalkRateMax = 1.35f;
+ 	float CrouchBlendIn = 0.24f;
+ 	float CrouchBlendOut = 0.28f;
++	float CrouchTransitionBlendIn = 0.22f;
++	float CrouchTransitionBlendOut = 0.22f;
+ 	bool bJumpOverlayEnabled = false;
+ 	float JumpOverlayHold = 0.45f;
+ 	float JumpOverlayBlendOut = 0.14f;
+@@ -35,8 +37,10 @@
+ enum class EGaitOverlay : uint8
+ {
+ 	None,
++	CrouchEntering,
+ 	CrouchIdle,
+ 	CrouchWalk,
++	CrouchExiting,
+ 	JumpAir,
+ 	Land
+ };
+@@ -45,8 +49,10 @@
+ {
+ 	switch (Overlay)
+ 	{
++	case EGaitOverlay::CrouchEntering: return TEXT("crouch_enter");
+ 	case EGaitOverlay::CrouchIdle: return TEXT("crouch_idle");
+ 	case EGaitOverlay::CrouchWalk: return TEXT("crouch_walk");
++	case EGaitOverlay::CrouchExiting: return TEXT("crouch_exit");
+ 	case EGaitOverlay::JumpAir: return TEXT("jump_air");
+ 	case EGaitOverlay::Land: return TEXT("land");
+ 	default: return TEXT("none");
+@@ -68,6 +74,11 @@
+ 	return FString::Printf(TEXT("/Game/Guard/MotionTransfer/Anims/%s.%s"), AssetName, AssetName);
+ }
+ 
++inline FString GaitContactMotionObjectPath(const TCHAR* AssetName)
++{
++	return FString::Printf(TEXT("/Game/Guard/ContactMotion/Anims/%s.%s"), AssetName, AssetName);
++}
++
+ inline void GaitCollectRolePaths(const TCHAR* Role, TArray<FString>& Out)
+ {
+ 	Out.Reset();
+@@ -75,18 +86,32 @@
+ 	{
+ 		Out.AddUnique(GaitMakeOutputObjectPath(Name));
+ 	};
++	auto AddCM = [&Out](const TCHAR* Name)
++	{
++		Out.AddUnique(GaitContactMotionObjectPath(Name));
++	};
+ 	if (FCString::Strcmp(Role, TEXT("crouch_idle")) == 0)
+ 	{
+-		// MotionExtra 静止深蹲待机（root=0、速度=0、双脚接触 100%，骨盆均高约 37cm）；
+-		// 不得使用前向蹲行 LookAtPOI_test_crouch_loop 冒充静止待机。
++		// ContactMotion: official M_Neutral_Crouch_Idle_Loop clean retarget (rootless, deep crouch, feet grounded).
++		// Old MT clips remain last-resort fallback only; integration/QA requires the CM_ path to be selected.
++		AddCM(TEXT("CM_M_Neutral_Crouch_Idle_Loop"));
+ 		Add(TEXT("MT_M_Neutral_Crouch_Idle_Break_v01"));
+ 		Add(TEXT("MT_M_Neutral_Crouch_Idle_Break_v04"));
+ 	}
+ 	else if (FCString::Strcmp(Role, TEXT("crouch_walk")) == 0)
+ 	{
+-		// 唯一干净的 Tier-A 前向蹲行循环（232.44cm/s，骨盆约 69.4cm）；Tier B 片段当前不可用。
++		// ContactMotion: official M_Neutral_Crouch_Loop_F clean retarget (rootless in-place high crouch, 225cm/s source).
++		AddCM(TEXT("CM_M_Neutral_Crouch_Loop_F"));
+ 		Add(TEXT("MT_LookAtPOI_test_crouch_loop"));
+ 		Add(TEXT("MT_M_Neutral_Crouch_Loop_F"));
++	}
++	else if (FCString::Strcmp(Role, TEXT("stand_to_crouch")) == 0)
++	{
++		AddCM(TEXT("CM_M_Relaxed_Transition_Stand_to_Crouch"));
++	}
++	else if (FCString::Strcmp(Role, TEXT("crouch_to_stand")) == 0)
++	{
++		AddCM(TEXT("CM_M_Relaxed_Transition_Crouch_to_Stand"));
+ 	}
+ 	else if (FCString::Strcmp(Role, TEXT("jump_start")) == 0)
+ 	{
+@@ -121,11 +146,15 @@
+ 	UClass* AbpClass = nullptr;
+ 	UAnimSequence* CrouchIdleSeq = nullptr;
+ 	UAnimSequence* CrouchWalkSeq = nullptr;
++	UAnimSequence* StandToCrouchSeq = nullptr;
++	UAnimSequence* CrouchToStandSeq = nullptr;
+ 	UAnimSequence* JumpSeq = nullptr;
+ 	UAnimSequence* LandSeq = nullptr;
+ 
+ 	UAnimMontage* CrouchIdleMontage = nullptr;
+ 	UAnimMontage* CrouchWalkMontage = nullptr;
++	UAnimMontage* StandToCrouchMontage = nullptr;
++	UAnimMontage* CrouchToStandMontage = nullptr;
+ 	UAnimMontage* JumpMontage = nullptr;
+ 	UAnimMontage* LandMontage = nullptr;
+ 
+@@ -134,6 +163,9 @@
+ 	float OverlayTime = 0.0f;
+ 	float CrouchPendingTime = 0.0f;
+ 	bool bPrevAirborne = false;
++	bool bPrevCrouched = false;
++	float StandToCrouchLen = 0.0f;
++	float CrouchToStandLen = 0.0f;
+ 	float LastCrouchWalkRate = -1.0f;
+ 	FString LastLogSignature;
+ 
+@@ -167,6 +199,8 @@
+ 			ReadNum(*Sub, TEXT("walk_play_rate_max"), Tuning.CrouchWalkRateMax);
+ 			ReadNum(*Sub, TEXT("blend_in_sec"), Tuning.CrouchBlendIn);
+ 			ReadNum(*Sub, TEXT("blend_out_sec"), Tuning.CrouchBlendOut);
++			ReadNum(*Sub, TEXT("transition_blend_in_sec"), Tuning.CrouchTransitionBlendIn);
++			ReadNum(*Sub, TEXT("transition_blend_out_sec"), Tuning.CrouchTransitionBlendOut);
+ 		}
+ 		if (Root->TryGetObjectField(TEXT("jump_overlay"), Sub) && Sub && Sub->IsValid())
+ 		{
+@@ -188,6 +222,8 @@
+ 		Tuning.CrouchWalkRateMax = FMath::Clamp(Tuning.CrouchWalkRateMax, Tuning.CrouchWalkRateMin, 1.6f);
+ 		Tuning.CrouchBlendIn = FMath::Clamp(Tuning.CrouchBlendIn, 0.02f, 0.6f);
+ 		Tuning.CrouchBlendOut = FMath::Clamp(Tuning.CrouchBlendOut, 0.02f, 0.6f);
++		Tuning.CrouchTransitionBlendIn = FMath::Clamp(Tuning.CrouchTransitionBlendIn, 0.02f, 0.6f);
++		Tuning.CrouchTransitionBlendOut = FMath::Clamp(Tuning.CrouchTransitionBlendOut, 0.02f, 0.6f);
+ 		Tuning.JumpOverlayHold = FMath::Clamp(Tuning.JumpOverlayHold, 0.10f, 1.50f);
+ 		Tuning.JumpOverlayBlendOut = FMath::Clamp(Tuning.JumpOverlayBlendOut, 0.02f, 0.5f);
+ 		Tuning.LandOverlayHold = FMath::Clamp(Tuning.LandOverlayHold, 0.20f, 2.0f);
+@@ -215,7 +251,7 @@
+ 		};
+ 		AddPath(GaitAbpAssetPath());
+ 		AddPath(GaitAbpClassPath());
+-		const TCHAR* Roles[] = { TEXT("crouch_idle"), TEXT("crouch_walk"), TEXT("jump_start"), TEXT("land") };
++		const TCHAR* Roles[] = { TEXT("crouch_idle"), TEXT("crouch_walk"), TEXT("stand_to_crouch"), TEXT("crouch_to_stand"), TEXT("jump_start"), TEXT("land") };
+ 		for (const TCHAR* Role : Roles)
+ 		{
+ 			TArray<FString> Candidates;
+@@ -233,10 +269,14 @@
+ 		AbpClass = nullptr;
+ 		CrouchIdleSeq = nullptr;
+ 		CrouchWalkSeq = nullptr;
++		StandToCrouchSeq = nullptr;
++		CrouchToStandSeq = nullptr;
+ 		JumpSeq = nullptr;
+ 		LandSeq = nullptr;
+ 		CrouchIdleMontage = nullptr;
+ 		CrouchWalkMontage = nullptr;
++		StandToCrouchMontage = nullptr;
++		CrouchToStandMontage = nullptr;
+ 		JumpMontage = nullptr;
+ 		LandMontage = nullptr;
+ 		bResolved = false;
+@@ -315,17 +355,24 @@
+ 		auto LoadSeq = [&Loader](const FString& Path) -> UObject* { return Loader(Path, false); };
+ 		CrouchIdleSeq = PickSequence(TEXT("crouch_idle"), SourceSkeleton, LoadSeq);
+ 		CrouchWalkSeq = PickSequence(TEXT("crouch_walk"), SourceSkeleton, LoadSeq);
++		StandToCrouchSeq = PickSequence(TEXT("stand_to_crouch"), SourceSkeleton, LoadSeq);
++		CrouchToStandSeq = PickSequence(TEXT("crouch_to_stand"), SourceSkeleton, LoadSeq);
+ 		JumpSeq = PickSequence(TEXT("jump_start"), SourceSkeleton, LoadSeq);
+ 		LandSeq = PickSequence(TEXT("land"), SourceSkeleton, LoadSeq);
+ 		CrouchIdleMontage = MakeMontage(CrouchIdleSeq, Tuning.CrouchBlendIn, Tuning.CrouchBlendOut, GCObjects);
+ 		CrouchWalkMontage = MakeMontage(CrouchWalkSeq, Tuning.CrouchBlendIn, Tuning.CrouchBlendOut, GCObjects);
++		StandToCrouchMontage = MakeMontage(StandToCrouchSeq, Tuning.CrouchTransitionBlendIn, Tuning.CrouchTransitionBlendOut, GCObjects);
++		CrouchToStandMontage = MakeMontage(CrouchToStandSeq, Tuning.CrouchTransitionBlendIn, Tuning.CrouchTransitionBlendOut, GCObjects);
++		StandToCrouchLen = StandToCrouchSeq ? FMath::Max(0.05f, StandToCrouchSeq->GetPlayLength()) : 0.0f;
++		CrouchToStandLen = CrouchToStandSeq ? FMath::Max(0.05f, CrouchToStandSeq->GetPlayLength()) : 0.0f;
+ 		JumpMontage = MakeMontage(JumpSeq, 0.08f, Tuning.JumpOverlayBlendOut, GCObjects);
+ 		LandMontage = MakeMontage(LandSeq, 0.10f, Tuning.LandOverlayBlendOut, GCObjects);
+ 		bResolved = true;
+-		UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_GAIT_LOAD ready=%d abp=%s crouch_idle=%d crouch_walk=%d jump_seq=%d land_seq=%d montages=%d/%d/%d/%d tuning=%s"),
++		UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_GAIT_LOAD ready=%d abp=%s crouch_idle=%d crouch_walk=%d jump_seq=%d land_seq=%d montages=%d/%d/%d/%d tuning=%s crouch_enter=%d crouch_exit=%d"),
+ 			AbpClass ? 1 : 0, AbpClass ? *AbpClass->GetPathName() : TEXT("None"),
+ 			CrouchIdleSeq ? 1 : 0, CrouchWalkSeq ? 1 : 0, JumpSeq ? 1 : 0, LandSeq ? 1 : 0,
+-			CrouchIdleMontage ? 1 : 0, CrouchWalkMontage ? 1 : 0, JumpMontage ? 1 : 0, LandMontage ? 1 : 0, *TuningSource);
++			CrouchIdleMontage ? 1 : 0, CrouchWalkMontage ? 1 : 0, JumpMontage ? 1 : 0, LandMontage ? 1 : 0, *TuningSource,
++			StandToCrouchMontage ? 1 : 0, CrouchToStandMontage ? 1 : 0);
+ 	}
+ 
+ 	// ---------------------------------------------------------------- activation
+@@ -358,12 +405,14 @@
+ 		OverlayTime = 0.0f;
+ 		CrouchPendingTime = 0.0f;
+ 		bPrevAirborne = false;
++		bPrevCrouched = false;
+ 		LastCrouchWalkRate = -1.0f;
+ 		LastLogSignature.Reset();
+-		UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_GAIT_READY driver=abp source_abp=%s crouch_idle_montage=%d crouch_walk_montage=%d jump_overlay=%d land_overlay=%d natural_crouch_speed=%.1f tuning=%s"),
++		UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_GAIT_READY driver=abp source_abp=%s crouch_idle_montage=%d crouch_walk_montage=%d jump_overlay=%d land_overlay=%d natural_crouch_speed=%.1f tuning=%s crouch_enter_montage=%d crouch_exit_montage=%d"),
+ 			*AbpClass->GetPathName(), CrouchIdleMontage ? 1 : 0, CrouchWalkMontage ? 1 : 0,
+ 			(Tuning.bJumpOverlayEnabled && JumpMontage) ? 1 : 0, (Tuning.bLandOverlayEnabled && LandMontage) ? 1 : 0,
+-			Tuning.CrouchWalkNaturalSpeed, *TuningSource);
++			Tuning.CrouchWalkNaturalSpeed, *TuningSource,
++			StandToCrouchMontage ? 1 : 0, CrouchToStandMontage ? 1 : 0);
+ 		// Compatibility log parsed by existing QA scripts (they only require "HERO_ANIM key=idle").
+ 		UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyHeroNext: HERO_ANIM key=idle anim=%s loop=1 rate=1.00 length=0.00"), *GaitAbpAssetPath());
+ 		return true;
+@@ -405,6 +454,10 @@
+ 		{
+ 			LastCrouchWalkRate = Rate;
+ 		}
++		else
++		{
++			LastCrouchWalkRate = -1.0f;
++		}
+ 		return true;
+ 	}
+ 
+@@ -475,77 +528,129 @@
+ 			}
+ 		}
+ 
+-		// 3) Crouch idle/walk override on the same DefaultSlot, with hysteresis + debounce.
++		// 3) Crouch state machine on the same DefaultSlot:
++		//    stand->crouch one-shot -> CrouchIdle/CrouchWalk loops (hysteresis+debounce) -> crouch->stand one-shot.
++		//    All playback is native Montage/Montage_Play blending; no manual pose sampling/blending.
+ 		const bool bJumpOrLandActive = (ActiveOverlay == EGaitOverlay::JumpAir || ActiveOverlay == EGaitOverlay::Land);
++		const bool bCrouchPressed = bCrouched && !bPrevCrouched;
++		const bool bJustUncrouched = !bCrouched && bPrevCrouched;
++		auto PlayCrouchLoop = [&](EGaitOverlay Desired) -> bool
++		{
++			if (Desired == EGaitOverlay::CrouchWalk && CrouchWalkMontage)
++			{
++				const float Rate = FMath::Clamp(Speed / FMath::Max(40.0f, Tuning.CrouchWalkNaturalSpeed), Tuning.CrouchWalkRateMin, Tuning.CrouchWalkRateMax);
++				return PlayOverlay(Inst, EGaitOverlay::CrouchWalk, CrouchWalkMontage, Rate, true);
++			}
++			if (CrouchIdleMontage)
++			{
++				return PlayOverlay(Inst, EGaitOverlay::CrouchIdle, CrouchIdleMontage, 1.0f, true);
++			}
++			if (CrouchWalkMontage)
++			{
++				const float Rate = FMath::Clamp(Speed / FMath::Max(40.0f, Tuning.CrouchWalkNaturalSpeed), Tuning.CrouchWalkRateMin, Tuning.CrouchWalkRateMax);
++				return PlayOverlay(Inst, EGaitOverlay::CrouchWalk, CrouchWalkMontage, Rate, true);
++			}
++			return false;
++		};
+ 		if (!bAirborne && bCrouched && !bJumpOrLandActive)
+ 		{
+-			EGaitOverlay Desired = EGaitOverlay::CrouchIdle;
+-			if (CrouchWalkMontage)
+-			{
+-				const float EnterSpeed = Tuning.CrouchWalkEnterSpeed;
+-				const float ExitSpeed = Tuning.CrouchWalkExitSpeed;
+-				const bool bWantWalk = (ActiveOverlay == EGaitOverlay::CrouchWalk) ? (Speed > ExitSpeed) : (Speed >= EnterSpeed);
+-				Desired = bWantWalk ? EGaitOverlay::CrouchWalk : EGaitOverlay::CrouchIdle;
+-			}
+-			if (ActiveOverlay != EGaitOverlay::CrouchIdle && ActiveOverlay != EGaitOverlay::CrouchWalk)
+-			{
+-				// Entering crouch (or landing while still crouched): switch immediately with native blend-in.
+-				if (Desired == EGaitOverlay::CrouchWalk && CrouchWalkMontage)
++			if (ActiveOverlay == EGaitOverlay::CrouchEntering && ActiveMontage)
++			{
++				const float NearEnd = FMath::Max(0.0f, StandToCrouchLen - 0.10f);
++				if (OverlayTime >= NearEnd || !Inst->Montage_IsActive(ActiveMontage))
++				{
++					const bool bWantWalk = CrouchWalkMontage && (Speed >= Tuning.CrouchWalkEnterSpeed);
++					if (!PlayCrouchLoop(bWantWalk ? EGaitOverlay::CrouchWalk : EGaitOverlay::CrouchIdle))
++					{
++						ClearOverlayState();
++					}
++				}
++			}
++			else if (ActiveOverlay == EGaitOverlay::CrouchExiting)
++			{
++				// C pressed again during stand-up: blend directly to crouch loop via native Montage blend-in.
++				PlayCrouchLoop(EGaitOverlay::CrouchIdle);
++			}
++			else if (ActiveOverlay != EGaitOverlay::CrouchIdle && ActiveOverlay != EGaitOverlay::CrouchWalk)
++			{
++				const bool bWantWalk = CrouchWalkMontage && (Speed >= Tuning.CrouchWalkEnterSpeed);
++				if (bCrouchPressed && StandToCrouchMontage && !bPrevAirborne && Speed < Tuning.CrouchWalkEnterSpeed)
++				{
++					if (!PlayOverlay(Inst, EGaitOverlay::CrouchEntering, StandToCrouchMontage, 1.0f, false))
++					{
++						PlayCrouchLoop(EGaitOverlay::CrouchIdle);
++					}
++				}
++				else
++				{
++					// Already moving when C pressed, or landing while still crouched: enter loop directly with native blend-in.
++					PlayCrouchLoop(bWantWalk ? EGaitOverlay::CrouchWalk : EGaitOverlay::CrouchIdle);
++				}
++				CrouchPendingTime = 0.0f;
++			}
++			else
++			{
++				EGaitOverlay Desired = EGaitOverlay::CrouchIdle;
++				if (CrouchWalkMontage)
++				{
++					const bool bWantWalk = (ActiveOverlay == EGaitOverlay::CrouchWalk) ? (Speed > Tuning.CrouchWalkExitSpeed) : (Speed >= Tuning.CrouchWalkEnterSpeed);
++					Desired = bWantWalk ? EGaitOverlay::CrouchWalk : EGaitOverlay::CrouchIdle;
++				}
++				if (Desired != ActiveOverlay)
++				{
++					CrouchPendingTime += Dt;
++					if (CrouchPendingTime >= Tuning.CrouchSwitchDebounce)
++					{
++						bool bSwitched = PlayCrouchLoop(Desired);
++						if (!bSwitched && CrouchIdleMontage && ActiveOverlay == EGaitOverlay::None)
++						{
++							PlayOverlay(Inst, EGaitOverlay::CrouchIdle, CrouchIdleMontage, 1.0f, true);
++						}
++						CrouchPendingTime = 0.0f;
++					}
++				}
++				else
++				{
++					CrouchPendingTime = 0.0f;
++				}
++				if (ActiveOverlay == EGaitOverlay::CrouchWalk && ActiveMontage)
+ 				{
+ 					const float Rate = FMath::Clamp(Speed / FMath::Max(40.0f, Tuning.CrouchWalkNaturalSpeed), Tuning.CrouchWalkRateMin, Tuning.CrouchWalkRateMax);
+-					PlayOverlay(Inst, EGaitOverlay::CrouchWalk, CrouchWalkMontage, Rate, true);
+-				}
+-				else if (CrouchIdleMontage)
+-				{
+-					PlayOverlay(Inst, EGaitOverlay::CrouchIdle, CrouchIdleMontage, 1.0f, true);
+-				}
+-				else if (CrouchWalkMontage)
+-				{
+-					const float Rate = FMath::Clamp(Speed / FMath::Max(40.0f, Tuning.CrouchWalkNaturalSpeed), Tuning.CrouchWalkRateMin, Tuning.CrouchWalkRateMax);
+-					PlayOverlay(Inst, EGaitOverlay::CrouchWalk, CrouchWalkMontage, Rate, true);
+-				}
+-				CrouchPendingTime = 0.0f;
+-			}
+-			else if (Desired != ActiveOverlay)
+-			{
+-				CrouchPendingTime += Dt;
+-				if (CrouchPendingTime >= Tuning.CrouchSwitchDebounce)
+-				{
+-					bool bSwitched = false;
+-					if (Desired == EGaitOverlay::CrouchWalk && CrouchWalkMontage)
++					if (LastCrouchWalkRate < 0.0f || FMath::Abs(Rate - LastCrouchWalkRate) > 0.02f)
+ 					{
+-						const float Rate = FMath::Clamp(Speed / FMath::Max(40.0f, Tuning.CrouchWalkNaturalSpeed), Tuning.CrouchWalkRateMin, Tuning.CrouchWalkRateMax);
+-						bSwitched = PlayOverlay(Inst, EGaitOverlay::CrouchWalk, CrouchWalkMontage, Rate, true);
++						Inst->Montage_SetPlayRate(ActiveMontage, Rate);
++						LastCrouchWalkRate = Rate;
+ 					}
+-					else if (CrouchIdleMontage)
++				}
++			}
++		}
++		else if (bAirborne || !bCrouched)
++		{
++			if (!bAirborne && bJustUncrouched && CrouchToStandMontage && ActiveOverlay != EGaitOverlay::CrouchExiting
++				&& (ActiveOverlay == EGaitOverlay::CrouchEntering || ActiveOverlay == EGaitOverlay::CrouchIdle || ActiveOverlay == EGaitOverlay::CrouchWalk))
++			{
++				PlayOverlay(Inst, EGaitOverlay::CrouchExiting, CrouchToStandMontage, 1.0f, false);
++			}
++			else if (ActiveOverlay == EGaitOverlay::CrouchExiting && ActiveMontage)
++			{
++				if (bAirborne)
++				{
++					StopOverlay(Inst, Tuning.CrouchBlendOut);
++				}
++				else
++				{
++					const float NearEnd = FMath::Max(0.0f, CrouchToStandLen - 0.18f);
++					if (OverlayTime >= NearEnd || !Inst->Montage_IsActive(ActiveMontage))
+ 					{
+-						bSwitched = PlayOverlay(Inst, EGaitOverlay::CrouchIdle, CrouchIdleMontage, 1.0f, true);
++						StopOverlay(Inst, Tuning.CrouchBlendOut);
+ 					}
+-					if (!bSwitched && CrouchIdleMontage && ActiveOverlay == EGaitOverlay::None)
+-					{
+-						PlayOverlay(Inst, EGaitOverlay::CrouchIdle, CrouchIdleMontage, 1.0f, true);
+-					}
+-					CrouchPendingTime = 0.0f;
+-				}
+-			}
+-			else
+-			{
+-				CrouchPendingTime = 0.0f;
+-			}
+-			if (ActiveOverlay == EGaitOverlay::CrouchWalk && ActiveMontage)
+-			{
+-				const float Rate = FMath::Clamp(Speed / FMath::Max(40.0f, Tuning.CrouchWalkNaturalSpeed), Tuning.CrouchWalkRateMin, Tuning.CrouchWalkRateMax);
+-				if (LastCrouchWalkRate < 0.0f || FMath::Abs(Rate - LastCrouchWalkRate) > 0.02f)
+-				{
+-					Inst->Montage_SetPlayRate(ActiveMontage, Rate);
+-					LastCrouchWalkRate = Rate;
+-				}
+-			}
+-		}
+-		else if (ActiveOverlay == EGaitOverlay::CrouchIdle || ActiveOverlay == EGaitOverlay::CrouchWalk)
+-		{
+-			// Uncrouched or airborne: native blend-out back to the ABP base state machine.
+-			StopOverlay(Inst, Tuning.CrouchBlendOut);
++				}
++			}
++			else if (ActiveOverlay == EGaitOverlay::CrouchEntering || ActiveOverlay == EGaitOverlay::CrouchIdle || ActiveOverlay == EGaitOverlay::CrouchWalk)
++			{
++				// Airborne or uncrouched without transition clip: native blend-out back to ABP base state machine.
++				StopOverlay(Inst, Tuning.CrouchBlendOut);
++			}
+ 		}
+ 
+ 		// 4) Detect auto-ended montages (e.g. one-shot overlays after blend-out) and clear stale state.
+@@ -555,12 +660,15 @@
+ 		}
+ 
+ 		bPrevAirborne = bAirborne;
++		bPrevCrouched = bCrouched;
+ 		// Recompute overlay-dependent role string and log only on discrete state/band change.
+ 		const TCHAR* Role = TEXT("idle");
+ 		if (ActiveOverlay == EGaitOverlay::Land) Role = TEXT("land_overlay");
+ 		else if (ActiveOverlay == EGaitOverlay::JumpAir) Role = TEXT("jump_overlay");
++		else if (ActiveOverlay == EGaitOverlay::CrouchEntering) Role = TEXT("crouch_enter");
+ 		else if (ActiveOverlay == EGaitOverlay::CrouchIdle) Role = TEXT("crouch_idle");
+ 		else if (ActiveOverlay == EGaitOverlay::CrouchWalk) Role = TEXT("crouch_walk");
++		else if (ActiveOverlay == EGaitOverlay::CrouchExiting) Role = TEXT("crouch_exit");
+ 		else if (bAirborne) Role = (VerticalVelocity > 0.0f) ? TEXT("air_jump") : TEXT("air_fall");
+ 		else if (Speed < 25.0f) Role = TEXT("idle");
+ 		else if (Speed < 300.0f) Role = TEXT("walk");
+@@ -584,6 +692,7 @@
+ 	{
+ 		ClearOverlayState();
+ 		bPrevAirborne = false;
++		bPrevCrouched = false;
+ 		LastLogSignature.Reset();
+ 	}
+ 
+@@ -621,12 +730,18 @@
+ 		AbpClass = nullptr;
+ 		CrouchIdleSeq = nullptr;
+ 		CrouchWalkSeq = nullptr;
++		StandToCrouchSeq = nullptr;
++		CrouchToStandSeq = nullptr;
+ 		JumpSeq = nullptr;
+ 		LandSeq = nullptr;
+ 		CrouchIdleMontage = nullptr;
+ 		CrouchWalkMontage = nullptr;
++		StandToCrouchMontage = nullptr;
++		CrouchToStandMontage = nullptr;
+ 		JumpMontage = nullptr;
+ 		LandMontage = nullptr;
++		StandToCrouchLen = 0.0f;
++		CrouchToStandLen = 0.0f;
+ 		ResetStateFieldsOnly();
+ 	}
+ };

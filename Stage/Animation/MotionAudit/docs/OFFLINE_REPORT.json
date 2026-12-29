@@ -1,0 +1,902 @@
+{
+  "timestamp": "2026-12-22 13:16:40",
+  "offline_only": true,
+  "not_executed": [
+    "UE editor/game launch",
+    "UE MCP",
+    "UBT/UAT/Live Coding",
+    "PIE",
+    "real-device measurement"
+  ],
+  "passed": 169,
+  "failed": 0,
+  "total": 169,
+  "result": "PASS",
+  "project_state": "premerge",
+  "hashes": {
+    "baseline_inl": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+    "candidate_inl": "00816adcdea5930371d4829b1081268eb268bf65abff8e3664c3da0b1975b8ed",
+    "project_inl": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+    "baseline_hero_json": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe",
+    "project_hero_json": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe",
+    "candidate_motion_json": "b54e0079d336769f855ecd903bb9bee1bf7801f5c4db384a8d50623654cfb798",
+    "project_motion_json": null
+  },
+  "checks": [
+    {
+      "name": "baseline inl exists",
+      "pass": true,
+      "detail": "E:\\Projects\\ThreeBody\\Stage\\MotionAudit\\Baseline\\Source\\ThreeBody\\ThreeBodyHeroGuardPass.inl"
+    },
+    {
+      "name": "baseline hero json exists",
+      "pass": true,
+      "detail": "E:\\Projects\\ThreeBody\\Stage\\MotionAudit\\Baseline\\Content\\Data\\threebody-hero-next.json"
+    },
+    {
+      "name": "candidate inl exists",
+      "pass": true,
+      "detail": "E:\\Projects\\ThreeBody\\Stage\\MotionAudit\\Candidate\\Source\\ThreeBody\\ThreeBodyHeroGuardPass.inl"
+    },
+    {
+      "name": "candidate motion json exists",
+      "pass": true,
+      "detail": "E:\\Projects\\ThreeBody\\Stage\\MotionAudit\\Candidate\\Content\\Data\\threebody-hero-motion.json"
+    },
+    {
+      "name": "project merge state",
+      "pass": true,
+      "detail": {
+        "state": "premerge",
+        "main_inl": "f7ce359aee835f04",
+        "main_motion": "None"
+      }
+    },
+    {
+      "name": "main hero appearance json untouched (finished-material HeroArmFix baseline)",
+      "pass": true,
+      "detail": "dfb585cc10594286"
+    },
+    {
+      "name": "candidate inl UTF-8 BOM preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "candidate inl brace/paren/bracket balance",
+      "pass": true,
+      "detail": {
+        "{}": [
+          337,
+          337
+        ],
+        "()": [
+          1984,
+          1984
+        ],
+        "[]": [
+          56,
+          56
+        ]
+      }
+    },
+    {
+      "name": "candidate inl avoids TODO",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "candidate inl avoids FIXME",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "candidate inl avoids PLACEHOLDER",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no reflected type/property/function/GENERATED_BODY added",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy guard dependency/BP_Guard/ABP_Unarmed literal absent from executable code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "log prefix ThreeBodyHeroNext retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: FAnimationPoseData",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: FCompactPose",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: FBlendedCurve",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: FStackAttributeContainer",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: GetAnimationPose",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: BlendTwoPosesTogether",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: CopyPoseLocal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: EvalSeqLocal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: BlendPosesLocal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: PoseToComponentSpace",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: WriteSourcePose",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: FMemMark",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: SetComponentSpaceTransformsDoubleBuffering",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: GetEditableComponentSpaceTransforms",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: ApplyProceduralOverlay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: SolveLegIKCS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "forbidden manual-pose token absent: RotateSubtreeCS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no same-input BlendTwoPosesTogether alias pattern",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no file-scope static variables / global caches",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no FWorldDelegates/static delegate caches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: SetAnimationMode(EAnimationMode::AnimationSingleNode)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: Source->PlayAnimation(Seq, bLoop)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: Source->SetPlayRate(Rate)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: ApplyNativeAnimation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: HERO_ANIM",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: HERO_CALIB",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: mode=fallback_native",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: bool bAirborne",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: SetLeaderPoseComponent(Body, true, true)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: SetMorphTarget",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: HERO_EXPR_SETUP",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: HERO_EXPR_BLINK",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: bDisableClothSimulation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: bAllowClothActors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: bOverrideSettings",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: bEnableSimulation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: ShowMaterialSection",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: SetTextureParameterValue",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: GetTextureParameterValue",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: FCanvasTileItem",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: RTF_RGBA8_SRGB",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: TrySetScalar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: TrySetVector",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy/material compatibility token retained: HairMID",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "log compaction style no legacy name leakage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy animation key used: jump",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy animation key used: fall",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy animation key used: land",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy animation key used: walk",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy animation key used: jog",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "legacy animation key used: idle",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "task action state switch preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "async load weak pointer retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no synchronous skeletal mesh load inside RequestLoad",
+      "pass": true,
+      "detail": {
+        "found_len": 1827
+      }
+    },
+    {
+      "name": "FGCObject/AddReferencedObjects/GCObjects.Reset retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "shutdown cancels/releases streamable handle",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: LoadMotionConfig",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: EMotionDriver::Legacy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: EMotionDriver::SingleBlendSpace",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: EMotionDriver::NativeAbp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: MotionDriverName",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: UpdateMotionInputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: PlayBlendSpaceAsset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: PushBlendSpaceInput",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: ComputeOverdriveRate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: SelectActionRuntime",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: TriggerActionAnim",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: StopActionAnim",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: SetAnimInstanceClass(Assets.MotionAbpClass)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: SetBlendSpacePosition",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: GetSingleNodeInstance",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: SetPosition(Phase, false)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: CreateSlotAnimationAsDynamicMontage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: Montage_IsPlaying",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: Montage_Stop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: Montage_Play",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: GlobalAnimRateScale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: GCObjects.AddUnique(static_cast<UObject*>(Montage))",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: GCObjects.AddUnique(static_cast<UObject*>(Assets.MotionAbpClass))",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion driver token present: GCObjects.AddUnique(static_cast<UObject*>(Assets.MotionControlRigClass))",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion log/config literal present: threebody-hero-motion.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion log/config literal present: HERO_MOTION_CFG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion log/config literal present: HERO_MOTION_CALIB",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion log/config literal present: HERO_MOTION driver=",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion log/config literal present: HERO_ACTION_ANIM",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion log/config literal present: HERO_ACTION_ANIM_FAIL",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Update body has no per-frame asset loading/object creation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion cleanup clears montage/driver state in Shutdown",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "action repeat/rapid logging and montage stop-before-play present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "BS axis configurable clamp present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sprint overdrive only when speed exceeds BS SpeedMax",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ResetState clears motion phase/cursors and stops montage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "single-node fallback still uses native single node playback only (no pose DIY)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "candidate inl did not modify cpp/header/config via includes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "UE 5.9 engine API: UAnimSingleNodeInstance::SetBlendSpacePosition",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSingleNodeInstance.h"
+    },
+    {
+      "name": "UE 5.9 engine API: UAnimSingleNodeInstance::GetCurrentTime",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSingleNodeInstance.h"
+    },
+    {
+      "name": "UE 5.9 engine API: UAnimSingleNodeInstance::GetPlayRate",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSingleNodeInstance.h"
+    },
+    {
+      "name": "UE 5.9 engine API: UAnimSingleNodeInstance::SetPlayRate",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimSingleNodeInstance.h"
+    },
+    {
+      "name": "UE 5.9 engine API: USkeletalMeshComponent::GetSingleNodeInstance",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkeletalMeshComponent.h"
+    },
+    {
+      "name": "UE 5.9 engine API: USkeletalMeshComponent::PlayAnimation(UAnimationAsset*)",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkeletalMeshComponent.h"
+    },
+    {
+      "name": "UE 5.9 engine API: USkeletalMeshComponent::SetAnimInstanceClass",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkeletalMeshComponent.h"
+    },
+    {
+      "name": "UE 5.9 engine API: USkeletalMeshComponent::GlobalAnimRateScale public",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Components\\SkeletalMeshComponent.h"
+    },
+    {
+      "name": "UE 5.9 engine API: UAnimMontage::CreateSlotAnimationAsDynamicMontage",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimMontage.h"
+    },
+    {
+      "name": "UE 5.9 engine API: UAnimInstance::Montage_Play",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimInstance.h"
+    },
+    {
+      "name": "UE 5.9 engine API: UAnimInstance::Montage_Stop",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimInstance.h"
+    },
+    {
+      "name": "UE 5.9 engine API: UAnimInstance::Montage_IsPlaying",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimInstance.h"
+    },
+    {
+      "name": "UE 5.9 engine API: UAnimationAsset::GetPlayLength",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Source\\Runtime\\Engine\\Classes\\Animation\\AnimationAsset.h"
+    },
+    {
+      "name": "ControlRig plugin EnabledByDefault",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "motion config audit valid (all /Game/Guard refs exist, BS axes match, slots match)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "motion config warnings empty",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "motion config keeps hero appearance config untouched",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "BS 27 samples / 17 unique animations / axes Direction,Speed",
+      "pass": true,
+      "detail": {
+        "samples": 27,
+        "unique": 17,
+        "axes": [
+          "Direction",
+          "Speed"
+        ]
+      }
+    },
+    {
+      "name": "BS all referenced animation files exist",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "ABP_Unarmed CDO DefaultSlot evidence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ABP_Unarmed package refs all exist",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "CR_Mannequin_FootIK package refs all exist",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "motion config equals deterministic builder output",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "synthetic metric formula self-test PASS (not real-device data)",
+      "pass": true,
+      "detail": {
+        "passed": 10,
+        "failed": 0
+      }
+    },
+    {
+      "name": "patch exists: 01_ThreeBodyHeroGuardPass.inl.patch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "patch exists: 02_threebody-hero-motion.json.patch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "patch exists: MotionAudit_combined.patch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "real git apply --check/apply in Stage sandbox succeeded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sandbox applied inl byte-exact candidate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sandbox applied motion json byte-exact candidate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sandbox hero appearance json untouched",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "main project inl unchanged after sandbox patch replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "main project motion json state unchanged after sandbox replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all MotionAudit Python tools compile (in-memory compile())",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "measure_motion token present: register_slate_post_tick_callback",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion token present: ResidentMcpClient",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion token present: is_pie_running",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion token present: apply_input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion token present: get_pie_world",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion token present: offline-analyze",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion token present: metrics_motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion token present: evaluate_scenario",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion token present: expect_triggers",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "metrics_motion token present: foot_slip_cm_s_p95",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "metrics_motion token present: foot_slip_pct_p95",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "metrics_motion token present: pose_step_spikes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "metrics_motion token present: yaw_snap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "metrics_motion token present: action_logs_consistent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "metrics_motion token present: frame_gaps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion does not launch/stop processes: UnrealEditor.exe absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion does not launch/stop processes: UnrealEditor-Cmd absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion does not launch/stop processes: start_pie.py absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion does not launch/stop processes: stop_pie.py absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion does not launch/stop processes: subprocess absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion does not launch/stop processes: os.system absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion does not launch/stop processes: Popen absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "measure_motion does not launch/stop processes: taskkill absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "install_motion defaults to dry-run and supports restore-backup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/README deliverables exist",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "AUDIT_REPORT.json real offline facts present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "AUDIT_REPORT flags GuardPass01 equal-value assertion",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "failed_checks": []
+}

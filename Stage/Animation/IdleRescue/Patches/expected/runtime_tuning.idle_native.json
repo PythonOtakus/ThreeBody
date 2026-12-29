@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "generated_by": "Saved/GaitStudio/Tools/build_runtime_tuning.py",
+  "generated_utc": "2026-12-22T17:40:00Z",
+  "enabled": true,
+  "assets": {
+    "source_abp_asset": "/Game/Guard/GaitStudio/ABP_GuardGaitSource",
+    "source_abp_class": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource_C",
+    "blendspace": "/Game/Guard/GaitStudio/BS_GuardGaitStand",
+    "idle_clip": "MM_Idle",
+    "fall_clip": "M_Relaxed_Jump_Loop_Fall",
+    "crouch_idle_clip": "M_Neutral_Crouch_Idle_Break_v01",
+    "crouch_idle_fallback_clip": "M_Neutral_Crouch_Idle_Break_v04",
+    "crouch_walk_clip": "LookAtPOI_test_crouch_loop",
+    "jump_clip": null,
+    "land_clip": null
+  },
+  "crouch": {
+    "walk_enter_speed_cm_s": 85.0,
+    "walk_exit_speed_cm_s": 55.0,
+    "switch_debounce_sec": 0.06,
+    "walk_natural_speed_cm_s": 232.44,
+    "walk_play_rate_min": 0.65,
+    "walk_play_rate_max": 1.35,
+    "blend_in_sec": 0.28,
+    "blend_out_sec": 0.30,
+    "natural_speed_source": "pre_root_speed_avg_cm_s"
+  },
+  "jump_overlay": {
+    "enabled": false,
+    "hold_sec": 0.45,
+    "blend_out_sec": 0.14,
+    "analysis": {
+      "ok": false,
+      "reason": "tier_b_pose_search_outputs_unavailable_keep_abp_native_MM_Jump"
+    }
+  },
+  "land_overlay": {
+    "enabled": false,
+    "hold_sec": 0.75,
+    "blend_out_sec": 0.25,
+    "analysis": {
+      "ok": false,
+      "reason": "tier_b_pose_search_outputs_unavailable_keep_abp_native_MM_Land"
+    }
+  },
+  "calibration": {
+    "rate_scale_clamp": [0.75, 1.35],
+    "walk_anchor_cm_s": 230.0,
+    "walk_natural_cm_s": 170.45,
+    "walk_rate_scale": 1.3494,
+    "run_anchor_cm_s": 435.0,
+    "run_natural_cm_s": 387.39,
+    "run_rate_scale": 1.1229,
+    "sprint_anchor_cm_s": 810.0,
+    "sprint_natural_cm_s": 723.14,
+    "sprint_rate_scale": 1.1201,
+    "crouch_walk_anchor_cm_s": 230.0,
+    "crouch_walk_natural_cm_s": 232.44,
+    "crouch_walk_rate_scale": 0.9895,
+    "sync_markers": "7 SP copies under /Game/Guard/GaitStudio/Anims, 8 alternating L_Foot/R_Foot markers per clip, BlendSpace sample_index_with_markers=9"
+  }
+}

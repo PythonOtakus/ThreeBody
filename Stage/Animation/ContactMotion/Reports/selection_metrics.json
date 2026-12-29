@@ -1,0 +1,193 @@
+{
+ "schema": 1,
+ "kind": "contact_motion_selection_metrics",
+ "generated_at": "2026-12-22T20:05:49",
+ "selected": [
+  {
+   "clip_id": "Crouch_Loop_F",
+   "output_asset_name": "CM_M_Neutral_Crouch_Loop_F",
+   "bundle_file": "Data/bundles/MSR_M_Neutral_Crouch_Loop_F.json",
+   "bundle_sha256": "5ce02b53a829758bed58ed8479e20a567d0bbcb2726e778e206e2a96093b88d4",
+   "root_policy": "remove_root_zero_lock",
+   "length_sec": 3.7,
+   "frames": 111,
+   "root_net_xyz_cm": [
+    0.0,
+    832.511,
+    0.0
+   ],
+   "root_avg_speed_cm_s": 225.0,
+   "pelvis_height_avg_cm": 68.378,
+   "pelvis_height_min_max_cm": [
+    63.58,
+    74.299
+   ],
+   "feet": {
+    "foot_l": {
+     "height_avg_cm": 14.196,
+     "height_min_cm": 9.032,
+     "height_max_cm": 23.636,
+     "contact_duty": 0.4375
+    },
+    "foot_r": {
+     "height_avg_cm": 13.852,
+     "height_min_cm": 9.015,
+     "height_max_cm": 24.375,
+     "contact_duty": 0.4911
+    }
+   },
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "enable_warping",
+    "phase"
+   ],
+   "reason": "Official Neutral high-crouch forward loop, 3.7s/111f, 225.0cm/s root speed (removed to rootless in-place), pelvis 68.38cm, knees ~98.5/99.8deg, contact_l/r+phase curves; clean neutral family matching deep crouch idle; fits 1.68m door (source head <=106.7cm, scaled ~121cm)."
+  },
+  {
+   "clip_id": "Stand_to_Crouch",
+   "output_asset_name": "CM_M_Relaxed_Transition_Stand_to_Crouch",
+   "bundle_file": "Data/bundles/MSR_M_Relaxed_Transition_Stand_to_Crouch.json",
+   "bundle_sha256": "b5d6b67bda3c11197c0d83e324c8ce12e10aea7a82dc0ab3e906d21d0707c9a9",
+   "root_policy": "remove_root_zero_lock",
+   "length_sec": 2.5,
+   "frames": 75,
+   "root_net_xyz_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "root_avg_speed_cm_s": 0.0,
+   "pelvis_height_avg_cm": 51.218,
+   "pelvis_height_min_max_cm": [
+    41.162,
+    92.113
+   ],
+   "feet": {
+    "foot_l": {
+     "height_avg_cm": 9.679,
+     "height_min_cm": 9.332,
+     "height_max_cm": 12.258,
+     "contact_duty": 0.9605
+    },
+    "foot_r": {
+     "height_avg_cm": 14.622,
+     "height_min_cm": 9.142,
+     "height_max_cm": 17.288,
+     "contact_duty": 0.9079
+    }
+   },
+   "curves": [
+    "contact_l",
+    "contact_r"
+   ],
+   "reason": "Official Relaxed stand->deep crouch transition, 2.5s/75f, root=0, f0=Relaxed Stand Idle, f75=deep crouch idle; feet stay grounded (ball 3.0..7.1cm source); native Montage one-shot; head crosses 168cm at ~f4."
+  },
+  {
+   "clip_id": "Crouch_to_Stand",
+   "output_asset_name": "CM_M_Relaxed_Transition_Crouch_to_Stand",
+   "bundle_file": "Data/bundles/MSR_M_Relaxed_Transition_Crouch_to_Stand.json",
+   "bundle_sha256": "26cd4e58840f6aa729545f77839747edb1f348a33ff7c57c81ae8a8bf51404e0",
+   "root_policy": "remove_root_zero_lock",
+   "length_sec": 2.5,
+   "frames": 75,
+   "root_net_xyz_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "root_avg_speed_cm_s": 0.0,
+   "pelvis_height_avg_cm": 86.593,
+   "pelvis_height_min_max_cm": [
+    43.206,
+    92.291
+   ],
+   "feet": {
+    "foot_l": {
+     "height_avg_cm": 9.905,
+     "height_min_cm": 9.32,
+     "height_max_cm": 14.056,
+     "contact_duty": 0.9474
+    },
+    "foot_r": {
+     "height_avg_cm": 10.946,
+     "height_min_cm": 9.429,
+     "height_max_cm": 15.524,
+     "contact_duty": 0.9342
+    }
+   },
+   "curves": [
+    "contact_l",
+    "contact_r"
+   ],
+   "reason": "Official deep crouch->Relaxed Stand Idle transition, 2.5s/75f, root=0; reverse family; feet grounded; native Montage one-shot."
+  },
+  {
+   "clip_id": "CM_Crouch_Idle_Loop",
+   "output_asset_name": "CM_M_Neutral_Crouch_Idle_Loop",
+   "bundle_file": "Data/bundles/CM_M_Neutral_Crouch_Idle_Loop.json",
+   "bundle_sha256": "34df528561d61ce63ed16e3ff7b0d261c1c32b7a9c968a432e2862159aa564d3",
+   "root_policy": "remove_root_zero_lock",
+   "length_sec": 10.0,
+   "frames": 300,
+   "root_net_xyz_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "root_avg_speed_cm_s": 0.0,
+   "pelvis_height_avg_cm": 43.441,
+   "pelvis_height_min_max_cm": [
+    43.205,
+    43.831
+   ],
+   "feet": {
+    "foot_l": {
+     "height_avg_cm": 9.541,
+     "height_min_cm": 9.363,
+     "height_max_cm": 9.84,
+     "contact_duty": 1.0
+    },
+    "foot_r": {
+     "height_avg_cm": 15.553,
+     "height_min_cm": 15.42,
+     "height_max_cm": 15.615,
+     "contact_duty": 1.0
+    }
+   },
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed"
+   ],
+   "reason": "Official M_Neutral_Crouch_Idle_Loop, 10s/300f, root=0, deep crouch stationary: pelvis 43.44cm, knees 55.0/39.0deg, ball 3.17/3.18cm, foot 9.5/15.6cm, calf_r 24.0cm; clean source of existing Break_v01..05 (max 0.004cm f0)."
+  }
+ ],
+ "rejected": [
+  {
+   "clip": "M_Neutral_Crouch_Stop_F_Lfoot (MSR preserve_root)",
+   "reason": "preserve_root root +477.62cm over 5.0s (f66 root stop); current capsule brakes 230->0cm/s in ~0.13s; playing rootless would slide feet ~477cm, playing root motion would need new root-motion consumption. Not in-place / not foot-fixed for current pipeline."
+  },
+  {
+   "clip": "MT_M_Neutral_Crouch_Idle_Break_v01/v04 (existing)",
+   "reason": "Already retarget-distorted on SK_Mannequin (pelvis 36.54, knees 23/19deg, balls 8.5/13.6cm) and further collapsed by RTG_Guard FBIK to PIE pelvis 22.89cm, calf_r -7.5cm below ground; do not use."
+  },
+  {
+   "clip": "MT_LookAtPOI_test_crouch_loop (existing crouch_walk)",
+   "reason": "Forward crouch walk but LookAtPOI family, no phase/contact curves (only face curves), retarget-distorted feet; superseded by clean official Neutral Crouch_Loop_F with real contact/phase."
+  },
+  {
+   "clip": "M_Neutral_Crouch_Start_F_Lfoot",
+   "reason": "preserve_root forward start (+552cm/2.57s), not in-place; deep-crouch->high-crouch start cannot be used rootless without slide."
+  },
+  {
+   "clip": "M_Relaxed_Crouch_Loop_F / M_Neutral_Crouch_Idle_Loop Tier-B MT outputs",
+   "reason": "Not present in existing 33 MT clips (Tier B/PoseSearch outputs unavailable); official raw keys for Idle_Loop and Crouch_Loop_F are used through MotionSourceReview clean bundles instead."
+  },
+  {
+   "clip": "M_Neutral_Crouch_Idle_Break_v01..05 direct",
+   "reason": "Same deep crouch family as Idle_Loop; Idle_Loop is a longer 10s clean loop with contact/movedata curves; Break clips are shorter variants."
+  }
+ ]
+}

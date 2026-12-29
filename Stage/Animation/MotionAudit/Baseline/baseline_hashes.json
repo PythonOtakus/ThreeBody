@@ -1,0 +1,43 @@
+{
+  "baseline_inl": {
+    "rel": "Baseline/Source/ThreeBody/ThreeBodyHeroGuardPass.inl",
+    "bytes": 80875,
+    "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237"
+  },
+  "baseline_hero_json": {
+    "rel": "Baseline/Content/Data/threebody-hero-next.json",
+    "bytes": 9258,
+    "sha256": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe"
+  },
+  "candidate_inl": {
+    "rel": "Candidate/Source/ThreeBody/ThreeBodyHeroGuardPass.inl",
+    "bytes": 107230,
+    "sha256": "00816adcdea5930371d4829b1081268eb268bf65abff8e3664c3da0b1975b8ed"
+  },
+  "candidate_motion_json": {
+    "rel": "Candidate/Content/Data/threebody-hero-motion.json",
+    "bytes": 3008,
+    "sha256": "b54e0079d336769f855ecd903bb9bee1bf7801f5c4db384a8d50623654cfb798"
+  },
+  "patch_inl": {
+    "rel": "Patches/01_ThreeBodyHeroGuardPass.inl.patch",
+    "bytes": 34963,
+    "sha256": "ef661b19f7eb2c528fcb7879baf283d7c662954bb1f22b5e53edbac0485a1e85"
+  },
+  "patch_motion": {
+    "rel": "Patches/02_threebody-hero-motion.json.patch",
+    "bytes": 3258,
+    "sha256": "a214e3dd09e04a11fa928b0040c0033d6caa476b3fb68c8d7fc7689d28343a82"
+  },
+  "patch_combined": {
+    "rel": "Patches/MotionAudit_combined.patch",
+    "bytes": 38221,
+    "sha256": "7471a3c4abbef44769d9a8ca3c647d512f3f0f76ef10b42677c452896e0441df"
+  },
+  "project_baseline_hashes": {
+    "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+    "Content/Data/threebody-hero-next.json": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe",
+    "Source/ThreeBody/ThreeBodyHeroAppearance.cpp": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122"
+  },
+  "note": "Baseline is live project state at 2026-12-22 before MotionAudit merge; Stage/HeroNext config is older and not used as baseline."
+}

@@ -1,0 +1,121 @@
+{
+  "stage": "PortraitLight",
+  "baselineTimestampUtc": "2026-12-22T05:10:08Z",
+  "files": {
+    "Source/ThreeBody/ThreeBodyWorldDirector.cpp": {
+      "role": "target_baseline",
+      "bytes": 79406,
+      "sha256": "0a86f848f85f2385d4714696c37d097ca96557ce51616ee7b2ba47eac6aeed26"
+    },
+    "Source/ThreeBody/ThreeBodyGuardPass01.inl": {
+      "role": "control",
+      "bytes": 59942,
+      "sha256": "ce8c595ec54158614c997f92488034beb0908eea7dce18114882b9ae8637be3b"
+    },
+    "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl": {
+      "role": "control",
+      "bytes": 25142,
+      "sha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51"
+    },
+    "Source/ThreeBody/ThreeBodyWorldDirectorPrivate.inl": {
+      "role": "control",
+      "bytes": 113167,
+      "sha256": "d03afa409807905381217c0115efba7fa8b8335d9b0ebc2cdaa3a3f226eb07dd"
+    },
+    "Source/ThreeBody/ThreeBodyCharacter.cpp": {
+      "role": "control",
+      "bytes": 11951,
+      "sha256": "d9a0a6463bff4dad45b16052d3f2dca96a310b13758e5d9524dfd0464a947f4d"
+    },
+    "Source/ThreeBody/ThreeBodyCharacter.h": {
+      "role": "control",
+      "bytes": 2753,
+      "sha256": "41b0cb43ba270f2edbd55bc5ebe01aed3fa9e27f3c5008e36694a628fb5c4d34"
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.cpp": {
+      "role": "control",
+      "bytes": 3868,
+      "sha256": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122"
+    },
+    "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": {
+      "role": "control",
+      "bytes": 80875,
+      "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237"
+    },
+    "Source/ThreeBody/ThreeBodyGameMode.cpp": {
+      "role": "control",
+      "bytes": 141285,
+      "sha256": "18a0dadf1281dcc632732b152996c94e84d1aedb469382bb56c853bbc6856411"
+    },
+    "Source/ThreeBody/ThreeBodyGameMode.h": {
+      "role": "control",
+      "bytes": 8227,
+      "sha256": "60d4386d96729b18f851a2c022924ffdd2bcf1270e07857f8a9ca3dbe34a6bed"
+    },
+    "Source/ThreeBody/ThreeBodyTypes.h": {
+      "role": "control",
+      "bytes": 806,
+      "sha256": "c46b17ac723386cbd93f18d0a30ff455ad5c6572de07efdb746ecca78e7948dc"
+    },
+    "Source/ThreeBody/Generated/ThreeBodyWorldData.cpp": {
+      "role": "control",
+      "bytes": 1506713,
+      "sha256": "d6742f77bdec9c36a958bc1265b9f4f9cbf8ff2e1da994db7fbe292b75916c1e"
+    },
+    "Source/ThreeBody/Generated/ThreeBodyWorldData.h": {
+      "role": "control",
+      "bytes": 6015,
+      "sha256": "cf11cf86a37dd24aff1bbd201cb22893b9ca952a2024042f8e5cc4dfe76bfea3"
+    },
+    "Config/DefaultEngine.ini": {
+      "role": "control",
+      "bytes": 4150,
+      "sha256": "c3fe8532fc7de3c096950de3c6667e8fb307e21080a732f294fef6e7518aa873"
+    },
+    "Content/Data/threebody-guard-pass01.json": {
+      "role": "control",
+      "bytes": 9782,
+      "sha256": "e9ffa9cd0203ca4970ed9979f5e2b7f3f1ef403e6aacac76b71bb610d1dae9db"
+    },
+    "Content/Data/threebody-hero-next.json": {
+      "role": "control",
+      "bytes": 9258,
+      "sha256": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe"
+    },
+    "ThreeBody.uproject": {
+      "role": "control",
+      "bytes": 554,
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550"
+    }
+  },
+  "new_stage_files_hashes": {
+    "Source/ThreeBody/ThreeBodyPortraitLight.inl": {
+      "sha256": "a6f1a6481986a1363cf204a68397c86f67f329ea945b919aadcc28d99a9e50c1"
+    },
+    "Content/Data/threebody-portrait-light.json": {
+      "sha256": "aabdee85104535d1c37c76d34198826ae65c41a0da20a43883f882a517a14f8e"
+    },
+    "Tools/PortraitLight/build_portrait_light.py": {
+      "sha256": "3e0b0ca37ccd792dc40aedcf19d8c9a59338080a3b2376e327cf3a8823804acf"
+    },
+    "Tools/PortraitLight/portrait_metrics.py": {
+      "sha256": "78fdf6347f932c45ce20c79323830047c5290d987b0a88d19666503b18111e93"
+    },
+    "Tools/PortraitLight/analyze_screenshots.py": {
+      "sha256": "17e6f9566ee5bfd87a85ffd3458cd850c32fe2a3dd99fb6efc82553fb6b6fcde"
+    },
+    "Tools/PortraitLight/simulate_lighting.py": {
+      "sha256": "6fcf956778f096e59e037871fcbc52563a35009a8b764568be38eb13df8cd910"
+    },
+    "Tools/PortraitLight/verify_portrait_light.py": {
+      "sha256": "7b411030f0deb80a3ebda5d8d9fe32f32e5fbc78b0fabee42728e4042028362e"
+    },
+    "Tools/PortraitLight/install_portrait_light.py": {
+      "sha256": "d4979f8e716fe024fcf5e091c950f5bb13928453fe63578fc1c78c0cf6329414"
+    },
+    "Tools/PortraitLight/review_portrait_light.py": {
+      "sha256": "4347d15358dd075538892341b7ef63c7ddaabb475dc73d7392fdeadc5e7d29b9"
+    }
+  },
+  "updatedUtc": "2026-12-22T05:43:09Z"
+}

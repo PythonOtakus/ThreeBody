@@ -1,0 +1,17 @@
+subject_definitions:
+<Subject 1> is the only person and sole speaking voice in this scene, the young adult Chinese man in <Picture 1> with a broad round face, cropped dark hair, padded brown collar and tan woven coat.
+
+summary:
+[reference generation] A seven-second single of <Subject 1> quietly questioning someone beyond frame left, then turning toward the right horizon.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - retain the exact round cheek line, short hair, collar, and youthful features.
+
+detailed_description:
+[Shot 1] A steady intimate single on <Subject 1> under soft blue starlight. He is the only person visible or audible. Empty dark mountains and a thin pale band at far right. His mouth is in sharp unobstructed three-quarter view. He glances to frame left, takes a shallow breath and raises one eyebrow. From 00:01.000 until 00:04.900 <Subject 1> (S1) articulates every syllable visibly with his own lips and jaw, in a youthful, slightly nasal, higher-pitched natural Mandarin tenor with a curious rising inflection, <d>[Chinese] 你怎么知道，太阳就快出来了？</d> Emphasize the first question gently. His lips meet at the end of the sentence. Only then, at 00:05.300, his eyes move right and his head turns into a silent profile looking toward the horizon. Subtle camera push. No other person enters. No text, subtitles or music.
+
+overall_soundscape:
+One distinct on-camera young male voice synchronized with the visible mouth, soft cold wind beneath it. Silence after the question. No offscreen voices.
+
+non_diegetic_music:
+N/A

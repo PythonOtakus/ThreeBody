@@ -1,0 +1,95 @@
+{
+ "schema": 1,
+ "kind": "contact_motion_baseline_control_hashes",
+ "captured_at": "2026-12-22T19:59:21",
+ "files": {
+  "Source/ThreeBody/ThreeBodyHeroGait.inl": {
+   "bytes": 25435,
+   "sha256": "1051f714fc129e6b12f0203f8b346af52a92a615ef82f34c7960d3a25ba4d1c6"
+  },
+  "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": {
+   "bytes": 82609,
+   "sha256": "b3d6f6348a5595e429dd0685d13a4c9f7ce306e54b2b3899096d9bea45d52e7d"
+  },
+  "Source/ThreeBody/ThreeBodyCharacter.cpp": {
+   "bytes": 11951,
+   "sha256": "d9a0a6463bff4dad45b16052d3f2dca96a310b13758e5d9524dfd0464a947f4d"
+  },
+  "Source/ThreeBody/ThreeBodyCharacter.h": {
+   "bytes": 2753,
+   "sha256": "41b0cb43ba270f2edbd55bc5ebe01aed3fa9e27f3c5008e36694a628fb5c4d34"
+  },
+  "Content/Data/threebody-hero-next.json": {
+   "bytes": 9784,
+   "sha256": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114"
+  },
+  "Saved/GaitStudio/runtime_tuning.json": {
+   "bytes": 2082,
+   "sha256": "bcb6a256b4fde1dee78d89c5ad7fe96d9010ed919ded353e6be13532b4c9ecca"
+  },
+  "Saved/GaitStudio/asset_plan.json": {
+   "bytes": 22560,
+   "sha256": "63847669cee15c90d7a8f72b5ffd2e7e614b891b6f1567cb92abcd518226d700"
+  },
+  "Saved/GaitStudio/Tools/make_plan.py": {
+   "bytes": 8477,
+   "sha256": "4e0539cc4314690626ae3e50217bcb281ea445b5661ead0c238df82523d362ea"
+  },
+  "Saved/GaitStudio/Tools/build_step2_bs_v2.py": {
+   "bytes": 6454,
+   "sha256": "7529ebbc9c96abbc5c3008fd4f1d96b82e2c89a6422434cf0b8ed2ed0121e15a"
+  },
+  "Saved/GaitStudio/Tools/build_step3_abp_v2.py": {
+   "bytes": 9031,
+   "sha256": "ded25c1f0ad8615998777b1824463ba712dacc993f5d9fb9878c6d747cdd36c1"
+  },
+  "Content/Guard/GaitStudio/ABP_GuardGaitSource.uasset": {
+   "bytes": 395951,
+   "sha256": "4419dfef854f7fe16c76ac6ea23e73eb76ecb8fb93c8cc7a73091edbd8e0a646"
+  },
+  "Content/Guard/GaitStudio/BS_GuardGaitStand.uasset": {
+   "bytes": 46370,
+   "sha256": "adcc4bb5293a56b0f6479be369f0a7cc024d9e12cf6373091395b55ee71ad1ce"
+  },
+  "Content/Guard/Blueprints/ABP_Guard.uasset": {
+   "bytes": 43671,
+   "sha256": "dab03dc540f9b256db8a325554d6feffe8014b62f5aff1da0cc196dd1e14f8b9"
+  },
+  "Content/Guard/Characters/Guard/RTG_Guard.uasset": {
+   "bytes": 24639,
+   "sha256": "68edae5ad063d2e5a3c101dfe75bd8cd6f4de9c56b4aba4999122be49e095f83"
+  },
+  "Content/Guard/Characters/Guard/IK_Guard.uasset": {
+   "bytes": 121735,
+   "sha256": "4b0dd67dcc0e61d87adf75f7b1c4ee1c4ac1c6970340b1569b147b537ce76907"
+  },
+  "Content/Guard/Characters/Guard/SK_Guard.uasset": {
+   "bytes": 24373274,
+   "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3"
+  },
+  "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.uasset": {
+   "bytes": 1437648,
+   "sha256": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8"
+  },
+  "Content/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Idle_Break_v01.uasset": {
+   "bytes": 603367,
+   "sha256": "f55497cfb4303541c94a780239758c0176820dd10e1f4fab5b91290cb7aa1a94"
+  },
+  "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop.uasset": {
+   "bytes": 1090686,
+   "sha256": "7cd06dc781d26462a48c27c30e0465398cdb31cfa260594298be241954f3c7bb"
+  },
+  "Content/Guard/MotionTransfer/Rigs/RTG_UEFN_to_Manny.uasset": {
+   "bytes": 38778,
+   "sha256": "7452f91c85cfe625551d559ca79568bdd7443d242fdba2b2468325458ba52b74"
+  },
+  "Stage/HemDynamics/Patches/01_hemdynamics_core.patch": {
+   "bytes": 37194,
+   "sha256": "e421b7865552ea4c175ccaabf0440ca0f2d1c71a85ab9a5519e599bdaaa1c9bb"
+  },
+  "Tools/OpenEditor.ps1": {
+   "bytes": 9147,
+   "sha256": "297eb11d5dcb545c7a6aeeb7934b8c8869054b7caefaa8ed190853dab0b4423d"
+  }
+ }
+}

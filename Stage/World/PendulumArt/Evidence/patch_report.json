@@ -1,0 +1,393 @@
+{
+  "schema": "pendulumart_patch_report_v1",
+  "original_cpp": {
+    "path": "Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+    "bytes": 79664,
+    "bom": true,
+    "sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887"
+  },
+  "patched_cpp_copy": {
+    "path": "Stage/PendulumArt/Patch/Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+    "sha256": "ab59e3aecc64baafe3994bcd261cf8ba32aaa666cc06ad58f0dc7b3d6f867ecc"
+  },
+  "inl_copy": {
+    "path": "Stage/PendulumArt/Patch/Source/ThreeBody/ThreeBodyPendulumArt.inl",
+    "sha256": "469bdf24a2a5739e9f4df5715918b70d37f1a22ca1c9d804309e3571b2685a8d"
+  },
+  "patch_file": {
+    "path": "Stage/PendulumArt/Patch/threebody_pendulum_art.patch",
+    "bytes": 28070,
+    "sha256": "135b9efbb388fbc7876dc429d8693758b2ef449171a93945fe648d9220b475d5"
+  },
+  "verification": {
+    "build_figure_parts_call_line": {
+      "text": "BuildFigureParts(WorkerRoot, 4);",
+      "orig_line": 1140,
+      "patched_line": 1164,
+      "identical": true
+    },
+    "build_figure_parts_function_and_tail_byte_identical": true,
+    "fpendulum_visual_init_byte_identical": true,
+    "header_untouched": true,
+    "changed_regions": [
+      {
+        "tag": "insert",
+        "orig_lines": [
+          43,
+          43
+        ],
+        "new_lines": [
+          43,
+          44
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          126,
+          126
+        ],
+        "new_lines": [
+          127,
+          128
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1080,
+          1080
+        ],
+        "new_lines": [
+          1082,
+          1084
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1087,
+          1087
+        ],
+        "new_lines": [
+          1091,
+          1093
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1088,
+          1088
+        ],
+        "new_lines": [
+          1094,
+          1094
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1089,
+          1089
+        ],
+        "new_lines": [
+          1095,
+          1096
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1090,
+          1090
+        ],
+        "new_lines": [
+          1097,
+          1109
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1091,
+          1091
+        ],
+        "new_lines": [
+          1110,
+          1110
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1092,
+          1092
+        ],
+        "new_lines": [
+          1111,
+          1111
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1093,
+          1093
+        ],
+        "new_lines": [
+          1112,
+          1112
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1094,
+          1094
+        ],
+        "new_lines": [
+          1113,
+          1113
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1095,
+          1095
+        ],
+        "new_lines": [
+          1114,
+          1114
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1096,
+          1096
+        ],
+        "new_lines": [
+          1115,
+          1115
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1097,
+          1097
+        ],
+        "new_lines": [
+          1116,
+          1116
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1098,
+          1098
+        ],
+        "new_lines": [
+          1117,
+          1117
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1099,
+          1099
+        ],
+        "new_lines": [
+          1118,
+          1119
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1101,
+          1101
+        ],
+        "new_lines": [
+          1121,
+          1124
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1102,
+          1102
+        ],
+        "new_lines": [
+          1125,
+          1125
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1103,
+          1103
+        ],
+        "new_lines": [
+          1126,
+          1126
+        ]
+      },
+      {
+        "tag": "replace",
+        "orig_lines": [
+          1104,
+          1104
+        ],
+        "new_lines": [
+          1127,
+          1127
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1105,
+          1105
+        ],
+        "new_lines": [
+          1128,
+          1128
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1106,
+          1106
+        ],
+        "new_lines": [
+          1129,
+          1129
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1107,
+          1107
+        ],
+        "new_lines": [
+          1130,
+          1130
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1108,
+          1108
+        ],
+        "new_lines": [
+          1131,
+          1131
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1109,
+          1109
+        ],
+        "new_lines": [
+          1132,
+          1132
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1110,
+          1110
+        ],
+        "new_lines": [
+          1133,
+          1133
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1111,
+          1111
+        ],
+        "new_lines": [
+          1134,
+          1134
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1111,
+          1111
+        ],
+        "new_lines": [
+          1134,
+          1135
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1145,
+          1145
+        ],
+        "new_lines": [
+          1169,
+          1171
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1146,
+          1146
+        ],
+        "new_lines": [
+          1172,
+          1172
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1147,
+          1147
+        ],
+        "new_lines": [
+          1173,
+          1173
+        ]
+      },
+      {
+        "tag": "insert",
+        "orig_lines": [
+          1147,
+          1147
+        ],
+        "new_lines": [
+          1173,
+          1174
+        ]
+      }
+    ],
+    "only_expected_changes": true
+  },
+  "notes": [
+    "Header/ThreeBodyWorldDirector.h, ThreeBodyTypes.h, Generated data, Config, Tools, .uproject untouched.",
+    "Patch keeps original collision boxes (hidden) for towers; bob sweep/collision & FPendulumVisual fields unchanged.",
+    "Fallback: config/assets missing -> CanUseArt false -> original primitive path executes. BuildWorkerRig false -> original rods/box."
+  ]
+}

@@ -1,0 +1,653 @@
+{
+  "schema": 1,
+  "stage": "OpeningArt",
+  "validator": "Scripts/validate_opening_art.py",
+  "summary": {
+    "total": 62,
+    "passed": 62,
+    "failed": 0
+  },
+  "budgets": {
+    "texture_png_bytes": 69206251,
+    "texture_png_mib": 66.0,
+    "texture_vram_estimate_bytes": 40894454,
+    "texture_vram_estimate_mib": 39.0,
+    "source_mesh_bytes": 2629276,
+    "source_mesh_mib": 2.51,
+    "mesh_import_subset_tris_lod0": 90802,
+    "trees_instances_tris_lod0": 395315,
+    "grass_max_instances": 230,
+    "grass_worst_tris_if_all_variantA": 254380
+  },
+  "mesh_stats": {
+    "SM_OpeningArt_CrateShell": {
+      "triangles": 14104,
+      "vertices": 11525,
+      "bytes": 454496,
+      "ue_bounds_m_min": [
+        -0.29936423897743225,
+        -0.48973992466926575,
+        0.0012910364894196391
+      ],
+      "ue_bounds_m_max": [
+        0.25925421714782715,
+        0.4899103343486786,
+        0.9956833720207214
+      ],
+      "ue_size_m": [
+        0.55862,
+        0.97965,
+        0.99439
+      ],
+      "has_materials": false,
+      "attrs": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ]
+    },
+    "SM_OpeningArt_CrateLid": {
+      "triangles": 2600,
+      "vertices": 2513,
+      "bytes": 97076,
+      "ue_bounds_m_min": [
+        -0.3833909034729004,
+        -0.21308092772960663,
+        -0.0005335613386705518
+      ],
+      "ue_bounds_m_max": [
+        0.38359972834587097,
+        0.21316489577293396,
+        0.09404338151216507
+      ],
+      "ue_size_m": [
+        0.76699,
+        0.42625,
+        0.09458
+      ],
+      "has_materials": false,
+      "attrs": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ]
+    },
+    "SM_OpeningArt_DeadTreeA": {
+      "triangles": 29734,
+      "vertices": 17104,
+      "bytes": 726780,
+      "ue_bounds_m_min": [
+        -1.1480884552001953,
+        -1.343038558959961,
+        0.0
+      ],
+      "ue_bounds_m_max": [
+        1.0019114017486572,
+        1.4275341033935547,
+        6.210878372192383
+      ],
+      "ue_size_m": [
+        2.15,
+        2.77057,
+        6.21088
+      ],
+      "has_materials": false,
+      "attrs": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ]
+    },
+    "SM_OpeningArt_DeadTreeB": {
+      "triangles": 38507,
+      "vertices": 24032,
+      "bytes": 1001112,
+      "ue_bounds_m_min": [
+        -0.7211414575576782,
+        -2.000300168991089,
+        0.0
+      ],
+      "ue_bounds_m_max": [
+        3.53885817527771,
+        0.989878237247467,
+        8.81512451171875
+      ],
+      "ue_size_m": [
+        4.26,
+        2.99018,
+        8.81512
+      ],
+      "has_materials": false,
+      "attrs": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ]
+    },
+    "SM_OpeningArt_BranchA": {
+      "triangles": 3200,
+      "vertices": 3691,
+      "bytes": 138368,
+      "ue_bounds_m_min": [
+        -0.5219951272010803,
+        -0.09157209098339081,
+        0.00027013084036298096
+      ],
+      "ue_bounds_m_max": [
+        0.5240464806556702,
+        0.08879996836185455,
+        0.6596126556396484
+      ],
+      "ue_size_m": [
+        1.04604,
+        0.18037,
+        0.65934
+      ],
+      "has_materials": false,
+      "attrs": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ]
+    },
+    "SM_OpeningArt_BranchB": {
+      "triangles": 2400,
+      "vertices": 2250,
+      "bytes": 87456,
+      "ue_bounds_m_min": [
+        -0.22065018117427826,
+        -0.11840463429689407,
+        0.001174494973383844
+      ],
+      "ue_bounds_m_max": [
+        0.21748758852481842,
+        0.12128853052854538,
+        0.7274875044822693
+      ],
+      "ue_size_m": [
+        0.43814,
+        0.23969,
+        0.72631
+      ],
+      "has_materials": false,
+      "attrs": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ]
+    },
+    "SM_OpeningArt_GrassA": {
+      "triangles": 1106,
+      "vertices": 1247,
+      "bytes": 47572,
+      "ue_bounds_m_min": [
+        -0.08519861847162247,
+        -0.09286890178918839,
+        0.0
+      ],
+      "ue_bounds_m_max": [
+        0.08519861847162247,
+        0.09286890178918839,
+        0.3439169228076935
+      ],
+      "ue_size_m": [
+        0.1704,
+        0.18574,
+        0.34392
+      ],
+      "has_materials": false,
+      "attrs": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ]
+    },
+    "SM_OpeningArt_GrassB": {
+      "triangles": 851,
+      "vertices": 947,
+      "bytes": 36444,
+      "ue_bounds_m_min": [
+        -0.07678890228271484,
+        -0.06979486346244812,
+        0.0
+      ],
+      "ue_bounds_m_max": [
+        0.07678890228271484,
+        0.06979486346244812,
+        0.29906803369522095
+      ],
+      "ue_size_m": [
+        0.15358,
+        0.13959,
+        0.29907
+      ],
+      "has_materials": false,
+      "attrs": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ]
+    },
+    "SM_OpeningArt_GrassC": {
+      "triangles": 412,
+      "vertices": 464,
+      "bytes": 18348,
+      "ue_bounds_m_min": [
+        -0.05264957621693611,
+        -0.04000714048743248,
+        0.0
+      ],
+      "ue_bounds_m_max": [
+        0.05264957621693611,
+        0.04000714048743248,
+        0.24003125727176666
+      ],
+      "ue_size_m": [
+        0.1053,
+        0.08001,
+        0.24003
+      ],
+      "has_materials": false,
+      "attrs": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ]
+    },
+    "SM_OpeningArt_GrassD": {
+      "triangles": 488,
+      "vertices": 552,
+      "bytes": 21624,
+      "ue_bounds_m_min": [
+        -0.055423956364393234,
+        -0.038297656923532486,
+        0.0
+      ],
+      "ue_bounds_m_max": [
+        0.055423956364393234,
+        0.038297656923532486,
+        0.06961102038621902
+      ],
+      "ue_size_m": [
+        0.11085,
+        0.0766,
+        0.06961
+      ],
+      "has_materials": false,
+      "attrs": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "texture PNG count == 18",
+      "pass": true,
+      "detail": 18
+    },
+    {
+      "name": "all PNG sizes/modes match 2K/1K plan",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "texture source total < 80 MiB",
+      "pass": true,
+      "detail": "66.00 MiB"
+    },
+    {
+      "name": "compressed texture VRAM incl mips < 64 MiB",
+      "pass": true,
+      "detail": "39.00 MiB"
+    },
+    {
+      "name": "texture report lists all 18 outputs",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "all source payloads documented from DarkRuinsSample",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all 10 source GLBs present/SHM triangle counts/no materials/attributes",
+      "pass": true,
+      "detail": {
+        "SM_OpeningArt_CrateShell": 14104,
+        "SM_OpeningArt_CrateLid": 2600,
+        "SM_OpeningArt_DeadTreeA": 29734,
+        "SM_OpeningArt_DeadTreeB": 38507,
+        "SM_OpeningArt_BranchA": 3200,
+        "SM_OpeningArt_BranchB": 2400,
+        "SM_OpeningArt_GrassA": 1106,
+        "SM_OpeningArt_GrassB": 851,
+        "SM_OpeningArt_GrassC": 412,
+        "SM_OpeningArt_GrassD": 488
+      }
+    },
+    {
+      "name": "source meshes on disk < 4 MiB (main import subset 9 GLBs)",
+      "pass": true,
+      "detail": "2.51 MiB"
+    },
+    {
+      "name": "CrateShell bounds match procedural box envelope (X 0.50-0.60, Y 0.94-1.00, Z 0.96-1.02 m)",
+      "pass": true,
+      "detail": [
+        0.55862,
+        0.97965,
+        0.99439
+      ]
+    },
+    {
+      "name": "CrateShell opening rect (|Y|<39.5cm, 13.1<Z<88.5cm, X>15cm) has zero scan triangles (clean aperture)",
+      "pass": true,
+      "detail": "overlapping=0 total_tris=14104"
+    },
+    {
+      "name": "CrateShell has zero scan triangles in front of the sand tray plane inside the visible aperture",
+      "pass": true,
+      "detail": "protruding=0"
+    },
+    {
+      "name": "CrateShell front cut boundary hidden by patched frame columns + beams with door open",
+      "pass": true,
+      "detail": "boundary_verts=64 uncovered=0 []"
+    },
+    {
+      "name": "CrateShell remaining outer-corner boundary verts are pre-existing scan side seams (outside frame, not cut edges)",
+      "pass": true,
+      "detail": "outer_side_boundary_verts=4"
+    },
+    {
+      "name": "OpeningArt inl exists / balanced braces",
+      "pass": true,
+      "detail": 27125
+    },
+    {
+      "name": "OpeningArt inl has no UCLASS/USTRUCT/UPROPERTY/UFUNCTION",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "OpeningArt inl has no static UObject/state/destructor declarations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "OpeningArt inl uses ISM-only SetCullDistances and public lighting setters",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "OpeningArt inl defines all hook symbols",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "current Source baselines still match patch anchors (no concurrent edit since patch generation)",
+      "pass": true,
+      "detail": {
+        "ThreeBodyGameModeBox.inl": "84af61c4c0e7",
+        "ThreeBodyWorldDirector.cpp": "c993cd7bdef3"
+      }
+    },
+    {
+      "name": "recorded new inl hash matches current file",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "two patch files present",
+      "pass": true,
+      "detail": [
+        "OpeningArt_GameModeBox.patch",
+        "OpeningArt_WorldDirector.patch"
+      ]
+    },
+    {
+      "name": "patches touch only GameModeBox.inl + WorldDirector.cpp",
+      "pass": true,
+      "detail": [
+        "Source/ThreeBody/ThreeBodyGameModeBox.inl",
+        "Source/ThreeBody/ThreeBodyWorldDirector.cpp"
+      ]
+    },
+    {
+      "name": "patches avoid Land/SurfaceNext/cliff/config/plugin/build files",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "git apply --check OpeningArt_GameModeBox.patch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "git apply --check OpeningArt_WorldDirector.patch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "patched references balanced",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "patched box calls AttachCrateShell and keeps fallback branches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "patched world director hooks trees/branches/pickups/build/reset with fallbacks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "patched world director keeps original hidden trunk collision loop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no VirtualTexture / heavy sample material references in new code or patches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "all OpeningArt scripts parse via Python AST",
+      "pass": true,
+      "detail": [
+        "blender_build_crate_shell.py",
+        "blender_lod_export.py",
+        "blender_preview.py",
+        "build_manifest.py",
+        "extract_meshes.py",
+        "extract_textures.py",
+        "import_opening_art_ue.py",
+        "inspect_sm.py",
+        "make_patches.py",
+        "mesh_description.py",
+        "mock_import_test.py",
+        "probe_uasset.py",
+        "uasset_lite.py",
+        "uasset_payload.py",
+        "validate_opening_art.py"
+      ]
+    },
+    {
+      "name": "resident import script imports only stdlib + unreal",
+      "pass": true,
+      "detail": [
+        "__future__",
+        "hashlib",
+        "json",
+        "pathlib",
+        "time",
+        "traceback",
+        "unreal"
+      ]
+    },
+    {
+      "name": "resident import script has no process/network/exec APIs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "resident import script has no unexpected file writes (only report + UE assets)",
+      "pass": true,
+      "detail": "['write_text(', 'write_text(']"
+    },
+    {
+      "name": "resident import destinations restricted to /Game/Chaoge/OpeningArt/",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mock import report status ok + marked mock",
+      "pass": true,
+      "detail": "MOCK-OFFLINE-NOT-UE (dry-run only)"
+    },
+    {
+      "name": "no fake import_report.json left in Stage root",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "import script defines M_OpeningArt_Trim triplanar (WorldPos-ObjectPos, |N|^4, 6 samples, no normal map)",
+      "pass": true,
+      "detail": "trim_src_len=5539"
+    },
+    {
+      "name": "MI_OpeningArt_CrateTrim parent is M_OpeningArt_Trim (not the UV atlas parent)",
+      "pass": true,
+      "detail": "M_OpeningArt_Trim"
+    },
+    {
+      "name": "import script uses 3 parent materials (UV, Foliage, Trim)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "import script lists 18 textures / 9 meshes / 7 MIs",
+      "pass": true,
+      "detail": {
+        "tex": 18,
+        "mesh": 9,
+        "mi": 7
+      }
+    },
+    {
+      "name": "import script mesh expected tris match delivered GLBs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "import script texture files all exist",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "import script mesh files all exist",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: README.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: CREDITS.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: VALIDATION.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: manifest.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: Source/ThreeBody/ThreeBodyOpeningArt.inl",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: Patches/OpeningArt_GameModeBox.patch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: Patches/OpeningArt_WorldDirector.patch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: Reference/Patched/ThreeBodyGameModeBox.inl",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: Reference/Patched/ThreeBodyWorldDirector.cpp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: Scripts/import_opening_art_ue.py",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "deliverable exists: Scripts/build_manifest.py",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "working temp dir .work cleaned (no 424 MiB intermediates)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no __pycache__ / *.pyc leftovers in Stage/OpeningArt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest counts: 18 textures / 11 source meshes (9 imported) / 37 UE assets / 3 parents / 7 MIs / 2 patches",
+      "pass": true,
+      "detail": {
+        "tex": 18,
+        "mesh": 11,
+        "ue_total": 37,
+        "patches": 2
+      }
+    },
+    {
+      "name": "manifest source-asset/patch hashes match disk and patch baseline anchors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest OpeningArt inl hash/bytes match current file",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "docs present, substantive and cover apply/import/revert/baseline screenshot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CREDITS attributes source to DarkRuinsSample and lists derived assets",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

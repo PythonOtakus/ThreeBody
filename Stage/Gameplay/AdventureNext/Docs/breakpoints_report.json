@@ -1,0 +1,1644 @@
+{
+  "tool": "Stage/AdventureNext/Tools/verify_breakpoints.py",
+  "scope": "offline deterministic breakpoint regression; NOT UE compile/PIE",
+  "segments": {
+    "count": 102,
+    "total_length_m": 3963.5,
+    "all_blocked_zero": true,
+    "items": [
+      {
+        "label": "gold_0_to_1",
+        "from": [
+          -704.0,
+          204.0
+        ],
+        "to": [
+          -656.0,
+          183.0
+        ],
+        "length_m": 52.39,
+        "max_slope": 0.152,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_1_to_2",
+        "from": [
+          -656.0,
+          183.0
+        ],
+        "to": [
+          -610.0,
+          104.0
+        ],
+        "length_m": 91.42,
+        "max_slope": 0.155,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_2_to_3",
+        "from": [
+          -610.0,
+          104.0
+        ],
+        "to": [
+          -538.0,
+          126.0
+        ],
+        "length_m": 75.29,
+        "max_slope": 0.155,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_3_to_4",
+        "from": [
+          -538.0,
+          126.0
+        ],
+        "to": [
+          -496.0,
+          92.0
+        ],
+        "length_m": 54.04,
+        "max_slope": 0.152,
+        "blocked_samples": 0
+      },
+      {
+        "label": "B_gold_to_wood_1",
+        "from": [
+          -496.0,
+          92.0
+        ],
+        "to": [
+          -494.0,
+          95.0
+        ],
+        "length_m": 3.61,
+        "max_slope": 0.024,
+        "blocked_samples": 0
+      },
+      {
+        "label": "B_gold_to_wood_2",
+        "from": [
+          -494.0,
+          95.0
+        ],
+        "to": [
+          -515.0,
+          91.0
+        ],
+        "length_m": 21.38,
+        "max_slope": 0.1,
+        "blocked_samples": 0
+      },
+      {
+        "label": "B_gold_to_wood_3",
+        "from": [
+          -515.0,
+          91.0
+        ],
+        "to": [
+          -499.0,
+          76.0
+        ],
+        "length_m": 21.93,
+        "max_slope": 0.109,
+        "blocked_samples": 0
+      },
+      {
+        "label": "B_last_wood_to_campfire",
+        "from": [
+          -499.0,
+          76.0
+        ],
+        "to": [
+          -503.0,
+          86.0
+        ],
+        "length_m": 10.77,
+        "max_slope": 0.046,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_4_to_5",
+        "from": [
+          -496.0,
+          92.0
+        ],
+        "to": [
+          -436.0,
+          40.0
+        ],
+        "length_m": 79.4,
+        "max_slope": 0.122,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_5_to_6",
+        "from": [
+          -436.0,
+          40.0
+        ],
+        "to": [
+          -386.0,
+          104.0
+        ],
+        "length_m": 81.22,
+        "max_slope": 0.122,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_6_to_7",
+        "from": [
+          -386.0,
+          104.0
+        ],
+        "to": [
+          -338.0,
+          107.0
+        ],
+        "length_m": 48.09,
+        "max_slope": 0.158,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_7_to_8",
+        "from": [
+          -338.0,
+          107.0
+        ],
+        "to": [
+          -284.0,
+          156.0
+        ],
+        "length_m": 72.92,
+        "max_slope": 0.159,
+        "blocked_samples": 0
+      },
+      {
+        "label": "C_spawn_to_pre_shade",
+        "from": [
+          -284.0,
+          156.0
+        ],
+        "to": [
+          -281.0,
+          152.0
+        ],
+        "length_m": 5.0,
+        "max_slope": 0.08,
+        "blocked_samples": 0
+      },
+      {
+        "label": "C_pre_to_old_shade",
+        "from": [
+          -281.0,
+          152.0
+        ],
+        "to": [
+          -295.0,
+          158.0
+        ],
+        "length_m": 15.23,
+        "max_slope": 0.099,
+        "blocked_samples": 0
+      },
+      {
+        "label": "C_old_to_new_shade",
+        "from": [
+          -295.0,
+          158.0
+        ],
+        "to": [
+          -303.0,
+          158.0
+        ],
+        "length_m": 8.0,
+        "max_slope": 0.182,
+        "blocked_samples": 0
+      },
+      {
+        "label": "C_new_to_handoff",
+        "from": [
+          -303.0,
+          158.0
+        ],
+        "to": [
+          -303.0,
+          158.0
+        ],
+        "length_m": 0.0,
+        "max_slope": 0.182,
+        "blocked_samples": 0
+      },
+      {
+        "label": "upper_gold8_to_gold9",
+        "from": [
+          -284.0,
+          156.0
+        ],
+        "to": [
+          -262.0,
+          73.0
+        ],
+        "length_m": 85.87,
+        "max_slope": 0.322,
+        "blocked_samples": 0
+      },
+      {
+        "label": "upper_anchor1_step",
+        "from": [
+          -262.0,
+          73.0
+        ],
+        "to": [
+          -259.8,
+          71.7
+        ],
+        "length_m": 2.56,
+        "max_slope": 0.311,
+        "blocked_samples": 0
+      },
+      {
+        "label": "upper_after_step_to_gold10",
+        "from": [
+          -259.8,
+          71.7
+        ],
+        "to": [
+          -167.0,
+          16.0
+        ],
+        "length_m": 108.23,
+        "max_slope": 0.307,
+        "blocked_samples": 0
+      },
+      {
+        "label": "upper_anchor2_step",
+        "from": [
+          -167.0,
+          16.0
+        ],
+        "to": [
+          -164.8,
+          17.4
+        ],
+        "length_m": 2.61,
+        "max_slope": 0.209,
+        "blocked_samples": 0
+      },
+      {
+        "label": "upper_after_climb_to_gold11",
+        "from": [
+          -164.8,
+          17.4
+        ],
+        "to": [
+          -120.0,
+          45.0
+        ],
+        "length_m": 52.62,
+        "max_slope": 0.211,
+        "blocked_samples": 0
+      },
+      {
+        "label": "D_upper_gold11_to_gold12",
+        "from": [
+          -120.0,
+          45.0
+        ],
+        "to": [
+          -56.0,
+          24.0
+        ],
+        "length_m": 67.36,
+        "max_slope": 0.169,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lower_gold8_to_altLower1",
+        "from": [
+          -284.0,
+          156.0
+        ],
+        "to": [
+          -210.0,
+          209.0
+        ],
+        "length_m": 91.02,
+        "max_slope": 0.722,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lower_altLower1_to_altLower2",
+        "from": [
+          -210.0,
+          209.0
+        ],
+        "to": [
+          -124.0,
+          167.0
+        ],
+        "length_m": 95.71,
+        "max_slope": 0.973,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lower_altLower2_to_dry",
+        "from": [
+          -124.0,
+          167.0
+        ],
+        "to": [
+          -117.0,
+          150.0
+        ],
+        "length_m": 18.38,
+        "max_slope": 0.973,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lower_dry_to_kindling",
+        "from": [
+          -117.0,
+          150.0
+        ],
+        "to": [
+          -115.0,
+          145.0
+        ],
+        "length_m": 5.39,
+        "max_slope": 0.199,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lower_kindling_to_ice1",
+        "from": [
+          -115.0,
+          145.0
+        ],
+        "to": [
+          -110.0,
+          133.0
+        ],
+        "length_m": 13.0,
+        "max_slope": 0.13,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lower_ice1_to_ice2",
+        "from": [
+          -110.0,
+          133.0
+        ],
+        "to": [
+          -97.0,
+          101.0
+        ],
+        "length_m": 34.54,
+        "max_slope": 0.115,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lower_ice2_to_exit",
+        "from": [
+          -97.0,
+          101.0
+        ],
+        "to": [
+          -90.0,
+          84.0
+        ],
+        "length_m": 18.38,
+        "max_slope": 0.265,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lower_exit_to_altLower4",
+        "from": [
+          -90.0,
+          84.0
+        ],
+        "to": [
+          -56.0,
+          24.0
+        ],
+        "length_m": 68.96,
+        "max_slope": 0.433,
+        "blocked_samples": 0
+      },
+      {
+        "label": "ladder_dry_to_foot",
+        "from": [
+          -117.0,
+          150.0
+        ],
+        "to": [
+          -154.0,
+          114.0
+        ],
+        "length_m": 51.62,
+        "max_slope": 0.199,
+        "blocked_samples": 0
+      },
+      {
+        "label": "ladder_foot_to_top",
+        "kind": "controlled_climb",
+        "level_diff_m": 26.47,
+        "horizontal_m": 11.4,
+        "length_m": 11.4,
+        "blocked_samples": 0
+      },
+      {
+        "label": "ladder_top_to_upper_gold10",
+        "from": [
+          -157.0,
+          103.0
+        ],
+        "to": [
+          -167.0,
+          16.0
+        ],
+        "length_m": 87.57,
+        "max_slope": 0.208,
+        "blocked_samples": 0
+      },
+      {
+        "label": "ladder_upper_to_gold11",
+        "from": [
+          -167.0,
+          16.0
+        ],
+        "to": [
+          -120.0,
+          45.0
+        ],
+        "length_m": 55.23,
+        "max_slope": 0.211,
+        "blocked_samples": 0
+      },
+      {
+        "label": "D_gold12_to_gold13",
+        "from": [
+          -56.0,
+          24.0
+        ],
+        "to": [
+          -6.0,
+          -6.0
+        ],
+        "length_m": 58.31,
+        "max_slope": 0.179,
+        "blocked_samples": 0
+      },
+      {
+        "label": "D_gold13_to_lake_trigger",
+        "from": [
+          -6.0,
+          -6.0
+        ],
+        "to": [
+          18.0,
+          -3.0
+        ],
+        "length_m": 24.19,
+        "max_slope": 0.256,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_shore_1",
+        "from": [
+          18.0,
+          -3.0
+        ],
+        "to": [
+          15.0,
+          -5.0
+        ],
+        "length_m": 3.61,
+        "max_slope": 0.256,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_shore_2",
+        "from": [
+          15.0,
+          -5.0
+        ],
+        "to": [
+          15.0,
+          -7.0
+        ],
+        "length_m": 2.0,
+        "max_slope": 0.232,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_shore_3",
+        "from": [
+          15.0,
+          -7.0
+        ],
+        "to": [
+          18.0,
+          -9.0
+        ],
+        "length_m": 3.61,
+        "max_slope": 0.211,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_shore_4",
+        "from": [
+          18.0,
+          -9.0
+        ],
+        "to": [
+          21.0,
+          -12.0
+        ],
+        "length_m": 4.24,
+        "max_slope": 0.191,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_shore_5",
+        "from": [
+          21.0,
+          -12.0
+        ],
+        "to": [
+          24.0,
+          -15.0
+        ],
+        "length_m": 4.24,
+        "max_slope": 0.128,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_shore_6",
+        "from": [
+          24.0,
+          -15.0
+        ],
+        "to": [
+          27.0,
+          -18.0
+        ],
+        "length_m": 4.24,
+        "max_slope": 0.272,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_shore_7",
+        "from": [
+          27.0,
+          -18.0
+        ],
+        "to": [
+          30.0,
+          -21.0
+        ],
+        "length_m": 4.24,
+        "max_slope": 0.514,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_shore_8",
+        "from": [
+          30.0,
+          -21.0
+        ],
+        "to": [
+          32.0,
+          -23.0
+        ],
+        "length_m": 2.83,
+        "max_slope": 0.514,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_shelf_to_shallow",
+        "from": [
+          32.0,
+          -23.0
+        ],
+        "to": [
+          34.0,
+          -26.0
+        ],
+        "length_m": 3.61,
+        "max_slope": 0.258,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_shallow_to_shelf",
+        "from": [
+          34.0,
+          -26.0
+        ],
+        "to": [
+          32.0,
+          -23.0
+        ],
+        "length_m": 3.61,
+        "max_slope": 0.258,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_return_1",
+        "from": [
+          32.0,
+          -23.0
+        ],
+        "to": [
+          30.0,
+          -21.0
+        ],
+        "length_m": 2.83,
+        "max_slope": 0.514,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_return_2",
+        "from": [
+          30.0,
+          -21.0
+        ],
+        "to": [
+          27.0,
+          -18.0
+        ],
+        "length_m": 4.24,
+        "max_slope": 0.514,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_return_3",
+        "from": [
+          27.0,
+          -18.0
+        ],
+        "to": [
+          24.0,
+          -15.0
+        ],
+        "length_m": 4.24,
+        "max_slope": 0.272,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_return_4",
+        "from": [
+          24.0,
+          -15.0
+        ],
+        "to": [
+          21.0,
+          -12.0
+        ],
+        "length_m": 4.24,
+        "max_slope": 0.128,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_return_5",
+        "from": [
+          21.0,
+          -12.0
+        ],
+        "to": [
+          18.0,
+          -9.0
+        ],
+        "length_m": 4.24,
+        "max_slope": 0.191,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_return_6",
+        "from": [
+          18.0,
+          -9.0
+        ],
+        "to": [
+          15.0,
+          -7.0
+        ],
+        "length_m": 3.61,
+        "max_slope": 0.211,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_return_7",
+        "from": [
+          15.0,
+          -7.0
+        ],
+        "to": [
+          29.0,
+          -1.0
+        ],
+        "length_m": 15.23,
+        "max_slope": 0.278,
+        "blocked_samples": 0
+      },
+      {
+        "label": "lake_return_8",
+        "from": [
+          29.0,
+          -1.0
+        ],
+        "to": [
+          64.0,
+          4.0
+        ],
+        "length_m": 35.36,
+        "max_slope": 0.282,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_14_to_15",
+        "from": [
+          64.0,
+          4.0
+        ],
+        "to": [
+          159.0,
+          -69.0
+        ],
+        "length_m": 119.81,
+        "max_slope": 0.598,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_15_to_16",
+        "from": [
+          159.0,
+          -69.0
+        ],
+        "to": [
+          220.0,
+          -102.0
+        ],
+        "length_m": 69.35,
+        "max_slope": 0.932,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_16_to_17",
+        "from": [
+          220.0,
+          -102.0
+        ],
+        "to": [
+          264.0,
+          -47.0
+        ],
+        "length_m": 70.43,
+        "max_slope": 0.349,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_17_to_18",
+        "from": [
+          264.0,
+          -47.0
+        ],
+        "to": [
+          337.0,
+          -56.0
+        ],
+        "length_m": 73.55,
+        "max_slope": 0.45,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_18_to_19",
+        "from": [
+          337.0,
+          -56.0
+        ],
+        "to": [
+          394.0,
+          -7.0
+        ],
+        "length_m": 75.17,
+        "max_slope": 0.342,
+        "blocked_samples": 0
+      },
+      {
+        "label": "gold_19_to_20",
+        "from": [
+          394.0,
+          -7.0
+        ],
+        "to": [
+          452.0,
+          -54.0
+        ],
+        "length_m": 74.65,
+        "max_slope": 0.076,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_alcove1_to_gate1_stage",
+        "from": [
+          416.0,
+          -62.0
+        ],
+        "to": [
+          416.0,
+          -67.0
+        ],
+        "length_m": 5.0,
+        "max_slope": 0.21,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_gate1_cross",
+        "from": [
+          416.0,
+          -67.0
+        ],
+        "to": [
+          416.0,
+          -77.0
+        ],
+        "length_m": 10.0,
+        "max_slope": 0.246,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_gate1_to_gate2_stage",
+        "from": [
+          416.0,
+          -77.0
+        ],
+        "to": [
+          471.0,
+          -106.0
+        ],
+        "length_m": 62.18,
+        "max_slope": 0.289,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_gate2_cross",
+        "from": [
+          471.0,
+          -106.0
+        ],
+        "to": [
+          477.0,
+          -98.0
+        ],
+        "length_m": 10.0,
+        "max_slope": 0.129,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_gate2_to_gold21",
+        "from": [
+          477.0,
+          -98.0
+        ],
+        "to": [
+          523.0,
+          -92.0
+        ],
+        "length_m": 46.39,
+        "max_slope": 0.215,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_gold21_to_gold22",
+        "from": [
+          523.0,
+          -92.0
+        ],
+        "to": [
+          588.0,
+          -77.0
+        ],
+        "length_m": 66.71,
+        "max_slope": 0.08,
+        "blocked_samples": 0
+      },
+      {
+        "label": "G_gold22_to_spawn",
+        "from": [
+          588.0,
+          -77.0
+        ],
+        "to": [
+          660.0,
+          -140.0
+        ],
+        "length_m": 95.67,
+        "max_slope": 0.102,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_patrol_alcove_to_low",
+        "from": [
+          416.0,
+          -62.0
+        ],
+        "to": [
+          492.0,
+          39.0
+        ],
+        "length_m": 126.4,
+        "max_slope": 0.243,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_patrol_low_to_climb",
+        "from": [
+          492.0,
+          39.0
+        ],
+        "to": [
+          611.0,
+          3.0
+        ],
+        "length_m": 124.33,
+        "max_slope": 0.129,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_patrol_climb_step",
+        "from": [
+          611.0,
+          3.0
+        ],
+        "to": [
+          613.8,
+          0.5
+        ],
+        "length_m": 3.75,
+        "max_slope": 0.131,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_patrol_climb_to_G",
+        "from": [
+          613.8,
+          0.5
+        ],
+        "to": [
+          662.0,
+          -154.0
+        ],
+        "length_m": 161.84,
+        "max_slope": 0.131,
+        "blocked_samples": 0
+      },
+      {
+        "label": "F_patrol_to_G_spawn",
+        "from": [
+          662.0,
+          -154.0
+        ],
+        "to": [
+          660.0,
+          -140.0
+        ],
+        "length_m": 14.14,
+        "max_slope": 0.019,
+        "blocked_samples": 0
+      },
+      {
+        "label": "G_spawn_to_portal_out",
+        "from": [
+          660.0,
+          -140.0
+        ],
+        "to": [
+          661.17,
+          -150.64
+        ],
+        "length_m": 10.71,
+        "max_slope": 0.019,
+        "blocked_samples": 0
+      },
+      {
+        "label": "G_spawn_to_king",
+        "from": [
+          660.0,
+          -140.0
+        ],
+        "to": [
+          659.12,
+          -142.7
+        ],
+        "length_m": 2.84,
+        "max_slope": 0.019,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_leave_G",
+        "from": [
+          660.0,
+          -140.0
+        ],
+        "to": [
+          640.0,
+          -170.0
+        ],
+        "length_m": 36.06,
+        "max_slope": 0.019,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_gold24",
+        "from": [
+          640.0,
+          -170.0
+        ],
+        "to": [
+          598.0,
+          -193.0
+        ],
+        "length_m": 47.89,
+        "max_slope": 0.309,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_gold25",
+        "from": [
+          598.0,
+          -193.0
+        ],
+        "to": [
+          574.0,
+          -256.0
+        ],
+        "length_m": 67.42,
+        "max_slope": 0.322,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_gold25_to_plaza_entry",
+        "from": [
+          574.0,
+          -256.0
+        ],
+        "to": [
+          512.0,
+          -268.0
+        ],
+        "length_m": 63.15,
+        "max_slope": 0.322,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_plaza_to_follower",
+        "from": [
+          512.0,
+          -268.0
+        ],
+        "to": [
+          510.0,
+          -281.0
+        ],
+        "length_m": 13.15,
+        "max_slope": 0.162,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_1_pick",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          522.3,
+          -250.19
+        ],
+        "length_m": 24.12,
+        "max_slope": 0.155,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_1_deliver",
+        "from": [
+          522.3,
+          -250.19
+        ],
+        "to": [
+          512.0,
+          -272.0
+        ],
+        "length_m": 24.12,
+        "max_slope": 0.155,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_2_pick",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          524.4,
+          -250.04
+        ],
+        "length_m": 25.22,
+        "max_slope": 0.159,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_2_deliver",
+        "from": [
+          524.4,
+          -250.04
+        ],
+        "to": [
+          512.0,
+          -272.0
+        ],
+        "length_m": 25.22,
+        "max_slope": 0.159,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_3_pick",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          526.5,
+          -250.46
+        ],
+        "length_m": 25.96,
+        "max_slope": 0.192,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_3_deliver",
+        "from": [
+          526.5,
+          -250.46
+        ],
+        "to": [
+          512.0,
+          -272.0
+        ],
+        "length_m": 25.96,
+        "max_slope": 0.192,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_4_pick",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          528.6,
+          -250.08
+        ],
+        "length_m": 27.5,
+        "max_slope": 0.171,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_4_deliver",
+        "from": [
+          528.6,
+          -250.08
+        ],
+        "to": [
+          512.0,
+          -272.0
+        ],
+        "length_m": 27.5,
+        "max_slope": 0.171,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_5_pick",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          530.7,
+          -249.94
+        ],
+        "length_m": 28.92,
+        "max_slope": 0.151,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_5_deliver",
+        "from": [
+          530.7,
+          -249.94
+        ],
+        "to": [
+          512.0,
+          -272.0
+        ],
+        "length_m": 28.92,
+        "max_slope": 0.151,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_6_pick",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          532.8,
+          -250.0
+        ],
+        "length_m": 30.28,
+        "max_slope": 0.134,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_6_deliver",
+        "from": [
+          532.8,
+          -250.0
+        ],
+        "to": [
+          512.0,
+          -272.0
+        ],
+        "length_m": 30.28,
+        "max_slope": 0.134,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_7_pick",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          534.9,
+          -250.04
+        ],
+        "length_m": 31.72,
+        "max_slope": 0.131,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_7_deliver",
+        "from": [
+          534.9,
+          -250.04
+        ],
+        "to": [
+          512.0,
+          -272.0
+        ],
+        "length_m": 31.72,
+        "max_slope": 0.131,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_8_pick",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          537.0,
+          -250.26
+        ],
+        "length_m": 33.13,
+        "max_slope": 0.14,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_8_deliver",
+        "from": [
+          537.0,
+          -250.26
+        ],
+        "to": [
+          512.0,
+          -272.0
+        ],
+        "length_m": 33.13,
+        "max_slope": 0.14,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_9_pick",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          539.1,
+          -250.02
+        ],
+        "length_m": 34.89,
+        "max_slope": 0.148,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_9_deliver",
+        "from": [
+          539.1,
+          -250.02
+        ],
+        "to": [
+          512.0,
+          -272.0
+        ],
+        "length_m": 34.89,
+        "max_slope": 0.148,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_10_pick",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          541.2,
+          -250.46
+        ],
+        "length_m": 36.29,
+        "max_slope": 0.156,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_scroll_10_deliver",
+        "from": [
+          541.2,
+          -250.46
+        ],
+        "to": [
+          512.0,
+          -272.0
+        ],
+        "length_m": 36.29,
+        "max_slope": 0.156,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_return_gold25",
+        "from": [
+          512.0,
+          -272.0
+        ],
+        "to": [
+          574.0,
+          -256.0
+        ],
+        "length_m": 64.03,
+        "max_slope": 0.322,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_return_gold24",
+        "from": [
+          574.0,
+          -256.0
+        ],
+        "to": [
+          598.0,
+          -193.0
+        ],
+        "length_m": 67.42,
+        "max_slope": 0.322,
+        "blocked_samples": 0
+      },
+      {
+        "label": "H_return_to_G",
+        "from": [
+          598.0,
+          -193.0
+        ],
+        "to": [
+          660.0,
+          -140.0
+        ],
+        "length_m": 81.57,
+        "max_slope": 0.308,
+        "blocked_samples": 0
+      }
+    ]
+  },
+  "gate_geometry": {
+    "portal_out_local": [
+      1.3,
+      -0.0
+    ],
+    "king_dist_from_G_spawn": 2.84
+  },
+  "lake_geometry": {
+    "shelf_above_water_m": 0.425,
+    "shallow_depth_m": -0.234
+  },
+  "pendulum_clearance_m": {
+    "f_alcove_1": 8.545,
+    "f_alcove_2": 2.378
+  },
+  "pendulum_geometry": {
+    "margin_m": 1.84,
+    "safe_window_s": 2.647
+  },
+  "branches": {
+    "upper": {
+      "ending": true,
+      "scroll_with": true,
+      "lake_stage": 3,
+      "star_dialog_done": true,
+      "pend_passed": true,
+      "gate_stage": 4,
+      "delivered": 10,
+      "soak_day": 8,
+      "revived": true,
+      "celebration": true
+    },
+    "lower": {
+      "ending": true,
+      "scroll_with": true,
+      "lake_stage": 3,
+      "star_dialog_done": true,
+      "pend_passed": true,
+      "gate_stage": 4,
+      "delivered": 10,
+      "soak_day": 8,
+      "revived": true,
+      "celebration": true
+    },
+    "lower_ice_only": {
+      "ending": true,
+      "scroll_with": true,
+      "lake_stage": 3,
+      "star_dialog_done": true,
+      "pend_passed": true,
+      "gate_stage": 4,
+      "delivered": 10,
+      "soak_day": 8,
+      "revived": true,
+      "celebration": true
+    },
+    "ladder": {
+      "ending": true,
+      "scroll_with": true,
+      "lake_stage": 3,
+      "star_dialog_done": true,
+      "pend_passed": true,
+      "gate_stage": 4,
+      "delivered": 10,
+      "soak_day": 8,
+      "revived": true,
+      "celebration": true
+    },
+    "patrol_low": {
+      "ending": true,
+      "scroll_with": true,
+      "lake_stage": 3,
+      "star_dialog_done": true,
+      "pend_passed": true,
+      "gate_stage": 4,
+      "delivered": 10,
+      "soak_day": 8,
+      "revived": true,
+      "celebration": true
+    },
+    "patrol_climb": {
+      "ending": true,
+      "scroll_with": true,
+      "lake_stage": 3,
+      "star_dialog_done": true,
+      "pend_passed": true,
+      "gate_stage": 4,
+      "delivered": 10,
+      "soak_day": 8,
+      "revived": true,
+      "celebration": true
+    }
+  },
+  "pie_state_safety": {
+    "value_fields_checked": 155,
+    "forbidden_fields": []
+  },
+  "key_bindings": {
+    "playerControllerKeys": [
+      "C",
+      "E",
+      "H",
+      "LeftShift",
+      "M",
+      "R",
+      "SpaceBar",
+      "T",
+      "Tab",
+      "V"
+    ],
+    "inputIniKeys": [
+      "A",
+      "D",
+      "Down",
+      "Left",
+      "MouseX",
+      "MouseY",
+      "Right",
+      "S",
+      "Up",
+      "W"
+    ],
+    "adventureUsesExistingOnly": true,
+    "guardPreviewKeys": [
+      "G",
+      "F"
+    ]
+  },
+  "fire_and_save": {
+    "fireBridgeCalls": [
+      "AddWood",
+      "EvaluateWarmthAtHero",
+      "GetBackendSummary",
+      "GetManagedCallCount",
+      "IsManagedActive",
+      "IsManagedClassPresent",
+      "ResetAll",
+      "ResetTransient",
+      "Tick",
+      "TryStrike"
+    ],
+    "diskSaveApis": [],
+    "checkpointFields": [
+      [
+        "bool",
+        "bValid"
+      ],
+      [
+        "FVector",
+        "GroundCm"
+      ],
+      [
+        "float",
+        "YawDeg"
+      ],
+      [
+        "int32",
+        "Region"
+      ],
+      [
+        "EThreeBodySky",
+        "Sky"
+      ],
+      [
+        "float",
+        "Warmth"
+      ],
+      [
+        "float",
+        "Heat"
+      ],
+      [
+        "bool",
+        "bHeadCovered"
+      ]
+    ]
+  },
+  "original_identity": {
+    "guardTruthRole": "朝歌王宫洞门卫士（关隘/城门守卫）；G 键专属验收相机与 F 键动作循环，不进入 A–B 原著主线",
+    "guardIds": [
+      "GuardGateL",
+      "GuardGateR"
+    ],
+    "speakers": [
+      "",
+      "周文王",
+      "大臣",
+      "海人",
+      "纣王",
+      "追随者",
+      "门卫"
+    ],
+    "eStarsSpeakers": [
+      "海人",
+      "周文王",
+      "海人",
+      "周文王",
+      "周文王",
+      "周文王",
+      "周文王"
+    ],
+    "hFinal2Speakers": [
+      "大臣",
+      "纣王",
+      "周文王",
+      "纣王"
+    ]
+  },
+  "passed": 350,
+  "failed": 0,
+  "failures": []
+}

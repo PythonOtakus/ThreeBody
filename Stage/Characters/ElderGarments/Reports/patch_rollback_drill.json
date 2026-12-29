@@ -1,0 +1,52 @@
+{
+  "sandbox": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Sandbox\\patch_drill",
+  "steps": [
+    {
+      "name": "check_wenwangcast_prereq_patch",
+      "rc": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "name": "apply_wenwangcast_prereq_patch",
+      "rc": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "name": "check_elder_garments_patch",
+      "rc": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "name": "apply_elder_garments_patch",
+      "rc": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "name": "reverse_elder_garments_patch",
+      "rc": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "name": "reverse_wenwangcast_patch",
+      "rc": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "real_source_unchanged": false,
+  "ok": true,
+  "checks": {
+    "prereq_files_created": true,
+    "elder_file_created": true,
+    "hooks_present": true,
+    "candidate_wenwang_sha256": "5a9d60c478af7975d0dbee8c0151561e82b93431b586fa8e9ef4c507a9a13df6",
+    "rollback_byte_exact": true,
+    "rollback_new_files_removed": true,
+    "real_source_unchanged": true
+  }
+}

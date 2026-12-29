@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "generated_at_utc": "2026-12-21T07:49:27Z",
+  "project": "ChaogeUE5",
+  "stage": "Surface",
+  "provider": "Poly Haven",
+  "provider_site": "https://polyhaven.com",
+  "provider_api": "https://api.polyhaven.com",
+  "license": {
+    "name": "CC0 1.0 Universal (Public Domain Dedication)",
+    "polyhaven_license_url": "https://polyhaven.com/license",
+    "cc0_deed_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "note": "All Poly Haven assets are CC0; author/source records are kept as good practice."
+  },
+  "selection_rationale": {
+    "sandy_gravel_02": "Dusty desert sandy gravel (Namaqualand collection), warm tan/brown natural tone, 2K detail for warm ochre/sienna zones and as a detail donor tinted cool grey for frozen soil/gravel.",
+    "rock_boulder_dry": "Dry pale weathered boulder with erosion, chips and cracks; drives rock strata, outcrops and dark basalt re-tints.",
+    "rejected_examples": [
+      "gravel_stones: too dark/asphalt-like for desert zones.",
+      "sandy_gravel: flat uniform beige, weak pebble detail.",
+      "ground_grey: good grey tone but no pale rock; kept out to stay within 2 sets / 40 MB."
+    ]
+  },
+  "budget": {
+    "resolution": "2K (2048x2048 JPG sources)",
+    "map_set": "Diffuse + normal DX + Rough per set",
+    "sets": 2,
+    "files": 6,
+    "limit_bytes": 41943040,
+    "limit_mb": 40,
+    "actual_bytes": 20594628,
+    "actual_mb": 19.64,
+    "under_limit": true
+  },
+  "ue_import": {
+    "texture_destination": "/Game/Chaoge/Surface/Textures",
+    "material_destination": "/Game/Chaoge/Surface/Materials",
+    "material_asset": "M_ChaogeTerrain_PBR",
+    "material_object_path": "/Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR.M_ChaogeTerrain_PBR",
+    "script": "Scripts/import_surface_ue.py"
+  },
+  "sets": [
+    {
+      "key": "Gravel",
+      "role": "Desert sandy gravel base for warm ochre/sienna zones; cool-grey tints in the UE material cover frozen soil / cold gravel zones.",
+      "asset_id": "sandy_gravel_02",
+      "name": "Sandy Gravel 02",
+      "page_url": "https://polyhaven.com/a/sandy_gravel_02",
+      "license": "CC0",
+      "authors": {
+        "Dario Barresi": "All"
+      },
+      "dimensions_m": [
+        2529.9999713897705,
+        2529.9999713897705
+      ],
+      "categories": [
+        "outdoor",
+        "terrain",
+        "natural",
+        "sand",
+        "gravel",
+        "collection: namaqualand"
+      ],
+      "tags": [
+        "terrain",
+        "sand",
+        "gravel",
+        "stony",
+        "gravelly",
+        "dusty",
+        "desert",
+        "ground",
+        "pebbles",
+        "debris"
+      ],
+      "api_info_url": "https://api.polyhaven.com/info/sandy_gravel_02",
+      "api_files_url": "https://api.polyhaven.com/files/sandy_gravel_02",
+      "maps": {
+        "D": {
+          "source_map": "Diffuse",
+          "ue_asset": "T_Chaoge_Gravel_D",
+          "file": "Textures/sandy_gravel_02_diff_2k.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandy_gravel_02/sandy_gravel_02_diff_2k.jpg",
+          "api_md5": "0ae7373189752d85642f589c12093ec2",
+          "md5": "0ae7373189752d85642f589c12093ec2",
+          "sha256": "db0d563089e4a4e2f6da0172297168718c9bd4413ff7912f0180bfda33b8c2b3",
+          "bytes": 4097984,
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG",
+          "source_color_space": "sRGB",
+          "import": {
+            "srgb": true,
+            "compression_settings": "TC_DEFAULT",
+            "flip_green_channel": false,
+            "lod_group": "TEXTUREGROUP_WORLD"
+          },
+          "statistics": {
+            "mean_srgb_rgb": [
+              0.6025,
+              0.4509,
+              0.3212
+            ],
+            "mean_linear_luma": 0.19791,
+            "note": "Downsampled 256x256 statistics of the sRGB JPG; linear luma = Rec.709 dot of linearised channels."
+          }
+        },
+        "N": {
+          "source_map": "nor_dx",
+          "ue_asset": "T_Chaoge_Gravel_N",
+          "file": "Textures/sandy_gravel_02_nor_dx_2k.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandy_gravel_02/sandy_gravel_02_nor_dx_2k.jpg",
+          "api_md5": "7dfcf9e2181b903e00260749ad283dd1",
+          "md5": "7dfcf9e2181b903e00260749ad283dd1",
+          "sha256": "1216bbfdfe7752bb48ac0574cb936853dc5ffa791f226dbd7fd9ebb1343c5f3d",
+          "bytes": 5311442,
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG",
+          "source_color_space": "linear",
+          "import": {
+            "srgb": false,
+            "compression_settings": "TC_NORMALMAP",
+            "flip_green_channel": false,
+            "lod_group": "TEXTUREGROUP_WORLD_NORMAL_MAP"
+          },
+          "normal_convention": "DirectX (green down); import with FlipGreenChannel=False"
+        },
+        "R": {
+          "source_map": "Rough",
+          "ue_asset": "T_Chaoge_Gravel_R",
+          "file": "Textures/sandy_gravel_02_rough_2k.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandy_gravel_02/sandy_gravel_02_rough_2k.jpg",
+          "api_md5": "753a7d079971702788c0b2501de65b1a",
+          "md5": "753a7d079971702788c0b2501de65b1a",
+          "sha256": "e34b6cf6f59bd17293eca5b629d2a8af8d544587c61d5ec5002e25d6c72de851",
+          "bytes": 1732319,
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG",
+          "source_color_space": "linear",
+          "import": {
+            "srgb": false,
+            "compression_settings": "TC_MASKS",
+            "flip_green_channel": false,
+            "lod_group": "TEXTUREGROUP_WORLD"
+          }
+        }
+      }
+    },
+    {
+      "key": "Rock",
+      "role": "Pale weathered rock for cliff strata, rock outcrops and basalt re-tints.",
+      "asset_id": "rock_boulder_dry",
+      "name": "Rock Boulder Dry",
+      "page_url": "https://polyhaven.com/a/rock_boulder_dry",
+      "license": "CC0",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "dimensions_m": [
+        1799.9999523162842,
+        1800.0001907348633
+      ],
+      "categories": [
+        "rock",
+        "outdoor",
+        "natural",
+        "terrain"
+      ],
+      "tags": [
+        "weathered",
+        "chipped",
+        "rocks",
+        "boulder",
+        "stone",
+        "flat",
+        "damaged",
+        "eroded",
+        "cracked",
+        "rough",
+        "uneven"
+      ],
+      "api_info_url": "https://api.polyhaven.com/info/rock_boulder_dry",
+      "api_files_url": "https://api.polyhaven.com/files/rock_boulder_dry",
+      "maps": {
+        "D": {
+          "source_map": "Diffuse",
+          "ue_asset": "T_Chaoge_Rock_D",
+          "file": "Textures/rock_boulder_dry_diff_2k.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_boulder_dry/rock_boulder_dry_diff_2k.jpg",
+          "api_md5": "fbc9cf377db427f54381f463c0639e1f",
+          "md5": "fbc9cf377db427f54381f463c0639e1f",
+          "sha256": "c66de7f7b48ef1ba542c17af780787ca6d43da2160a46ff3544dd9fcdf65ca30",
+          "bytes": 3437626,
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG",
+          "source_color_space": "sRGB",
+          "import": {
+            "srgb": true,
+            "compression_settings": "TC_DEFAULT",
+            "flip_green_channel": false,
+            "lod_group": "TEXTUREGROUP_WORLD"
+          },
+          "statistics": {
+            "mean_srgb_rgb": [
+              0.6576,
+              0.609,
+              0.5501
+            ],
+            "mean_linear_luma": 0.34545,
+            "note": "Downsampled 256x256 statistics of the sRGB JPG; linear luma = Rec.709 dot of linearised channels."
+          }
+        },
+        "N": {
+          "source_map": "nor_dx",
+          "ue_asset": "T_Chaoge_Rock_N",
+          "file": "Textures/rock_boulder_dry_nor_dx_2k.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_boulder_dry/rock_boulder_dry_nor_dx_2k.jpg",
+          "api_md5": "42754245d4c684620f263449cc6561d2",
+          "md5": "42754245d4c684620f263449cc6561d2",
+          "sha256": "d95f1b4972e7d83ab4b02688b28661b60b60f8991b50d4ea6e989e3221d01f47",
+          "bytes": 3308534,
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG",
+          "source_color_space": "linear",
+          "import": {
+            "srgb": false,
+            "compression_settings": "TC_NORMALMAP",
+            "flip_green_channel": false,
+            "lod_group": "TEXTUREGROUP_WORLD_NORMAL_MAP"
+          },
+          "normal_convention": "DirectX (green down); import with FlipGreenChannel=False"
+        },
+        "R": {
+          "source_map": "Rough",
+          "ue_asset": "T_Chaoge_Rock_R",
+          "file": "Textures/rock_boulder_dry_rough_2k.jpg",
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_boulder_dry/rock_boulder_dry_rough_2k.jpg",
+          "api_md5": "f69a2caafb58d427cb17cab31c202e0e",
+          "md5": "f69a2caafb58d427cb17cab31c202e0e",
+          "sha256": "63bb4105e6f60b5968da785afc292b94026a5afa6f18388e98b00232e9e2c433",
+          "bytes": 2706723,
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG",
+          "source_color_space": "linear",
+          "import": {
+            "srgb": false,
+            "compression_settings": "TC_MASKS",
+            "flip_green_channel": false,
+            "lod_group": "TEXTUREGROUP_WORLD"
+          }
+        }
+      }
+    }
+  ]
+}

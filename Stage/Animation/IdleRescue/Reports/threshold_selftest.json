@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "tool": "Stage/IdleRescue/Tools/verify_idle_metrics.py",
+  "offline_only": true,
+  "ok": true,
+  "passed": 11,
+  "total": 11,
+  "checks": [
+    {
+      "name": "unit_knee_straight_180",
+      "pass": true,
+      "detail": 180.0
+    },
+    {
+      "name": "unit_knee_right_angle_90",
+      "pass": true,
+      "detail": 90.0
+    },
+    {
+      "name": "baseline_pass_all_idle_gates",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "v1_fails_half_squat",
+      "pass": true,
+      "detail": [
+        "pelvis_height",
+        "knee_ext_l",
+        "knee_ext_r",
+        "head_height",
+        "breathing_head",
+        "pelvis_stability"
+      ]
+    },
+    {
+      "name": "v2_fails_half_squat",
+      "pass": true,
+      "detail": [
+        "pelvis_height",
+        "knee_ext_l",
+        "knee_ext_r",
+        "ball_l_ground",
+        "ball_r_ground",
+        "ball_worst",
+        "foot_l_height",
+        "foot_r_height",
+        "head_height",
+        "breathing_head",
+        "pelvis_stability",
+        "foot_stability_r"
+      ]
+    },
+    {
+      "name": "sway_matches_qa_analysis:baseline_20261222_135410",
+      "pass": true,
+      "detail": {
+        "head": 0.0,
+        "hand_l": 0.0,
+        "hand_r": 0.0,
+        "spine_04": 0.0,
+        "pelvis": 0.0,
+        "foot_l": 0.0,
+        "foot_r": 0.0
+      }
+    },
+    {
+      "name": "sway_matches_qa_analysis:gaitstudio_20261222_175707",
+      "pass": true,
+      "detail": {
+        "head": 0.0,
+        "hand_l": 0.0,
+        "hand_r": 0.0,
+        "spine_04": 0.0,
+        "pelvis": 0.0,
+        "foot_l": 0.0,
+        "foot_r": 0.0
+      }
+    },
+    {
+      "name": "sway_matches_qa_analysis:gaitstudio_v2_20261222_181615",
+      "pass": true,
+      "detail": {
+        "head": 0.0,
+        "hand_l": 0.0,
+        "hand_r": 0.0,
+        "spine_04": 0.0,
+        "pelvis": 0.0,
+        "foot_l": 0.0,
+        "foot_r": 0.0
+      }
+    },
+    {
+      "name": "mt_idle_clip_pelvis_compressed",
+      "pass": true,
+      "detail": {
+        "n": 351,
+        "mean": 90.389,
+        "min": 89.426,
+        "max": 91.632,
+        "range": 2.206,
+        "stdev": 0.574
+      }
+    },
+    {
+      "name": "mt_idle_clip_balls_floating",
+      "pass": true,
+      "detail": {
+        "ball_l": 8.529,
+        "ball_r": 8.816
+      }
+    },
+    {
+      "name": "mt_idle_clip_has_no_locomotion_curves",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "thresholds": {
+    "pelvis_above_ground_mean_cm": {
+      "min": 99.0,
+      "max": 106.0
+    },
+    "knee_ext_l_mean_deg": {
+      "min": 148.0
+    },
+    "knee_ext_r_mean_deg": {
+      "min": 148.0
+    },
+    "knee_ext_lr_diff_deg": {
+      "max": 15.0
+    },
+    "ball_l_mean_cm": {
+      "min": -2.5,
+      "max": 2.5
+    },
+    "ball_r_mean_cm": {
+      "min": -2.5,
+      "max": 2.5
+    },
+    "ball_abs_worst_cm": {
+      "max": 3.5
+    },
+    "ball_lr_diff_cm": {
+      "max": 2.0
+    },
+    "foot_l_mean_cm": {
+      "min": 6.5,
+      "max": 14.0
+    },
+    "foot_r_mean_cm": {
+      "min": 6.5,
+      "max": 14.0
+    },
+    "head_above_ground_mean_cm": {
+      "min": 167.0,
+      "max": 176.0
+    },
+    "sway_head_max_disp_cm": {
+      "min": 0.15,
+      "max": 2.5
+    },
+    "sway_hand_l_max_disp_cm": {
+      "min": 0.2,
+      "max": 6.0
+    },
+    "sway_hand_r_max_disp_cm": {
+      "min": 0.2,
+      "max": 6.0
+    },
+    "sway_pelvis_max_disp_cm": {
+      "max": 1.2
+    },
+    "sway_foot_l_max_disp_cm": {
+      "max": 0.6
+    },
+    "sway_foot_r_max_disp_cm": {
+      "max": 0.6
+    },
+    "hero_speed_mean_cm_s": {
+      "max": 1.0
+    }
+  },
+  "motiontransfer_idle_evidence": {
+    "source_report": "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/LookAtPOI_test_relaxed_idle_loop.json",
+    "samples": 351,
+    "bones": {
+      "pelvis": {
+        "n": 351,
+        "mean": 90.389,
+        "min": 89.426,
+        "max": 91.632,
+        "range": 2.206,
+        "stdev": 0.574
+      },
+      "foot_l": {
+        "n": 351,
+        "mean": 16.308,
+        "min": 15.757,
+        "max": 16.697,
+        "range": 0.94,
+        "stdev": 0.228
+      },
+      "foot_r": {
+        "n": 351,
+        "mean": 17.31,
+        "min": 16.471,
+        "max": 17.791,
+        "range": 1.32,
+        "stdev": 0.259
+      },
+      "ball_l": {
+        "n": 351,
+        "mean": 8.529,
+        "min": 8.358,
+        "max": 8.856,
+        "range": 0.498,
+        "stdev": 0.102
+      },
+      "ball_r": {
+        "n": 351,
+        "mean": 8.816,
+        "min": 8.496,
+        "max": 9.045,
+        "range": 0.55,
+        "stdev": 0.127
+      }
+    },
+    "curves": []
+  },
+  "summary": {
+    "baseline_20261222_135410": {
+      "pass": true,
+      "failed": [],
+      "pelvis_above_ground_mean_cm": 102.431,
+      "knee_ext_l_mean_deg": 156.481,
+      "knee_ext_r_mean_deg": 158.709,
+      "ball_l_mean_cm": 0.734,
+      "ball_r_mean_cm": 0.745,
+      "head_above_ground_mean_cm": 170.095
+    },
+    "gaitstudio_20261222_175707": {
+      "pass": false,
+      "failed": [
+        "pelvis_height",
+        "knee_ext_l",
+        "knee_ext_r",
+        "head_height",
+        "breathing_head",
+        "pelvis_stability"
+      ],
+      "pelvis_above_ground_mean_cm": 94.64,
+      "knee_ext_l_mean_deg": 134.528,
+      "knee_ext_r_mean_deg": 132.602,
+      "ball_l_mean_cm": -1.363,
+      "ball_r_mean_cm": -1.513,
+      "head_above_ground_mean_cm": 162.287
+    },
+    "gaitstudio_v2_20261222_181615": {
+      "pass": false,
+      "failed": [
+        "pelvis_height",
+        "knee_ext_l",
+        "knee_ext_r",
+        "ball_l_ground",
+        "ball_r_ground",
+        "ball_worst",
+        "foot_l_height",
+        "foot_r_height",
+        "head_height",
+        "breathing_head",
+        "pelvis_stability",
+        "foot_stability_r"
+      ],
+      "pelvis_above_ground_mean_cm": 92.61,
+      "knee_ext_l_mean_deg": 112.174,
+      "knee_ext_r_mean_deg": 116.82,
+      "ball_l_mean_cm": 9.126,
+      "ball_r_mean_cm": 9.772,
+      "head_above_ground_mean_cm": 160.451
+    }
+  }
+}

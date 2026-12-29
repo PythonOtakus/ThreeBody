@@ -1,0 +1,873 @@
+{
+  "tool": "BoGarmentFit/verify_garment_fit.py",
+  "note": "Offline LBS replay on real Bo body LOD1 + existing wardrobe data; poses are real captured probe poses (22 main bones) and SLERP/LERP blends between them; not UE PIE.",
+  "poses": {
+    "spawn": {
+      "kind": "real_captured",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 1389,
+            "feet": 2312
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 391
+          },
+          "side_l": {
+            "skirt": 293,
+            "feet": 1181
+          },
+          "side_r": {
+            "skirt": 590,
+            "feet": 1710
+          },
+          "3q_fl": {
+            "skirt": 943,
+            "feet": 1773
+          },
+          "3q_fr": {
+            "skirt": 1262,
+            "feet": 1950
+          },
+          "3q_bl": {
+            "skirt": 0,
+            "feet": 324
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 782
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 0,
+            "feet": 2229
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 396
+          },
+          "side_l": {
+            "skirt": 0,
+            "feet": 1182
+          },
+          "side_r": {
+            "skirt": 521,
+            "feet": 1598
+          },
+          "3q_fl": {
+            "skirt": 0,
+            "feet": 1708
+          },
+          "3q_fr": {
+            "skirt": 513,
+            "feet": 1525
+          },
+          "3q_bl": {
+            "skirt": 0,
+            "feet": 327
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 839
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 32,
+        "fixed": 3
+      }
+    },
+    "before_talk": {
+      "kind": "real_captured",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 1683,
+            "feet": 2328
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 410
+          },
+          "side_l": {
+            "skirt": 432,
+            "feet": 1171
+          },
+          "side_r": {
+            "skirt": 544,
+            "feet": 1661
+          },
+          "3q_fl": {
+            "skirt": 1166,
+            "feet": 1762
+          },
+          "3q_fr": {
+            "skirt": 1402,
+            "feet": 1905
+          },
+          "3q_bl": {
+            "skirt": 0,
+            "feet": 302
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 804
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 0,
+            "feet": 2245
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 409
+          },
+          "side_l": {
+            "skirt": 0,
+            "feet": 1171
+          },
+          "side_r": {
+            "skirt": 500,
+            "feet": 1591
+          },
+          "3q_fl": {
+            "skirt": 0,
+            "feet": 1681
+          },
+          "3q_fr": {
+            "skirt": 522,
+            "feet": 1536
+          },
+          "3q_bl": {
+            "skirt": 0,
+            "feet": 302
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 823
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 33,
+        "fixed": 3
+      }
+    },
+    "following_run_a": {
+      "kind": "real_captured",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 6064,
+            "feet": 1037
+          },
+          "back": {
+            "skirt": 1090,
+            "feet": 338
+          },
+          "side_l": {
+            "skirt": 2604,
+            "feet": 742
+          },
+          "side_r": {
+            "skirt": 2494,
+            "feet": 505
+          },
+          "3q_fl": {
+            "skirt": 4425,
+            "feet": 1187
+          },
+          "3q_fr": {
+            "skirt": 5533,
+            "feet": 624
+          },
+          "3q_bl": {
+            "skirt": 192,
+            "feet": 386
+          },
+          "3q_br": {
+            "skirt": 143,
+            "feet": 298
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 258,
+            "feet": 842
+          },
+          "back": {
+            "skirt": 1190,
+            "feet": 345
+          },
+          "side_l": {
+            "skirt": 6,
+            "feet": 735
+          },
+          "side_r": {
+            "skirt": 26,
+            "feet": 743
+          },
+          "3q_fl": {
+            "skirt": 217,
+            "feet": 1075
+          },
+          "3q_fr": {
+            "skirt": 787,
+            "feet": 905
+          },
+          "3q_bl": {
+            "skirt": 131,
+            "feet": 423
+          },
+          "3q_br": {
+            "skirt": 284,
+            "feet": 435
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 138,
+        "fixed": 252
+      }
+    },
+    "following_run_b": {
+      "kind": "real_captured",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 5623,
+            "feet": 1438
+          },
+          "back": {
+            "skirt": 306,
+            "feet": 3260
+          },
+          "side_l": {
+            "skirt": 3571,
+            "feet": 491
+          },
+          "side_r": {
+            "skirt": 3739,
+            "feet": 19
+          },
+          "3q_fl": {
+            "skirt": 4325,
+            "feet": 1027
+          },
+          "3q_fr": {
+            "skirt": 4998,
+            "feet": 186
+          },
+          "3q_bl": {
+            "skirt": 1303,
+            "feet": 1035
+          },
+          "3q_br": {
+            "skirt": 87,
+            "feet": 564
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 9,
+            "feet": 1282
+          },
+          "back": {
+            "skirt": 437,
+            "feet": 3328
+          },
+          "side_l": {
+            "skirt": 1329,
+            "feet": 494
+          },
+          "side_r": {
+            "skirt": 970,
+            "feet": 0
+          },
+          "3q_fl": {
+            "skirt": 18,
+            "feet": 1337
+          },
+          "3q_fr": {
+            "skirt": 1208,
+            "feet": 186
+          },
+          "3q_bl": {
+            "skirt": 2255,
+            "feet": 1044
+          },
+          "3q_br": {
+            "skirt": 27,
+            "feet": 682
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 151,
+        "fixed": 178
+      }
+    },
+    "after_walk_moving": {
+      "kind": "real_captured",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 7649,
+            "feet": 1187
+          },
+          "back": {
+            "skirt": 1368,
+            "feet": 589
+          },
+          "side_l": {
+            "skirt": 2012,
+            "feet": 727
+          },
+          "side_r": {
+            "skirt": 1884,
+            "feet": 427
+          },
+          "3q_fl": {
+            "skirt": 5584,
+            "feet": 1133
+          },
+          "3q_fr": {
+            "skirt": 6503,
+            "feet": 997
+          },
+          "3q_bl": {
+            "skirt": 97,
+            "feet": 523
+          },
+          "3q_br": {
+            "skirt": 990,
+            "feet": 426
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 457,
+            "feet": 704
+          },
+          "back": {
+            "skirt": 1433,
+            "feet": 596
+          },
+          "side_l": {
+            "skirt": 117,
+            "feet": 808
+          },
+          "side_r": {
+            "skirt": 194,
+            "feet": 805
+          },
+          "3q_fl": {
+            "skirt": 78,
+            "feet": 942
+          },
+          "3q_fr": {
+            "skirt": 944,
+            "feet": 949
+          },
+          "3q_bl": {
+            "skirt": 249,
+            "feet": 621
+          },
+          "3q_br": {
+            "skirt": 1010,
+            "feet": 573
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 144,
+        "fixed": 235
+      }
+    },
+    "blend_run_a_25": {
+      "kind": "blend_of_real_captures",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 2410,
+            "feet": 2130
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 863
+          },
+          "side_l": {
+            "skirt": 865,
+            "feet": 977
+          },
+          "side_r": {
+            "skirt": 607,
+            "feet": 1188
+          },
+          "3q_fl": {
+            "skirt": 2120,
+            "feet": 1153
+          },
+          "3q_fr": {
+            "skirt": 1962,
+            "feet": 1191
+          },
+          "3q_bl": {
+            "skirt": 0,
+            "feet": 237
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 747
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 0,
+            "feet": 1274
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 1021
+          },
+          "side_l": {
+            "skirt": 0,
+            "feet": 1009
+          },
+          "side_r": {
+            "skirt": 407,
+            "feet": 1035
+          },
+          "3q_fl": {
+            "skirt": 0,
+            "feet": 1095
+          },
+          "3q_fr": {
+            "skirt": 810,
+            "feet": 1105
+          },
+          "3q_bl": {
+            "skirt": 0,
+            "feet": 460
+          },
+          "3q_br": {
+            "skirt": 1,
+            "feet": 821
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 79,
+        "fixed": 3
+      }
+    },
+    "blend_run_a_50": {
+      "kind": "blend_of_real_captures",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 3264,
+            "feet": 1227
+          },
+          "back": {
+            "skirt": 9,
+            "feet": 1241
+          },
+          "side_l": {
+            "skirt": 1566,
+            "feet": 621
+          },
+          "side_r": {
+            "skirt": 862,
+            "feet": 676
+          },
+          "3q_fl": {
+            "skirt": 2771,
+            "feet": 1287
+          },
+          "3q_fr": {
+            "skirt": 2671,
+            "feet": 814
+          },
+          "3q_bl": {
+            "skirt": 160,
+            "feet": 226
+          },
+          "3q_br": {
+            "skirt": 65,
+            "feet": 840
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 0,
+            "feet": 1038
+          },
+          "back": {
+            "skirt": 310,
+            "feet": 1241
+          },
+          "side_l": {
+            "skirt": 0,
+            "feet": 639
+          },
+          "side_r": {
+            "skirt": 298,
+            "feet": 457
+          },
+          "3q_fl": {
+            "skirt": 0,
+            "feet": 1158
+          },
+          "3q_fr": {
+            "skirt": 857,
+            "feet": 730
+          },
+          "3q_bl": {
+            "skirt": 140,
+            "feet": 247
+          },
+          "3q_br": {
+            "skirt": 91,
+            "feet": 919
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 115,
+        "fixed": 3
+      }
+    },
+    "blend_run_a_75": {
+      "kind": "blend_of_real_captures",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 4792,
+            "feet": 1231
+          },
+          "back": {
+            "skirt": 809,
+            "feet": 624
+          },
+          "side_l": {
+            "skirt": 2207,
+            "feet": 657
+          },
+          "side_r": {
+            "skirt": 1790,
+            "feet": 636
+          },
+          "3q_fl": {
+            "skirt": 3479,
+            "feet": 1131
+          },
+          "3q_fr": {
+            "skirt": 4335,
+            "feet": 556
+          },
+          "3q_bl": {
+            "skirt": 150,
+            "feet": 257
+          },
+          "3q_br": {
+            "skirt": 646,
+            "feet": 233
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 18,
+            "feet": 1000
+          },
+          "back": {
+            "skirt": 1030,
+            "feet": 627
+          },
+          "side_l": {
+            "skirt": 1,
+            "feet": 668
+          },
+          "side_r": {
+            "skirt": 97,
+            "feet": 583
+          },
+          "3q_fl": {
+            "skirt": 198,
+            "feet": 1021
+          },
+          "3q_fr": {
+            "skirt": 885,
+            "feet": 780
+          },
+          "3q_bl": {
+            "skirt": 80,
+            "feet": 293
+          },
+          "3q_br": {
+            "skirt": 711,
+            "feet": 278
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 119,
+        "fixed": 34
+      }
+    },
+    "blend_run_b_25": {
+      "kind": "blend_of_real_captures",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 3215,
+            "feet": 2035
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 624
+          },
+          "side_l": {
+            "skirt": 1311,
+            "feet": 1018
+          },
+          "side_r": {
+            "skirt": 652,
+            "feet": 1484
+          },
+          "3q_fl": {
+            "skirt": 2626,
+            "feet": 1150
+          },
+          "3q_fr": {
+            "skirt": 2360,
+            "feet": 2019
+          },
+          "3q_bl": {
+            "skirt": 31,
+            "feet": 470
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 764
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 0,
+            "feet": 1546
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 645
+          },
+          "side_l": {
+            "skirt": 0,
+            "feet": 1056
+          },
+          "side_r": {
+            "skirt": 201,
+            "feet": 1317
+          },
+          "3q_fl": {
+            "skirt": 0,
+            "feet": 1066
+          },
+          "3q_fr": {
+            "skirt": 699,
+            "feet": 1794
+          },
+          "3q_bl": {
+            "skirt": 0,
+            "feet": 517
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 811
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 47,
+        "fixed": 3
+      }
+    },
+    "blend_run_b_50": {
+      "kind": "blend_of_real_captures",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 4171,
+            "feet": 2169
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 1396
+          },
+          "side_l": {
+            "skirt": 2235,
+            "feet": 907
+          },
+          "side_r": {
+            "skirt": 1507,
+            "feet": 1133
+          },
+          "3q_fl": {
+            "skirt": 3286,
+            "feet": 1169
+          },
+          "3q_fr": {
+            "skirt": 3221,
+            "feet": 1593
+          },
+          "3q_bl": {
+            "skirt": 187,
+            "feet": 783
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 938
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 0,
+            "feet": 1648
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 1403
+          },
+          "side_l": {
+            "skirt": 0,
+            "feet": 974
+          },
+          "side_r": {
+            "skirt": 3,
+            "feet": 903
+          },
+          "3q_fl": {
+            "skirt": 0,
+            "feet": 1172
+          },
+          "3q_fr": {
+            "skirt": 656,
+            "feet": 1598
+          },
+          "3q_bl": {
+            "skirt": 5,
+            "feet": 848
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 1030
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 54,
+        "fixed": 0
+      }
+    },
+    "blend_run_b_75": {
+      "kind": "blend_of_real_captures",
+      "views": {
+        "baseline": {
+          "front": {
+            "skirt": 5516,
+            "feet": 2379
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 2112
+          },
+          "side_l": {
+            "skirt": 2998,
+            "feet": 497
+          },
+          "side_r": {
+            "skirt": 2997,
+            "feet": 385
+          },
+          "3q_fl": {
+            "skirt": 4066,
+            "feet": 1385
+          },
+          "3q_fr": {
+            "skirt": 4740,
+            "feet": 857
+          },
+          "3q_bl": {
+            "skirt": 479,
+            "feet": 987
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 1081
+          }
+        },
+        "fixed": {
+          "front": {
+            "skirt": 0,
+            "feet": 1467
+          },
+          "back": {
+            "skirt": 0,
+            "feet": 2399
+          },
+          "side_l": {
+            "skirt": 110,
+            "feet": 779
+          },
+          "side_r": {
+            "skirt": 0,
+            "feet": 388
+          },
+          "3q_fl": {
+            "skirt": 0,
+            "feet": 1728
+          },
+          "3q_fr": {
+            "skirt": 568,
+            "feet": 1015
+          },
+          "3q_bl": {
+            "skirt": 576,
+            "feet": 1142
+          },
+          "3q_br": {
+            "skirt": 0,
+            "feet": 1275
+          }
+        }
+      },
+      "tri_tri_intersections": {
+        "baseline": 80,
+        "fixed": 20
+      }
+    }
+  },
+  "aggregate": {
+    "front_base_total": 45776,
+    "front_fixed_total": 742,
+    "skirt8_base_total": 165426,
+    "skirt8_fixed_total": 24442
+  },
+  "previewSheets": [
+    "compare_following_run_a_3q.png",
+    "compare_following_run_a_back.png",
+    "compare_following_run_a_front.png",
+    "compare_following_run_a_side.png",
+    "compare_following_run_b_3q.png",
+    "compare_following_run_b_back.png",
+    "compare_following_run_b_front.png",
+    "compare_following_run_b_side.png",
+    "compare_spawn_3q.png",
+    "compare_spawn_back.png",
+    "compare_spawn_front.png",
+    "compare_spawn_side.png"
+  ]
+}

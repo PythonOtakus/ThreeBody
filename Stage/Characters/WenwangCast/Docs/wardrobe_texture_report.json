@@ -1,0 +1,211 @@
+{
+  "generated_by": "Stage/WenwangCast/Tools/generate_wenwang_wardrobe_textures.py",
+  "offline_only": true,
+  "network_used": false,
+  "source_license": "Derived from existing Stage/Wardrobe atlas (Poly Haven CC0 1.0 sources; see Stage/Wardrobe/Docs/TEXTURE_SOURCES.md). No new third-party pixels.",
+  "atlas_size": [
+    2048,
+    2048
+  ],
+  "tile_size": [
+    512,
+    1024
+  ],
+  "layout": [
+    [
+      "Robe",
+      "Cloak",
+      "Hide",
+      "Leather"
+    ],
+    [
+      "Wraps",
+      "Sash",
+      "Bronze",
+      "Dark"
+    ]
+  ],
+  "tiles": [
+    {
+      "row": 0,
+      "col": 0,
+      "name": "Robe",
+      "source_mean_rgb": [
+        127.2,
+        112.7,
+        92.5
+      ],
+      "output_mean_rgb": [
+        109.5,
+        90.8,
+        71.9
+      ],
+      "regraded": true,
+      "dirt_tinted": false,
+      "kept_unchanged": false,
+      "roughness_delta": 0.06
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "name": "Cloak",
+      "source_mean_rgb": [
+        91.7,
+        81.1,
+        100.6
+      ],
+      "output_mean_rgb": [
+        82.5,
+        64.5,
+        49.3
+      ],
+      "regraded": true,
+      "dirt_tinted": false,
+      "kept_unchanged": false,
+      "roughness_delta": 0.08
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "name": "Hide",
+      "source_mean_rgb": [
+        69.7,
+        56.9,
+        43.9
+      ],
+      "output_mean_rgb": [
+        69.5,
+        55.0,
+        40.2
+      ],
+      "regraded": false,
+      "dirt_tinted": true,
+      "kept_unchanged": false,
+      "roughness_delta": 0.02
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "name": "Leather",
+      "source_mean_rgb": [
+        73.9,
+        53.4,
+        36.0
+      ],
+      "output_mean_rgb": [
+        73.9,
+        53.4,
+        36.0
+      ],
+      "regraded": false,
+      "dirt_tinted": false,
+      "kept_unchanged": true,
+      "roughness_delta": 0.0
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "name": "Wraps",
+      "source_mean_rgb": [
+        148.9,
+        132.8,
+        109.3
+      ],
+      "output_mean_rgb": [
+        112.5,
+        97.5,
+        78.9
+      ],
+      "regraded": true,
+      "dirt_tinted": false,
+      "kept_unchanged": false,
+      "roughness_delta": 0.04
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "name": "Sash",
+      "source_mean_rgb": [
+        132.3,
+        81.8,
+        60.7
+      ],
+      "output_mean_rgb": [
+        102.0,
+        73.6,
+        53.0
+      ],
+      "regraded": true,
+      "dirt_tinted": false,
+      "kept_unchanged": false,
+      "roughness_delta": 0.06
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "name": "Bronze",
+      "source_mean_rgb": [
+        117.7,
+        104.1,
+        70.1
+      ],
+      "output_mean_rgb": [
+        117.7,
+        104.1,
+        70.1
+      ],
+      "regraded": false,
+      "dirt_tinted": false,
+      "kept_unchanged": true,
+      "roughness_delta": 0.0
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "name": "Dark",
+      "source_mean_rgb": [
+        44.2,
+        34.1,
+        27.2
+      ],
+      "output_mean_rgb": [
+        44.2,
+        34.1,
+        27.2
+      ],
+      "regraded": false,
+      "dirt_tinted": false,
+      "kept_unchanged": true,
+      "roughness_delta": 0.0
+    }
+  ],
+  "inputs": {
+    "T_BoWardrobe_BC.png": {
+      "bytes": 9237537,
+      "sha256": "009c92496bdc1c840a0cab05d7da9658f1177a20dcba5ce9ee9dfa7756ed7d4b"
+    },
+    "T_BoWardrobe_N.png": {
+      "bytes": 3789883,
+      "sha256": "6b4e6742cb7fa7f66749cf15c6c16a4d39a55d857bc0b58e96076ebb19049789"
+    },
+    "T_BoWardrobe_ORM.png": {
+      "bytes": 6234933,
+      "sha256": "8f1e04485667897c3c071231d5f486bc2b8c58539f06da5429d8139db7e98eb4"
+    }
+  },
+  "outputs": {
+    "T_WenwangWardrobe_BC.png": {
+      "bytes": 8383893,
+      "sha256": "2ad4d2c8f47ef7dd666e70dcbfb873db5d3a7b63a28683688e5a6cb9afa87f5d"
+    },
+    "T_WenwangWardrobe_N.png": {
+      "bytes": 3789883,
+      "sha256": "6b4e6742cb7fa7f66749cf15c6c16a4d39a55d857bc0b58e96076ebb19049789"
+    },
+    "T_WenwangWardrobe_ORM.png": {
+      "bytes": 6335183,
+      "sha256": "2aae2d5c718ace3bd00edaa9348632e1459b33eb2cf78d52199e2c15b7434a4a"
+    }
+  },
+  "normal_identical_to_source": true
+}

@@ -1,0 +1,37 @@
+{
+ "mode": "dry-run",
+ "at": "2026-12-22T20:05:50",
+ "root": "E:\\Projects\\ThreeBody",
+ "ok": true,
+ "planned": [
+  {
+   "target": "Source/ThreeBody/ThreeBodyHeroGait.inl",
+   "current_exists": true,
+   "expected_exists": true,
+   "current_sha256": "1051f714fc129e6b12f0203f8b346af52a92a615ef82f34c7960d3a25ba4d1c6",
+   "expected_sha256": "f4df7ee07171c0b78ff09783500b5e7fcca58bdbb29a88b65e2a003c03380a91",
+   "pre_ok": true,
+   "expected_ok": true
+  },
+  {
+   "target": "Content/Data/threebody-hero-next.json",
+   "current_exists": true,
+   "expected_exists": true,
+   "current_sha256": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114",
+   "expected_sha256": "4fe2003911090b29cd0affd896a178a0e30d947625f346ec02e887d3de6076df",
+   "pre_ok": true,
+   "expected_ok": true
+  },
+  {
+   "target": "Saved/GaitStudio/runtime_tuning.json",
+   "current_exists": true,
+   "expected_exists": true,
+   "current_sha256": "bcb6a256b4fde1dee78d89c5ad7fe96d9010ed919ded353e6be13532b4c9ecca",
+   "expected_sha256": "161df94d3cdff0e3315a2a9baeb50784d36d4310575d35ce8ba1dfd44296fe48",
+   "pre_ok": true,
+   "expected_ok": true
+  }
+ ],
+ "applied": [],
+ "errors": []
+}

@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "baseline": {
+    "rel": "Source/ThreeBody/ThreeBodyHeroGuardPass.inl",
+    "bytes": 80875,
+    "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237"
+  },
+  "candidate_inl": {
+    "rel": "Source/ThreeBody/ThreeBodyHeroGuardPass.inl",
+    "bytes": 82609,
+    "sha256": "b3d6f6348a5595e429dd0685d13a4c9f7ce306e54b2b3899096d9bea45d52e7d"
+  },
+  "candidate_new_inl": {
+    "rel": "Source/ThreeBody/ThreeBodyHeroGait.inl",
+    "bytes": 25207,
+    "sha256": "a6b724150c855802e4fa0b6a11864931569c1defd21d38805b8a00dd12ec1fe1"
+  },
+  "patches": {
+    "inl": {
+      "path": "Patches/01_ThreeBodyHeroGuardPass.inl.patch",
+      "bytes": 5607
+    },
+    "new_inl": {
+      "path": "Patches/02_ThreeBodyHeroGait.inl.patch",
+      "bytes": 25915
+    },
+    "combined": {
+      "path": "Patches/GaitStudio_combined.patch",
+      "bytes": 31522
+    }
+  }
+}

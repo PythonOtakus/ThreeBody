@@ -1,0 +1,36 @@
+{
+  "tool": "BoGarmentFit/verify_garment_fit.py",
+  "replays": {
+    "d1_standalone_patch01": {
+      "check_rc": 0,
+      "apply_rc": 0,
+      "matches_candidate": true,
+      "stderr": ""
+    },
+    "d2_cf02_then_ours01": {
+      "cf_rc": 0,
+      "matches_cf_candidate": true,
+      "ours_rc": 0,
+      "matches_merged_candidate": true,
+      "stderr": ""
+    },
+    "d3_ours01_then_cf02": {
+      "ours_rc": 0,
+      "cf_rc": 0,
+      "matches_merged_candidate": true,
+      "stderr": ""
+    },
+    "d4_cf_combined_then_ours01": {
+      "combined_rc": 0,
+      "ours_rc": 0,
+      "matches_merged_candidate": true,
+      "follower_matches_cf_candidate": true,
+      "stderr": ""
+    },
+    "d5_patch02_on_cf_candidate": {
+      "apply_rc": 0,
+      "matches_merged_candidate": true,
+      "stderr": ""
+    }
+  }
+}

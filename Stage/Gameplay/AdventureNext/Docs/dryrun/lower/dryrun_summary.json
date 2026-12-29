@@ -1,0 +1,2238 @@
+{
+  "timestamp": "2026-12-22T06:10:17",
+  "tool": "Stage/AdventureNext/Tools/mcp_route_automation.py",
+  "suite": "route",
+  "branch": "lower",
+  "mode": "offline_dry_run",
+  "startedAsFreshPie": true,
+  "forbiddenKeysUsed": [],
+  "usedKeys": [
+    "C",
+    "E",
+    "LeftShift",
+    "W"
+  ],
+  "legs": [
+    {
+      "note": "A_to_box",
+      "from": [
+        -704.0,
+        204.0
+      ],
+      "to": [
+        -694.4,
+        192.75
+      ],
+      "tolM": 0.8,
+      "sprint": false,
+      "dryRunPlanned": true,
+      "movedM": 14.79,
+      "ok": true
+    },
+    {
+      "note": "A_to_wenwang",
+      "from": [
+        -694.4,
+        192.75
+      ],
+      "to": [
+        -693.0,
+        196.0
+      ],
+      "tolM": 0.8,
+      "sprint": false,
+      "dryRunPlanned": true,
+      "movedM": 3.54,
+      "ok": true
+    },
+    {
+      "note": "B_gold[0]",
+      "from": [
+        -693.0,
+        196.0
+      ],
+      "to": [
+        -656.0,
+        183.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 39.22,
+      "ok": true
+    },
+    {
+      "note": "B_gold[1]",
+      "from": [
+        -656.0,
+        183.0
+      ],
+      "to": [
+        -610.0,
+        104.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 91.42,
+      "ok": true
+    },
+    {
+      "note": "B_gold[2]",
+      "from": [
+        -610.0,
+        104.0
+      ],
+      "to": [
+        -538.0,
+        126.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 75.29,
+      "ok": true
+    },
+    {
+      "note": "B_gold[3]",
+      "from": [
+        -538.0,
+        126.0
+      ],
+      "to": [
+        -496.0,
+        92.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 54.04,
+      "ok": true
+    },
+    {
+      "note": "B_wood_1",
+      "from": [
+        -496.0,
+        92.0
+      ],
+      "to": [
+        -494.0,
+        95.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 3.61,
+      "ok": true
+    },
+    {
+      "note": "B_wood_2",
+      "from": [
+        -494.0,
+        95.0
+      ],
+      "to": [
+        -515.0,
+        91.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 21.38,
+      "ok": true
+    },
+    {
+      "note": "B_wood_3",
+      "from": [
+        -515.0,
+        91.0
+      ],
+      "to": [
+        -499.0,
+        76.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 21.93,
+      "ok": true
+    },
+    {
+      "note": "B_fire",
+      "from": [
+        -499.0,
+        76.0
+      ],
+      "to": [
+        -505.5,
+        86.0
+      ],
+      "tolM": 0.9,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 11.93,
+      "ok": true
+    },
+    {
+      "note": "C_gold[0]",
+      "from": [
+        -505.5,
+        86.0
+      ],
+      "to": [
+        -436.0,
+        40.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 83.34,
+      "ok": true
+    },
+    {
+      "note": "C_gold[1]",
+      "from": [
+        -436.0,
+        40.0
+      ],
+      "to": [
+        -386.0,
+        104.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 81.22,
+      "ok": true
+    },
+    {
+      "note": "C_gold[2]",
+      "from": [
+        -386.0,
+        104.0
+      ],
+      "to": [
+        -338.0,
+        107.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 48.09,
+      "ok": true
+    },
+    {
+      "note": "C_gold[3]",
+      "from": [
+        -338.0,
+        107.0
+      ],
+      "to": [
+        -284.0,
+        156.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 72.92,
+      "ok": true
+    },
+    {
+      "note": "C_old_shade",
+      "from": [
+        -284.0,
+        156.0
+      ],
+      "to": [
+        -295.0,
+        158.0
+      ],
+      "tolM": 0.55,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 11.18,
+      "ok": true
+    },
+    {
+      "note": "C_new_shade",
+      "from": [
+        -295.0,
+        158.0
+      ],
+      "to": [
+        -303.0,
+        158.0
+      ],
+      "tolM": 0.55,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 8.0,
+      "ok": true
+    },
+    {
+      "note": "rift_lower_start",
+      "from": [
+        -303.0,
+        158.0
+      ],
+      "to": [
+        -284.0,
+        156.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 19.1,
+      "ok": true
+    },
+    {
+      "note": "rift_lower_1",
+      "from": [
+        -284.0,
+        156.0
+      ],
+      "to": [
+        -210.0,
+        209.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 91.02,
+      "ok": true
+    },
+    {
+      "note": "rift_lower_2",
+      "from": [
+        -210.0,
+        209.0
+      ],
+      "to": [
+        -124.0,
+        167.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 95.71,
+      "ok": true
+    },
+    {
+      "note": "rift_lower_dry",
+      "from": [
+        -124.0,
+        167.0
+      ],
+      "to": [
+        -117.0,
+        150.0
+      ],
+      "tolM": 1.1,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 18.38,
+      "ok": true
+    },
+    {
+      "note": "rift_lower_kindling",
+      "from": [
+        -117.0,
+        150.0
+      ],
+      "to": [
+        -115.0,
+        145.0
+      ],
+      "tolM": 0.9,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 5.39,
+      "ok": true
+    },
+    {
+      "note": "ice1_approach",
+      "from": [
+        -115.0,
+        145.0
+      ],
+      "to": [
+        -111.39,
+        136.43
+      ],
+      "tolM": 0.75,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 9.3,
+      "ok": true
+    },
+    {
+      "note": "ice1_cross_dry",
+      "from": [
+        -111.39259507373697,
+        136.42792633535254
+      ],
+      "to": [
+        -108.60740492626303,
+        129.57207366464746
+      ],
+      "plannedHoldSeconds": 1.28,
+      "ok": true,
+      "dryRunPlanned": true
+    },
+    {
+      "note": "ice2_approach",
+      "from": [
+        -108.61,
+        129.57
+      ],
+      "to": [
+        -98.39,
+        104.43
+      ],
+      "tolM": 0.75,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 27.14,
+      "ok": true
+    },
+    {
+      "note": "ice2_cross_dry",
+      "from": [
+        -98.39259507373697,
+        104.42792633535254
+      ],
+      "to": [
+        -95.60740492626303,
+        97.57207366464746
+      ],
+      "plannedHoldSeconds": 1.28,
+      "ok": true,
+      "dryRunPlanned": true
+    },
+    {
+      "note": "rift_lower_exit",
+      "from": [
+        -95.61,
+        97.57
+      ],
+      "to": [
+        -90.0,
+        84.0
+      ],
+      "tolM": 1.2,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 14.68,
+      "ok": true
+    },
+    {
+      "note": "rift_lower_to_D",
+      "from": [
+        -90.0,
+        84.0
+      ],
+      "to": [
+        -56.0,
+        24.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 68.96,
+      "ok": true
+    },
+    {
+      "note": "lake_approach_1",
+      "from": [
+        -56.0,
+        24.0
+      ],
+      "to": [
+        -6.0,
+        -6.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 58.31,
+      "ok": true
+    },
+    {
+      "note": "lake_trigger_point",
+      "from": [
+        -6.0,
+        -6.0
+      ],
+      "to": [
+        18.0,
+        -3.0
+      ],
+      "tolM": 1.2,
+      "sprint": false,
+      "dryRunPlanned": true,
+      "movedM": 24.19,
+      "ok": true
+    },
+    {
+      "note": "lake_shore_to_shelf[0]",
+      "from": [
+        18.0,
+        -3.0
+      ],
+      "to": [
+        15.0,
+        -5.0
+      ],
+      "tolM": 1.1,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 3.61,
+      "ok": true
+    },
+    {
+      "note": "lake_shore_to_shelf[1]",
+      "from": [
+        15.0,
+        -5.0
+      ],
+      "to": [
+        15.0,
+        -7.0
+      ],
+      "tolM": 1.1,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 2.0,
+      "ok": true
+    },
+    {
+      "note": "lake_shore_to_shelf[2]",
+      "from": [
+        15.0,
+        -7.0
+      ],
+      "to": [
+        18.0,
+        -9.0
+      ],
+      "tolM": 1.1,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 3.61,
+      "ok": true
+    },
+    {
+      "note": "lake_shore_to_shelf[3]",
+      "from": [
+        18.0,
+        -9.0
+      ],
+      "to": [
+        21.0,
+        -12.0
+      ],
+      "tolM": 1.1,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 4.24,
+      "ok": true
+    },
+    {
+      "note": "lake_shore_to_shelf[4]",
+      "from": [
+        21.0,
+        -12.0
+      ],
+      "to": [
+        24.0,
+        -15.0
+      ],
+      "tolM": 1.1,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 4.24,
+      "ok": true
+    },
+    {
+      "note": "lake_shore_to_shelf[5]",
+      "from": [
+        24.0,
+        -15.0
+      ],
+      "to": [
+        27.0,
+        -18.0
+      ],
+      "tolM": 1.1,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 4.24,
+      "ok": true
+    },
+    {
+      "note": "lake_shore_to_shelf[6]",
+      "from": [
+        27.0,
+        -18.0
+      ],
+      "to": [
+        30.0,
+        -21.0
+      ],
+      "tolM": 1.1,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 4.24,
+      "ok": true
+    },
+    {
+      "note": "lake_shore_to_shelf[7]",
+      "from": [
+        30.0,
+        -21.0
+      ],
+      "to": [
+        32.0,
+        -23.0
+      ],
+      "tolM": 1.1,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 2.83,
+      "ok": true
+    },
+    {
+      "note": "lake_shallow_soak",
+      "from": [
+        32.0,
+        -23.0
+      ],
+      "to": [
+        34.0,
+        -26.0
+      ],
+      "tolM": 0.8,
+      "sprint": false,
+      "dryRunPlanned": true,
+      "movedM": 3.61,
+      "ok": true
+    },
+    {
+      "note": "lake_back_to_shelf",
+      "from": [
+        34.0,
+        -26.0
+      ],
+      "to": [
+        32.0,
+        -23.0
+      ],
+      "tolM": 0.9,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 3.61,
+      "ok": true
+    },
+    {
+      "note": "E_to_plateau[0]",
+      "from": [
+        32.0,
+        -23.0
+      ],
+      "to": [
+        30.0,
+        -21.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 2.83,
+      "ok": true
+    },
+    {
+      "note": "E_to_plateau[1]",
+      "from": [
+        30.0,
+        -21.0
+      ],
+      "to": [
+        27.0,
+        -18.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 4.24,
+      "ok": true
+    },
+    {
+      "note": "E_to_plateau[2]",
+      "from": [
+        27.0,
+        -18.0
+      ],
+      "to": [
+        24.0,
+        -15.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 4.24,
+      "ok": true
+    },
+    {
+      "note": "E_to_plateau[3]",
+      "from": [
+        24.0,
+        -15.0
+      ],
+      "to": [
+        21.0,
+        -12.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 4.24,
+      "ok": true
+    },
+    {
+      "note": "E_to_plateau[4]",
+      "from": [
+        21.0,
+        -12.0
+      ],
+      "to": [
+        18.0,
+        -9.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 4.24,
+      "ok": true
+    },
+    {
+      "note": "E_to_plateau[5]",
+      "from": [
+        18.0,
+        -9.0
+      ],
+      "to": [
+        15.0,
+        -7.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 3.61,
+      "ok": true
+    },
+    {
+      "note": "E_to_plateau[6]",
+      "from": [
+        15.0,
+        -7.0
+      ],
+      "to": [
+        29.0,
+        -1.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 15.23,
+      "ok": true
+    },
+    {
+      "note": "E_to_plateau[7]",
+      "from": [
+        29.0,
+        -1.0
+      ],
+      "to": [
+        64.0,
+        4.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 35.36,
+      "ok": true
+    },
+    {
+      "note": "E_to_plateau[8]",
+      "from": [
+        64.0,
+        4.0
+      ],
+      "to": [
+        159.0,
+        -69.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 119.81,
+      "ok": true
+    },
+    {
+      "note": "E_to_plateau[9]",
+      "from": [
+        159.0,
+        -69.0
+      ],
+      "to": [
+        220.0,
+        -102.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 69.35,
+      "ok": true
+    },
+    {
+      "note": "F_gold_approach[0]",
+      "from": [
+        220.0,
+        -102.0
+      ],
+      "to": [
+        264.0,
+        -47.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 70.43,
+      "ok": true
+    },
+    {
+      "note": "F_gold_approach[1]",
+      "from": [
+        264.0,
+        -47.0
+      ],
+      "to": [
+        337.0,
+        -56.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 73.55,
+      "ok": true
+    },
+    {
+      "note": "F_gold_approach[2]",
+      "from": [
+        337.0,
+        -56.0
+      ],
+      "to": [
+        394.0,
+        -7.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 75.17,
+      "ok": true
+    },
+    {
+      "note": "F_gold_approach[3]",
+      "from": [
+        394.0,
+        -7.0
+      ],
+      "to": [
+        452.0,
+        -54.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 74.65,
+      "ok": true
+    },
+    {
+      "note": "F_alcove1",
+      "from": [
+        452.0,
+        -54.0
+      ],
+      "to": [
+        416.0,
+        -62.0
+      ],
+      "tolM": 0.9,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 36.88,
+      "ok": true
+    },
+    {
+      "note": "F_gate1_stage",
+      "from": [
+        416.0,
+        -62.0
+      ],
+      "to": [
+        416.0,
+        -67.0
+      ],
+      "tolM": 0.6,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 5.0,
+      "ok": true
+    },
+    {
+      "note": "gate1_stage",
+      "from": [
+        416.0,
+        -67.0
+      ],
+      "to": [
+        416.0,
+        -67.0
+      ],
+      "tolM": 0.55,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 0.0,
+      "ok": true
+    },
+    {
+      "note": "gate1_cross_dry",
+      "from": [
+        416.0,
+        -67.0
+      ],
+      "to": [
+        416.0,
+        -77.0
+      ],
+      "plannedHoldSeconds": 1.52,
+      "ok": true,
+      "dryRunPlanned": true
+    },
+    {
+      "note": "F_to_gate2_stage",
+      "from": [
+        416.0,
+        -77.0
+      ],
+      "to": [
+        471.0,
+        -106.0
+      ],
+      "tolM": 0.7,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 62.18,
+      "ok": true
+    },
+    {
+      "note": "gate2_stage",
+      "from": [
+        471.0,
+        -106.0
+      ],
+      "to": [
+        471.0,
+        -106.0
+      ],
+      "tolM": 0.55,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 0.0,
+      "ok": true
+    },
+    {
+      "note": "gate2_cross_dry",
+      "from": [
+        471.0,
+        -106.0
+      ],
+      "to": [
+        477.0,
+        -98.0
+      ],
+      "plannedHoldSeconds": 1.52,
+      "ok": true,
+      "dryRunPlanned": true
+    },
+    {
+      "note": "F_after_gate_gold",
+      "from": [
+        477.0,
+        -98.0
+      ],
+      "to": [
+        523.0,
+        -92.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 46.39,
+      "ok": true
+    },
+    {
+      "note": "F_to_G_gold",
+      "from": [
+        523.0,
+        -92.0
+      ],
+      "to": [
+        588.0,
+        -77.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 66.71,
+      "ok": true
+    },
+    {
+      "note": "G_spawn",
+      "from": [
+        588.0,
+        -77.0
+      ],
+      "to": [
+        660.0,
+        -140.0
+      ],
+      "tolM": 1.2,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 95.67,
+      "ok": true
+    },
+    {
+      "note": "G_portal_out",
+      "from": [
+        660.0,
+        -140.0
+      ],
+      "to": [
+        661.17,
+        -150.64
+      ],
+      "tolM": 0.75,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 10.71,
+      "ok": true
+    },
+    {
+      "note": "H_gold_leave_G",
+      "from": [
+        661.17,
+        -150.64
+      ],
+      "to": [
+        640.0,
+        -170.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 28.69,
+      "ok": true
+    },
+    {
+      "note": "H_gold_1",
+      "from": [
+        640.0,
+        -170.0
+      ],
+      "to": [
+        598.0,
+        -193.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 47.89,
+      "ok": true
+    },
+    {
+      "note": "H_gold_2",
+      "from": [
+        598.0,
+        -193.0
+      ],
+      "to": [
+        574.0,
+        -256.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 67.42,
+      "ok": true
+    },
+    {
+      "note": "H_spawn",
+      "from": [
+        574.0,
+        -256.0
+      ],
+      "to": [
+        512.0,
+        -268.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 63.15,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_1_pick",
+      "from": [
+        512.0,
+        -268.0
+      ],
+      "to": [
+        522.3,
+        -250.19
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 20.57,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_1_deliver",
+      "from": [
+        522.3,
+        -250.19
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 24.12,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_2_pick",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        524.4,
+        -250.04
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 25.22,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_2_deliver",
+      "from": [
+        524.4,
+        -250.04
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 25.22,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_3_pick",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        526.5,
+        -250.46
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 25.96,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_3_deliver",
+      "from": [
+        526.5,
+        -250.46
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 25.96,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_4_pick",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        528.6,
+        -250.08
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 27.5,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_4_deliver",
+      "from": [
+        528.6,
+        -250.08
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 27.5,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_5_pick",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        530.7,
+        -249.94
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 28.92,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_5_deliver",
+      "from": [
+        530.7,
+        -249.94
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 28.92,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_6_pick",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        532.8,
+        -250.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 30.28,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_6_deliver",
+      "from": [
+        532.8,
+        -250.0
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 30.28,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_7_pick",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        534.9,
+        -250.04
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 31.72,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_7_deliver",
+      "from": [
+        534.9,
+        -250.04
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 31.72,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_8_pick",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        537.0,
+        -250.26
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 33.13,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_8_deliver",
+      "from": [
+        537.0,
+        -250.26
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 33.13,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_9_pick",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        539.1,
+        -250.02
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 34.89,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_9_deliver",
+      "from": [
+        539.1,
+        -250.02
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 34.89,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_10_pick",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        541.2,
+        -250.46
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 36.29,
+      "ok": true
+    },
+    {
+      "note": "H_scroll_10_deliver",
+      "from": [
+        541.2,
+        -250.46
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 36.29,
+      "ok": true
+    },
+    {
+      "note": "H_follower_shore",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        510.0,
+        -281.0
+      ],
+      "tolM": 0.9,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 9.22,
+      "ok": true
+    },
+    {
+      "note": "H_plaza_festival",
+      "from": [
+        510.0,
+        -281.0
+      ],
+      "to": [
+        512.0,
+        -272.0
+      ],
+      "tolM": 1.0,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 9.22,
+      "ok": true
+    },
+    {
+      "note": "H_return_1",
+      "from": [
+        512.0,
+        -272.0
+      ],
+      "to": [
+        574.0,
+        -256.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 64.03,
+      "ok": true
+    },
+    {
+      "note": "H_return_2",
+      "from": [
+        574.0,
+        -256.0
+      ],
+      "to": [
+        598.0,
+        -193.0
+      ],
+      "tolM": 1.4,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 67.42,
+      "ok": true
+    },
+    {
+      "note": "H_return_3",
+      "from": [
+        598.0,
+        -193.0
+      ],
+      "to": [
+        640.0,
+        -170.0
+      ],
+      "tolM": 1.3,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 47.89,
+      "ok": true
+    },
+    {
+      "note": "G_final_audience_point",
+      "from": [
+        640.0,
+        -170.0
+      ],
+      "to": [
+        660.0,
+        -140.0
+      ],
+      "tolM": 1.2,
+      "sprint": true,
+      "dryRunPlanned": true,
+      "movedM": 36.06,
+      "ok": true
+    }
+  ],
+  "inputs": [
+    {
+      "key": "E",
+      "note": "box_step1#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_step2#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_step3#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_step4#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_step5_sand#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_step6_first_dawn#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_step7_compare#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_dialogue#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_dialogue#2",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_dialogue#3",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_dialogue#4",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "box_step8_review#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "A_follow_wenwang#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_wood_1#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_wood_2#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_wood_3#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "strike_1#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "strike_2#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "strike_3#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "cover_head#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "C_handoff#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "C_handoff#2",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "C_handoff#3",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "C_handoff#4",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_kindling#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "lake_place_follower#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "lake_unload_box_scroll#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "lake_retrieve_scroll_box#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "observe_1#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "observe_2#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "E_stars_dialogue#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "E_stars_dialogue#2",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "E_stars_dialogue#3",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "E_stars_dialogue#4",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "E_stars_dialogue#5",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "E_stars_dialogue#6",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "E_stars_dialogue#7",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "F_observe_rhythm#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "G_report#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "G_report#2",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "G_report#3",
+      "hold": 0.09
+    },
+    {
+      "key": "C",
+      "note": "G_crouch_enter",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "G_enter#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "prophecy_1#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "prophecy_2#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "prophecy_3#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "prophecy_4#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "prophecy_5#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "prophecy_6#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "G_exit#1",
+      "hold": 0.09
+    },
+    {
+      "key": "C",
+      "note": "G_stand_after_exit",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_scroll_1#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "deliver_scroll_1#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_scroll_2#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "deliver_scroll_2#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_scroll_3#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "deliver_scroll_3#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_scroll_4#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "deliver_scroll_4#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_scroll_5#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "deliver_scroll_5#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_scroll_6#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "deliver_scroll_6#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_scroll_7#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "deliver_scroll_7#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_scroll_8#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "deliver_scroll_8#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_scroll_9#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "deliver_scroll_9#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "pick_scroll_10#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "deliver_scroll_10#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "H_inspect_follower#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "H_revive_follower#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "H_celebration#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "G_final_audience#1",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "G_final_audience#2",
+      "hold": 0.09
+    },
+    {
+      "key": "E",
+      "note": "G_final_audience#3",
+      "hold": 0.09
+    }
+  ],
+  "markers": [
+    {
+      "needle": "五层流沙与两次光向已记入日志",
+      "note": "A box done",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "朝歌",
+      "note": "A follow multi-round dialogue",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "三捆碎柴已在手",
+      "note": "B wood 3/3",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "营火重新燃起",
+      "note": "B campfire lit",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "烧些脱水者",
+      "note": "B canon dialogue after fire",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "大太阳临空",
+      "note": "C heat triggered",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "旧影里热浪暂退",
+      "note": "C old shade hold 2s",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "太阳过顶",
+      "note": "C overhead announced",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "新影里热浪退去",
+      "note": "C new shade hold 2s",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "接住周文王卷好的皮卷",
+      "note": "C scroll handoff",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "负重使平地速度变为",
+      "note": "C scroll burden",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "干柴",
+      "note": "lower kindling pickup",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "连续跨过薄冰",
+      "note": "lower ice route done",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "暴热压来",
+      "note": "lake heat event triggered",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "安顿在高于水位的干石架",
+      "note": "lake follower shelf",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "卸下木箱",
+      "note": "lake box+scroll shelf",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "暴热退去",
+      "note": "lake soak complete",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "取回皮卷与木箱",
+      "note": "lake scroll/box retrieved",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "第一次观测",
+      "note": "E observe 1",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "两次观测叠合",
+      "note": "E observe 2",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "飞星与朝歌的预言已记入日志",
+      "note": "E stars dialogue complete",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "号子记录",
+      "note": "F rhythm observed",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "穿过第一道同步巨摆线",
+      "note": "F gate1 passed",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "穿过两道同步巨摆线",
+      "note": "F gate2 passed",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "纣王准你入殿占卜",
+      "note": "G report done",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "长隧窄而黑",
+      "note": "G inside",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "六段预测全部印证",
+      "note": "G prophecy complete",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "洞外已从黑夜化作晴昼",
+      "note": "G exit to daylight",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "第一车皮卷入仓",
+      "note": "H transport unlocked",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "浸泡第 1 日",
+      "note": "H soak day 1",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "浸泡第 2 日",
+      "note": "H soak day 2",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "浸泡第 3 日",
+      "note": "H soak day 3",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "浸泡第 4 日",
+      "note": "H soak day 4",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "浸泡第 5 日",
+      "note": "H soak day 5",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "浸泡第 6 日",
+      "note": "H soak day 6",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "浸泡第 7 日",
+      "note": "H soak day 7",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "浸泡第 8 日",
+      "note": "H soak day 8",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "十捆皮卷全部入仓",
+      "note": "H all scrolls",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "带双结的皮卷",
+      "note": "H inspect double-knot scroll",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "重新抓住岸石",
+      "note": "H follower revived",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "太阳再也没有升起来",
+      "note": "H eighth night no sunrise",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "三颗飞星",
+      "note": "final audience three flying stars",
+      "dryRunPlanned": true,
+      "ok": true
+    },
+    {
+      "needle": "四十八年",
+      "note": "ending 48 years / 137 civilization",
+      "dryRunPlanned": true,
+      "ok": true
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01_A_box_done.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "02_A_companions.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "03_B_fire_lit.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "04_C_shade_handoff.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "05_C_scroll.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "06_lake_soak.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "07_E_observatory.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "08_F_pendulum.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "09_G_prophecy.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "10_H_store_days.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "11_H_festival.png",
+      "dryRunPlanned": true
+    },
+    {
+      "name": "12_long_night_ending.png",
+      "dryRunPlanned": true
+    }
+  ],
+  "totalPlannedWalkM": 3059.0464459088016,
+  "completed": true,
+  "tamperGuards": {
+    "pythonMutationApis": [],
+    "cameraAimApi": "PlayerController.set_control_rotation (camera only)",
+    "movementInputs": "InputToolset.ApplyInput keys only: A,C,D,E,LeftShift,R,S,SpaceBar,W",
+    "forbiddenInputs": [
+      "Eight",
+      "F",
+      "Five",
+      "Four",
+      "G",
+      "M",
+      "One",
+      "Seven",
+      "Six",
+      "T",
+      "Tab",
+      "Three",
+      "Two",
+      "V"
+    ],
+    "usesTeleportOrDebugKeys": false
+  },
+  "scopeNote": "full real-walkthrough A-B-C-D-E-F-G-H to long-night ending; branch=lower",
+  "pressActions": 77,
+  "legsCompleted": 90,
+  "totalWalkM": 3059.0
+}

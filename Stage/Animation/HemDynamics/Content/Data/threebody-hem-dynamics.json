@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "pass": "HEM_DYNAMICS",
+  "note": "Runtime per-instance ChaosCloth tuning for the traveler (HeroNext_Body only). Does not edit SK_Guard/Wuxia_Clothing/PHYS_Guard assets, does not add module dependencies, does not disable cloth. Select a preset here and re-enter PIE (BeginPlay reads this file); no compile/Live Coding/editor restart required for JSON changes.",
+  "enabled": true,
+  "preset": "balanced",
+  "cloth_interactor_name": "",
+  "diagnostics": {
+    "enable": false,
+    "note": "Diagnostic only: sets Body->bWaitForParallelClothTask=true and lets the optional ThreeBodyHemDynamics::Sample() hook append per-frame physical-particle vs PHYS_Guard leg-capsule metrics to Saved/HemDynamics/hem_cloth_diag.ndjson. Adds game-thread wait; keep false for normal play."
+  },
+  "presets": {
+    "asset_default": {
+      "label": "原包参数回退（仍启用布料，不创建任何 tuning 命令）",
+      "status": "rollback",
+      "evidence": "Original Wuxia_Clothing config: wind Drag/Lift 0.035, damping 0.05, iterations 2@60Hz, CCD on. Original clothpass01 screenshots show hem flip-up at jog frames 3-8."
+    },
+    "minimal": {
+      "label": "最小改动：仅将内侧/外侧风阻与升力置零",
+      "status": "validated_screenshot_same_session",
+      "evidence": "Saved/LocomotionQA/tune_wind0_20261222_142419: hem flip-up gone; iterations remain 4@30fps, sim time ~8.1-8.7 ms. Does not improve 30fps cost.",
+      "wind": {
+        "drag": [0.0, 0.0],
+        "lift": [0.0, 0.0],
+        "outer_drag": [0.0, 0.0],
+        "outer_lift": [0.0, 0.0],
+        "air_density_kg_m3": 1.225,
+        "wind_velocity_cm_s": [0.0, 0.0, 0.0]
+      }
+    },
+    "balanced": {
+      "label": "推荐默认：零风阻 + 阻尼 0.12 + 迭代 1（30fps 实际 2 次）",
+      "status": "validated_fresh_pie",
+      "evidence": "Saved/LocomotionQA/clothpass01_tuned_20261222_143126 (fresh PIE): 58/58 checks PASS; interactor iterations 2, substeps 1, sim time 5.5965 ms vs 8.4296 ms baseline (-33.6%); screenshots show no hem flip-up and clean drape.",
+      "wind": {
+        "drag": [0.0, 0.0],
+        "lift": [0.0, 0.0],
+        "outer_drag": [0.0, 0.0],
+        "outer_lift": [0.0, 0.0],
+        "air_density_kg_m3": 1.225,
+        "wind_velocity_cm_s": [0.0, 0.0, 0.0]
+      },
+      "damping": {
+        "coefficient": 0.12,
+        "local_coefficient": 0.0
+      },
+      "solver": {
+        "iterations": 1
+      }
+    },
+    "fast": {
+      "label": "性能优先：balanced + 关闭 CCD（需 fresh PIE 复核高速穿模）",
+      "status": "observed_same_session_needs_fresh_pie",
+      "evidence": "Same-session temporary run tune_noccd_20261222_142906 (inherited wind0+damp+iter1, then CCD off): sim time dropped to ~2.9-3.8 ms; side view remained stable. Not yet validated on fresh PIE or at sprint/mocap extremes; opt-in only.",
+      "wind": {
+        "drag": [0.0, 0.0],
+        "lift": [0.0, 0.0],
+        "outer_drag": [0.0, 0.0],
+        "outer_lift": [0.0, 0.0],
+        "air_density_kg_m3": 1.225,
+        "wind_velocity_cm_s": [0.0, 0.0, 0.0]
+      },
+      "damping": {
+        "coefficient": 0.12,
+        "local_coefficient": 0.0
+      },
+      "collision": {
+        "thickness": 3.0,
+        "friction": 0.0,
+        "use_ccd": false,
+        "self_collision_thickness": 2.0
+      },
+      "solver": {
+        "iterations": 1
+      }
+    },
+    "robust": {
+      "label": "后续动捕/高速动作候选：2 子步 + 4.5cm 碰撞厚度 + 摩擦/动画拉力/阻尼增强（未实机验证）",
+      "status": "candidate_unvalidated",
+      "evidence": "Derived from UE5.9 solver behavior: 2 substeps split 1/30s into 1/60s steps for collision/convergence; thicker collision (4.5 cm), small friction, slightly higher damping and anim drive reduce residual thigh/knee clipping. Expected cloth cost ~2x vs balanced (2 iterations@30fps x 2 substeps); must be A/B tested by the resident-editor session before adoption.",
+      "wind": {
+        "drag": [0.0, 0.0],
+        "lift": [0.0, 0.0],
+        "outer_drag": [0.0, 0.0],
+        "outer_lift": [0.0, 0.0],
+        "air_density_kg_m3": 1.225,
+        "wind_velocity_cm_s": [0.0, 0.0, 0.0]
+      },
+      "damping": {
+        "coefficient": 0.14,
+        "local_coefficient": 0.02
+      },
+      "collision": {
+        "thickness": 4.5,
+        "friction": 0.12,
+        "use_ccd": true,
+        "self_collision_thickness": 2.0
+      },
+      "anim_drive": {
+        "stiffness": [0.55, 1.0],
+        "damping": [0.0, 1.0]
+      },
+      "solver": {
+        "iterations": 1,
+        "max_iterations": 10,
+        "substeps": 2
+      }
+    }
+  }
+}

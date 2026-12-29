@@ -1,0 +1,90 @@
+{
+  "name": "SM_Pendulum_Lintel",
+  "verts": 10136,
+  "polys": 8660,
+  "tris": 18392,
+  "bounds_min": [
+    -7.1465,
+    -1.145,
+    -0.165
+  ],
+  "bounds_max": [
+    7.1707,
+    1.145,
+    1.8879
+  ],
+  "size": [
+    14.3172,
+    2.29,
+    2.0529
+  ],
+  "uv_layers": [
+    "UVMap"
+  ],
+  "materials": [
+    "M_PendulumStone",
+    "M_PendulumRope",
+    "M_PendulumIron",
+    "M_PendulumWood"
+  ],
+  "material_slots_used": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "nominal_frame": "origin = pendulum pivot (lintel geometric centre); +X along lintel; +Y depth; +Z up",
+  "beam_bounds": {
+    "x": [
+      -7.2,
+      7.2
+    ],
+    "y": [
+      -0.9,
+      0.9
+    ],
+    "z": [
+      0.1,
+      1.7
+    ]
+  },
+  "coil": {
+    "turns": 9,
+    "rope_radius_m": 0.052,
+    "x_span_m": 0.88,
+    "seat_clearance_m": 0.0045
+  },
+  "pivot_axle": {
+    "axis": "Y",
+    "radius_m": 0.105,
+    "cheek_inner_y_m": 0.44,
+    "eye_clearance_x_m": 0.212
+  },
+  "material_slot_order": [
+    "M_PendulumStone",
+    "M_PendulumRope",
+    "M_PendulumIron",
+    "M_PendulumWood"
+  ],
+  "dependencies": [
+    "T_Pendulum_Stone_D/N/R (Rock061)",
+    "T_Pendulum_Rope_D/N/R (Rope003)",
+    "T_Pendulum_Iron_D/N/R/M (Metal041B)",
+    "T_Pendulum_Wood_D/N/R (Wood051)"
+  ],
+  "bearing_cheeks": {
+    "tower_x": [
+      5.6,
+      -5.6
+    ],
+    "z_range": [
+      0.1,
+      0.67
+    ],
+    "depth_y": [
+      0.9,
+      1.185
+    ],
+    "note": "cheeks rest on the 2.25m tower cap top (z=+0.10) and clasp the beam from front/back, pinned by forged iron through-bolts"
+  }
+}

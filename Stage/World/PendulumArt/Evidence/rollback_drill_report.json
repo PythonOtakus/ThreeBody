@@ -1,0 +1,15 @@
+{
+  "apply_rc": 0,
+  "apply_out": "APPLIED backup=E:\\Projects\\ThreeBody\\Stage\\PendulumArt\\Backups\\20261222_204133 cpp_sha=ab59e3aecc64baaf inl_sha=469bdf24a2a5739e cfg_sha=a8c711546ea89af7",
+  "applied_hashes_match": true,
+  "applied_changed": true,
+  "build_figure_parts_tail_identical_after_apply": true,
+  "backup_created": "20261222_204133",
+  "rollback_rc": 0,
+  "rollback_out": "ROLLBACK DONE",
+  "rolled_back_hash_equals_original": true,
+  "new_files_removed_after_rollback": true,
+  "ok": true,
+  "original_sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887",
+  "patched_sha256": "ab59e3aecc64baafe3994bcd261cf8ba32aaa666cc06ad58f0dc7b3d6f867ecc"
+}

@@ -1,0 +1,4517 @@
+{
+  "speaker.0": {
+    "zh-Hans": "海人",
+    "zh-Hant": "海人",
+    "en": "Hai Ren"
+  },
+  "dialogue.a_follow.01": {
+    "zh-Hans": "『我叫海人。这里的天，为什么亮了一下又黑下去了？』",
+    "speaker": "speaker.0",
+    "voice": "bfdd2ef4e9942592c1571915e8243e843bc9df25",
+    "zh-Hant": "『我叫海人。這裏的天，爲什麼亮了一下又黑下去了？』",
+    "en": "『I'm Hai Ren. Why did it go dark again just as dawn broke?』"
+  },
+  "speaker.2": {
+    "zh-Hans": "追随者",
+    "zh-Hant": "追隨者",
+    "en": "Follower"
+  },
+  "dialogue.a_follow.02": {
+    "zh-Hans": "『你在冒充伟大的先知吗？连周文王都不算先知呢！这是乱纪元。』",
+    "speaker": "speaker.2",
+    "voice": "eaf7bcd769ebdb406ea88ee3523093be426bc93d",
+    "zh-Hant": "『你在冒充偉大的先知嗎？連周文王都不算先知呢！這是亂紀元。』",
+    "en": "『You claim to be a prophet? Even King Wen can't predict a Chaotic Era.』"
+  },
+  "speaker.4": {
+    "zh-Hans": "周文王",
+    "zh-Hant": "周文王",
+    "en": "King Wen"
+  },
+  "dialogue.a_follow.03": {
+    "zh-Hans": "『除了恒纪元，都是乱纪元。太阳不一定升起，也不能当作方位。』",
+    "speaker": "speaker.4",
+    "voice": "199fcf4024447ec0ced1e31e36fadc95a93ce690",
+    "zh-Hant": "『除了恆紀元，都是亂紀元。太陽不一定升起，也不能當作方位。』",
+    "en": "『Outside a Stable Era, all is chaos. The sun may never rise. You can't navigate by it.』"
+  },
+  "dialogue.a_follow.04": {
+    "zh-Hans": "『跟我去朝歌吧。先学会在太阳底下活下去，再谈万年历。』",
+    "speaker": "speaker.4",
+    "voice": "ab64258db31f7e95ab0f19bf97082496667730f0",
+    "zh-Hant": "『跟我去朝歌吧。先學會在太陽底下活下去，再談萬年曆。』",
+    "en": "『Come to Chaoge with me. Learn to survive the sun before we speak of calendars.』"
+  },
+  "dialogue.a_box_help.01": {
+    "zh-Hans": "『先看木箱。细沙逐层漏过五格，每翻一次八小时，三次为一天。』",
+    "speaker": "speaker.4",
+    "voice": "0f161d64ba2665a37dab0d9aaa7a9103c90e51eb",
+    "zh-Hant": "『先看木箱。細沙逐層漏過五格，每翻一次八小時，三次爲一天。』",
+    "en": "『Look at the chest. Sand falls through five chambers. Eight hours a turn, three turns a day.』"
+  },
+  "dialogue.a_box_help.02": {
+    "zh-Hans": "『太阳靠不住的时候，就得靠它计时。先把五层方格打开看明白。』",
+    "speaker": "speaker.2",
+    "voice": "f19dea53059615cad275e1aefa504f9923918449",
+    "zh-Hant": "『太陽靠不住的時候，就得靠它計時。先把五層方格打開看明白。』",
+    "en": "『When the sun fails us, that is our clock. Open it and see.』"
+  },
+  "dialogue.b_fire_talk.01": {
+    "zh-Hans": "『冷死我了！姬昌，给我些鱼干吃吧。』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『冷死我了！姬昌，給我些魚乾喫吧。』",
+    "en": "『I'm freezing! Ji Chang, spare me some dried fish.』"
+  },
+  "dialogue.b_fire_talk.02": {
+    "zh-Hans": "『不行！我也是勉强吃饱，要保证我能走到朝歌。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『不行！我也是勉強喫飽，要保證我能走到朝歌。』",
+    "en": "『No! I barely have enough to reach Chaoge myself.』"
+  },
+  "dialogue.b_fire_talk.03": {
+    "zh-Hans": "『那边枯树下有碎柴，先点火暖暖手再说。』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『那邊枯樹下有碎柴，先點火暖暖手再說。』",
+    "en": "『There's kindling under that dead tree. Let's warm our hands first.』"
+  },
+  "dialogue.b_fire_lit.01": {
+    "zh-Hans": "『烧些脱水者，火才旺呢。路边的破皮卷、干柴，不都能烧？』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『燒些脫水者，火才旺呢。路邊的破皮卷、乾柴，不都能燒？』",
+    "en": "『Dehydrated people burn well. Why waste those torn rolls of skin by the road?』"
+  },
+  "dialogue.b_fire_lit.02": {
+    "zh-Hans": "『住嘴！那是纣王干的事。路旁破损的皮卷只作记认，不是燃料，也不是食物。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『住嘴！那是紂王乾的事。路旁破損的皮卷只作記認，不是燃料，也不是食物。』",
+    "en": "『Silence! That's what King Zhou does. Those skins mark the way. They're neither fuel nor food.』"
+  },
+  "dialogue.b_fire_lit.03": {
+    "zh-Hans": "『我只是冷。火烧起来，胸前是暖了，后背还是冰凉。』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『我只是冷。火燒起來，胸前是暖了，後背還是冰涼。』",
+    "en": "『I'm just cold. The fire warms my chest, but my back is still freezing.』"
+  },
+  "dialogue.b_fire_lit.04": {
+    "zh-Hans": "『那就转身背火，蹲下，或者挪到背风面。学会在乱纪元里活下来。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『那就轉身背火，蹲下，或者挪到背風面。學會在亂紀元裏活下來。』",
+    "en": "『Turn your back to the fire. Crouch out of the wind. Learn to survive a Chaotic Era.』"
+  },
+  "dialogue.c_before_shade.01": {
+    "zh-Hans": "『大太阳要来了。看到那片低岩没有？到岩后阴凉里蹲下。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『大太陽要來了。看到那片低巖沒有？到巖後陰涼裏蹲下。』",
+    "en": "『The great sun is coming. See that low rock? Crouch in its shadow.』"
+  },
+  "dialogue.c_before_shade.02": {
+    "zh-Hans": "『快，找阴凉地儿！别站在太阳底下！』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『快，找陰涼地兒！別站在太陽底下！』",
+    "en": "『Quick, find shade! Get out of the sun!』"
+  },
+  "dialogue.c_arrive.01": {
+    "zh-Hans": "『岩石的阴影在缩短！快趁现在躲进旧影，用兽皮蒙住头！』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『岩石的陰影在縮短！快趁現在躲進舊影，用獸皮矇住頭！』",
+    "en": "『The shadow's shrinking! Get under it now and cover your head with the hide!』"
+  },
+  "dialogue.c_arrive.02": {
+    "zh-Hans": "『等太阳爬到头顶，阴影会转到岩石另一侧。先保住体温。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『等太陽爬到頭頂，陰影會轉到岩石另一側。先保住體溫。』",
+    "en": "『At noon the shadow will cross to the other side. Keep your temperature steady.』"
+  },
+  "dialogue.c_old_shade.01": {
+    "zh-Hans": "『旧影暂时压住了热浪。别松懈，太阳还没过顶。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『舊影暫時壓住了熱浪。別鬆懈，太陽還沒過頂。』",
+    "en": "『The shade holds back the heat for now. Stay alert. The sun is still climbing.』"
+  },
+  "dialogue.c_overhead.01": {
+    "zh-Hans": "『到头顶了！快用兽皮蒙住头，绕到岩石另一边去！』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『到頭頂了！快用獸皮矇住頭，繞到岩石另一邊去！』",
+    "en": "『It's overhead! Cover your head and get around that rock!』"
+  },
+  "dialogue.c_overhead.02": {
+    "zh-Hans": "『新影刚在另一侧出现，绕行约数步。走稳，别停下。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『新影剛在另一側出現，繞行約數步。走穩，別停下。』",
+    "en": "『There's shade on the far side, just a few steps away. Keep moving.』"
+  },
+  "dialogue.c_new_shade.01": {
+    "zh-Hans": "『日落后空气仍然闷热，但新影里终于能喘口气了。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『日落後空氣仍然悶熱，但新影裏終於能喘口氣了。』",
+    "en": "『Even after sunset the air is stifling. At least we can breathe here.』"
+  },
+  "dialogue.c_fail_2.01": {
+    "zh-Hans": "『两次失手了。别慌，先遮住头再走；这次烈日灼身会慢一些。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『兩次失手了。別慌，先遮住頭再走；這次烈日灼身會慢一些。』",
+    "en": "『Twice now. Easy. Cover your head first. You'll have more time before the heat takes you.』"
+  },
+  "dialogue.c_fail_once.01": {
+    "zh-Hans": "『热浪把你逼回来了。回缩影岩前重整呼吸，再试一次。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『熱浪把你逼回來了。回縮影巖前重整呼吸，再試一次。』",
+    "en": "『The heat drove you back. Catch your breath at Shadow Rock and try again.』"
+  },
+  "dialogue.c_handoff.01": {
+    "zh-Hans": "『乱纪元旅行，真是在地狱里走路，我受不了了；我也没吃的了……』",
+    "speaker": "speaker.2",
+    "voice": "c670e5c36caf23eed53512776485150e1e9807ea",
+    "zh-Hant": "『亂紀元旅行，真是在地獄裏走路，我受不了了；我也沒喫的了……』",
+    "en": "『Travelling in a Chaotic Era is like walking through hell. I can't go on. I've run out of food...』"
+  },
+  "dialogue.c_handoff.02": {
+    "zh-Hans": "『脱水以后，你不会扔下我吧？』",
+    "speaker": "speaker.2",
+    "voice": "1f441a79485b776025d59c09d54b400fec9097ca",
+    "zh-Hant": "『脫水以後，你不會扔下我吧？』",
+    "en": "『You won't leave me behind once I'm dehydrated, will you?』"
+  },
+  "dialogue.c_handoff.03": {
+    "zh-Hans": "『当然不会，我保证把你带到朝歌。』",
+    "speaker": "speaker.4",
+    "voice": "63df6d9a15fc189a66686fc5e33a9e5b43962ac9",
+    "zh-Hant": "『當然不會，我保證把你帶到朝歌。』",
+    "en": "『Of course not. I promise I'll get you to Chaoge.』"
+  },
+  "dialogue.c_handoff.04": {
+    "zh-Hans": "『你带着他吧，扔到路上不是被人烧了，就是吃了。』（把卷好的皮卷递过来）",
+    "speaker": "speaker.4",
+    "voice": "aad3e1e3ee1eee10b9c30a3c441984431d77fe92",
+    "zh-Hant": "『你帶着他吧，扔到路上不是被人燒了，就是喫了。』（把卷好的皮卷遞過來）",
+    "en": "『Take him. Leave him here and someone will burn him or eat him.』"
+  },
+  "dialogue.c_handoff_help.01": {
+    "zh-Hans": "『到岩脚来。追随者撑不住了，有件事要交代。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『到巖腳來。追隨者撐不住了，有件事要交代。』",
+    "en": "『Come to the foot of the rock. My follower can't go on. He has something to ask.』"
+  },
+  "dialogue.c_handoff_done.01": {
+    "zh-Hans": "『收好。到了有水的地方，泡一会儿，他就会恢复原状。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『收好。到了有水的地方，泡一會兒，他就會恢復原狀。』",
+    "en": "『Keep him safe. When we find water, a short soak will bring him back.』"
+  },
+  "dialogue.c_handoff_done.02": {
+    "zh-Hans": "『刚才他还在问，咱们会不会扔下他。……我背着。』",
+    "speaker": "speaker.0",
+    "zh-Hant": "『剛才他還在問，咱們會不會扔下他。……我揹着。』",
+    "en": "『He just asked if we'd leave him... I'll carry him.』"
+  },
+  "dialogue.c_after_handoff.01": {
+    "zh-Hans": "『前面是断层。左边上层岩缝少受寒，右边下层冰沟多些干柴；两条路都看得见石窗里的火。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『前面是斷層。左邊上層巖縫少受寒，右邊下層冰溝多些乾柴；兩條路都看得見石窗裏的火。』",
+    "en": "『A fault lies ahead. The upper cleft on the left is warmer. The right gully has dry wood. Both overlook the campfire.』"
+  },
+  "dialogue.c_after_handoff.02": {
+    "zh-Hans": "『这卷皮不能沾水。要是从冰沟走，哪儿能绕开薄冰？』",
+    "speaker": "speaker.0",
+    "zh-Hant": "『這卷皮不能沾水。要是從冰溝走，哪兒能繞開薄冰？』",
+    "en": "『This skin must stay dry. How do I avoid the thin ice down there?』"
+  },
+  "dialogue.c_upper_1.01": {
+    "zh-Hans": "『先踏上窄台阶，再沿岩唇侧移。脚下松动的碎石在往下掉，稳住。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『先踏上窄臺階，再沿巖脣側移。腳下鬆動的碎石在往下掉，穩住。』",
+    "en": "『Step onto the narrow ledge, then edge sideways. The scree is giving way. Steady now.』"
+  },
+  "dialogue.c_upper_2.01": {
+    "zh-Hans": "『抓住上面那道岩缝撑起身体。我背着沙漏从缓坡绕到石台另一端等你。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『抓住上面那道巖縫撐起身體。我揹着沙漏從緩坡繞到石臺另一端等你。』",
+    "en": "『Pull yourself up by that crack. I'll take the sand clock around the slope and meet you on the terrace.』"
+  },
+  "dialogue.c_upper_done.01": {
+    "zh-Hans": "『翻过来了。前面就是石窗营地，火点已经看得见了。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『翻過來了。前面就是石窗營地，火點已經看得見了。』",
+    "en": "『Made it. I can see the fire at Stone Window Camp.』"
+  },
+  "dialogue.c_lower_1.01": {
+    "zh-Hans": "『谷底碎冰透出黑水：踩上去会先响，约一秒半就会裂开。别停步，跑过去！』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『谷底碎冰透出黑水：踩上去會先響，約一秒半就會裂開。別停步，跑過去！』",
+    "en": "『Black water under broken ice. Once it creaks, you have a second and a half. Run!』"
+  },
+  "dialogue.c_lower_ice.01": {
+    "zh-Hans": "『冰在响！脚下细纹正在扩散，快往干石跑！』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『冰在響！腳下細紋正在擴散，快往幹石跑！』",
+    "en": "『Hear that? The cracks are spreading! Run for dry rock!』"
+  },
+  "dialogue.c_lower_kindling.01": {
+    "zh-Hans": "『这捆干柴没受潮，带着，下一处火塘能派上用场。』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『這捆乾柴沒受潮，帶着，下一處火塘能派上用場。』",
+    "en": "『This wood is still dry. Take it for the next fire.』"
+  },
+  "dialogue.c_lower_done.01": {
+    "zh-Hans": "『沿着冰沟上坡就是 D 石窗营地。你听，石窗里的火在风里响。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『沿着冰溝上坡就是 D 石窗營地。你聽，石窗裏的火在風裏響。』",
+    "en": "『Follow the gully uphill to D, Stone Window Camp. Listen. You can hear the fire in the wind.』"
+  },
+  "dialogue.c_ladder_unlock.01": {
+    "zh-Hans": "『卡住的绳梯拉开了！从谷底可以攀上中层台地，上层也能放下它下到冰沟。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『卡住的繩梯拉開了！從谷底可以攀上中層臺地，上層也能放下它下到冰溝。』",
+    "en": "『The ladder's free! Climb from the valley to the terrace, or lower it into the gully from above.』"
+  },
+  "dialogue.c_ladder_done.01": {
+    "zh-Hans": "『绳梯连上了上下两层。收好皮卷，别在崖壁上松手。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『繩梯連上了上下兩層。收好皮卷，別在崖壁上鬆手。』",
+    "en": "『The ladder links both levels. Secure the roll and keep your grip.』"
+  },
+  "dialogue.d_lake_talk.01": {
+    "zh-Hans": "『同一片水，先救命，后成路。热浪来了就往湖岸浅水里去。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『同一片水，先救命，後成路。熱浪來了就往湖岸淺水裏去。』",
+    "en": "『The same water saves us now and makes a road later. When the heat comes, head for the shallows.』"
+  },
+  "dialogue.d_lake_start.01": {
+    "zh-Hans": "『把追随者放到高于水位的干石架上，我也卸下木箱和皮卷。然后我们一起入浅水避热。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『把追隨者放到高於水位的幹石架上，我也卸下木箱和皮卷。然後我們一起入淺水避熱。』",
+    "en": "『Put my follower on the dry shelf above the water. I'll set down the chest and skins. Then we wade in together.』"
+  },
+  "dialogue.d_lake_start.02": {
+    "zh-Hans": "『皮卷不能离身太远……你们可别把我忘在石头上。』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『皮卷不能離身太遠……你們可別把我忘在石頭上。』",
+    "en": "『Keep the skin close... Don't forget me on that rock.』"
+  },
+  "dialogue.d_lake_done.01": {
+    "zh-Hans": "『暴热过去了。水位线以下仍泥泞，北脊风口已经开始结霜。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『暴熱過去了。水位線以下仍泥濘，北脊風口已經開始結霜。』",
+    "en": "『The heat has passed. Mud lies below the waterline, but frost is forming on the north ridge.』"
+  },
+  "dialogue.d_lake_done.02": {
+    "zh-Hans": "『回去把皮卷和木箱取回来——只有携卷和木箱都重新就位，才能离开湖区。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『回去把皮卷和木箱取回來——只有攜卷和木箱都重新就位，才能離開湖區。』",
+    "en": "『Fetch the roll and the chest. We can't leave the lake without both.』"
+  },
+  "dialogue.d_lake_gate.01": {
+    "zh-Hans": "『皮卷与木箱还在干石架，不能空手离开湖区。先回去取。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『皮卷與木箱還在幹石架，不能空手離開湖區。先回去取。』",
+    "en": "『We've left the roll and the chest on the shelf. Go back for them.』"
+  },
+  "dialogue.d_lake_retrieve.01": {
+    "zh-Hans": "『皮卷和木箱都重新就位了。前面就是 E 双星台地。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『皮卷和木箱都重新就位了。前面就是 E 雙星臺地。』",
+    "en": "『Everything's secure. Twin Star Terrace is just ahead.』"
+  },
+  "dialogue.e_observe_talk.01": {
+    "zh-Hans": "『湖边避过热之后，到石台旁站定，把两次观测叠在同一块石刻基线上。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『湖邊避過熱之後，到石臺旁站定，把兩次觀測疊在同一塊石刻基線上。』",
+    "en": "『After the heat passes, stand by the stone and align both sightings on the same engraved line.』"
+  },
+  "dialogue.e_observe_1.01": {
+    "zh-Hans": "『把固定星点刻进基线。看，两个亮盘的位置与先前不同。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『把固定星點刻進基線。看，兩個亮盤的位置與先前不同。』",
+    "en": "『Mark the fixed stars. See how those two bright discs have moved?』"
+  },
+  "dialogue.e_observe_2.01": {
+    "zh-Hans": "『飞星！飞星！两颗飞星！两颗飞星出现，恒纪元就要开始了！』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『飛星！飛星！兩顆飛星！兩顆飛星出現，恆紀元就要開始了！』",
+    "en": "『Flying stars! Two flying stars! A Stable Era is coming!』"
+  },
+  "dialogue.e_stars.01": {
+    "zh-Hans": "『以前看到过一颗，最多只有两颗吗？』",
+    "speaker": "speaker.0",
+    "zh-Hant": "『以前看到過一顆，最多隻有兩顆嗎？』",
+    "en": "『I've seen one before. Is two the most there can be?』"
+  },
+  "dialogue.e_stars.02": {
+    "zh-Hans": "『不，有时会有三个，但不会再多了。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『不，有時會有三個，但不會再多了。』",
+    "en": "『No. Sometimes there are three. Never more.』"
+  },
+  "dialogue.e_stars.03": {
+    "zh-Hans": "『三颗飞星出现，是不是预示着更美好的纪元？』",
+    "speaker": "speaker.0",
+    "zh-Hant": "『三顆飛星出現，是不是預示着更美好的紀元？』",
+    "en": "『Would three herald an even better era?』"
+  },
+  "dialogue.e_stars.04": {
+    "zh-Hans": "『你在说什么呀，三颗飞星……祈祷它不要出现吧。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『你在說什麼呀，三顆飛星……祈禱它不要出現吧。』",
+    "en": "『What are you saying? Three flying stars... Pray we never see them.』"
+  },
+  "dialogue.e_stars.05": {
+    "zh-Hans": "『恒纪元一天或一个世纪，每次多长谁都说不准；乱纪元与恒纪元互为间隙。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『恆紀元一天或一個世紀，每次多長誰都說不準；亂紀元與恆紀元互爲間隙。』",
+    "en": "『A Stable Era may last a day or a century. No one knows. The two eras alternate.』"
+  },
+  "dialogue.e_stars.06": {
+    "zh-Hans": "『对太阳运行规律的预测只能在朝歌做出，因为那里是阴阳的交汇点，只有在那里取的卦才准确。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『對太陽運行規律的預測只能在朝歌做出，因爲那裏是陰陽的交匯點，只有在那裏取的卦才準確。』",
+    "en": "『Only in Chaoge, where yin and yang meet, can the hexagrams reveal the sun's path.』"
+  },
+  "dialogue.e_stars.07": {
+    "zh-Hans": "『跟我去朝歌，我将为纣王献上一份精确的万年历。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『跟我去朝歌，我將爲紂王獻上一份精確的萬年曆。』",
+    "en": "『Come to Chaoge. I'll present King Zhou with a calendar for ten thousand years.』"
+  },
+  "dialogue.e_after.01": {
+    "zh-Hans": "『恒纪元的昼夜渐渐固定在十八小时左右。走吧，朝歌在东北方，先穿过巨摆外环。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『恆紀元的晝夜漸漸固定在十八小時左右。走吧，朝歌在東北方，先穿過巨擺外環。』",
+    "en": "『The day settles at about eighteen hours. Chaoge lies northeast, beyond the pendulums.』"
+  },
+  "dialogue.f_intro.01": {
+    "zh-Hans": "『你听，如雷的轰鸣——十三座巨摆同时摆动，像大地上竖立的一座座钟表。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『你聽，如雷的轟鳴——十三座巨擺同時擺動，像大地上豎立的一座座鐘表。』",
+    "en": "『Hear that thunder? Thirteen great pendulums swinging together like clocks planted in the earth.』"
+  },
+  "dialogue.f_intro.02": {
+    "zh-Hans": "『第一道塔脚有安全凹室。站在凹室看完整一轮：四秒一隙，八秒一轮。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『第一道塔腳有安全凹室。站在凹室看完整一輪：四秒一隙，八秒一輪。』",
+    "en": "『Watch a full cycle from the recess at the first tower. Eight seconds per swing, a gap every four.』"
+  },
+  "dialogue.f_rhythm_done.01": {
+    "zh-Hans": "拉绳甲士的号子压过石球的轰鸣：绳索绷紧、浮尘扬起、摆锤回程都在同一个节拍里。你记下了穿摆的节奏。",
+    "zh-Hant": "拉繩甲士的號子壓過石球的轟鳴：繩索繃緊、浮塵揚起、擺錘回程都在同一個節拍裏。你記下了穿擺的節奏。",
+    "en": "The haulers chant above the roar. Ropes strain, dust rises and the stones return on the same beat. You learn the rhythm."
+  },
+  "dialogue.f_cross_1.01": {
+    "zh-Hans": "第一道巨摆线已经穿过。第二道方向更斜，留意塔基石墩和摆球的回程。",
+    "zh-Hant": "第一道巨擺線已經穿過。第二道方向更斜，留意塔基石墩和擺球的回程。",
+    "en": "One line crossed. The second cuts across at an angle. Watch the piers and the return swing."
+  },
+  "dialogue.f_cross_2.01": {
+    "zh-Hans": "两道巨摆线都已穿过：所有摆锤同相，四秒一隙。前面就是王宫洞门。",
+    "zh-Hant": "兩道巨擺線都已穿過：所有擺錘同相，四秒一隙。前面就是王宮洞門。",
+    "en": "Both lines crossed. The stones move together, leaving an opening every four seconds. The palace lies ahead."
+  },
+  "dialogue.f_passed.01": {
+    "zh-Hans": "『穿过同一座钟了。远处那座黑色金字塔，就是纣王的宫殿。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『穿過同一座鍾了。遠處那座黑色金字塔，就是紂王的宮殿。』",
+    "en": "『We've walked through a clock. That black pyramid is King Zhou's palace.』"
+  },
+  "dialogue.f_patrol_low.01": {
+    "zh-Hans": "你低身穿过撑木，眼前是一条绕塔的巡道；士兵拉绳的号子从塔间传来。",
+    "zh-Hant": "你低身穿過撐木，眼前是一條繞塔的巡道；士兵拉繩的號子從塔間傳來。",
+    "en": "You duck under the brace. A patrol path circles the towers. The haulers chant between them."
+  },
+  "dialogue.f_patrol_climb.01": {
+    "zh-Hans": "登上检修台：十三座巨摆同步转向，绳队号子与大地的影子共用一个节拍。摆阵号子记录已记入日志。",
+    "zh-Hant": "登上檢修臺：十三座巨擺同步轉向，繩隊號子與大地的影子共用一個節拍。擺陣號子記錄已記入日誌。",
+    "en": "From the platform you see thirteen stones turn together. Chant and shadow share one beat. Rhythm logged."
+  },
+  "dialogue.f_fail_aid.01": {
+    "zh-Hans": "『两次被摆锤逼回来了。别硬闯——南侧外围巡道有撑木低洞和检修台，改走巡道也能到洞门。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『兩次被擺錘逼回來了。別硬闖——南側外圍巡道有撐木低洞和檢修臺，改走巡道也能到洞門。』",
+    "en": "『Driven back twice? Take the southern patrol path. Duck under the brace and climb the platform to reach the gate.』"
+  },
+  "dialogue.g_outside.01": {
+    "zh-Hans": "『到了。洞口不高，门旁甲士在黑暗里如幽灵般走动。先去殿前通报来意。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『到了。洞口不高，門旁甲士在黑暗裏如幽靈般走動。先去殿前通報來意。』",
+    "en": "『Here we are. Armoured guards drift like ghosts beside the low entrance. Announce us at the gate.』"
+  },
+  "dialogue.g_inside_talk.01": {
+    "zh-Hans": "『先看阴阳图与鼎火。纣王要的是下一个长恒纪元的准确时间。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『先看陰陽圖與鼎火。紂王要的是下一個長恆紀元的準確時間。』",
+    "en": "『Watch the yin-yang diagram and the bronze cauldron. King Zhou wants the exact date of the next long Stable Era.』"
+  },
+  "speaker.73": {
+    "zh-Hans": "门卫",
+    "zh-Hant": "門衛",
+    "en": "Gate Guard"
+  },
+  "dialogue.g_report.01": {
+    "zh-Hans": "『站住。乱纪元里，王宫不是谁都能进的地方。来者何人？』",
+    "speaker": "speaker.73",
+    "zh-Hant": "『站住。亂紀元裏，王宮不是誰都能進的地方。來者何人？』",
+    "en": "『Halt. The palace is closed in a Chaotic Era. Who goes there?』"
+  },
+  "dialogue.g_report.02": {
+    "zh-Hans": "『我是周文王。我将为大王献上一份精确的万年历，请先验证我的预测。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『我是周文王。我將爲大王獻上一份精確的萬年曆，請先驗證我的預測。』",
+    "en": "『I am King Wen of Zhou. I bring a calendar for ten thousand years. Test my predictions first.』"
+  },
+  "speaker.76": {
+    "zh-Hans": "纣王",
+    "zh-Hant": "紂王",
+    "en": "King Zhou"
+  },
+  "dialogue.g_report.03": {
+    "zh-Hans": "『姬昌，我就看看你的阴阳鱼能算出什么。俯身进殿吧。』",
+    "speaker": "speaker.76",
+    "zh-Hant": "『姬昌，我就看看你的陰陽魚能算出什麼。俯身進殿吧。』",
+    "en": "『Ji Chang, let's see what your diagram can tell us. Bow low and enter.』"
+  },
+  "dialogue.g_report_done.01": {
+    "zh-Hans": "门卫侧身让开。矮门上方半落的石闸只留下一道低低的缝——按 C 俯身才能钻过去。",
+    "zh-Hant": "門衛側身讓開。矮門上方半落的石閘只留下一道低低的縫——按 C 俯身才能鑽過去。",
+    "en": "The guard steps aside. A narrow gap remains beneath the stone gate. Press C to crouch."
+  },
+  "dialogue.g_inside_intro.01": {
+    "zh-Hans": "你俯身穿过矮门，身后只剩一小块亮斑。长隧窄而黑，间隔很远才有一枝火炬，脚步声的回响越来越短。",
+    "zh-Hant": "你俯身穿過矮門，身後只剩一小塊亮斑。長隧窄而黑，間隔很遠才有一枝火炬，腳步聲的迴響越來越短。",
+    "en": "You duck inside. Daylight shrinks to a speck. Torches stand far apart. Your footsteps lose their echo."
+  },
+  "dialogue.g_inside_intro.02": {
+    "zh-Hans": "大殿不大，像一座山洞。黑衣的伏羲立在阴影里，苍白的脸仿佛浮在虚空中；青铜鼎火在角落里咕嘟作响。",
+    "zh-Hant": "大殿不大，像一座山洞。黑衣的伏羲立在陰影裏，蒼白的臉彷彿浮在虛空中；青銅鼎火在角落裏咕嘟作響。",
+    "en": "The hall is small as a cave. Fuxi's pale face floats in the shadows. A bronze cauldron bubbles in the corner."
+  },
+  "dialogue.g_prophecy_1.01": {
+    "zh-Hans": "『姬昌，你画下的阴阳鱼与六十四卦，真能算出下一个长恒纪元？』",
+    "speaker": "speaker.76",
+    "zh-Hant": "『姬昌，你畫下的陰陽魚與六十四卦，真能算出下一個長恆紀元？』",
+    "en": "『Ji Chang, can that diagram and your sixty-four hexagrams predict the next long Stable Era?』"
+  },
+  "dialogue.g_prophecy_1.02": {
+    "zh-Hans": "『占卜一：乱纪元，四十一日。请陛下先验证前面的预测。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『占卜一：亂紀元，四十一日。請陛下先驗證前面的預測。』",
+    "en": "『First reading. Forty-one days of chaos. Your Majesty, test my early predictions.』"
+  },
+  "dialogue.g_prophecy_2.01": {
+    "zh-Hans": "『占卜二：恒纪元，五日。殿顶方孔的光斑会变得规则。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『占卜二：恆紀元，五日。殿頂方孔的光斑會變得規則。』",
+    "en": "『Second reading. Five stable days. Light through the roof will follow a pattern.』"
+  },
+  "dialogue.g_prophecy_2.02": {
+    "zh-Hans": "『继续看。若日光按时辰射入，便算你首验属实。』",
+    "speaker": "speaker.76",
+    "zh-Hant": "『繼續看。若日光按時辰射入，便算你首驗屬實。』",
+    "en": "『Watch. If the light comes on time, your first trial is passed.』"
+  },
+  "dialogue.g_prophecy_3.01": {
+    "zh-Hans": "『占卜三：乱纪元，二十三日。沙漏翻动，光斑又将紊乱。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『占卜三：亂紀元，二十三日。沙漏翻動，光斑又將紊亂。』",
+    "en": "『Third reading. Twenty-three days of chaos. As the glass turns, the light will wander.』"
+  },
+  "dialogue.g_prophecy_3.02": {
+    "zh-Hans": "伏羲立在鼎火阴影里，苍白的面孔没有表情。黑衣人影与墙壁融在一起。",
+    "zh-Hant": "伏羲立在鼎火陰影裏，蒼白的面孔沒有表情。黑衣人影與牆壁融在一起。",
+    "en": "Fuxi stands impassive in the firelight. His black robes blend into the wall."
+  },
+  "dialogue.g_prophecy_4.01": {
+    "zh-Hans": "『占卜四：恒纪元，十八日。殿顶光斑会再次遵循精确节拍。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『占卜四：恆紀元，十八日。殿頂光斑會再次遵循精確節拍。』",
+    "en": "『Fourth reading. Eighteen stable days. The light will keep time again.』"
+  },
+  "dialogue.g_prophecy_4.02": {
+    "zh-Hans": "『一百二十次沙漏翻动，光斑果然规则了。』",
+    "speaker": "speaker.76",
+    "zh-Hant": "『一百二十次沙漏翻動，光斑果然規則了。』",
+    "en": "『The glass has turned a hundred and twenty times. The light is regular indeed.』"
+  },
+  "dialogue.g_prophecy_5.01": {
+    "zh-Hans": "『占卜五：乱纪元，八日。此后长恒纪元将至。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『占卜五：亂紀元，八日。此後長恆紀元將至。』",
+    "en": "『Fifth reading. Eight days of chaos. Then a long Stable Era.』"
+  },
+  "dialogue.g_prophecy_5.02": {
+    "zh-Hans": "『八日无光，便看你的万年历是否真能换来春天。』",
+    "speaker": "speaker.76",
+    "zh-Hant": "『八日無光，便看你的萬年曆是否真能換來春天。』",
+    "en": "『Eight days without light. We'll see if your calendar can bring us spring.』"
+  },
+  "dialogue.g_prophecy_6.01": {
+    "zh-Hans": "『占卜六：长恒纪元，三年九个月——气候温暖，是黄金纪元！』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『占卜六：長恆紀元，三年九個月——氣候溫暖，是黃金紀元！』",
+    "en": "『Sixth reading. Three years and nine months of warmth and stability. A golden age!』"
+  },
+  "dialogue.g_prophecy_6.02": {
+    "zh-Hans": "『姬昌，我将为你树起一座比宫殿还高的丰碑。传令——浸泡！』",
+    "speaker": "speaker.76",
+    "zh-Hant": "『姬昌，我將爲你樹起一座比宮殿還高的豐碑。傳令——浸泡！』",
+    "en": "『Ji Chang, I'll raise you a monument taller than this palace. Give the order! Rehydrate!』"
+  },
+  "dialogue.g_prophecy_done.01": {
+    "zh-Hans": "浸泡令响彻大殿。按 C 俯身，沿原路退出矮门；洞外已从黑夜化作晴昼，冰湖化开。",
+    "zh-Hant": "浸泡令響徹大殿。按 C 俯身，沿原路退出矮門；洞外已從黑夜化作晴晝，冰湖化開。",
+    "en": "The order echoes through the hall. Press C and duck back outside. Night has turned to day. The lake is thawing."
+  },
+  "dialogue.g_exit.01": {
+    "zh-Hans": "你俯身钻出矮门。正午的太阳当空照耀，风里有春天的气息；干仓坡道挤满了人，皮卷被一捆捆投向解冻的浸泡湖。",
+    "zh-Hant": "你俯身鑽出矮門。正午的太陽當空照耀，風裏有春天的氣息；乾倉坡道擠滿了人，皮卷被一捆捆投向解凍的浸泡湖。",
+    "en": "You emerge into the noon sun. Spring is in the wind. Crowds fill the ramp, casting bundles of skins into the thawing lake."
+  },
+  "dialogue.h_shore.01": {
+    "zh-Hans": "『干仓石阶就在湖边。先把皮卷搬进仓，再去看岸边那卷带双结的皮卷。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『乾倉石階就在湖邊。先把皮卷搬進倉，再去看岸邊那捲帶雙結的皮卷。』",
+    "en": "『The storehouse steps are by the lake. Carry the skins inside, then look for the roll with two knots.』"
+  },
+  "dialogue.h_inspect.01": {
+    "zh-Hans": "你拨开岸边潮湿的砂石：一卷落满灰尘的皮卷上系着两个熟悉的结，是周文王的追随者。卷皮干裂，却仍有一丝起伏。",
+    "zh-Hant": "你撥開岸邊潮溼的砂石：一卷落滿灰塵的皮捲上繫着兩個熟悉的結，是周文王的追隨者。卷皮乾裂，卻仍有一絲起伏。",
+    "en": "You brush wet grit from a dusty roll. Two familiar knots. King Wen's follower. The cracked skin still stirs."
+  },
+  "dialogue.h_revive.01": {
+    "zh-Hans": "你把清水送到他嘴边。干裂的卷皮重新舒展开来，手指慢慢抓住岸石……",
+    "zh-Hant": "你把清水送到他嘴邊。乾裂的卷皮重新舒展開來，手指慢慢抓住岸石……",
+    "en": "You bring water to his lips. The skin unfolds. Slowly, his fingers curl around a stone..."
+  },
+  "dialogue.h_revive.02": {
+    "zh-Hans": "『我们……到朝歌了吗？』",
+    "speaker": "speaker.2",
+    "zh-Hant": "『我們……到朝歌了嗎？』",
+    "en": "『Are we... in Chaoge?』"
+  },
+  "dialogue.h_after_revive.01": {
+    "zh-Hans": "『第八夜了。到干仓广场中央去，和所有人一起等日出吧。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『第八夜了。到乾倉廣場中央去，和所有人一起等日出吧。』",
+    "en": "『It's the eighth night. Join the others in the square to wait for dawn.』"
+  },
+  "dialogue.h_after_celebration.01": {
+    "zh-Hans": "『太阳没有升起来……回王宫洞门，我要向大王复命。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『太陽沒有升起來……回王宮洞門，我要向大王覆命。』",
+    "en": "『The sun hasn't risen... Back to the palace. I must report to the king.』"
+  },
+  "dialogue.h_celebrate.01": {
+    "zh-Hans": "第八夜，大地上的篝火比天上的星星都密，人们彻夜狂欢，迎接日出后的新生活。",
+    "zh-Hant": "第八夜，大地上的篝火比天上的星星都密，人們徹夜狂歡，迎接日出後的新生活。",
+    "en": "On the eighth night, fires outnumber the stars. The revels last until dawn, when a new life is to begin."
+  },
+  "dialogue.h_celebrate.02": {
+    "zh-Hans": "但计时器指向的日出时刻已过，各个方向的地平线仍是漆黑一片。",
+    "zh-Hant": "但計時器指向的日出時刻已過，各個方向的地平線仍是漆黑一片。",
+    "en": "The clock marks sunrise. The horizon is black in every direction."
+  },
+  "dialogue.h_final_1.01": {
+    "zh-Hans": "『请大王相信我，这只是暂时的！我看到了宇宙中的阳在聚集，太阳就要升起来了，恒纪元和春天将继续！』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『請大王相信我，這只是暫時的！我看到了宇宙中的陽在聚集，太陽就要升起來了，恆紀元和春天將繼續！』",
+    "en": "『Believe me, Your Majesty! I see yang gathering in the universe. The sun will rise. Spring and the Stable Era will go on!』"
+  },
+  "dialogue.h_final_1.02": {
+    "zh-Hans": "『还是把鼎烧上吧。』",
+    "speaker": "speaker.76",
+    "zh-Hant": "『還是把鼎燒上吧。』",
+    "en": "『Light the cauldron again.』"
+  },
+  "speaker.105": {
+    "zh-Hans": "大臣",
+    "zh-Hant": "大臣",
+    "en": "Minister"
+  },
+  "dialogue.h_final_2.01": {
+    "zh-Hans": "『大王！大王！天上，天上有三颗飞星！！』",
+    "speaker": "speaker.105",
+    "zh-Hant": "『大王！大王！天上，天上有三顆飛星！！』",
+    "en": "『Your Majesty! There are three flying stars in the sky!』"
+  },
+  "dialogue.h_final_2.02": {
+    "zh-Hans": "『姬昌啊，告诉他，出现三颗飞星意味着什么。』",
+    "speaker": "speaker.76",
+    "zh-Hant": "『姬昌啊，告訴他，出現三顆飛星意味着什麼。』",
+    "en": "『Ji Chang, tell him what three flying stars mean.』"
+  },
+  "dialogue.h_final_2.03": {
+    "zh-Hans": "『这意味着漫长的严寒岁月，冷得能把石头冻成粉末。』",
+    "speaker": "speaker.4",
+    "zh-Hant": "『這意味着漫長的嚴寒歲月，冷得能把石頭凍成粉末。』",
+    "en": "『A winter so long and cold that stone will freeze to dust.』"
+  },
+  "dialogue.h_final_2.04": {
+    "zh-Hans": "『脱水——』",
+    "speaker": "speaker.76",
+    "zh-Hant": "『脫水——』",
+    "en": "『Dehydrate!』"
+  },
+  "dialogue.h_final_3.01": {
+    "zh-Hans": "洞门上方亮起 exit 标志。你随人群穿过洞门和长隧来到金字塔外：黑夜里大雪纷飞，刺骨的寒冷使人打了个冷战。",
+    "zh-Hant": "洞門上方亮起 exit 標誌。你隨人羣穿過洞門和長隧來到金字塔外：黑夜裏大雪紛飛，刺骨的寒冷使人打了個冷戰。",
+    "en": "An exit sign lights up. You follow the crowd through the tunnel. Snow lashes the pyramid in the bitter dark."
+  },
+  "dialogue.ending.01": {
+    "zh-Hans": "十天后，雪仍在下，雪片大而厚重，像是凝结的黑暗——那是二氧化碳干冰。",
+    "zh-Hant": "十天後，雪仍在下，雪片大而厚重，像是凝結的黑暗——那是二氧化碳乾冰。",
+    "en": "Ten days later, thick flakes fall like frozen darkness. Solid carbon dioxide."
+  },
+  "dialogue.ending.02": {
+    "zh-Hans": "又过十天，雪花薄而透明，在微光中呈淡蓝色——那是凝固的氧和氮，大气层正在绝对零度中消失。",
+    "zh-Hant": "又過十天，雪花薄而透明，在微光中呈淡藍色——那是凝固的氧和氮，大氣層正在絕對零度中消失。",
+    "en": "Ten more days. Thin, translucent flakes glow pale blue. Oxygen and nitrogen freeze as the atmosphere falls away."
+  },
+  "dialogue.ending.03": {
+    "zh-Hans": "金字塔被雪埋住：最下层是水的雪，中层是干冰的雪，上层是固态氧、氮的雪。",
+    "zh-Hant": "金字塔被雪埋住：最下層是水的雪，中層是乾冰的雪，上層是固態氧、氮的雪。",
+    "en": "Snow buries the pyramid. Water below, dry ice above it, then solid oxygen and nitrogen."
+  },
+  "dialogue.ending.04": {
+    "zh-Hans": "这一夜持续了四十八年，第 137 号文明在严寒中毁灭了，该文明进化至战国层次。文明的种子仍在，它将重新启动，欢迎您再次登录。",
+    "zh-Hant": "這一夜持續了四十八年，第 137 號文明在嚴寒中毀滅了，該文明進化至戰國層次。文明的種子仍在，它將重新啓動，歡迎您再次登錄。",
+    "en": "Night lasted forty-eight years. Civilization 137 perished in the cold at the Warring States stage. Its seed remains. It will begin again."
+  },
+  "day.1": {
+    "zh-Hans": "浸泡第 1 日：湖岸第一排火塘亮起，人们把皮卷抬出干仓，奔向浅水。",
+    "zh-Hant": "浸泡第 1 日：湖岸第一排火塘亮起，人們把皮卷擡出乾倉，奔向淺水。",
+    "en": "Day 1. Fires line the shore. People haul skins from the storehouse to the shallows."
+  },
+  "day.2": {
+    "zh-Hans": "浸泡第 2 日：搬运的号子从湖岸传到圆仓广场，第一批脱水人从齐腰深的水里站了起来。",
+    "zh-Hant": "浸泡第 2 日：搬運的號子從湖岸傳到圓倉廣場，第一批脫水人從齊腰深的水裏站了起來。",
+    "en": "Day 2. Chants reach the square. The first rehydrated people stand waist-deep in water."
+  },
+  "day.3": {
+    "zh-Hans": "浸泡第 3 日：湖岸脚印越铺越密，有人举着缺了指头的手哭喊，又被人群拥着奔向干仓。",
+    "zh-Hant": "浸泡第 3 日：湖岸腳印越鋪越密，有人舉着缺了指頭的手哭喊，又被人羣擁着奔向乾倉。",
+    "en": "Day 3. Footprints cover the shore. Someone cries out, raising a hand with missing fingers. The crowd carries them away."
+  },
+  "day.4": {
+    "zh-Hans": "浸泡第 4 日：每天二十小时的日出日落准确得让人安心，火塘一晚比一晚密。",
+    "zh-Hant": "浸泡第 4 日：每天二十小時的日出日落準確得讓人安心，火塘一晚比一晚密。",
+    "en": "Day 4. Sunrise and sunset keep a reassuring twenty-hour cycle. More fires burn each night."
+  },
+  "day.5": {
+    "zh-Hans": "浸泡第 5 日：坡道上挤满了人，干仓门口的石阶被脚步磨得发亮。",
+    "zh-Hant": "浸泡第 5 日：坡道上擠滿了人，乾倉門口的石階被腳步磨得發亮。",
+    "en": "Day 5. Crowds pack the ramp. Feet polish the stone steps to a shine."
+  },
+  "day.6": {
+    "zh-Hans": "浸泡第 6 日：风里有了春天的气息，所有人都在赞美太阳、赞美掌管宇宙的诸神。",
+    "zh-Hant": "浸泡第 6 日：風裏有了春天的氣息，所有人都在讚美太陽、讚美掌管宇宙的諸神。",
+    "en": "Day 6. Spring is in the air. Everyone praises the sun and the gods of the universe."
+  },
+  "day.7": {
+    "zh-Hans": "浸泡第 7 日：你认出了岸边那卷带双结的皮卷——那是周文王的追随者。",
+    "zh-Hant": "浸泡第 7 日：你認出了岸邊那捲帶雙結的皮卷——那是周文王的追隨者。",
+    "en": "Day 7. You recognize the two knots on the roll by the lake. King Wen's follower."
+  },
+  "day.8": {
+    "zh-Hans": "浸泡第 8 日：大地上的篝火比天上的星星都密，所有人彻夜狂欢，等待日出后的新生活。",
+    "zh-Hant": "浸泡第 8 日：大地上的篝火比天上的星星都密，所有人徹夜狂歡，等待日出後的新生活。",
+    "en": "Day 8. Fires outnumber the stars. Everyone celebrates through the night, waiting for a new life at dawn."
+  },
+  "region.dawn.name": {
+    "zh-Hans": "灰白曙光",
+    "zh-Hant": "灰白曙光",
+    "en": "Pale Dawn"
+  },
+  "region.dawn.sub": {
+    "zh-Hans": "初生石坡 · 两人剪影",
+    "zh-Hant": "初生石坡 · 兩人剪影",
+    "en": "A rocky slope · Two silhouettes"
+  },
+  "region.dawn.desc": {
+    "zh-Hans": "顺着冻土上的脚印与两道剪影，追上周文王与追随者。风里只有薄薄的天光和远处的雷声。",
+    "zh-Hant": "順着凍土上的腳印與兩道剪影，追上周文王與追隨者。風裏只有薄薄的天光和遠處的雷聲。",
+    "en": "Follow the tracks across frozen ground to King Wen and his follower. Faint light and thunder linger in the wind."
+  },
+  "region.tree.name": {
+    "zh-Hans": "枯树火场",
+    "zh-Hant": "枯樹火場",
+    "en": "Dead Tree Camp"
+  },
+  "region.tree.sub": {
+    "zh-Hans": "枯树 · 熄灭的火塘",
+    "zh-Hant": "枯樹 · 熄滅的火塘",
+    "en": "A dead tree · A cold hearth"
+  },
+  "region.tree.desc": {
+    "zh-Hans": "半人高的木箱里，细沙正一层层漏过五层方格。枯树下还剩一塘余烬，拾柴、打火，暖一暖冻僵的手。",
+    "zh-Hant": "半人高的木箱裏，細沙正一層層漏過五層方格。枯樹下還剩一塘餘燼，拾柴、打火，暖一暖凍僵的手。",
+    "en": "Sand sifts through five chambers. Gather kindling under the tree and strike a fire to warm your hands."
+  },
+  "region.rock.name": {
+    "zh-Hans": "缩影岩",
+    "zh-Hant": "縮影巖",
+    "en": "Shadow Rock"
+  },
+  "region.rock.sub": {
+    "zh-Hans": "低岩投影 · 岩后两条足迹",
+    "zh-Hant": "低巖投影 · 巖後兩條足跡",
+    "en": "A shrinking shadow · Two trails"
+  },
+  "region.rock.desc": {
+    "zh-Hans": "低岩只遮得住一面。太阳爬过岩顶前，先选好新的影子——岩后留着两条脚印，通向断层上下两路。",
+    "zh-Hant": "低巖只遮得住一面。太陽爬過巖頂前，先選好新的影子——巖後留着兩條腳印，通向斷層上下兩路。",
+    "en": "Pick your next shelter before the sun clears the rock. Two trails lead to the upper and lower crossings."
+  },
+  "region.camp.name": {
+    "zh-Hans": "石窗营地",
+    "zh-Hant": "石窗營地",
+    "en": "Stone Window Camp"
+  },
+  "region.camp.sub": {
+    "zh-Hans": "石窗后的火点 · 避热湖浅滩",
+    "zh-Hant": "石窗後的火點 · 避熱湖淺灘",
+    "en": "Fire beyond the arch · Shallows"
+  },
+  "region.camp.desc": {
+    "zh-Hans": "天然石窗框住营火，也框住崖下的冰沟。上路贴壁横移，下路沿冰沟绕行，两条路都看得见石窗里的火光。",
+    "zh-Hant": "天然石窗框住營火，也框住崖下的冰溝。上路貼壁橫移，下路沿冰溝繞行，兩條路都看得見石窗裏的火光。",
+    "en": "A natural arch frames the fire and the gully below. Follow the cliff above or the ice below. Both routes overlook the flames."
+  },
+  "region.stars.name": {
+    "zh-Hans": "双星台地",
+    "zh-Hant": "雙星臺地",
+    "en": "Twin Star Terrace"
+  },
+  "region.stars.sub": {
+    "zh-Hans": "一对移动星盘 · 风蚀鞍部",
+    "zh-Hant": "一對移動星盤 · 風蝕鞍部",
+    "en": "Twin discs · A windswept saddle"
+  },
+  "region.stars.desc": {
+    "zh-Hans": "台地高踞湖东，风蚀鞍部把风声拉成长鸣。把两次观测叠在同一块石刻基线上——固定星点重合，两个亮盘已经移位。",
+    "zh-Hant": "臺地高踞湖東，風蝕鞍部把風聲拉成長鳴。把兩次觀測疊在同一塊石刻基線上——固定星點重合，兩個亮盤已經移位。",
+    "en": "East of the lake, align two sightings on the same carved line. The fixed stars coincide. Two bright discs have shifted."
+  },
+  "region.pendulum.name": {
+    "zh-Hans": "巨摆外环",
+    "zh-Hant": "巨擺外環",
+    "en": "Pendulum Ring"
+  },
+  "region.pendulum.sub": {
+    "zh-Hans": "塔脚甲士 · 塔影间的宫门火点",
+    "zh-Hant": "塔腳甲士 · 塔影間的宮門火點",
+    "en": "Tower guards · Palace fires"
+  },
+  "region.pendulum.desc": {
+    "zh-Hans": "十余座巨塔立于同一片洼地，石球以同一节律掠过地面。号子、绳响与摆锤回程共用相位，八秒一轮，四秒一隙。",
+    "zh-Hant": "十餘座巨塔立於同一片窪地，石球以同一節律掠過地面。號子、繩響與擺錘回程共用相位，八秒一輪，四秒一隙。",
+    "en": "Thirteen towers stand in a hollow. Chants, ropes and stones keep time. Eight seconds a cycle, a gap every four."
+  },
+  "region.gate.name": {
+    "zh-Hans": "王宫洞门",
+    "zh-Hant": "王宮洞門",
+    "en": "Palace Gate"
+  },
+  "region.gate.sub": {
+    "zh-Hans": "矮洞门 · 黑暗中的鼎火 · 正午湖光",
+    "zh-Hant": "矮洞門 · 黑暗中的鼎火 · 正午湖光",
+    "en": "Low passage · Bronze fire · Noon light"
+  },
+  "region.gate.desc": {
+    "zh-Hans": "金字塔南角的门洞低得需要俯身。穿过长隧，黑暗尽头是青铜鼎火；殿顶方孔会在正午漏下一束湖光。",
+    "zh-Hant": "金字塔南角的門洞低得需要俯身。穿過長隧，黑暗盡頭是青銅鼎火；殿頂方孔會在正午漏下一束湖光。",
+    "en": "Duck through the south entrance. A cauldron burns at the end of the tunnel. At noon a shaft of lake light enters the roof."
+  },
+  "region.store.name": {
+    "zh-Hans": "干仓湖岸",
+    "zh-Hant": "乾倉湖岸",
+    "en": "Storehouse Shore"
+  },
+  "region.store.sub": {
+    "zh-Hans": "湖岸石仓 · 庆典 · 雪埋金字塔",
+    "zh-Hant": "湖岸石倉 · 慶典 · 雪埋金字塔",
+    "en": "Stone vaults · A feast · Snowfall"
+  },
+  "region.store.desc": {
+    "zh-Hans": "浸泡湖东岸的长仓与坡道，庆典的火盆一晚比一晚密。八天之后，雪会从水、干冰一路埋到金字塔顶。",
+    "zh-Hant": "浸泡湖東岸的長倉與坡道，慶典的火盆一晚比一晚密。八天之後，雪會從水、乾冰一路埋到金字塔頂。",
+    "en": "Braziers multiply on the eastern shore. After eight days, snow and dry ice will bury the pyramid."
+  },
+  "route.gold.name": {
+    "zh-Hans": "建议首通（金线）",
+    "zh-Hant": "建議首通（金線）",
+    "en": "Main path"
+  },
+  "route.altLower.name": {
+    "zh-Hans": "下层 · 冰沟",
+    "zh-Hant": "下層 · 冰溝",
+    "en": "Lower gully"
+  },
+  "route.altRidge.name": {
+    "zh-Hans": "旧仓脊线",
+    "zh-Hant": "舊倉脊線",
+    "en": "Storehouse ridge"
+  },
+  "route.altPatrol.name": {
+    "zh-Hans": "避摆巡道",
+    "zh-Hant": "避擺巡道",
+    "en": "Patrol path"
+  },
+  "route.unlockLadder.name": {
+    "zh-Hans": "绳梯捷径",
+    "zh-Hant": "繩梯捷徑",
+    "en": "Rope ladder"
+  },
+  "route.unlockRidge.name": {
+    "zh-Hans": "湖西回营",
+    "zh-Hant": "湖西回營",
+    "en": "West return"
+  },
+  "route.unlockTransport.name": {
+    "zh-Hans": "运卷道",
+    "zh-Hant": "運卷道",
+    "en": "Supply path"
+  },
+  "sky.dusk.name": {
+    "zh-Hans": "乱纪元 · 暮",
+    "zh-Hant": "亂紀元 · 暮",
+    "en": "Chaotic Era · Dusk"
+  },
+  "sky.night.name": {
+    "zh-Hans": "寒夜",
+    "zh-Hant": "寒夜",
+    "en": "Cold Night"
+  },
+  "sky.heat.name": {
+    "zh-Hans": "大太阳 · 酷热",
+    "zh-Hant": "大太陽 · 酷熱",
+    "en": "Great Sun · Heat"
+  },
+  "sky.blue.name": {
+    "zh-Hans": "恒纪元 · 蓝日",
+    "zh-Hant": "恆紀元 · 藍日",
+    "en": "Stable Era · Blue Sun"
+  },
+  "ui.158": {
+    "zh-Hans": "第 137 号文明  ·  地形与海拔",
+    "zh-Hant": "第 137 號文明  ·  地形與海拔",
+    "en": "Civilization 137 · Relief"
+  },
+  "ui.159": {
+    "zh-Hans": "第 137 号文明  ·  朝歌星图",
+    "zh-Hant": "第 137 號文明  ·  朝歌星圖",
+    "en": "Civilization 137 · Star Chart"
+  },
+  "ui.160": {
+    "zh-Hans": "朝歌星图",
+    "zh-Hant": "朝歌星圖",
+    "en": "Chaoge"
+  },
+  "ui.161": {
+    "zh-Hans": "主线刻痕",
+    "zh-Hant": "主線刻痕",
+    "en": "Main route"
+  },
+  "ui.162": {
+    "zh-Hans": "侧径",
+    "zh-Hant": "側徑",
+    "en": "Trail"
+  },
+  "ui.163": {
+    "zh-Hans": "湖泊",
+    "zh-Hant": "湖泊",
+    "en": "Lake"
+  },
+  "ui.164": {
+    "zh-Hans": "所在",
+    "zh-Hant": "所在",
+    "en": "You"
+  },
+  "ui.165": {
+    "zh-Hans": "未访地标",
+    "zh-Hant": "未訪地標",
+    "en": "Unknown"
+  },
+  "ui.166": {
+    "zh-Hans": "左键",
+    "zh-Hant": "左鍵",
+    "en": "LMB"
+  },
+  "ui.167": {
+    "zh-Hans": "右键",
+    "zh-Hant": "右鍵",
+    "en": "RMB"
+  },
+  "ui.168": {
+    "zh-Hans": "关闭",
+    "zh-Hant": "關閉",
+    "en": "Close"
+  },
+  "ui.169": {
+    "zh-Hans": "选择",
+    "zh-Hant": "選擇",
+    "en": "Select"
+  },
+  "ui.170": {
+    "zh-Hans": "标记",
+    "zh-Hant": "標記",
+    "en": "Mark"
+  },
+  "ui.171": {
+    "zh-Hans": "星轨图层",
+    "zh-Hant": "星軌圖層",
+    "en": "Orbit"
+  },
+  "ui.172": {
+    "zh-Hans": "地形图层",
+    "zh-Hant": "地形圖層",
+    "en": "Relief"
+  },
+  "ui.173": {
+    "zh-Hans": "已访  %d/8",
+    "zh-Hant": "已訪  %d/8",
+    "en": "Visited  %d/8"
+  },
+  "ui.174": {
+    "zh-Hans": "当前目标：",
+    "zh-Hant": "當前目標：",
+    "en": "Objective: "
+  },
+  "ui.175": {
+    "zh-Hans": "天象 · %s    |    浸泡湖  解冻 %d%%    |    %s",
+    "zh-Hant": "天象 · %s    |    浸泡湖  解凍 %d%%    |    %s",
+    "en": "Sky · %s    |    Lake thaw %d%%    |    %s"
+  },
+  "ui.176": {
+    "zh-Hans": "地形观测",
+    "zh-Hant": "地形觀測",
+    "en": "Terrain"
+  },
+  "ui.177": {
+    "zh-Hans": "地标档案",
+    "zh-Hant": "地標檔案",
+    "en": "Landmark"
+  },
+  "ui.178": {
+    "zh-Hans": "再选传送",
+    "zh-Hant": "再選傳送",
+    "en": "Travel"
+  },
+  "ui.179": {
+    "zh-Hans": "石窗后仍有火点，浅滩方向热暴露较高。",
+    "zh-Hant": "石窗後仍有火點，淺灘方向熱暴露較高。",
+    "en": "Fire still burns beyond the arch. The shallows are hotter."
+  },
+  "ui.180": {
+    "zh-Hans": "海拔  %+.0fm",
+    "zh-Hant": "海拔  %+.0fm",
+    "en": "Elev. %+.0fm"
+  },
+  "ui.181": {
+    "zh-Hans": "未能到达安全点，请重试",
+    "zh-Hant": "未能到達安全點，請重試",
+    "en": "Could not reach safety. Try again."
+  },
+  "ui.182": {
+    "zh-Hans": "失温昏迷",
+    "zh-Hant": "失溫昏迷",
+    "en": "Hypothermia"
+  },
+  "ui.183": {
+    "zh-Hans": "体温已降至极限。确认后将返回安全点。",
+    "zh-Hant": "體溫已降至極限。確認後將返回安全點。",
+    "en": "Your body temperature is critical. Return to safety?"
+  },
+  "ui.184": {
+    "zh-Hans": "传送到安全点",
+    "zh-Hant": "傳送到安全點",
+    "en": "Return to safety"
+  },
+  "ui.185": {
+    "zh-Hans": "正在连接记录系统",
+    "zh-Hant": "正在連接記錄系統",
+    "en": "Connecting to records"
+  },
+  "ui.186": {
+    "zh-Hans": "第 137 号文明    /    观测记录",
+    "zh-Hant": "第 137 號文明    /    觀測記錄",
+    "en": "Civilization 137 / Records"
+  },
+  "ui.187": {
+    "zh-Hans": "正在等待场景就绪",
+    "zh-Hant": "正在等待場景就緒",
+    "en": "Preparing scene"
+  },
+  "ui.188": {
+    "zh-Hans": "旅程菜单",
+    "zh-Hant": "旅程菜單",
+    "en": "Journey"
+  },
+  "ui.189": {
+    "zh-Hans": "第 137 号文明     /     朝歌之路",
+    "zh-Hant": "第 137 號文明     /     朝歌之路",
+    "en": "Civilization 137 / Road to Chaoge"
+  },
+  "ui.190": {
+    "zh-Hans": "确认",
+    "zh-Hant": "確認",
+    "en": "Confirm"
+  },
+  "ui.191": {
+    "zh-Hans": "左右键",
+    "zh-Hant": "左右鍵",
+    "en": "Left/Right"
+  },
+  "ui.192": {
+    "zh-Hans": "调整",
+    "zh-Hant": "調整",
+    "en": "Adjust"
+  },
+  "ui.193": {
+    "zh-Hans": "返回",
+    "zh-Hant": "返回",
+    "en": "Back"
+  },
+  "ui.194": {
+    "zh-Hans": "上下键",
+    "zh-Hant": "上下鍵",
+    "en": "Up/Down"
+  },
+  "ui.195": {
+    "zh-Hans": "正在同步星图",
+    "zh-Hant": "正在同步星圖",
+    "en": "Syncing chart"
+  },
+  "cg.196": {
+    "zh-Hans": "冷啊。",
+    "zh-Hant": "冷啊。",
+    "en": "So cold.",
+    "speaker": "speaker.4",
+    "start": 41.25,
+    "end": 42.86
+  },
+  "cg.197": {
+    "zh-Hans": "天都亮了，再走一会儿就暖和了。",
+    "zh-Hant": "天都亮了，再走一會兒就暖和了。",
+    "en": "It's light already. Keep walking. You'll warm up.",
+    "speaker": "speaker.0",
+    "start": 45.25,
+    "end": 48.88
+  },
+  "cg.198": {
+    "zh-Hans": "你怎么知道，太阳就快出来了？",
+    "zh-Hant": "你怎麼知道，太陽就快出來了？",
+    "en": "How do you know the sun's about to rise?",
+    "speaker": "speaker.2",
+    "start": 52.35,
+    "end": 57.1
+  },
+  "cg.199": {
+    "zh-Hans": "这是乱纪元。",
+    "zh-Hant": "這是亂紀元。",
+    "en": "This is a Chaotic Era.",
+    "speaker": "speaker.4",
+    "start": 64.02,
+    "end": 65.93
+  },
+  "cg.200": {
+    "zh-Hans": "天亮了，太阳也未必肯出来。",
+    "zh-Hant": "天亮了，太陽也未必肯出來。",
+    "en": "Daybreak doesn't mean the sun will rise.",
+    "speaker": "speaker.4",
+    "start": 68.16,
+    "end": 71.99
+  },
+  "cg.201": {
+    "zh-Hans": "那你们怎么知道，过了多久？",
+    "zh-Hant": "那你們怎麼知道，過了多久？",
+    "en": "Then how do you tell how much time has passed?",
+    "speaker": "speaker.0",
+    "start": 85.05,
+    "end": 90.18
+  },
+  "cg.202": {
+    "zh-Hans": "跳过",
+    "zh-Hant": "跳過",
+    "en": "Skip"
+  },
+  "FireRulesMath.203": {
+    "zh-Hans": "其他火源",
+    "zh-Hant": "其他火源",
+    "en": "Other fire"
+  },
+  "FireRulesMath.204": {
+    "zh-Hans": "仅胸口暖",
+    "zh-Hant": "僅胸口暖",
+    "en": "Chest only"
+  },
+  "FireRulesMath.205": {
+    "zh-Hans": "侧身半暖",
+    "zh-Hant": "側身半暖",
+    "en": "Side warmth"
+  },
+  "FireRulesMath.206": {
+    "zh-Hans": "背火回暖",
+    "zh-Hant": "背火回暖",
+    "en": "Back to fire"
+  },
+  "FireRulesMath.207": {
+    "zh-Hans": "背风蹲伏 · 最暖",
+    "zh-Hant": "背風蹲伏 · 最暖",
+    "en": "Sheltered crouch · Warmest"
+  },
+  "FireRulesMath.208": {
+    "zh-Hans": "未靠火",
+    "zh-Hant": "未靠火",
+    "en": "Away from fire"
+  },
+  "ActionRules.needWood": {
+    "zh-Hans": "碎柴不足：在火场周围拾取 3 捆碎柴。",
+    "zh-Hant": "碎柴不足：在火場周圍拾取 3 捆碎柴。",
+    "en": "Gather 3 bundles of kindling near the hearth."
+  },
+  "ActionRules.sparkFirst": {
+    "zh-Hans": "火镰第 1 次打火：只迸出几粒火星，引火物没着（再按 E 打一次）",
+    "zh-Hant": "火鐮第 1 次打火：只迸出幾粒火星，引火物沒着（再按 E 打一次）",
+    "en": "First strike. A few sparks. Press E again."
+  },
+  "ActionRules.sparkSecond": {
+    "zh-Hans": "火镰第 2 次打火：火星一闪即灭——只差最后一次！",
+    "zh-Hant": "火鐮第 2 次打火：火星一閃即滅——只差最後一次！",
+    "en": "Second strike. One more!"
+  },
+  "ActionRules.ignite": {
+    "zh-Hans": "第 3 次打火点燃引火物！转身背火、按 C 蹲下或到背风侧（火堆东南）回暖更快",
+    "zh-Hant": "第 3 次打火點燃引火物！轉身背火、按 C 蹲下或到背風側（火堆東南）回暖更快",
+    "en": "Fire lit! Turn away, crouch with C or shelter southeast of the fire to warm up faster."
+  },
+  "ActionRules.ladder": {
+    "zh-Hans": "攀住绳梯，沿崖壁向上/向下…",
+    "zh-Hant": "攀住繩梯，沿崖壁向上/向下…",
+    "en": "Climbing the rope ladder..."
+  },
+  "ActionRules.vault": {
+    "zh-Hans": "撑住岩唇翻越…",
+    "zh-Hant": "撐住巖脣翻越…",
+    "en": "Mantling the ledge..."
+  },
+  "ActionRules.climb": {
+    "zh-Hans": "抓住岩缝上攀…",
+    "zh-Hant": "抓住巖縫上攀…",
+    "en": "Climbing the cleft..."
+  },
+  "ActionRules.patrol": {
+    "zh-Hans": "借撑木攀上检修台…",
+    "zh-Hant": "借撐木攀上檢修臺…",
+    "en": "Climbing to the platform..."
+  },
+  "ActionRules.blocked": {
+    "zh-Hans": "门卫：摆阵的号子尚未走通——先回 F 穿过两道巨摆线，或走南侧外围巡道。",
+    "zh-Hant": "門衛：擺陣的號子尚未走通——先回 F 穿過兩道巨擺線，或走南側外圍巡道。",
+    "en": "Guard: Cross both lines at F or take the southern patrol path first."
+  },
+  "ActionRules.audienceOne": {
+    "zh-Hans": "回殿复命（1/3）· 周文王跪求纣王（E 继续）",
+    "zh-Hant": "回殿覆命（1/3）· 周文王跪求紂王（E 繼續）",
+    "en": "Audience 1/3 · King Wen pleads with the king (E)"
+  },
+  "ActionRules.audienceTwo": {
+    "zh-Hans": "回殿复命（2/3）· 三颗飞星与脱水令（E 继续）",
+    "zh-Hant": "回殿覆命（2/3）· 三顆飛星與脫水令（E 繼續）",
+    "en": "Audience 2/3 · Three stars and the order to dehydrate (E)"
+  },
+  "ActionRules.shade": {
+    "zh-Hans": "先在 C 缩影岩完成两段换影（旧影→过顶→新影），再观测双星。",
+    "zh-Hant": "先在 C 縮影巖完成兩段換影（舊影→過頂→新影），再觀測雙星。",
+    "en": "Change shadows at C before observing the stars."
+  },
+  "ActionRules.lake": {
+    "zh-Hans": "先在 D→E 避暑湖岸安置追随者与木箱、入浅水避热并取回皮卷木箱。",
+    "zh-Hant": "先在 D→E 避暑湖岸安置追隨者與木箱、入淺水避熱並取回皮卷木箱。",
+    "en": "Leave the follower and chest on the shelf, cool off, then retrieve them."
+  },
+  "ActionRules.start": {
+    "zh-Hans": "观测中… 保持站立 2 秒（移动会中断）",
+    "zh-Hant": "觀測中… 保持站立 2 秒（移動會中斷）",
+    "en": "Observing... Stand still for 2 seconds."
+  },
+  "ActionRules.report": {
+    "zh-Hans": "门卫拦住去路：先到殿前向纣王/门卫通报来意（靠近殿前按 E）。",
+    "zh-Hant": "門衛攔住去路：先到殿前向紂王/門衛通報來意（靠近殿前按 E）。",
+    "en": "Announce yourself at the palace gate with E."
+  },
+  "ActionRules.lowIn": {
+    "zh-Hans": "门楣太低：按 C 俯身（蹲伏）后再按 E。",
+    "zh-Hant": "門楣太低：按 C 俯身（蹲伏）後再按 E。",
+    "en": "Low gate. Crouch with C, then press E."
+  },
+  "ActionRules.transit": {
+    "zh-Hans": "长隧中……火把一盏盏退到身后。",
+    "zh-Hant": "長隧中……火把一盞盞退到身後。",
+    "en": "The torches recede into the tunnel."
+  },
+  "ActionRules.done": {
+    "zh-Hans": "浸泡令已下：按 C 俯身，再按 E 沿原路退出矮门。",
+    "zh-Hant": "浸泡令已下：按 C 俯身，再按 E 沿原路退出矮門。",
+    "en": "Rehydration ordered. Crouch with C, then press E to leave."
+  },
+  "ActionRules.lowOut": {
+    "zh-Hans": "门楣太低：按 C 俯身（蹲伏）后再按 E 沿原路退出矮门。",
+    "zh-Hant": "門楣太低：按 C 俯身（蹲伏）後再按 E 沿原路退出矮門。",
+    "en": "Crouch with C and press E to slip back outside."
+  },
+  "ActionRules.after": {
+    "zh-Hans": "浸泡令已下，干仓湖岸在等你（H）。",
+    "zh-Hant": "浸泡令已下，乾倉湖岸在等你（H）。",
+    "en": "Rehydration ordered. Head to H."
+  },
+  "ActionRules.pickScroll": {
+    "zh-Hans": "搬起皮卷：移动速度 ×0.86，送往干仓圆形广场。",
+    "zh-Hant": "搬起皮卷：移動速度 ×0.86，送往乾倉圓形廣場。",
+    "en": "Carrying a roll at 86% speed. Reach the storehouse square."
+  },
+  "ActionRules.transport": {
+    "zh-Hans": "皮卷已入仓 · 解锁 H↔F 运卷道（地图白点线）",
+    "zh-Hant": "皮卷已入倉 · 解鎖 H↔F 運卷道（地圖白點線）",
+    "en": "Roll stored · H–F supply path unlocked (white dots)"
+  },
+  "ActionRules.gate": {
+    "zh-Hans": "先按 C 俯身原路退出王宫矮门，回到晴昼下的 H 湖岸再复苏追随者。",
+    "zh-Hant": "先按 C 俯身原路退出王宮矮門，回到晴晝下的 H 湖岸再復甦追隨者。",
+    "en": "Crouch with C and leave the palace before reviving the follower at H."
+  },
+  "ActionRules.wood": {
+    "zh-Hans": "拾取碎柴 {0} / 3",
+    "zh-Hant": "拾取碎柴 {0} / 3",
+    "en": "Kindling {0} / 3"
+  },
+  "ActionRules.delivery": {
+    "zh-Hans": "皮卷已入仓（{0} / {1}）",
+    "zh-Hant": "皮卷已入倉（{0} / {1}）",
+    "en": "Rolls stored ({0} / {1})"
+  },
+  "ActionRules.items": {
+    "zh-Hans": "先帮干仓搬入至少 {0} 捆皮卷（当前 {1}/10），再回来查看追随者。",
+    "zh-Hant": "先幫乾倉搬入至少 {0} 捆皮卷（當前 {1}/10），再回來查看追隨者。",
+    "en": "Deliver at least {0} rolls first ({1}/10)."
+  },
+  "ActionRules.235": {
+    "zh-Hans": "周文王：『沙漏每翻一次八小时，三次为一天。别把太阳当成方位。』",
+    "role": "周文王",
+    "zh-Hant": "周文王：『沙漏每翻一次八小時，三次爲一天。別把太陽當成方位。』",
+    "en": "King Wen：『Eight hours per turn. Three turns a day. Never navigate by the sun.』"
+  },
+  "ActionRules.236": {
+    "zh-Hans": "追随者：『低岩只遮得住一面。太阳爬过岩顶前，先选好新的影子。』",
+    "role": "追随者",
+    "zh-Hant": "追隨者：『低巖只遮得住一面。太陽爬過巖頂前，先選好新的影子。』",
+    "en": "Follower：『The rock shades one side. Find the next shadow before noon.』"
+  },
+  "ActionRules.237": {
+    "zh-Hans": "周文王：『巨摆八秒一轮，四秒一隙。号子、绳响和摆锤回程共用相位。』",
+    "role": "周文王",
+    "zh-Hant": "周文王：『巨擺八秒一輪，四秒一隙。號子、繩響和擺錘回程共用相位。』",
+    "en": "King Wen：『Eight seconds a cycle. A gap every four. Listen to the ropes and the chant.』"
+  },
+  "ActionRules.238": {
+    "zh-Hans": "周文王：『把两次观测叠在同一块石刻基线上，再看两个亮盘。』",
+    "role": "周文王",
+    "zh-Hant": "周文王：『把兩次觀測疊在同一塊石刻基線上，再看兩個亮盤。』",
+    "en": "King Wen：『Align both sightings on the same carving. Watch the two discs.』"
+  },
+  "ActionRules.239": {
+    "zh-Hans": "其他火源旁：",
+    "zh-Hant": "其他火源旁：",
+    "en": "Other fire: "
+  },
+  "ActionRules.240": {
+    "zh-Hans": "是",
+    "zh-Hant": "是",
+    "en": "Yes"
+  },
+  "ActionRules.241": {
+    "zh-Hans": "否",
+    "zh-Hant": "否",
+    "en": "No"
+  },
+  "ActionRules.242": {
+    "zh-Hans": "挪步转身背对火堆",
+    "zh-Hant": "挪步轉身背對火堆",
+    "en": "Turn your back to the fire"
+  },
+  "ActionRules.243": {
+    "zh-Hans": "按 C 蹲下",
+    "zh-Hant": "按 C 蹲下",
+    "en": "Press C to crouch"
+  },
+  "ActionRules.244": {
+    "zh-Hans": "移到火堆东南侧（背风）",
+    "zh-Hant": "移到火堆東南側（背風）",
+    "en": "Move southeast of the fire"
+  },
+  "ActionRules.245": {
+    "zh-Hans": "{0} {1} · 背火:{2} 蹲下:{3} 背风:{4}",
+    "zh-Hant": "{0} {1} · 背火:{2} 蹲下:{3} 背風:{4}",
+    "en": "{0} {1} · Back:{2} Low:{3} Sheltered:{4}"
+  },
+  "ActionRules.246": {
+    "zh-Hans": " · 可再加速：",
+    "zh-Hant": " · 可再加速：",
+    "en": " · Warm faster: "
+  },
+  "ActionRules.247": {
+    "zh-Hans": "飞行观景中：按 V 返回角色后再交互。",
+    "zh-Hant": "飛行觀景中：按 V 返回角色後再交互。",
+    "en": "Press V to leave free flight before interacting."
+  },
+  "ActionRules.248": {
+    "zh-Hans": "观测中… 保持站立。",
+    "zh-Hant": "觀測中… 保持站立。",
+    "en": "Observing... Stand still."
+  },
+  "ActionRules.249": {
+    "zh-Hans": "正在攀行…",
+    "zh-Hant": "正在攀行…",
+    "en": "Climbing..."
+  },
+  "ActionRules.250": {
+    "zh-Hans": "附近没有可交互的目标。",
+    "zh-Hant": "附近沒有可交互的目標。",
+    "en": "Nothing within reach."
+  },
+  "ActionRules.251": {
+    "zh-Hans": "火镰刚擦过，等火星落下再打下一次。",
+    "zh-Hant": "火鐮剛擦過，等火星落下再打下一次。",
+    "en": "Wait for the sparks to settle."
+  },
+  "ActionRules.252": {
+    "zh-Hans": "周文王：『沙漏每翻一次八小时，三次为一天。先学会躲开太阳，再谈朝歌。』",
+    "role": "周文王",
+    "zh-Hant": "周文王：『沙漏每翻一次八小時，三次爲一天。先學會躲開太陽，再談朝歌。』",
+    "en": "King Wen：『Eight hours per turn, three turns a day. Learn to evade the sun before we speak of Chaoge.』"
+  },
+  "ActionRules.253": {
+    "zh-Hans": "周文王：『先看木箱里的五层流沙，再谈同行。别把太阳当作方位。』",
+    "role": "周文王",
+    "zh-Hant": "周文王：『先看木箱裏的五層流沙，再談同行。別把太陽當作方位。』",
+    "en": "King Wen：『Study the five chambers before we go. Don't trust the sun for direction.』"
+  },
+  "ActionRules.254": {
+    "zh-Hans": "已放下蒙皮：烈日下热暴露 +10/s",
+    "zh-Hant": "已放下蒙皮：烈日下熱暴露 +10/s",
+    "en": "Hide lowered · Heat +10/s"
+  },
+  "ActionRules.255": {
+    "zh-Hans": "已用蒙皮遮头：烈日下热暴露 +3/s（阴影中仍会下降）",
+    "zh-Hant": "已用蒙皮遮頭：烈日下熱暴露 +3/s（陰影中仍會下降）",
+    "en": "Head covered · Heat +3/s in sun, falling in shade"
+  },
+  "ActionRules.handoff": {
+    "zh-Hans": "C 缩影岩：你接住周文王卷好的皮卷（追随者脱水后的轻卷），负重使平地速度变为 86%。",
+    "zh-Hant": "C 縮影巖：你接住周文王卷好的皮卷（追隨者脫水後的輕卷），負重使平地速度變爲 86%。",
+    "en": "C · You take the dehydrated follower from King Wen. Carrying him slows you to 86% speed on level ground."
+  },
+  "ActionRules.257": {
+    "zh-Hans": "皮卷已交接 · 负重 ×0.86；前往 D 石窗营地（上层岩缝、中路护卷或下层冰沟）",
+    "zh-Hant": "皮卷已交接 · 負重 ×0.86；前往 D 石窗營地（上層巖縫、中路護卷或下層冰溝）",
+    "en": "Roll secured · Reach D via the cleft, ridge or gully"
+  },
+  "ActionRules.follower": {
+    "zh-Hans": "D→E 避暑湖：你把追随者安顿在高出水位的干石架上。",
+    "zh-Hant": "D→E 避暑湖：你把追隨者安頓在高出水位的幹石架上。",
+    "en": "Lake · You set the follower on a dry shelf above the water."
+  },
+  "ActionRules.259": {
+    "zh-Hans": "追随者已安置 · 按 E 卸下周文王的木箱与皮卷",
+    "zh-Hant": "追隨者已安置 · 按 E 卸下周文王的木箱與皮卷",
+    "en": "Follower safe · E to set down chest and roll"
+  },
+  "ActionRules.store": {
+    "zh-Hans": "D→E 避暑湖：周文王在干石架卸下木箱，你把卷好的皮卷放稳在一旁。",
+    "zh-Hant": "D→E 避暑湖：周文王在幹石架卸下木箱，你把卷好的皮卷放穩在一旁。",
+    "en": "Lake · King Wen lowers the chest. You lay the roll beside it."
+  },
+  "ActionRules.261": {
+    "zh-Hans": "木箱与皮卷已安放 · 走入湖岸浅水保持 2.8 秒避热",
+    "zh-Hant": "木箱與皮卷已安放 · 走入湖岸淺水保持 2.8 秒避熱",
+    "en": "Gear safe · Cool off in the shallows for 2.8 s"
+  },
+  "ActionRules.take": {
+    "zh-Hans": "D→E 避暑湖：你从干石架取回皮卷与木箱，追随者重新跟上，水退后的泥地仍湿冷。",
+    "zh-Hant": "D→E 避暑湖：你從幹石架取回皮卷與木箱，追隨者重新跟上，水退後的泥地仍溼冷。",
+    "en": "Lake · You retrieve the roll and chest. The mud is still cold underfoot."
+  },
+  "ActionRules.263": {
+    "zh-Hans": "皮卷与木箱已取回 · 前往 E 双星台地（在观测石台旁按 E）",
+    "zh-Hant": "皮卷與木箱已取回 · 前往 E 雙星臺地（在觀測石臺旁按 E）",
+    "en": "Gear retrieved · Head to E and press E at the stone"
+  },
+  "ActionRules.unlockFoot": {
+    "zh-Hans": "C→D 下层冰沟：你拉开卡在崖壁的绳梯，绳梯垂到谷底，连上中层台地。",
+    "zh-Hant": "C→D 下層冰溝：你拉開卡在崖壁的繩梯，繩梯垂到谷底，連上中層臺地。",
+    "en": "Gully · The ladder drops to the valley floor, linking it to the terrace."
+  },
+  "ActionRules.265": {
+    "zh-Hans": "绳梯已连通上下层 · 在梯端按 E 攀上或下到谷底",
+    "zh-Hant": "繩梯已連通上下層 · 在梯端按 E 攀上或下到谷底",
+    "en": "Ladder ready · Press E at either end to climb"
+  },
+  "ActionRules.unlockTop": {
+    "zh-Hans": "C→D 上层：你从崖口放下卡住的绳梯，绳梯一直垂到冰沟谷底。",
+    "zh-Hant": "C→D 上層：你從崖口放下卡住的繩梯，繩梯一直垂到冰溝谷底。",
+    "en": "Upper route · You lower the stuck ladder into the gully."
+  },
+  "ActionRules.rhythm": {
+    "zh-Hans": "F 巨摆外环：号子记录——绳队约四秒一次合力，巨摆八秒一轮；等摆球荡向两侧再穿过两柱之间。",
+    "zh-Hant": "F 巨擺外環：號子記錄——繩隊約四秒一次合力，巨擺八秒一輪；等擺球蕩向兩側再穿過兩柱之間。",
+    "en": "F · The haulers pull every four seconds. Each swing takes eight. Cross between the piers as the stones swing away."
+  },
+  "ActionRules.268": {
+    "zh-Hans": "号子节律已记下 · 等摆球荡开后穿过第一道巨摆线（或走南侧巡道）",
+    "zh-Hant": "號子節律已記下 · 等擺球盪開後穿過第一道巨擺線（或走南側巡道）",
+    "en": "Rhythm logged · Cross the first line or take the south path"
+  },
+  "ActionRules.permission": {
+    "zh-Hans": "G 王宫洞门：纣王准你入殿占卜，门卫侧身让路，矮门上方的半落石闸只留一道低缝。",
+    "zh-Hant": "G 王宮洞門：紂王準你入殿占卜，門衛側身讓路，矮門上方的半落石閘只留一道低縫。",
+    "en": "G · King Zhou grants an audience. The guard steps aside. A gap remains beneath the stone gate."
+  },
+  "ActionRules.270": {
+    "zh-Hans": "已通报入殿 · 按 C 俯身，再按 E 穿过矮门沿长隧入殿",
+    "zh-Hant": "已通報入殿 · 按 C 俯身，再按 E 穿過矮門沿長隧入殿",
+    "en": "Admitted · C to crouch, E to enter"
+  },
+  "ActionRules.celebrate": {
+    "zh-Hans": "H 干仓湖岸：第八夜，大地上的篝火比天上的星星都密，所有人彻夜狂欢，迎接日出后的新生活。",
+    "zh-Hant": "H 乾倉湖岸：第八夜，大地上的篝火比天上的星星都密，所有人徹夜狂歡，迎接日出後的新生活。",
+    "en": "H · On the eighth night, fires outnumber the stars. Everyone awaits a new life at dawn."
+  },
+  "ActionRules.272": {
+    "zh-Hans": "第八夜太阳没有升起 · 回 G 王宫洞门向纣王复命（E）",
+    "zh-Hant": "第八夜太陽沒有升起 · 回 G 王宮洞門向紂王覆命（E）",
+    "en": "No sunrise · Return to G and report to King Zhou (E)"
+  },
+  "ActionRules.273": {
+    "zh-Hans": "H 干仓湖岸：但太阳再也没有升起来；各个方向的地平线仍是漆黑一片，寒冷在暗夜里压向大地。",
+    "zh-Hant": "H 乾倉湖岸：但太陽再也沒有升起來；各個方向的地平線仍是漆黑一片，寒冷在暗夜裏壓向大地。",
+    "en": "H · The sun never rose. The horizon stayed dark. Cold settled over the land."
+  },
+  "ActionRules.enter": {
+    "zh-Hans": "G 王宫洞门：你俯身钻过矮门，长隧窄而黑，间隔很远才有一枝火炬；身后只剩一小块亮斑。",
+    "zh-Hant": "G 王宮洞門：你俯身鑽過矮門，長隧窄而黑，間隔很遠才有一枝火炬；身後只剩一小塊亮斑。",
+    "en": "G · You duck inside. The tunnel is dark, torches far apart. Behind you, a speck of light."
+  },
+  "ActionRules.275": {
+    "zh-Hans": "正在穿过长隧入殿…（稍候抵达鼎火与阴阳图）",
+    "zh-Hant": "正在穿過長隧入殿…（稍候抵達鼎火與陰陽圖）",
+    "en": "Entering the hall of the bronze cauldron..."
+  },
+  "ActionRules.exit": {
+    "zh-Hans": "G 王宫洞门：浸泡令下，你俯身退出矮门。洞外已从黑夜化作晴昼，冰湖化开，干仓坡道挤满了人。",
+    "zh-Hant": "G 王宮洞門：浸泡令下，你俯身退出矮門。洞外已從黑夜化作晴晝，冰湖化開，乾倉坡道擠滿了人。",
+    "en": "G · At the order to rehydrate, you emerge into daylight. The lake thaws. Crowds fill the ramp."
+  },
+  "ActionRules.277": {
+    "zh-Hans": "洞外已从黑夜化作晴昼 · 前往 H 干仓湖岸（搬卷入仓、复苏追随者）",
+    "zh-Hant": "洞外已從黑夜化作晴晝 · 前往 H 乾倉湖岸（搬捲入倉、復甦追隨者）",
+    "en": "Daylight · Deliver rolls and revive the follower at H"
+  },
+  "ActionRules.inspect": {
+    "zh-Hans": "H 干仓湖岸：岸边那卷带双结的皮卷是周文王的追随者，干裂的卷皮仍有一丝起伏。",
+    "zh-Hant": "H 乾倉湖岸：岸邊那捲帶雙結的皮卷是周文王的追隨者，乾裂的卷皮仍有一絲起伏。",
+    "en": "H · The roll with two knots is King Wen's follower. The cracked skin still stirs."
+  },
+  "ActionRules.279": {
+    "zh-Hans": "已查看带双结的皮卷 · 按 E 喂下清水，扶起追随者",
+    "zh-Hant": "已查看帶雙結的皮卷 · 按 E 喂下清水，扶起追隨者",
+    "en": "Roll examined · E to give water and help him up"
+  },
+  "ActionRules.revive": {
+    "zh-Hans": "H 干仓湖岸：你把清水送到他嘴边，追随者重新抓住岸石，睁开眼睛。",
+    "zh-Hant": "H 乾倉湖岸：你把清水送到他嘴邊，追隨者重新抓住岸石，睜開眼睛。",
+    "en": "H · Water touches his lips. The follower grips the rocks and opens his eyes."
+  },
+  "ActionRules.281": {
+    "zh-Hans": "追随者已复苏 · 第八夜：到干仓广场中央参加庆典（E）",
+    "zh-Hant": "追隨者已復甦 · 第八夜：到乾倉廣場中央參加慶典（E）",
+    "en": "Follower revived · Join the feast in the square (E)"
+  },
+  "AdventureFlow.282": {
+    "zh-Hans": "风口 · 皮卷背面仍凉。沿缓坡向东，下一处鞍部在两道山脊之间。",
+    "zh-Hant": "風口 · 皮卷背面仍涼。沿緩坡向東，下一處鞍部在兩道山脊之間。",
+    "en": "Wind gap · The skin is still cool. Follow the gentle slope east to the saddle."
+  },
+  "AdventureFlow.283": {
+    "zh-Hans": "鞍部 · 前面能望见石窗。顺右侧坡面下行，避开谷底薄冰。",
+    "zh-Hant": "鞍部 · 前面能望見石窗。順右側坡面下行，避開谷底薄冰。",
+    "en": "Saddle · The arch is in sight. Descend on the right, clear of the thin ice."
+  },
+  "AdventureFlow.284": {
+    "zh-Hans": "石窗坡 · 皮卷安稳送过断层。沿坡下行，在石窗营地会合。",
+    "zh-Hant": "石窗坡 · 皮卷安穩送過斷層。沿坡下行，在石窗營地會合。",
+    "en": "Window slope · The roll is safe. Meet at the camp below."
+  },
+  "AdventureFlow.285": {
+    "zh-Hans": "冰面开裂 · 快跑到岸边",
+    "zh-Hant": "冰面開裂 · 快跑到岸邊",
+    "en": "Ice cracking · Run to shore!"
+  },
+  "AdventureFlow.286": {
+    "zh-Hans": "落入冰水 · 抓住冰沿上岸",
+    "zh-Hant": "落入冰水 · 抓住冰沿上岸",
+    "en": "Freezing water · Grab the edge!"
+  },
+  "ArrivalRules.287": {
+    "zh-Hans": "大太阳临空 · 按 E 蒙皮遮头，躲入低岩旧影停留 2 秒；日头过顶后绕到另一侧新影！",
+    "zh-Hant": "大太陽臨空 · 按 E 蒙皮遮頭，躲入低巖舊影停留 2 秒；日頭過頂後繞到另一側新影！",
+    "en": "Great sun! Press E to cover your head. Shelter for 2 s, then move to the new shadow."
+  },
+  "ArrivalRules.288": {
+    "zh-Hans": "D 石窗营地 · 热浪将起，前往避暑湖岸干石架（E 安置）",
+    "zh-Hant": "D 石窗營地 · 熱浪將起，前往避暑湖岸幹石架（E 安置）",
+    "en": "D · Heat approaches. Reach the dry shelf by the lake (E)"
+  },
+  "ArrivalRules.289": {
+    "zh-Hans": "D 石窗营地 · 石窗后的火点与避暑湖浅滩就在前方。",
+    "zh-Hant": "D 石窗營地 · 石窗後的火點與避暑湖淺灘就在前方。",
+    "en": "D · Fire and shallow water lie beyond the arch."
+  },
+  "ArrivalRules.290": {
+    "zh-Hans": "E 双星台地：先回避暑湖岸完成干石架安置、浅水避热与取回皮卷木箱。",
+    "zh-Hant": "E 雙星臺地：先回避暑湖岸完成幹石架安置、淺水避熱與取回皮卷木箱。",
+    "en": "E · First stow your gear, cool off and retrieve it by the lake."
+  },
+  "ArrivalRules.291": {
+    "zh-Hans": "E 双星台地 · 到观测石台旁按 E 保持静止，完成两次观测。",
+    "zh-Hant": "E 雙星臺地 · 到觀測石臺旁按 E 保持靜止，完成兩次觀測。",
+    "en": "E · Press E at the stone. Stand still for two sightings."
+  },
+  "ArrivalRules.292": {
+    "zh-Hans": "巨摆外环 · 13 座同步，8 秒一轮；到第一道塔脚凹室按 E 听号子，再穿两道摆线或走南侧巡道。",
+    "zh-Hant": "巨擺外環 · 13 座同步，8 秒一輪；到第一道塔腳凹室按 E 聽號子，再穿兩道擺線或走南側巡道。",
+    "en": "F · 13 stones, 8 seconds. Listen at the recess (E), then cross or take the south path."
+  },
+  "ArrivalRules.293": {
+    "zh-Hans": "巨摆外环 · 塔影间的宫门火点就在前方。",
+    "zh-Hant": "巨擺外環 · 塔影間的宮門火點就在前方。",
+    "en": "F · Palace fires shine between the towers."
+  },
+  "ArrivalRules.294": {
+    "zh-Hans": "王宫洞门 · 到殿前向门卫/纣王通报来意（E）；入殿需按 C 俯身穿过矮门。",
+    "zh-Hant": "王宮洞門 · 到殿前向門衛/紂王通報來意（E）；入殿需按 C 俯身穿過矮門。",
+    "en": "G · Announce yourself (E), then crouch (C)."
+  },
+  "ArrivalRules.295": {
+    "zh-Hans": "王宫洞门 · 按 C 俯身，再按 E 穿过矮门沿长隧入殿。",
+    "zh-Hant": "王宮洞門 · 按 C 俯身，再按 E 穿過矮門沿長隧入殿。",
+    "en": "G · Crouch with C and press E to enter."
+  },
+  "ArrivalRules.296": {
+    "zh-Hans": "王宫洞门 · 按 C 俯身靠近矮门，走到暖光前按 E 占卜。",
+    "zh-Hant": "王宮洞門 · 按 C 俯身靠近矮門，走到暖光前按 E 占卜。",
+    "en": "G · Crouch at the gate. Press E by the fire to divine."
+  },
+  "ArrivalRules.297": {
+    "zh-Hans": "干仓湖岸 · 浸泡湖已解冻：搬运皮卷入仓并记录八日，再到湖边复苏追随者。",
+    "zh-Hant": "乾倉湖岸 · 浸泡湖已解凍：搬運皮捲入倉並記錄八日，再到湖邊復甦追隨者。",
+    "en": "H · The lake has thawed. Deliver rolls, record eight days and revive the follower."
+  },
+  "ArrivalRules.298": {
+    "zh-Hans": "干仓湖岸 · 第八夜太阳没有升起，回 G 王宫洞门向纣王复命。",
+    "zh-Hant": "乾倉湖岸 · 第八夜太陽沒有升起，回 G 王宮洞門向紂王覆命。",
+    "en": "H · No dawn. Return to G and report to King Zhou."
+  },
+  "BoxSteps.299": {
+    "zh-Hans": "A 灰白曙光：正在扳开正面的铜扣…",
+    "zh-Hant": "A 灰白曙光：正在扳開正面的銅釦…",
+    "en": "A Pale Dawn: Releasing the clasp..."
+  },
+  "BoxSteps.300": {
+    "zh-Hans": "A 灰白曙光：正在掀开箱门，五层方格就要露出…",
+    "zh-Hant": "A 灰白曙光：正在掀開箱門，五層方格就要露出…",
+    "en": "A Pale Dawn: Opening the five chambers..."
+  },
+  "BoxSteps.301": {
+    "zh-Hans": "A 灰白曙光：观察五层流沙逐层漏下…",
+    "zh-Hant": "A 灰白曙光：觀察五層流沙逐層漏下…",
+    "en": "A Pale Dawn: Watching the sand fall..."
+  },
+  "BoxSteps.302": {
+    "zh-Hans": "A 灰白曙光：重看五层流沙流动，旧方位刻痕仍在…",
+    "zh-Hant": "A 灰白曙光：重看五層流沙流動，舊方位刻痕仍在…",
+    "en": "A Pale Dawn: Reviewing the sand and the old mark..."
+  },
+  "BoxSteps.303": {
+    "zh-Hans": "A 灰白曙光：稍候…",
+    "zh-Hant": "A 灰白曙光：稍候…",
+    "en": "A Pale Dawn: Wait..."
+  },
+  "BoxSteps.304": {
+    "zh-Hans": "A 灰白曙光：按 E 扳开木箱正面的铜扣。",
+    "zh-Hant": "A 灰白曙光：按 E 扳開木箱正面的銅釦。",
+    "en": "A Pale Dawn: Press E to release the brass clasp."
+  },
+  "BoxSteps.305": {
+    "zh-Hans": "A 灰白曙光：按 E 掀开箱门，露出五层方格。",
+    "zh-Hant": "A 灰白曙光：按 E 掀開箱門，露出五層方格。",
+    "en": "A Pale Dawn: Press E to open the chest."
+  },
+  "BoxSteps.306": {
+    "zh-Hans": "A 灰白曙光：按 E 观察五层流沙逐层漏下。",
+    "zh-Hant": "A 灰白曙光：按 E 觀察五層流沙逐層漏下。",
+    "en": "A Pale Dawn: Press E to watch the sand fall."
+  },
+  "BoxSteps.307": {
+    "zh-Hans": "A 灰白曙光：按 E 记下此刻第一次曙光的方向。",
+    "zh-Hant": "A 灰白曙光：按 E 記下此刻第一次曙光的方向。",
+    "en": "A Pale Dawn: Press E to mark the first light."
+  },
+  "BoxSteps.308": {
+    "zh-Hans": "A 灰白曙光：留意侧后方，亮光正移向木箱…",
+    "zh-Hant": "A 灰白曙光：留意側後方，亮光正移向木箱…",
+    "en": "A Pale Dawn: Watch the light behind you..."
+  },
+  "BoxSteps.309": {
+    "zh-Hans": "A 灰白曙光：按 E 对照箱沿旧方位与侧后新亮光。",
+    "zh-Hant": "A 灰白曙光：按 E 對照箱沿舊方位與側後新亮光。",
+    "en": "A Pale Dawn: Press E to compare the light with the mark."
+  },
+  "BoxSteps.310": {
+    "zh-Hans": "A 灰白曙光：按 E 再引出侧后亮光，对照旧方位。",
+    "zh-Hant": "A 灰白曙光：按 E 再引出側後亮光，對照舊方位。",
+    "en": "A Pale Dawn: Press E to recall the second light."
+  },
+  "BoxSteps.311": {
+    "zh-Hans": "A 灰白曙光：先听周文王把这一句说完…",
+    "zh-Hant": "A 灰白曙光：先聽周文王把這一句說完…",
+    "en": "A Pale Dawn: Let King Wen finish..."
+  },
+  "BoxSteps.312": {
+    "zh-Hans": "A 灰白曙光：听周文王与追随者谈五层流沙，按 E 续句。",
+    "zh-Hant": "A 灰白曙光：聽周文王與追隨者談五層流沙，按 E 續句。",
+    "en": "A Pale Dawn: Press E to continue the conversation."
+  },
+  "BoxSteps.313": {
+    "zh-Hans": "A 灰白曙光：先听最后一句…",
+    "zh-Hant": "A 灰白曙光：先聽最後一句…",
+    "en": "A Pale Dawn: Listen to the last line..."
+  },
+  "BoxSteps.314": {
+    "zh-Hans": "A 灰白曙光：按 E 回看日志里的旧曙光与新亮光。",
+    "zh-Hant": "A 灰白曙光：按 E 回看日誌裏的舊曙光與新亮光。",
+    "en": "A Pale Dawn: Press E to review both sightings."
+  },
+  "BoxSteps.315": {
+    "zh-Hans": "A 灰白曙光：五层流沙与两次光向已记入日志，可沿金线土路前往 B 枯树火场。",
+    "zh-Hant": "A 灰白曙光：五層流沙與兩次光向已記入日誌，可沿金線土路前往 B 枯樹火場。",
+    "en": "A Pale Dawn: Observations logged. Follow the gold path to B."
+  },
+  "BoxSteps.316": {
+    "zh-Hans": "正在扳开铜扣…",
+    "zh-Hant": "正在扳開銅釦…",
+    "en": "Releasing clasp..."
+  },
+  "BoxSteps.317": {
+    "zh-Hans": "正在掀开箱门…",
+    "zh-Hant": "正在掀開箱門…",
+    "en": "Opening chest..."
+  },
+  "BoxSteps.318": {
+    "zh-Hans": "五层流沙正逐层漏下…（可小幅转动视角，稍候再记曙光）",
+    "zh-Hant": "五層流沙正逐層漏下…（可小幅轉動視角，稍候再記曙光）",
+    "en": "Sand is falling... Look around before marking dawn."
+  },
+  "BoxSteps.319": {
+    "zh-Hans": "细沙正在流动…（可小幅转动视角）",
+    "zh-Hant": "細沙正在流動…（可小幅轉動視角）",
+    "en": "Sand is falling... Adjust the view."
+  },
+  "BoxSteps.320": {
+    "zh-Hans": "稍候…",
+    "zh-Hant": "稍候…",
+    "en": "Wait..."
+  },
+  "BoxSteps.321": {
+    "zh-Hans": "扳开箱门铜扣（E）",
+    "zh-Hant": "扳開箱門銅釦（E）",
+    "en": "Release brass clasp (E)"
+  },
+  "BoxSteps.322": {
+    "zh-Hans": "掀开箱门，露出五层方格（E）",
+    "zh-Hant": "掀開箱門，露出五層方格（E）",
+    "en": "Open the five chambers (E)"
+  },
+  "BoxSteps.323": {
+    "zh-Hans": "观察五层流沙（E）",
+    "zh-Hant": "觀察五層流沙（E）",
+    "en": "Watch the sand (E)"
+  },
+  "BoxSteps.324": {
+    "zh-Hans": "对准五层流沙，记下此刻曙光的方向（E）",
+    "zh-Hant": "對準五層流沙，記下此刻曙光的方向（E）",
+    "en": "Mark the direction of dawn (E)"
+  },
+  "BoxSteps.325": {
+    "zh-Hans": "留意侧后方… 亮光正移向木箱",
+    "zh-Hant": "留意側後方… 亮光正移向木箱",
+    "en": "Watch the light behind you..."
+  },
+  "BoxSteps.326": {
+    "zh-Hans": "对照箱沿旧方位与侧后新亮光（E）",
+    "zh-Hant": "對照箱沿舊方位與側後新亮光（E）",
+    "en": "Compare the mark with the light (E)"
+  },
+  "BoxSteps.327": {
+    "zh-Hans": "再引出侧后亮光，对照旧方位（E）",
+    "zh-Hant": "再引出側後亮光，對照舊方位（E）",
+    "en": "Recall the second light (E)"
+  },
+  "BoxSteps.328": {
+    "zh-Hans": "听同伴把话说完…",
+    "zh-Hant": "聽同伴把話說完…",
+    "en": "Let your companions finish..."
+  },
+  "BoxSteps.329": {
+    "zh-Hans": "听周文王与追随者谈五层流沙（E）",
+    "zh-Hant": "聽周文王與追隨者談五層流沙（E）",
+    "en": "Discuss the sand clock (E)"
+  },
+  "BoxSteps.330": {
+    "zh-Hans": "先听完最后一句…",
+    "zh-Hant": "先聽完最後一句…",
+    "en": "Listen to the last line..."
+  },
+  "BoxSteps.331": {
+    "zh-Hans": "回看日志里的旧曙光与新亮光（E）",
+    "zh-Hant": "回看日誌裏的舊曙光與新亮光（E）",
+    "en": "Review both sightings (E)"
+  },
+  "BoxSteps.332": {
+    "zh-Hans": "重看五层流沙与旧方位记录（E）",
+    "zh-Hant": "重看五層流沙與舊方位記錄（E）",
+    "en": "Review sand and bearings (E)"
+  },
+  "BoxSteps.333": {
+    "zh-Hans": "木箱还在风里，稍候再看。",
+    "zh-Hant": "木箱還在風裏，稍候再看。",
+    "en": "Wait for the wind to settle."
+  },
+  "BoxSteps.334": {
+    "zh-Hans": "正在扳开铜扣。",
+    "zh-Hant": "正在扳開銅釦。",
+    "en": "Releasing the clasp."
+  },
+  "BoxSteps.335": {
+    "zh-Hans": "箱门正向外翻开…",
+    "zh-Hant": "箱門正向外翻開…",
+    "en": "The door swings out..."
+  },
+  "BoxSteps.336": {
+    "zh-Hans": "细沙正逐层漏下，可小幅转动视角，稍候再记曙光。",
+    "zh-Hant": "細沙正逐層漏下，可小幅轉動視角，稍候再記曙光。",
+    "en": "Watch the sand fall. Adjust the view before recording dawn."
+  },
+  "BoxSteps.337": {
+    "zh-Hans": "细沙正在重流，可小幅转动视角。",
+    "zh-Hant": "細沙正在重流，可小幅轉動視角。",
+    "en": "Sand flows again. Adjust the view."
+  },
+  "BoxSteps.338": {
+    "zh-Hans": "先看清这一步，稍候再按 E。",
+    "zh-Hant": "先看清這一步，稍候再按 E。",
+    "en": "Watch this step before pressing E again."
+  },
+  "BoxSteps.339": {
+    "zh-Hans": "扳开箱门正面的铜扣…",
+    "zh-Hant": "扳開箱門正面的銅釦…",
+    "en": "Releasing the brass clasp..."
+  },
+  "BoxSteps.340": {
+    "zh-Hans": "掀开箱门，露出五层方格…",
+    "zh-Hant": "掀開箱門，露出五層方格…",
+    "en": "Revealing the five chambers..."
+  },
+  "BoxSteps.341": {
+    "zh-Hans": "观察五层流沙：细沙正一层层漏下…（不锁输入，可小幅转动视角）",
+    "zh-Hant": "觀察五層流沙：細沙正一層層漏下…（不鎖輸入，可小幅轉動視角）",
+    "en": "Sand sifts through five chambers. You can adjust the view."
+  },
+  "BoxSteps.342": {
+    "zh-Hans": "第一次曙光已记下：东方地平线。片刻后留意侧后方的亮光，再按 E 对照。",
+    "zh-Hant": "第一次曙光已記下：東方地平線。片刻後留意側後方的亮光，再按 E 對照。",
+    "en": "First light marked in the east. Watch behind you, then press E."
+  },
+  "BoxSteps.343": {
+    "zh-Hans": "第一次曙光：方向记为东方地平线，木箱沿刻下一道记号（旧方位保留在日志里）。",
+    "zh-Hant": "第一次曙光：方向記爲東方地平線，木箱沿刻下一道記號（舊方位保留在日誌裏）。",
+    "en": "First light · Eastern horizon. A notch on the chest preserves the bearing."
+  },
+  "BoxSteps.344": {
+    "zh-Hans": "稍等，亮光正从侧后方移到木箱上…",
+    "zh-Hant": "稍等，亮光正從側後方移到木箱上…",
+    "en": "Light is moving onto the chest from behind..."
+  },
+  "BoxSteps.345": {
+    "zh-Hans": "两次光向已对照：旧曙光在东方，新亮光却从侧后方照来。听听同伴怎么说（E）。",
+    "zh-Hant": "兩次光向已對照：舊曙光在東方，新亮光卻從側後方照來。聽聽同伴怎麼說（E）。",
+    "en": "First east, now behind you. Listen to your companions (E)."
+  },
+  "BoxSteps.346": {
+    "zh-Hans": "第二次亮光从侧后方（木箱右后）照到箱上：与先前记下的东方曙光方向不同。光源会换向，不能把太阳当做方位。",
+    "zh-Hant": "第二次亮光從側後方（木箱右後）照到箱上：與先前記下的東方曙光方向不同。光源會換向，不能把太陽當做方位。",
+    "en": "The second light struck from behind on the right. The sun cannot be a compass."
+  },
+  "BoxSteps.347": {
+    "zh-Hans": "侧后方的亮光再次照到木箱上——留意它和箱沿旧刻痕的方向差别。",
+    "zh-Hant": "側後方的亮光再次照到木箱上——留意它和箱沿舊刻痕的方向差別。",
+    "en": "The light returns. Compare it with the notch."
+  },
+  "BoxSteps.348": {
+    "zh-Hans": "先看箱沿那道旧刻痕，听同伴把话说完…",
+    "zh-Hant": "先看箱沿那道舊刻痕，聽同伴把話說完…",
+    "en": "Study the notch while your companions speak..."
+  },
+  "BoxSteps.349": {
+    "zh-Hans": "追随者：『光刚才还在东边，转眼就从侧后方压过来……这地方的天，靠不住。』",
+    "role": "追随者",
+    "zh-Hant": "追隨者：『光剛才還在東邊，轉眼就從側後方壓過來……這地方的天，靠不住。』",
+    "en": "Follower：『It was in the east a moment ago. Now it's behind us. You can't trust this sky.』",
+    "voice": "box_349"
+  },
+  "BoxSteps.350": {
+    "zh-Hans": "周文王：『所以不能把太阳当作方位。箱沿那道旧刻痕，记的是第一次曙光，不是永远。』",
+    "role": "周文王",
+    "zh-Hant": "周文王：『所以不能把太陽當作方位。箱沿那道舊刻痕，記的是第一次曙光，不是永遠。』",
+    "en": "King Wen：『Exactly. The notch marks one dawn. It won't point east forever.』",
+    "voice": "box_350"
+  },
+  "BoxSteps.351": {
+    "zh-Hans": "追随者：『那五层流沙呢？太阳靠不住时，就靠它计时？』",
+    "role": "追随者",
+    "zh-Hant": "追隨者：『那五層流沙呢？太陽靠不住時，就靠它計時？』",
+    "en": "Follower：『And the five chambers? Do they keep time when the sun fails us?』",
+    "voice": "box_351"
+  },
+  "BoxSteps.352": {
+    "zh-Hans": "周文王：『细沙逐层漏过五格，翻箱一次八小时，三次为一天。先把旧方位和新亮光记进日志，再谈朝歌。』",
+    "role": "周文王",
+    "zh-Hant": "周文王：『細沙逐層漏過五格，翻箱一次八小時，三次爲一天。先把舊方位和新亮光記進日誌，再談朝歌。』",
+    "en": "King Wen：『Eight hours per turn. Three turns a day. Record both bearings before we speak of Chaoge.』",
+    "voice": "box_352"
+  },
+  "BoxSteps.353": {
+    "zh-Hans": "先听完最后一句，再回看日志…",
+    "zh-Hant": "先聽完最後一句，再回看日誌…",
+    "en": "Let them finish before reviewing the log..."
+  },
+  "BoxSteps.354": {
+    "zh-Hans": "日志已记下：按 M 打开舆图可回看最新履迹；与周文王同行时，他会背起木箱。",
+    "zh-Hant": "日誌已記下：按 M 打開輿圖可回看最新履跡；與周文王同行時，他會背起木箱。",
+    "en": "Logged. Open the map with M. King Wen will carry the chest when you leave."
+  },
+  "BoxSteps.355": {
+    "zh-Hans": "日志回看：第一次曙光=东方地平线；第二次亮光=侧后方（木箱右后）；五层流沙每翻一次八小时，三次为一天。",
+    "zh-Hant": "日誌回看：第一次曙光=東方地平線；第二次亮光=側後方（木箱右後）；五層流沙每翻一次八小時，三次爲一天。",
+    "en": "First light east. Second light behind to the right. Eight hours a turn, three turns a day."
+  },
+  "BoxSteps.356": {
+    "zh-Hans": "重看五层流沙：细沙再次滑落，旧方位的刻痕仍在。",
+    "zh-Hant": "重看五層流沙：細沙再次滑落，舊方位的刻痕仍在。",
+    "en": "The sand falls again. The notch remains."
+  },
+  "BoxTimelineRules.357": {
+    "zh-Hans": "木箱已落稳。按 E 扳开铜扣。",
+    "zh-Hant": "木箱已落穩。按 E 扳開銅釦。",
+    "en": "Chest settled. Press E to release the clasp."
+  },
+  "BoxTimelineRules.358": {
+    "zh-Hans": "木箱已落稳在冻土上。按 E 扳开正面的铜扣。",
+    "zh-Hant": "木箱已落穩在凍土上。按 E 扳開正面的銅釦。",
+    "en": "The chest rests on frozen soil. Press E to release the clasp."
+  },
+  "BoxTimelineRules.359": {
+    "zh-Hans": "铜扣已开。按 E 掀开箱门，看五层方格。",
+    "zh-Hant": "銅釦已開。按 E 掀開箱門，看五層方格。",
+    "en": "Clasp released. Press E to open the chest."
+  },
+  "BoxTimelineRules.360": {
+    "zh-Hans": "箱门打开：五层方格露了出来。按 E 观察五层流沙。",
+    "zh-Hant": "箱門打開：五層方格露了出來。按 E 觀察五層流沙。",
+    "en": "Five chambers revealed. Press E to watch the sand."
+  },
+  "BoxTimelineRules.361": {
+    "zh-Hans": "木箱打开：半人高的箱身里排列着五层方格，细沙积在每一格里。",
+    "zh-Hant": "木箱打開：半人高的箱身裏排列着五層方格，細沙積在每一格里。",
+    "en": "Five chambers of sand fill the waist-high chest."
+  },
+  "BoxTimelineRules.362": {
+    "zh-Hans": "五层流沙已看清：细沙逐层漏下。按 E 记下此刻曙光的方向。",
+    "zh-Hant": "五層流沙已看清：細沙逐層漏下。按 E 記下此刻曙光的方向。",
+    "en": "Sand has settled. Press E to mark dawn."
+  },
+  "BoxTimelineRules.363": {
+    "zh-Hans": "五层沙漏：细沙逐层漏过五格；每翻一次八小时，三次为一天。",
+    "zh-Hant": "五層沙漏：細沙逐層漏過五格；每翻一次八小時，三次爲一天。",
+    "en": "The sand clock runs for eight hours. Three turns make a day."
+  },
+  "BoxTimelineRules.364": {
+    "zh-Hans": "重看完毕：旧曙光=东方；第二次亮光自侧后方。按 M 舆图可回看日志。",
+    "zh-Hant": "重看完畢：舊曙光=東方；第二次亮光自側後方。按 M 輿圖可回看日誌。",
+    "en": "First light east, second behind. Review the log with M."
+  },
+  "ChapterRules.365": {
+    "zh-Hans": "随身鱼干已吃完。",
+    "zh-Hant": "隨身魚乾已喫完。",
+    "en": "No dried fish left."
+  },
+  "ChapterRules.366": {
+    "zh-Hans": "体温已满，无需进食。",
+    "zh-Hant": "體溫已滿，無需進食。",
+    "en": "Already warm enough."
+  },
+  "ChapterRules.367": {
+    "zh-Hans": "吃下随身鱼干：体温 +{0:0.##}（剩余 {1} 份）",
+    "zh-Hant": "喫下隨身魚乾：體溫 +{0:0.##}（剩餘 {1} 份）",
+    "en": "Ate dried fish · Warmth +{0:0.##} ({1} left)"
+  },
+  "ConsoleRules.dawn": {
+    "zh-Hans": "恒纪元 · 清晨",
+    "zh-Hant": "恆紀元 · 清晨",
+    "en": "Stable Era · Dawn"
+  },
+  "ConsoleRules.stars": {
+    "zh-Hans": "飞星寒夜",
+    "zh-Hant": "飛星寒夜",
+    "en": "Flying Stars"
+  },
+  "ConsoleRules.dual": {
+    "zh-Hans": "双日",
+    "zh-Hant": "雙日",
+    "en": "Twin Suns"
+  },
+  "ConsoleRules.triple": {
+    "zh-Hans": "三日凌空",
+    "zh-Hant": "三日凌空",
+    "en": "Three Suns"
+  },
+  "DisplayRules.372": {
+    "zh-Hans": "失温求援 · 立即取暖",
+    "zh-Hant": "失溫求援 · 立即取暖",
+    "en": "Hypothermia · Seek warmth"
+  },
+  "DisplayRules.373": {
+    "zh-Hans": "灼热 · 速寻岩影",
+    "zh-Hant": "灼熱 · 速尋巖影",
+    "en": "Scorching · Find shade"
+  },
+  "DisplayRules.374": {
+    "zh-Hans": "岩影 · 热暴露下降",
+    "zh-Hant": "巖影 · 熱暴露下降",
+    "en": "Shade · Cooling"
+  },
+  "DisplayRules.375": {
+    "zh-Hans": "蒙皮遮头 · 烈日 +3/s",
+    "zh-Hant": "蒙皮遮頭 · 烈日 +3/s",
+    "en": "Covered · Heat +3/s"
+  },
+  "DisplayRules.376": {
+    "zh-Hans": "烈日 · 热暴露上升",
+    "zh-Hant": "烈日 · 熱暴露上升",
+    "en": "Exposed · Heat rising"
+  },
+  "DisplayRules.377": {
+    "zh-Hans": "寒夜 · 留意体温",
+    "zh-Hant": "寒夜 · 留意體溫",
+    "en": "Cold night · Stay warm"
+  },
+  "DisplayRules.378": {
+    "zh-Hans": "蓝日 · 气候温和",
+    "zh-Hant": "藍日 · 氣候溫和",
+    "en": "Blue sun · Mild"
+  },
+  "DisplayRules.379": {
+    "zh-Hans": "暮色 · 气候平稳",
+    "zh-Hant": "暮色 · 氣候平穩",
+    "en": "Dusk · Calm"
+  },
+  "DisplayRules.380": {
+    "zh-Hans": "再加速：挪步转身背对火堆",
+    "zh-Hant": "再加速：挪步轉身背對火堆",
+    "en": "Turn away from the fire"
+  },
+  "DisplayRules.381": {
+    "zh-Hans": "再加速：按 C 蹲下",
+    "zh-Hant": "再加速：按 C 蹲下",
+    "en": "Crouch with C"
+  },
+  "DisplayRules.382": {
+    "zh-Hans": "再加速：移到火堆东南侧背风",
+    "zh-Hant": "再加速：移到火堆東南側背風",
+    "en": "Shelter southeast of the fire"
+  },
+  "DisplayRules.383": {
+    "zh-Hans": "已达最佳回暖：背火 + 蹲下 + 背风",
+    "zh-Hant": "已達最佳回暖：背火 + 蹲下 + 背風",
+    "en": "Warmest · Back turned, crouched, sheltered"
+  },
+  "DisplayRules.384": {
+    "zh-Hans": "碎柴不足 · 先拾满 3 捆",
+    "zh-Hant": "碎柴不足 · 先拾滿 3 捆",
+    "en": "Gather 3 bundles first"
+  },
+  "DisplayRules.385": {
+    "zh-Hans": "火星未落 · 稍候再打",
+    "zh-Hant": "火星未落 · 稍候再打",
+    "en": "Wait for the sparks"
+  },
+  "DisplayRules.386": {
+    "zh-Hans": "按 E 打火 · 第 3 次点燃",
+    "zh-Hant": "按 E 打火 · 第 3 次點燃",
+    "en": "Strike with E · 3 strikes"
+  },
+  "DisplayRules.387": {
+    "zh-Hans": "碎柴不足：先在枯树下按 E 拾柴（需 3 捆）",
+    "zh-Hant": "碎柴不足：先在枯樹下按 E 拾柴（需 3 捆）",
+    "en": "Gather 3 bundles under the tree with E."
+  },
+  "DisplayRules.388": {
+    "zh-Hans": "打火后：背火 / 蹲下 / 背风可叠加回暖 · 背风面在东南侧",
+    "zh-Hant": "打火後：背火 / 蹲下 / 背風可疊加回暖 · 背風面在東南側",
+    "en": "Turn away, crouch and shelter southeast of the fire."
+  },
+  "DisplayRules.389": {
+    "zh-Hans": "危险 · 摆球过中线，退至巡道",
+    "zh-Hant": "危險 · 擺球過中線，退至巡道",
+    "en": "Danger · Retreat to the path"
+  },
+  "DisplayRules.390": {
+    "zh-Hans": "安全间隙 · 目标至少 2.2 秒",
+    "zh-Hant": "安全間隙 · 目標至少 2.2 秒",
+    "en": "Safe gap · Allow 2.2 s"
+  },
+  "EpilogueRules.391": {
+    "zh-Hans": "周文王跪求纣王相信太阳会升起；纣王只叹道：『还是把鼎烧上吧。』",
+    "role": "周文王跪求纣王相信太阳会升起；纣王只叹道",
+    "zh-Hant": "周文王跪求紂王相信太陽會升起；紂王只嘆道：『還是把鼎燒上吧。』",
+    "en": "King Wen begs the king to believe in sunrise. King Zhou sighs. Light the cauldron again."
+  },
+  "EpilogueRules.392": {
+    "zh-Hans": "大臣高呼天上有三颗飞星！周文王说这意味着漫长严寒；纣王下令『脱水——』。",
+    "zh-Hant": "大臣高呼天上有三顆飛星！周文王說這意味着漫長嚴寒；紂王下令『脫水——』。",
+    "en": "Three flying stars! King Wen foretells a long winter. King Zhou orders dehydration."
+  },
+  "EpilogueRules.393": {
+    "zh-Hans": "洞门上方出现 exit 标志，你穿过长隧来到大雪纷飞的洞外。",
+    "zh-Hant": "洞門上方出現 exit 標誌，你穿過長隧來到大雪紛飛的洞外。",
+    "en": "An exit sign lights up. Beyond the tunnel lies a blizzard."
+  },
+  "GmRules.394": {
+    "zh-Hans": "水面 游泳 跳水 水花",
+    "zh-Hant": "水面 游泳 跳水 水花",
+    "en": "water swim dive splash"
+  },
+  "GmRules.395": {
+    "zh-Hans": "工人",
+    "zh-Hant": "工人",
+    "en": "workers"
+  },
+  "GmRules.396": {
+    "zh-Hans": "巨摆 石球 碰撞",
+    "zh-Hant": "巨擺 石球 碰撞",
+    "en": "pendulum stone collision"
+  },
+  "GmRules.397": {
+    "zh-Hans": "金字塔",
+    "zh-Hant": "金字塔",
+    "en": "pyramid"
+  },
+  "GmRules.398": {
+    "zh-Hans": "火堆",
+    "zh-Hant": "火堆",
+    "en": "campfire"
+  },
+  "GmRules.399": {
+    "zh-Hans": "锁定环境温度 恢复温度结算",
+    "zh-Hant": "鎖定環境溫度 恢復溫度結算",
+    "en": "freeze resume temperature"
+  },
+  "GmRuntime.400": {
+    "zh-Hans": "A   灰白曙光",
+    "zh-Hant": "A   灰白曙光",
+    "en": "A   Pale Dawn"
+  },
+  "GmRuntime.401": {
+    "zh-Hans": "B   枯树火场",
+    "zh-Hant": "B   枯樹火場",
+    "en": "B   Dead Tree Camp"
+  },
+  "GmRuntime.402": {
+    "zh-Hans": "C   缩影岩",
+    "zh-Hant": "C   縮影巖",
+    "en": "C   Shadow Rock"
+  },
+  "GmRuntime.403": {
+    "zh-Hans": "D   石窗营地",
+    "zh-Hant": "D   石窗營地",
+    "en": "D   Stone Window Camp"
+  },
+  "GmRuntime.404": {
+    "zh-Hans": "E   双星台地",
+    "zh-Hant": "E   雙星臺地",
+    "en": "E   Twin Star Terrace"
+  },
+  "GmRuntime.405": {
+    "zh-Hans": "F   巨摆外环",
+    "zh-Hant": "F   巨擺外環",
+    "en": "F   Pendulum Ring"
+  },
+  "GmRuntime.406": {
+    "zh-Hans": "G   王宫洞门",
+    "zh-Hant": "G   王宮洞門",
+    "en": "G   Palace Gate"
+  },
+  "GmRuntime.407": {
+    "zh-Hans": "H   干仓湖岸",
+    "zh-Hant": "H   乾倉湖岸",
+    "en": "H   Storehouse Shore"
+  },
+  "GmRuntime.408": {
+    "zh-Hans": "避热湖岸",
+    "zh-Hant": "避熱湖岸",
+    "en": "Cooling lake"
+  },
+  "GmRuntime.409": {
+    "zh-Hans": "上坡跑步",
+    "zh-Hant": "上坡跑步",
+    "en": "Uphill run"
+  },
+  "GmRuntime.410": {
+    "zh-Hans": "拉绳队",
+    "zh-Hant": "拉繩隊",
+    "en": "Rope crew"
+  },
+  "GmRuntime.411": {
+    "zh-Hans": "摆球边界",
+    "zh-Hant": "擺球邊界",
+    "en": "Swing boundary"
+  },
+  "GmRuntime.412": {
+    "zh-Hans": "王宫正门",
+    "zh-Hant": "王宮正門",
+    "en": "Palace entrance"
+  },
+  "GmRuntime.413": {
+    "zh-Hans": "干仓火塘",
+    "zh-Hant": "乾倉火塘",
+    "en": "Storehouse fire"
+  },
+  "GmRuntime.414": {
+    "zh-Hans": "皮帐入口",
+    "zh-Hant": "皮帳入口",
+    "en": "Hide tent"
+  },
+  "GmRuntime.415": {
+    "zh-Hans": "返回上一处",
+    "zh-Hant": "返回上一處",
+    "en": "Go back"
+  },
+  "GmRuntime.416": {
+    "zh-Hans": "暮色",
+    "zh-Hant": "暮色",
+    "en": "Dusk"
+  },
+  "GmRuntime.417": {
+    "zh-Hans": "烈日",
+    "zh-Hant": "烈日",
+    "en": "Great sun"
+  },
+  "GmRuntime.418": {
+    "zh-Hans": "蓝日",
+    "zh-Hant": "藍日",
+    "en": "Blue sun"
+  },
+  "GmRuntime.419": {
+    "zh-Hans": "恢复体温",
+    "zh-Hant": "恢復體溫",
+    "en": "Restore warmth"
+  },
+  "GmRuntime.420": {
+    "zh-Hans": "温度结算",
+    "zh-Hant": "溫度結算",
+    "en": "Temperature"
+  },
+  "GmRuntime.421": {
+    "zh-Hans": "自由飞行",
+    "zh-Hant": "自由飛行",
+    "en": "Free flight"
+  },
+  "GmRuntime.422": {
+    "zh-Hans": "游戏界面",
+    "zh-Hant": "遊戲界面",
+    "en": "HUD"
+  },
+  "GmRuntime.423": {
+    "zh-Hans": "四倍慢放",
+    "zh-Hant": "四倍慢放",
+    "en": "Quarter speed"
+  },
+  "GmRuntime.424": {
+    "zh-Hans": "正常速度",
+    "zh-Hant": "正常速度",
+    "en": "Normal speed"
+  },
+  "GmRuntime.425": {
+    "zh-Hans": "双倍速度",
+    "zh-Hant": "雙倍速度",
+    "en": "Double speed"
+  },
+  "GmRuntime.426": {
+    "zh-Hans": "生存与任务对照",
+    "zh-Hant": "生存與任務對照",
+    "en": "Survival and quests"
+  },
+  "GmRuntime.427": {
+    "zh-Hans": "生存状态快照",
+    "zh-Hant": "生存狀態快照",
+    "en": "Survival snapshot"
+  },
+  "GmRuntime.428": {
+    "zh-Hans": "保存进度",
+    "zh-Hant": "保存進度",
+    "en": "Save game"
+  },
+  "GmRuntime.429": {
+    "zh-Hans": "下次试玩恢复",
+    "zh-Hant": "下次試玩恢復",
+    "en": "Resume next play"
+  },
+  "GmRuntime.430": {
+    "zh-Hans": "恒纪元清晨",
+    "zh-Hant": "恆紀元清晨",
+    "en": "Stable dawn"
+  },
+  "GmRuntime.431": {
+    "zh-Hans": "双日预览",
+    "zh-Hant": "雙日預覽",
+    "en": "Twin suns preview"
+  },
+  "GmRuntime.432": {
+    "zh-Hans": "三日凌空预览",
+    "zh-Hant": "三日凌空預覽",
+    "en": "Three suns preview"
+  },
+  "GmRuntime.433": {
+    "zh-Hans": "中路 · 风口",
+    "zh-Hant": "中路 · 風口",
+    "en": "Ridge · Wind gap"
+  },
+  "GmRuntime.434": {
+    "zh-Hans": "中路 · 鞍部",
+    "zh-Hant": "中路 · 鞍部",
+    "en": "Ridge · Saddle"
+  },
+  "GmRuntime.435": {
+    "zh-Hans": "中路 · 石窗坡",
+    "zh-Hant": "中路 · 石窗坡",
+    "en": "Ridge · Window slope"
+  },
+  "GmRuntime.436": {
+    "zh-Hans": "体温归零",
+    "zh-Hant": "體溫歸零",
+    "en": "Zero warmth"
+  },
+  "GmRuntime.437": {
+    "zh-Hans": "关闭面板",
+    "zh-Hant": "關閉面板",
+    "en": "Close panel"
+  },
+  "GmRuntime.438": {
+    "zh-Hans": "冰沟 · 第一处薄冰",
+    "zh-Hant": "冰溝 · 第一處薄冰",
+    "en": "Gully · Ice 1"
+  },
+  "GmRuntime.439": {
+    "zh-Hans": "冰沟 · 第二处薄冰",
+    "zh-Hant": "冰溝 · 第二處薄冰",
+    "en": "Gully · Ice 2"
+  },
+  "GmRuntime.440": {
+    "zh-Hans": "避暑湖 · 湖冰",
+    "zh-Hant": "避暑湖 · 湖冰",
+    "en": "Cooling lake ice"
+  },
+  "GmRuntime.441": {
+    "zh-Hans": "浸泡湖 · 湖冰",
+    "zh-Hant": "浸泡湖 · 湖冰",
+    "en": "Rehydration lake ice"
+  },
+  "GmRuntime.442": {
+    "zh-Hans": "gm save 保存当前进度。gm resume 将在下一次进入试玩时恢复一次。",
+    "zh-Hant": "gm save 保存當前進度。gm resume 將在下一次進入試玩時恢復一次。",
+    "en": "gm save records progress. gm resume restores it once on next play."
+  },
+  "GmRuntime.443": {
+    "zh-Hans": "收藏",
+    "zh-Hant": "收藏",
+    "en": "Favourite"
+  },
+  "GmRuntime.444": {
+    "zh-Hans": "切换",
+    "zh-Hant": "切換",
+    "en": "Switch"
+  },
+  "GmRuntime.445": {
+    "zh-Hans": "执行",
+    "zh-Hant": "執行",
+    "en": "Run"
+  },
+  "GmRuntime.446": {
+    "zh-Hans": "收起",
+    "zh-Hant": "收起",
+    "en": "Hide"
+  },
+  "GmRuntime.usage": {
+    "zh-Hans": "参数无效，输入 gm help 查看用法",
+    "zh-Hant": "參數無效，輸入 gm help 查看用法",
+    "en": "Invalid arguments. See gm help."
+  },
+  "GmRuntime.bounds": {
+    "zh-Hans": "坐标超出地图范围（单位米）",
+    "zh-Hant": "座標超出地圖範圍（單位米）",
+    "en": "Outside map bounds (metres)"
+  },
+  "GmRuntime.rateError": {
+    "zh-Hans": "时间倍率范围 0.1 到 3",
+    "zh-Hant": "時間倍率範圍 0.1 到 3",
+    "en": "Speed must be 0.1 to 3"
+  },
+  "GmRuntime.teleportOk": {
+    "zh-Hans": "已传送  ·  gm back 返回",
+    "zh-Hant": "已傳送  ·  gm back 返回",
+    "en": "Teleported · gm back to return"
+  },
+  "GmRuntime.teleportBack": {
+    "zh-Hans": "已返回上一处",
+    "zh-Hant": "已返回上一處",
+    "en": "Returned"
+  },
+  "GmRuntime.teleportWater": {
+    "zh-Hans": "该点为深水或陡坡，请选择附近陆地",
+    "zh-Hant": "該點爲深水或陡坡，請選擇附近陸地",
+    "en": "Deep water or steep slope. Choose nearby land."
+  },
+  "GmRuntime.teleportBlocked": {
+    "zh-Hans": "落点被遮挡，请选择附近空地",
+    "zh-Hant": "落點被遮擋，請選擇附近空地",
+    "en": "Blocked. Choose open ground."
+  },
+  "GmRuntime.coldOk": {
+    "zh-Hans": "体温已归零，失温求援已启动",
+    "zh-Hant": "體溫已歸零，失溫求援已啓動",
+    "en": "Warmth depleted. Rescue started."
+  },
+  "GmRuntime.healOk": {
+    "zh-Hans": "体温已恢复，热暴露已清零",
+    "zh-Hant": "體溫已恢復，熱暴露已清零",
+    "en": "Warmth restored. Heat cleared."
+  },
+  "GmRuntime.healFail": {
+    "zh-Hans": "体温服务暂不可用",
+    "zh-Hant": "體溫服務暫不可用",
+    "en": "Temperature unavailable"
+  },
+  "GmRuntime.lockPaused": {
+    "zh-Hans": "已暂停环境温度结算",
+    "zh-Hant": "已暫停環境溫度結算",
+    "en": "Temperature paused"
+  },
+  "GmRuntime.lockResumed": {
+    "zh-Hans": "已恢复环境温度结算",
+    "zh-Hant": "已恢復環境溫度結算",
+    "en": "Temperature resumed"
+  },
+  "GmRuntime.lockFail": {
+    "zh-Hans": "指令服务暂不可用",
+    "zh-Hant": "指令服務暫不可用",
+    "en": "Commands unavailable"
+  },
+  "GmRuntime.flyOn": {
+    "zh-Hans": "自由飞行  ·  V 返回",
+    "zh-Hant": "自由飛行  ·  V 返回",
+    "en": "Free flight · V to return"
+  },
+  "GmRuntime.flyOff": {
+    "zh-Hans": "已落地",
+    "zh-Hant": "已落地",
+    "en": "Landed"
+  },
+  "GmRuntime.flyToastOn": {
+    "zh-Hans": "飞行观景 · WASD 平移 / 空格上升 / C 下降 / Shift 加速 / V 返回",
+    "zh-Hant": "飛行觀景 · WASD 平移 / 空格上升 / C 下降 / Shift 加速 / V 返回",
+    "en": "Fly · WASD move / Space up / C down / Shift boost / V return"
+  },
+  "GmRuntime.flyToastOff": {
+    "zh-Hans": "已返回随行第三人称镜头",
+    "zh-Hant": "已返回隨行第三人稱鏡頭",
+    "en": "Third-person view restored"
+  },
+  "GmRuntime.parityUnavailable": {
+    "zh-Hans": "任务规则对照服务暂不可用",
+    "zh-Hant": "任務規則對照服務暫不可用",
+    "en": "Quest check unavailable"
+  },
+  "GmRuntime.parityFailed": {
+    "zh-Hans": "任务规则对照失败，请查看输出日志",
+    "zh-Hant": "任務規則對照失敗，請查看輸出日誌",
+    "en": "Quest check failed. See log."
+  },
+  "GmRuntime.parityDone": {
+    "zh-Hans": "验收结果已写入输出日志",
+    "zh-Hant": "驗收結果已寫入輸出日誌",
+    "en": "Results written to log"
+  },
+  "GmRuntime.waitPlay": {
+    "zh-Hans": "请先进入单人试玩",
+    "zh-Hant": "請先進入單人試玩",
+    "en": "Start a solo game first"
+  },
+  "GmRuntime.gmOutside": {
+    "zh-Hans": "请在 ThreeBody 试玩窗口内使用 gm",
+    "zh-Hant": "請在 ThreeBody 試玩窗口內使用 gm",
+    "en": "Use gm in the game viewport"
+  },
+  "GmRuntime.panelLoadFailed": {
+    "zh-Hans": "面板状态读取失败",
+    "zh-Hant": "面板狀態讀取失敗",
+    "en": "Could not read panel state"
+  },
+  "GmRuntime.panelUnavailable": {
+    "zh-Hans": "面板服务暂不可用",
+    "zh-Hant": "面板服務暫不可用",
+    "en": "Panel unavailable"
+  },
+  "GmRuntime.favAdded": {
+    "zh-Hans": "已收藏",
+    "zh-Hant": "已收藏",
+    "en": "Added to favourites"
+  },
+  "GmRuntime.favRemoved": {
+    "zh-Hans": "已取消收藏",
+    "zh-Hant": "已取消收藏",
+    "en": "Removed from favourites"
+  },
+  "GmRuntime.archiveNotReady": {
+    "zh-Hans": "世界尚未就绪",
+    "zh-Hant": "世界尚未就緒",
+    "en": "World loading"
+  },
+  "GmRuntime.archiveUnavailable": {
+    "zh-Hans": "存档服务不可用",
+    "zh-Hant": "存檔服務不可用",
+    "en": "Save service unavailable"
+  },
+  "GmRuntime.archiveSaved": {
+    "zh-Hans": "已保存当前进度",
+    "zh-Hant": "已保存當前進度",
+    "en": "Progress saved"
+  },
+  "GmRuntime.archiveQueued": {
+    "zh-Hans": "下次开始试玩时恢复一次",
+    "zh-Hant": "下次開始試玩時恢復一次",
+    "en": "Resume once on next play"
+  },
+  "GmRuntime.archiveBusy": {
+    "zh-Hans": "请在落地且动作完成后保存",
+    "zh-Hant": "請在落地且動作完成後保存",
+    "en": "Finish your action and land before saving"
+  },
+  "GmRuntime.archiveMissing": {
+    "zh-Hans": "尚未保存进度",
+    "zh-Hant": "尚未保存進度",
+    "en": "No save yet"
+  },
+  "GmRuntime.archiveIncompatible": {
+    "zh-Hans": "存档无法读写或与当前地图不兼容",
+    "zh-Hant": "存檔無法讀寫或與當前地圖不兼容",
+    "en": "Unreadable or incompatible save"
+  },
+  "GmRuntime.archiveBadJournal": {
+    "zh-Hans": "日志数据无效",
+    "zh-Hant": "日誌數據無效",
+    "en": "Invalid journal"
+  },
+  "GmRuntime.archiveRestoreFailed": {
+    "zh-Hans": "无法恢复会话",
+    "zh-Hant": "無法恢復會話",
+    "en": "Could not restore session"
+  },
+  "GmRuntime.archiveRestored": {
+    "zh-Hans": "已恢复上次保存的进度",
+    "zh-Hant": "已恢復上次保存的進度",
+    "en": "Progress restored"
+  },
+  "GmRuntime.archiveAckFailed": {
+    "zh-Hans": "已恢复，未能清除下次读取标记",
+    "zh-Hant": "已恢復，未能清除下次讀取標記",
+    "en": "Restored, but resume flag remains"
+  },
+  "GmRuntime.archiveInvalid": {
+    "zh-Hans": "档案数据不可用",
+    "zh-Hant": "檔案數據不可用",
+    "en": "Save unavailable"
+  },
+  "GmRuntime.backUnavailable": {
+    "zh-Hans": "本次试玩还没有可返回的位置",
+    "zh-Hant": "本次試玩還沒有可返回的位置",
+    "en": "No previous position"
+  },
+  "GmRuntime.backInvalid": {
+    "zh-Hans": "返回坐标数据无效",
+    "zh-Hant": "返回座標數據無效",
+    "en": "Invalid return position"
+  },
+  "GmRuntime.gmSearchHint": {
+    "zh-Hans": "搜索名称或指令",
+    "zh-Hant": "搜索名稱或指令",
+    "en": "Search name or command"
+  },
+  "GmRuntime.488": {
+    "zh-Hans": "gm tp {0:F2} {1:F2} {2:F1}  ·  海拔 {3:F2} m",
+    "zh-Hant": "gm tp {0:F2} {1:F2} {2:F1}  ·  海拔 {3:F2} m",
+    "en": "gm tp {0:F2} {1:F2} {2:F1}  ·  Elev. {3:F2} m"
+  },
+  "GmRuntime.489": {
+    "zh-Hans": "时间倍率  {0:0.00} ×",
+    "zh-Hant": "時間倍率  {0:0.00} ×",
+    "en": "Speed  {0:0.00} ×"
+  },
+  "InteractionRules.490": {
+    "zh-Hans": "飞行观景中 · 按 V 返回角色",
+    "zh-Hant": "飛行觀景中 · 按 V 返回角色",
+    "en": "Flying · V to return"
+  },
+  "InteractionRules.491": {
+    "zh-Hans": "观测中… 保持站立",
+    "zh-Hant": "觀測中… 保持站立",
+    "en": "Observing... Stay still"
+  },
+  "InteractionRules.492": {
+    "zh-Hans": "回殿复命 · 向纣王禀报第八夜（E）",
+    "zh-Hant": "回殿覆命 · 向紂王稟報第八夜（E）",
+    "en": "Report the eighth night (E)"
+  },
+  "InteractionRules.493": {
+    "zh-Hans": "回殿复命 · 听周文王最后的推演（E）",
+    "zh-Hant": "回殿覆命 · 聽周文王最後的推演（E）",
+    "en": "Hear King Wen's last reading (E)"
+  },
+  "InteractionRules.494": {
+    "zh-Hans": "回殿复命 · 见证三颗飞星与脱水令（E）",
+    "zh-Hant": "回殿覆命 · 見證三顆飛星與脫水令（E）",
+    "en": "Witness the order to dehydrate (E)"
+  },
+  "InteractionRules.495": {
+    "zh-Hans": "王宫矮门 · 先到殿前向门卫/纣王通报（E）",
+    "zh-Hant": "王宮矮門 · 先到殿前向門衛/紂王通報（E）",
+    "en": "Announce yourself at the gate (E)"
+  },
+  "InteractionRules.496": {
+    "zh-Hans": "俯身穿过矮门，沿长隧入殿（E）",
+    "zh-Hant": "俯身穿過矮門，沿長隧入殿（E）",
+    "en": "Duck into the tunnel (E)"
+  },
+  "InteractionRules.497": {
+    "zh-Hans": "王宫矮门 · 按 C 俯身，再按 E 入殿",
+    "zh-Hant": "王宮矮門 · 按 C 俯身，再按 E 入殿",
+    "en": "C to crouch, E to enter"
+  },
+  "InteractionRules.498": {
+    "zh-Hans": "长隧中… 火把一盏盏退到身后",
+    "zh-Hant": "長隧中… 火把一盞盞退到身後",
+    "en": "Torches fade behind you..."
+  },
+  "InteractionRules.499": {
+    "zh-Hans": "殿内 · 观察阴阳图与鼎火，推进占卜验证 {0}/6（E）",
+    "zh-Hant": "殿內 · 觀察陰陽圖與鼎火，推進佔卜驗證 {0}/6（E）",
+    "en": "Study diagram and flame {0}/6 (E)"
+  },
+  "InteractionRules.500": {
+    "zh-Hans": "浸泡令下 · 按 C 俯身原路退出矮门（E）",
+    "zh-Hant": "浸泡令下 · 按 C 俯身原路退出矮門（E）",
+    "en": "Rehydrate · C to crouch, E to leave"
+  },
+  "InteractionRules.501": {
+    "zh-Hans": "俯身沿长隧原路退出矮门（E）",
+    "zh-Hant": "俯身沿長隧原路退出矮門（E）",
+    "en": "Duck back through the tunnel (E)"
+  },
+  "InteractionRules.502": {
+    "zh-Hans": "浸泡令下 · 按 C 俯身，再按 E 原路退出矮门",
+    "zh-Hant": "浸泡令下 · 按 C 俯身，再按 E 原路退出矮門",
+    "en": "Crouch with C, leave with E"
+  },
+  "InteractionRules.503": {
+    "zh-Hans": "向门卫与纣王通报来意（E）",
+    "zh-Hant": "向門衛與紂王通報來意（E）",
+    "en": "State your purpose (E)"
+  },
+  "InteractionRules.504": {
+    "zh-Hans": "向门卫询问入城（需先走通 F 巨摆阵或外围巡道）（E）",
+    "zh-Hant": "向門衛詢問入城（需先走通 F 巨擺陣或外圍巡道）（E）",
+    "en": "Ask the guard about entry after crossing F (E)"
+  },
+  "InteractionRules.505": {
+    "zh-Hans": "避暑湖岸尚未完成：先安置干石架、入浅水避热并取回皮卷木箱",
+    "zh-Hant": "避暑湖岸尚未完成：先安置幹石架、入淺水避熱並取回皮卷木箱",
+    "en": "Stow gear, cool off and collect it first"
+  },
+  "InteractionRules.506": {
+    "zh-Hans": "先在 C 缩影岩完成两段换影",
+    "zh-Hant": "先在 C 縮影巖完成兩段換影",
+    "en": "Change shadows at C first"
+  },
+  "InteractionRules.507": {
+    "zh-Hans": "观测双星 · 第一次（E）",
+    "zh-Hant": "觀測雙星 · 第一次（E）",
+    "en": "First sighting (E)"
+  },
+  "InteractionRules.508": {
+    "zh-Hans": "观测双星 · 第二次（E）",
+    "zh-Hant": "觀測雙星 · 第二次（E）",
+    "en": "Second sighting (E)"
+  },
+  "InteractionRules.509": {
+    "zh-Hans": "把皮卷卸入干仓广场（E）",
+    "zh-Hant": "把皮卷卸入乾倉廣場（E）",
+    "en": "Unload roll in the square (E)"
+  },
+  "InteractionRules.510": {
+    "zh-Hans": "搬起皮卷（E）",
+    "zh-Hant": "搬起皮卷（E）",
+    "en": "Lift roll (E)"
+  },
+  "InteractionRules.511": {
+    "zh-Hans": "先帮干仓搬入至少 {0} 捆皮卷（当前 {1}/10），再查看湖边双结皮卷",
+    "zh-Hant": "先幫乾倉搬入至少 {0} 捆皮卷（當前 {1}/10），再查看湖邊雙結皮卷",
+    "en": "Deliver {0} rolls first ({1}/10)"
+  },
+  "InteractionRules.512": {
+    "zh-Hans": "查看湖边带双结的皮卷与追随者（E）",
+    "zh-Hant": "查看湖邊帶雙結的皮卷與追隨者（E）",
+    "en": "Examine the two knots (E)"
+  },
+  "InteractionRules.513": {
+    "zh-Hans": "扶起追随者并喂下清水（E）",
+    "zh-Hant": "扶起追隨者並喂下清水（E）",
+    "en": "Give water and help him up (E)"
+  },
+  "InteractionRules.514": {
+    "zh-Hans": "第八夜庆典 · 在干仓广场中央等候日出（E）",
+    "zh-Hant": "第八夜慶典 · 在乾倉廣場中央等候日出（E）",
+    "en": "Wait for dawn in the square (E)"
+  },
+  "InteractionRules.515": {
+    "zh-Hans": "拾取碎柴（E）",
+    "zh-Hant": "拾取碎柴（E）",
+    "en": "Gather kindling (E)"
+  },
+  "InteractionRules.516": {
+    "zh-Hans": "火星未落… 稍候再打第 {0} 次火（E）",
+    "zh-Hant": "火星未落… 稍候再打第 {0} 次火（E）",
+    "en": "Wait before strike {0} (E)"
+  },
+  "InteractionRules.517": {
+    "zh-Hans": "营火需要 3 捆碎柴（当前 {0}/3）",
+    "zh-Hant": "營火需要 3 捆碎柴（當前 {0}/3）",
+    "en": "Gather 3 bundles ({0}/3)"
+  },
+  "InteractionRules.518": {
+    "zh-Hans": "火镰第 3 次打火 · 点燃引火物（E）",
+    "zh-Hant": "火鐮第 3 次打火 · 點燃引火物（E）",
+    "en": "Third strike · Light fire (E)"
+  },
+  "InteractionRules.519": {
+    "zh-Hans": "火镰第 {0} 次打火 · 只溅火星（E）",
+    "zh-Hant": "火鐮第 {0} 次打火 · 只濺火星（E）",
+    "en": "Strike {0} · Sparks (E)"
+  },
+  "InteractionRules.520": {
+    "zh-Hans": "放下蒙皮遮头（E）",
+    "zh-Hant": "放下蒙皮遮頭（E）",
+    "en": "Lower hide (E)"
+  },
+  "InteractionRules.521": {
+    "zh-Hans": "蒙皮遮头，减缓烈日灼晒（E）",
+    "zh-Hant": "蒙皮遮頭，減緩烈日灼曬（E）",
+    "en": "Cover your head (E)"
+  },
+  "InteractionRules.522": {
+    "zh-Hans": "接过周文王卷好的皮卷（E）",
+    "zh-Hant": "接過周文王卷好的皮卷（E）",
+    "en": "Take the roll from King Wen (E)"
+  },
+  "InteractionRules.523": {
+    "zh-Hans": "岩脚 · 听断粮与承诺（第 {0}/4 段，E）",
+    "zh-Hant": "巖腳 · 聽斷糧與承諾（第 {0}/4 段，E）",
+    "en": "Hear the promise {0}/4 (E)"
+  },
+  "InteractionRules.524": {
+    "zh-Hans": "岩脚 · 听周文王交代并接过皮卷（E）",
+    "zh-Hant": "巖腳 · 聽周文王交代並接過皮卷（E）",
+    "en": "Listen and take the roll (E)"
+  },
+  "InteractionRules.525": {
+    "zh-Hans": "把追随者安置到高于水位的干石架（E）",
+    "zh-Hant": "把追隨者安置到高於水位的幹石架（E）",
+    "en": "Set the follower above water (E)"
+  },
+  "InteractionRules.526": {
+    "zh-Hans": "卸下周文王的木箱与皮卷（E）",
+    "zh-Hant": "卸下周文王的木箱與皮卷（E）",
+    "en": "Set down chest and roll (E)"
+  },
+  "InteractionRules.527": {
+    "zh-Hans": "从干石架取回皮卷与木箱（E）",
+    "zh-Hant": "從幹石架取回皮卷與木箱（E）",
+    "en": "Retrieve chest and roll (E)"
+  },
+  "InteractionRules.528": {
+    "zh-Hans": "拾起下路干燥的柴束（E）",
+    "zh-Hant": "拾起下路乾燥的柴束（E）",
+    "en": "Gather dry kindling (E)"
+  },
+  "InteractionRules.529": {
+    "zh-Hans": "攀绳梯上到中层台地（E）",
+    "zh-Hant": "攀繩梯上到中層臺地（E）",
+    "en": "Climb to the terrace (E)"
+  },
+  "InteractionRules.530": {
+    "zh-Hans": "沿绳梯下到冰沟谷底（E）",
+    "zh-Hant": "沿繩梯下到冰溝谷底（E）",
+    "en": "Descend into the gully (E)"
+  },
+  "InteractionRules.531": {
+    "zh-Hans": "拉开卡在谷底崖壁的绳梯（E）",
+    "zh-Hant": "拉開卡在谷底崖壁的繩梯（E）",
+    "en": "Free the stuck ladder (E)"
+  },
+  "InteractionRules.532": {
+    "zh-Hans": "从上层放下卡住的绳梯（E）",
+    "zh-Hant": "從上層放下卡住的繩梯（E）",
+    "en": "Lower the ladder (E)"
+  },
+  "InteractionRules.533": {
+    "zh-Hans": "上层岩阶 · 按 E 翻越（或按空格起跳）",
+    "zh-Hant": "上層巖階 · 按 E 翻越（或按空格起跳）",
+    "en": "E to vault or Space to jump"
+  },
+  "InteractionRules.534": {
+    "zh-Hans": "上层抓边 · 按 E 上攀（或按空格起跳）",
+    "zh-Hant": "上層抓邊 · 按 E 上攀（或按空格起跳）",
+    "en": "E to climb or Space to jump"
+  },
+  "InteractionRules.535": {
+    "zh-Hans": "在塔脚安全凹室静听摆阵号子与节律（E）",
+    "zh-Hant": "在塔腳安全凹室靜聽擺陣號子與節律（E）",
+    "en": "Listen to the chant in the recess (E)"
+  },
+  "InteractionRules.536": {
+    "zh-Hans": "借撑木攀上检修台俯瞰同步巨摆（E）",
+    "zh-Hant": "借撐木攀上檢修臺俯瞰同步巨擺（E）",
+    "en": "Climb to the viewing platform (E)"
+  },
+  "InteractionRules.537": {
+    "zh-Hans": "与周文王交谈（E）",
+    "zh-Hant": "與周文王交談（E）",
+    "en": "Talk to King Wen (E)"
+  },
+  "InteractionRules.538": {
+    "zh-Hans": "与周文王交谈并同行（E）",
+    "zh-Hant": "與周文王交談並同行（E）",
+    "en": "Join King Wen (E)"
+  },
+  "Objectives.539": {
+    "zh-Hans": "C 缩影岩：沿金线前往低岩投影，靠近岩体触发烈日换影。",
+    "zh-Hant": "C 縮影巖：沿金線前往低巖投影，靠近巖體觸發烈日換影。",
+    "en": "C Shadow Rock: Follow the gold path to the low rock."
+  },
+  "Objectives.540": {
+    "zh-Hans": "C 缩影岩：蒙皮已遮头，进入低岩旧影并停留 2 秒。",
+    "zh-Hant": "C 縮影巖：蒙皮已遮頭，進入低巖舊影並停留 2 秒。",
+    "en": "C Shadow Rock: Stay in the first shadow for 2 s."
+  },
+  "Objectives.541": {
+    "zh-Hans": "C 缩影岩：按 E 蒙皮遮头，进入低岩旧影并停留 2 秒。",
+    "zh-Hant": "C 縮影巖：按 E 蒙皮遮頭，進入低巖舊影並停留 2 秒。",
+    "en": "C Shadow Rock: Cover your head (E). Stay in shade for 2 s."
+  },
+  "Objectives.542": {
+    "zh-Hans": "C 缩影岩：留在旧影里降温，等待太阳过顶（热值高于 50 会自动延后）。",
+    "zh-Hant": "C 縮影巖：留在舊影裏降溫，等待太陽過頂（熱值高於 50 會自動延後）。",
+    "en": "C Shadow Rock: Wait in shade until heat drops below 50."
+  },
+  "Objectives.543": {
+    "zh-Hans": "C 缩影岩：太阳过顶！绕到岩体另一侧的新影并停留 2 秒（按 C 俯身可更稳）。",
+    "zh-Hant": "C 縮影巖：太陽過頂！繞到巖體另一側的新影並停留 2 秒（按 C 俯身可更穩）。",
+    "en": "C Shadow Rock: Cross to the new shadow for 2 s. C to crouch."
+  },
+  "Objectives.544": {
+    "zh-Hans": "C 缩影岩：到岩脚听追随者与周文王谈断粮与承诺，按 E 分 4 段接过皮卷。",
+    "zh-Hant": "C 縮影巖：到巖腳聽追隨者與周文王談斷糧與承諾，按 E 分 4 段接過皮卷。",
+    "en": "C Shadow Rock: Hear the promise and take the roll (E ×4)."
+  },
+  "Objectives.545": {
+    "zh-Hans": "A 灰白曙光：到周文王身旁的五层流沙木箱旁按 E，解开铜扣，开箱观察五层流沙。",
+    "zh-Hant": "A 灰白曙光：到周文王身旁的五層流沙木箱旁按 E，解開銅釦，開箱觀察五層流沙。",
+    "en": "A Pale Dawn: Release the clasp and study the sand (E)."
+  },
+  "Objectives.546": {
+    "zh-Hans": "A 灰白曙光：与周文王交谈，三人同行（E）。",
+    "zh-Hant": "A 灰白曙光：與周文王交談，三人同行（E）。",
+    "en": "A Pale Dawn: Talk to King Wen to leave (E)."
+  },
+  "Objectives.547": {
+    "zh-Hans": "B 枯树火场：在枯树下拾取 3 捆碎柴（{0}/3，E），再到营火旁打火。",
+    "zh-Hant": "B 枯樹火場：在枯樹下拾取 3 捆碎柴（{0}/3，E），再到營火旁打火。",
+    "en": "B Dead Tree Camp: Gather kindling ({0}/3, E), then light the fire."
+  },
+  "Objectives.548": {
+    "zh-Hans": "B 枯树火场：火星未落，稍候再擦火镰（E）。",
+    "zh-Hant": "B 枯樹火場：火星未落，稍候再擦火鐮（E）。",
+    "en": "B Dead Tree Camp: Wait for the sparks to settle (E)."
+  },
+  "Objectives.549": {
+    "zh-Hans": "B 枯树火场：到营火旁按 E 打火（前两次只溅火星，第 3 次点燃；已打火 {0}/3）。",
+    "zh-Hant": "B 枯樹火場：到營火旁按 E 打火（前兩次只濺火星，第 3 次點燃；已打火 {0}/3）。",
+    "en": "B Dead Tree Camp: Strike three times ({0}/3, E)."
+  },
+  "Objectives.550": {
+    "zh-Hans": "C 缩影岩：烈日下按 E 蒙皮遮头，进入岩影并停留 2 秒完成换影。",
+    "zh-Hant": "C 縮影巖：烈日下按 E 蒙皮遮頭，進入巖影並停留 2 秒完成換影。",
+    "en": "C Shadow Rock: Cover your head (E). Hold shade for 2 s."
+  },
+  "Objectives.551": {
+    "zh-Hans": "E 双星台地：在观测石台旁按 E 并保持静止，完成两次观测（{0}/2）。",
+    "zh-Hant": "E 雙星臺地：在觀測石臺旁按 E 並保持靜止，完成兩次觀測（{0}/2）。",
+    "en": "E Twin Star Terrace: Stand still for two sightings ({0}/2, E)."
+  },
+  "Objectives.552": {
+    "zh-Hans": "F–G：观察同步巨摆并穿过摆阵，抵达 G 王宫洞门。",
+    "zh-Hant": "F–G：觀察同步巨擺並穿過擺陣，抵達 G 王宮洞門。",
+    "en": "F–G: Cross the pendulums to the palace."
+  },
+  "Objectives.553": {
+    "zh-Hans": "G 王宫洞门：按 C 俯身靠近矮门，按 E 推进六段占卜验证（{0}/6）。",
+    "zh-Hant": "G 王宮洞門：按 C 俯身靠近矮門，按 E 推進六段占卜驗證（{0}/6）。",
+    "en": "G Palace Gate: Crouch (C) and test the readings ({0}/6, E)."
+  },
+  "Objectives.554": {
+    "zh-Hans": "H 干仓湖岸：搬卷入仓（{0}/10），在湖边按 E 复苏追随者。",
+    "zh-Hant": "H 乾倉湖岸：搬捲入倉（{0}/10），在湖邊按 E 復甦追隨者。",
+    "en": "H Storehouse Shore: Deliver rolls ({0}/10). Revive him (E)."
+  },
+  "Objectives.555": {
+    "zh-Hans": "首章完成 · 可自由探索、继续搬完十捆皮卷、切天象或飞行观景。",
+    "zh-Hant": "首章完成 · 可自由探索、繼續搬完十捆皮卷、切天象或飛行觀景。",
+    "en": "Chapter complete · Explore, deliver rolls, change skies or fly."
+  },
+  "Objectives.556": {
+    "zh-Hans": "中路 1/3 · 向东约 64 米至鞍部。烈日下先进入阴影或将热暴露降到 50 以下。",
+    "zh-Hant": "中路 1/3 · 向東約 64 米至鞍部。烈日下先進入陰影或將熱暴露降到 50 以下。",
+    "en": "Ridge 1/3 · Go 64 m east. Seek shade or cool below 50."
+  },
+  "Objectives.557": {
+    "zh-Hans": "中路 2/3 · 向东北约 71 米下到石窗坡。护住皮卷，趁影子经过时穿行。",
+    "zh-Hant": "中路 2/3 · 向東北約 71 米下到石窗坡。護住皮卷，趁影子經過時穿行。",
+    "en": "Ridge 2/3 · Descend 71 m northeast. Protect the roll in shade."
+  },
+  "Objectives.558": {
+    "zh-Hans": "C→D 下层冰沟：沿蓝灰线下到谷底，别在薄冰上停步（约 1.5 秒崩裂）；或到谷底绳梯处攀上中层台地。",
+    "zh-Hant": "C→D 下層冰溝：沿藍灰線下到谷底，別在薄冰上停步（約 1.5 秒崩裂）；或到谷底繩梯處攀上中層臺地。",
+    "en": "C→D Gully: Follow blue. Ice breaks in 1.5 s. Run or use the ladder."
+  },
+  "Objectives.559": {
+    "zh-Hans": "C→D 上层岩缝：到岩阶处按空格起跳或按 E 翻越。",
+    "zh-Hant": "C→D 上層巖縫：到巖階處按空格起跳或按 E 翻越。",
+    "en": "C→D Cleft: Jump with Space or vault with E."
+  },
+  "Objectives.560": {
+    "zh-Hans": "C→D 上层岩缝：到抓边处按空格起跳或按 E 上攀。",
+    "zh-Hant": "C→D 上層巖縫：到抓邊處按空格起跳或按 E 上攀。",
+    "en": "C→D Cleft: Jump with Space or climb with E."
+  },
+  "Objectives.561": {
+    "zh-Hans": "C→D 断层：上层攀岩、中路护卷、下层过冰。走中路请从缩影岩向东北约 88 米到风口。",
+    "zh-Hant": "C→D 斷層：上層攀巖、中路護卷、下層過冰。走中路請從縮影巖向東北約 88 米到風口。",
+    "en": "C→D Fault: Climb, cross ice or carry the roll 88 m northeast to the wind gap."
+  },
+  "Objectives.562": {
+    "zh-Hans": "D→E 避暑湖岸：沿金线南岸或从 E 折回，走到避暑湖岸干石架附近（进入 26 m 内热浪压来）。",
+    "zh-Hant": "D→E 避暑湖岸：沿金線南岸或從 E 折回，走到避暑湖岸幹石架附近（進入 26 m 內熱浪壓來）。",
+    "en": "D→E Lake: Reach the dry shelf. Heat begins within 26 m."
+  },
+  "Objectives.563": {
+    "zh-Hans": "D→E 避暑湖岸：到干石架把追随者安置在高处（E）。",
+    "zh-Hant": "D→E 避暑湖岸：到幹石架把追隨者安置在高處（E）。",
+    "en": "D→E Lake: Place the follower on the shelf (E)."
+  },
+  "Objectives.564": {
+    "zh-Hans": "D→E 避暑湖岸：在干石架卸下周文王的木箱与皮卷（E）。",
+    "zh-Hant": "D→E 避暑湖岸：在幹石架卸下周文王的木箱與皮卷（E）。",
+    "en": "D→E Lake: Set down chest and roll (E)."
+  },
+  "Objectives.565": {
+    "zh-Hans": "D→E 避暑湖岸：走入湖岸浅水保持 {0:F1} 秒避热（{1}%）。",
+    "zh-Hant": "D→E 避暑湖岸：走入湖岸淺水保持 {0:F1} 秒避熱（{1}%）。",
+    "en": "D→E Lake: Cool in the shallows for {0:F1} s ({1}%)."
+  },
+  "Objectives.566": {
+    "zh-Hans": "D→E 避暑湖岸：暴热已退，回干石架取回皮卷与木箱（E）再离开湖区。",
+    "zh-Hant": "D→E 避暑湖岸：暴熱已退，回幹石架取回皮卷與木箱（E）再離開湖區。",
+    "en": "D→E Lake: Retrieve chest and roll before leaving (E)."
+  },
+  "Objectives.567": {
+    "zh-Hans": "E 双星台地：与周文王交谈，听两颗飞星与朝歌的预言（E 续句）。",
+    "zh-Hant": "E 雙星臺地：與周文王交談，聽兩顆飛星與朝歌的預言（E 續句）。",
+    "en": "E Twin Star Terrace: Hear King Wen's prophecy (E)."
+  },
+  "Objectives.568": {
+    "zh-Hans": "F 外围巡道：到前方检修台按 E 攀上，俯瞰十三座同步巨摆。",
+    "zh-Hant": "F 外圍巡道：到前方檢修臺按 E 攀上，俯瞰十三座同步巨擺。",
+    "en": "F Patrol: Climb to see all thirteen stones (E)."
+  },
+  "Objectives.569": {
+    "zh-Hans": "F 外围巡道：到南侧撑木低洞按 C 低身穿过（巡检台已可随时复核）。",
+    "zh-Hant": "F 外圍巡道：到南側撐木低洞按 C 低身穿過（巡檢臺已可隨時複覈）。",
+    "en": "F Patrol: Duck beneath the southern brace (C)."
+  },
+  "Objectives.570": {
+    "zh-Hans": "F 巨摆外环：穿过第二道巨摆线（等摆球荡开再冲过；或改走南侧外围巡道）。",
+    "zh-Hant": "F 巨擺外環：穿過第二道巨擺線（等擺球盪開再衝過；或改走南側外圍巡道）。",
+    "en": "F Pendulum Ring: Cross the second line or take the south path."
+  },
+  "Objectives.571": {
+    "zh-Hans": "F 巨摆外环：到第一道塔脚凹室按 E 静听号子与节律，再穿过摆阵或走南侧巡道。",
+    "zh-Hant": "F 巨擺外環：到第一道塔腳凹室按 E 靜聽號子與節律，再穿過擺陣或走南側巡道。",
+    "en": "F Pendulum Ring: Listen at the recess (E), then cross or go south."
+  },
+  "Objectives.572": {
+    "zh-Hans": "F 巨摆外环：穿过两道巨摆线（趁摆球荡向两侧冲过；或走南侧巡道按 C 过低洞、按 E 攀检修台）。",
+    "zh-Hant": "F 巨擺外環：穿過兩道巨擺線（趁擺球蕩向兩側衝過；或走南側巡道按 C 過低洞、按 E 攀檢修臺）。",
+    "en": "F Pendulum Ring: Cross both lines or go south (C, then E)."
+  },
+  "Objectives.573": {
+    "zh-Hans": "G 王宫洞门：到殿前向门卫/纣王通报来意（靠近殿前按 E）。",
+    "zh-Hant": "G 王宮洞門：到殿前向門衛/紂王通報來意（靠近殿前按 E）。",
+    "en": "G Palace Gate: Announce yourself to the guard (E)."
+  },
+  "Objectives.574": {
+    "zh-Hans": "G 王宫洞门：按 C 俯身，再按 E 穿过矮门沿长隧入殿。",
+    "zh-Hant": "G 王宮洞門：按 C 俯身，再按 E 穿過矮門沿長隧入殿。",
+    "en": "G Palace Gate: Crouch (C), then enter (E)."
+  },
+  "Objectives.575": {
+    "zh-Hans": "G 王宫洞门：长隧中……火炬一盏盏退到身后，前方是鼎火与阴阳图。",
+    "zh-Hant": "G 王宮洞門：長隧中……火炬一盞盞退到身後，前方是鼎火與陰陽圖。",
+    "en": "G Palace Gate: Follow the torches to the cauldron."
+  },
+  "Objectives.576": {
+    "zh-Hans": "沿两侧火炬穿过长隧，走到殿内的青铜阴阳图旁。",
+    "zh-Hant": "沿兩側火炬穿過長隧，走到殿內的青銅陰陽圖旁。",
+    "en": "Follow the torches to the bronze diagram."
+  },
+  "Objectives.577": {
+    "zh-Hans": "G 王宫殿内：观察阴阳图与鼎火，按 E 推进占卜验证（{0}/6）。",
+    "zh-Hant": "G 王宮殿內：觀察陰陽圖與鼎火，按 E 推進佔卜驗證（{0}/6）。",
+    "en": "G Palace Hall: Study the diagram and flame ({0}/6, E)."
+  },
+  "Objectives.578": {
+    "zh-Hans": "G 王宫洞门：浸泡令下——按 C 俯身，再按 E 沿原路退出矮门。",
+    "zh-Hant": "G 王宮洞門：浸泡令下——按 C 俯身，再按 E 沿原路退出矮門。",
+    "en": "G Palace Gate: Crouch (C) and leave (E)."
+  },
+  "Objectives.579": {
+    "zh-Hans": "H 干仓湖岸：先帮干仓搬运皮卷（{0}/10，至少 {1} 捆），再查看湖边带双结的皮卷。",
+    "zh-Hant": "H 乾倉湖岸：先幫乾倉搬運皮卷（{0}/10，至少 {1} 捆），再查看湖邊帶雙結的皮卷。",
+    "en": "H Storehouse Shore: Deliver at least {1} rolls ({0}/10)."
+  },
+  "Objectives.580": {
+    "zh-Hans": "H 干仓湖岸：到湖边查看带双结的皮卷与追随者（E 查看）。",
+    "zh-Hant": "H 乾倉湖岸：到湖邊查看帶雙結的皮卷與追隨者（E 查看）。",
+    "en": "H Storehouse Shore: Inspect the two knots (E)."
+  },
+  "Objectives.581": {
+    "zh-Hans": "H 干仓湖岸：按 E 扶起追随者，喂下清水让他复苏。",
+    "zh-Hant": "H 乾倉湖岸：按 E 扶起追隨者，喂下清水讓他復甦。",
+    "en": "H Storehouse Shore: Give the follower water (E)."
+  },
+  "Objectives.582": {
+    "zh-Hans": "H 干仓湖岸：到干仓广场中央参加第八夜庆典，等候日出（E）。",
+    "zh-Hant": "H 乾倉湖岸：到乾倉廣場中央參加第八夜慶典，等候日出（E）。",
+    "en": "H Storehouse Shore: Join the feast in the square (E)."
+  },
+  "Objectives.583": {
+    "zh-Hans": "回殿复命：沿原路返回 G 王宫洞门，向纣王禀报第八夜（靠近殿前按 E）。",
+    "zh-Hant": "回殿覆命：沿原路返回 G 王宮洞門，向紂王稟報第八夜（靠近殿前按 E）。",
+    "en": "Report the eighth night at G, Palace Gate (E)."
+  },
+  "Objectives.584": {
+    "zh-Hans": "首章完成 · 长夜四十八年：可自由探索、继续搬完十捆皮卷、切天象或飞行观景。",
+    "zh-Hant": "首章完成 · 長夜四十八年：可自由探索、繼續搬完十捆皮卷、切天象或飛行觀景。",
+    "en": "Chapter complete · 48 years of night. Explore, deliver rolls or fly."
+  },
+  "RunArchive.585": {
+    "zh-Hans": "设置读取失败，已采用默认值",
+    "zh-Hant": "設置讀取失敗，已採用默認值",
+    "en": "Settings unavailable. Defaults applied."
+  },
+  "RunArchive.586": {
+    "zh-Hans": "空白记录",
+    "zh-Hant": "空白記錄",
+    "en": "Empty slot"
+  },
+  "RunArchive.587": {
+    "zh-Hans": "尚未留下观测数据",
+    "zh-Hant": "尚未留下觀測數據",
+    "en": "No observations yet"
+  },
+  "RunArchive.588": {
+    "zh-Hans": "空白",
+    "zh-Hant": "空白",
+    "en": "Empty"
+  },
+  "RunArchive.589": {
+    "zh-Hans": "朝歌荒原",
+    "zh-Hant": "朝歌荒原",
+    "en": "Chaoge Wilds"
+  },
+  "RunArchive.590": {
+    "zh-Hans": "     /     已访 {0} · 8",
+    "zh-Hant": "     /     已訪 {0} · 8",
+    "en": "     /     Visited {0} · 8"
+  },
+  "RunArchive.591": {
+    "zh-Hans": "旅程  {0:00} : {1:00} : {2:00}",
+    "zh-Hant": "旅程  {0:00} : {1:00} : {2:00}",
+    "en": "Journey  {0:00} : {1:00} : {2:00}"
+  },
+  "RunArchive.592": {
+    "zh-Hans": "无法读取",
+    "zh-Hant": "無法讀取",
+    "en": "Unreadable"
+  },
+  "RunArchive.593": {
+    "zh-Hans": "记录异常",
+    "zh-Hant": "記錄異常",
+    "en": "Invalid record"
+  },
+  "RunArchive.594": {
+    "zh-Hans": "存档损坏或版本不兼容",
+    "zh-Hant": "存檔損壞或版本不兼容",
+    "en": "Damaged or incompatible save"
+  },
+  "RunArchive.title": {
+    "zh-Hans": "开始旅程",
+    "zh-Hant": "開始旅程",
+    "en": "Begin"
+  },
+  "RunArchive.title.596": {
+    "zh-Hans": "读取存档",
+    "zh-Hant": "讀取存檔",
+    "en": "Load game"
+  },
+  "RunArchive.title.597": {
+    "zh-Hans": "设置",
+    "zh-Hant": "設置",
+    "en": "Settings"
+  },
+  "RunArchive.title.598": {
+    "zh-Hans": "继续旅程",
+    "zh-Hant": "繼續旅程",
+    "en": "Continue"
+  },
+  "RunArchive.title.599": {
+    "zh-Hans": "新的旅程",
+    "zh-Hant": "新的旅程",
+    "en": "New journey"
+  },
+  "RunArchive.pause": {
+    "zh-Hans": "返回旅程",
+    "zh-Hant": "返回旅程",
+    "en": "Resume"
+  },
+  "RunArchive.settings": {
+    "zh-Hans": "镜头灵敏度",
+    "zh-Hant": "鏡頭靈敏度",
+    "en": "Sensitivity"
+  },
+  "RunArchive.settings.602": {
+    "zh-Hans": "反转垂直视角",
+    "zh-Hant": "反轉垂直視角",
+    "en": "Invert Y"
+  },
+  "RunArchive.settings.603": {
+    "zh-Hans": "界面缩放",
+    "zh-Hant": "界面縮放",
+    "en": "UI scale"
+  },
+  "RunArchive.settings.604": {
+    "zh-Hans": "主音量",
+    "zh-Hant": "主音量",
+    "en": "Volume"
+  },
+  "RunArchive.settings.605": {
+    "zh-Hans": "恢复默认",
+    "zh-Hant": "恢復默認",
+    "en": "Defaults"
+  },
+  "RunArchive.save": {
+    "zh-Hans": "手动存档   01",
+    "zh-Hant": "手動存檔   01",
+    "en": "Manual save   01"
+  },
+  "RunArchive.save.607": {
+    "zh-Hans": "手动存档   02",
+    "zh-Hant": "手動存檔   02",
+    "en": "Manual save   02"
+  },
+  "RunArchive.save.608": {
+    "zh-Hans": "手动存档   03",
+    "zh-Hant": "手動存檔   03",
+    "en": "Manual save   03"
+  },
+  "RunArchive.load": {
+    "zh-Hans": "快速存档",
+    "zh-Hant": "快速存檔",
+    "en": "Quick save"
+  },
+  "RunArchive.confirm": {
+    "zh-Hans": "取消",
+    "zh-Hant": "取消",
+    "en": "Cancel"
+  },
+  "RunArchive.confirm.611": {
+    "zh-Hans": "确认覆盖",
+    "zh-Hant": "確認覆蓋",
+    "en": "Overwrite"
+  },
+  "RunArchive.restore": {
+    "zh-Hans": "确认读取",
+    "zh-Hant": "確認讀取",
+    "en": "Load"
+  },
+  "RunArchive.613": {
+    "zh-Hans": "已应用",
+    "zh-Hant": "已應用",
+    "en": "Applied"
+  },
+  "RunArchive.614": {
+    "zh-Hans": "设置未能写入磁盘",
+    "zh-Hant": "設置未能寫入磁盤",
+    "en": "Could not save settings"
+  },
+  "RunArchive.615": {
+    "zh-Hans": "此处还没有记录",
+    "zh-Hant": "此處還沒有記錄",
+    "en": "No record here"
+  },
+  "RunArchive.title.616": {
+    "zh-Hans": "三体",
+    "zh-Hant": "三體",
+    "en": "Three Body"
+  },
+  "RunArchive.title.617": {
+    "zh-Hans": "旅程",
+    "zh-Hant": "旅程",
+    "en": "Journey"
+  },
+  "RunArchive.title.618": {
+    "zh-Hans": "覆盖记录",
+    "zh-Hant": "覆蓋記錄",
+    "en": "Overwrite"
+  },
+  "RunArchive.title.619": {
+    "zh-Hans": "读取记录",
+    "zh-Hant": "讀取記錄",
+    "en": "Load record"
+  },
+  "RunArchive.620": {
+    "zh-Hans": "将替换手动存档 0{0} 的进度",
+    "zh-Hant": "將替換手動存檔 0{0} 的進度",
+    "en": "Replace manual save 0{0}?"
+  },
+  "RunArchive.621": {
+    "zh-Hans": "读取后，当前未保存的进度将丢失",
+    "zh-Hant": "讀取後，當前未保存的進度將丟失",
+    "en": "Unsaved progress will be lost"
+  },
+  "RunArchive.settings.622": {
+    "zh-Hans": "开启",
+    "zh-Hant": "開啓",
+    "en": "On"
+  },
+  "RunArchive.settings.623": {
+    "zh-Hans": "调整水平与垂直转动速度",
+    "zh-Hant": "調整水平與垂直轉動速度",
+    "en": "Adjust camera speed"
+  },
+  "RunArchive.settings.624": {
+    "zh-Hans": "默认  100%",
+    "zh-Hant": "默認  100%",
+    "en": "Default  100%"
+  },
+  "RunArchive.settings.625": {
+    "zh-Hans": "改变镜头上下转动方向",
+    "zh-Hant": "改變鏡頭上下轉動方向",
+    "en": "Reverse vertical camera movement"
+  },
+  "RunArchive.settings.626": {
+    "zh-Hans": "默认  关闭",
+    "zh-Hant": "默認  關閉",
+    "en": "Default  Off"
+  },
+  "RunArchive.627": {
+    "zh-Hans": "调整探索时文字与仪表大小",
+    "zh-Hant": "調整探索時文字與儀表大小",
+    "en": "Adjust HUD text and gauges"
+  },
+  "RunArchive.628": {
+    "zh-Hans": "调整游戏内所有声音",
+    "zh-Hant": "調整遊戲內所有聲音",
+    "en": "Adjust all game audio"
+  },
+  "RunArchive.629": {
+    "zh-Hans": "复原本页的四项设置",
+    "zh-Hant": "復原本頁的四項設置",
+    "en": "Reset all four controls"
+  },
+  "RunArchive.630": {
+    "zh-Hans": "设置会自动保存",
+    "zh-Hant": "設置會自動保存",
+    "en": "Changes save automatically"
+  },
+  "SceneConfig.631": {
+    "zh-Hans": "干仓卫士",
+    "zh-Hant": "乾倉衛士",
+    "en": "Storehouse Guard"
+  },
+  "SceneConfig.632": {
+    "zh-Hans": "G 进入/退出朝歌卫士验收预览 · F 切换动作",
+    "zh-Hant": "G 進入/退出朝歌衛士驗收預覽 · F 切換動作",
+    "en": "G preview guard · F next animation"
+  },
+  "SceneRuntime.633": {
+    "zh-Hans": "已退出朝歌卫士验收预览",
+    "zh-Hant": "已退出朝歌衛士驗收預覽",
+    "en": "Guard preview closed"
+  },
+  "SceneRuntime.634": {
+    "zh-Hans": "朝歌卫士验收动作 · ",
+    "zh-Hant": "朝歌衛士驗收動作 · ",
+    "en": "Guard animation · "
+  },
+  "SceneRuntime.635": {
+    "zh-Hans": "（F 下一动作 / G 退出）",
+    "zh-Hant": "（F 下一動作 / G 退出）",
+    "en": " (F next / G exit)"
+  },
+  "StoryLines.Line001": {
+    "zh-Hans": "朝歌之路 · 沿脚印追上同伴，按 E 开箱/交谈；M 地图 / E 交互 / C 俯身 / 空格跳跃",
+    "zh-Hant": "朝歌之路 · 沿腳印追上同伴，按 E 開箱/交談；M 地圖 / E 交互 / C 俯身 / 空格跳躍",
+    "en": "Road to Chaoge · Follow the tracks. E interact / M map / C crouch / Space jump"
+  },
+  "StoryLines.Line002": {
+    "zh-Hans": "A 灰白曙光：两串脚印伸向东北方的枯树，远处有雷声。",
+    "zh-Hant": "A 灰白曙光：兩串腳印伸向東北方的枯樹，遠處有雷聲。",
+    "en": "A · Two trails lead northeast to a dead tree. Thunder rolls in the distance."
+  },
+  "StoryLines.Line003": {
+    "zh-Hans": "A 灰白曙光：周文王身旁立着半人高的五层流沙木箱，走近按 E 可扳开铜扣。",
+    "zh-Hant": "A 灰白曙光：周文王身旁立着半人高的五層流沙木箱，走近按 E 可扳開銅釦。",
+    "en": "A · A waist-high chest stands beside King Wen. Release the clasp with E.",
+    "legacy": [
+      "A 灰白曙光：周文王身旁立着半人高的五层流沙木箱，走近按 E 可逐步卸带开箱。"
+    ]
+  },
+  "StoryLines.Line004": {
+    "zh-Hans": "A 灰白曙光：五层流沙与两次光向已记入日志。与周文王交谈后三人同行。",
+    "zh-Hant": "A 灰白曙光：五層流沙與兩次光向已記入日誌。與周文王交談後三人同行。",
+    "en": "A · Sand clock and both sightings logged. Speak to King Wen to leave."
+  },
+  "StoryLines.Line005": {
+    "zh-Hans": "A 五层流沙已看完 · 与周文王交谈，三人同行（E）",
+    "zh-Hant": "A 五層流沙已看完 · 與周文王交談，三人同行（E）",
+    "en": "Clock studied · Join King Wen (E)"
+  },
+  "StoryLines.Line006": {
+    "zh-Hans": "热值高于 50：先在旧影里降温，太阳才会过顶。",
+    "zh-Hant": "熱值高於 50：先在舊影裏降溫，太陽才會過頂。",
+    "en": "Heat above 50. Cool down in the first shadow."
+  },
+  "StoryLines.Line007": {
+    "zh-Hans": "C 缩影岩：太阳过顶，旧影缩短！新的影子在岩体另一侧出现。",
+    "zh-Hant": "C 縮影巖：太陽過頂，舊影縮短！新的影子在巖體另一側出現。",
+    "en": "C · The sun passes overhead. A new shadow forms on the far side."
+  },
+  "StoryLines.Line008": {
+    "zh-Hans": "太阳过顶！按 C 俯身或保持遮头，绕到岩体另一侧的新影并停留 2 秒",
+    "zh-Hant": "太陽過頂！按 C 俯身或保持遮頭，繞到巖體另一側的新影並停留 2 秒",
+    "en": "Keep covered or crouch (C). Stay in the new shade for 2 s."
+  },
+  "StoryLines.Line009": {
+    "zh-Hans": "C→D 上层岩缝：你起跳翻过窄岩阶，在岩唇上稳稳落地。",
+    "zh-Hant": "C→D 上層巖縫：你起跳翻過窄巖階，在巖脣上穩穩落地。",
+    "en": "C→D · You vault the narrow step and land on the ledge."
+  },
+  "StoryLines.Line010": {
+    "zh-Hans": "翻越成功 · 继续沿岩唇到抓边处（空格起跳或按 E 上攀）",
+    "zh-Hant": "翻越成功 · 繼續沿巖脣到抓邊處（空格起跳或按 E 上攀）",
+    "en": "Vault complete · Follow the ledge. Jump or climb with E."
+  },
+  "StoryLines.Line011": {
+    "zh-Hans": "C→D 上层岩缝：你抓住岩缝上攀，落到上层台地。",
+    "zh-Hant": "C→D 上層巖縫：你抓住巖縫上攀，落到上層臺地。",
+    "en": "C→D · You pull yourself onto the upper terrace."
+  },
+  "StoryLines.Line012": {
+    "zh-Hans": "上攀成功 · 沿上层台地前往 D 石窗营地",
+    "zh-Hant": "上攀成功 · 沿上層臺地前往 D 石窗營地",
+    "en": "Climb complete · Follow the terrace to D."
+  },
+  "StoryLines.Line013": {
+    "zh-Hans": "C→D 下层冰沟：踩上薄冰，脚下先发出裂响，细纹正在扩散。",
+    "zh-Hant": "C→D 下層冰溝：踩上薄冰，腳下先發出裂響，細紋正在擴散。",
+    "en": "C→D · Ice creaks. Cracks spread beneath your feet."
+  },
+  "StoryLines.Line014": {
+    "zh-Hans": "薄冰裂响！约 1.5 秒后会崩裂，别停步，快向干石跑！",
+    "zh-Hant": "薄冰裂響！約 1.5 秒後會崩裂，別停步，快向幹石跑！",
+    "en": "Thin ice! Run to rock within 1.5 s."
+  },
+  "StoryLines.Line015": {
+    "zh-Hans": "C→D 下层冰沟：第二次失足，你记住了冰面纹路——之后薄冰崩裂会慢 0.9 秒。",
+    "zh-Hant": "C→D 下層冰溝：第二次失足，你記住了冰面紋路——之後薄冰崩裂會慢 0.9 秒。",
+    "en": "C→D · After two falls you know the cracks. The ice now lasts 0.9 s longer."
+  },
+  "StoryLines.Line016": {
+    "zh-Hans": "薄冰二次崩裂 · 裂纹扩散变慢，抓住冰沿上岸（再试一次）",
+    "zh-Hant": "薄冰二次崩裂 · 裂紋擴散變慢，抓住冰沿上岸（再試一次）",
+    "en": "Second break · Cracks slow down. Pull yourself out."
+  },
+  "StoryLines.Line017": {
+    "zh-Hans": "C→D 下层冰沟：薄冰崩裂，你失足抓住冰边撑起，爬上冰沟岸边。",
+    "zh-Hant": "C→D 下層冰溝：薄冰崩裂，你失足抓住冰邊撐起，爬上冰溝岸邊。",
+    "en": "C→D · The ice gives way. You catch the edge and pull yourself ashore."
+  },
+  "StoryLines.Line018": {
+    "zh-Hans": "薄冰崩裂 · 抓住冰边上岸，皮卷仍在身上",
+    "zh-Hant": "薄冰崩裂 · 抓住冰邊上岸，皮卷仍在身上",
+    "en": "Ice broke · Grab the edge. The roll is safe."
+  },
+  "StoryLines.Line019": {
+    "zh-Hans": "C→D 下层冰沟：你抢在冰面崩裂前踏上了干石。",
+    "zh-Hant": "C→D 下層冰溝：你搶在冰面崩裂前踏上了幹石。",
+    "en": "C→D · You reach dry rock just before the ice breaks."
+  },
+  "StoryLines.Line020": {
+    "zh-Hans": "C→D 下层冰沟：连续跨过薄冰，前方坡道通向 D 石窗营地。",
+    "zh-Hant": "C→D 下層冰溝：連續跨過薄冰，前方坡道通向 D 石窗營地。",
+    "en": "C→D · The last ice lies behind you. The slope leads to camp."
+  },
+  "StoryLines.Line021": {
+    "zh-Hans": "下层冰沟通过 · 沿蓝灰线路前往 D 石窗营地",
+    "zh-Hant": "下層冰溝通過 · 沿藍灰線路前往 D 石窗營地",
+    "en": "Gully crossed · Follow the blue path to D."
+  },
+  "StoryLines.Line022": {
+    "zh-Hans": "C→D 下层冰沟：绕过薄冰，沿谷底坡道回到 D 石窗营地。",
+    "zh-Hant": "C→D 下層冰溝：繞過薄冰，沿谷底坡道回到 D 石窗營地。",
+    "en": "C→D · You skirt the ice and climb the valley slope to camp."
+  },
+  "StoryLines.Line023": {
+    "zh-Hans": "下层冰沟通过 · 前方就是 D 石窗营地",
+    "zh-Hant": "下層冰溝通過 · 前方就是 D 石窗營地",
+    "en": "Gully crossed · Stone Window Camp ahead"
+  },
+  "StoryLines.Line024": {
+    "zh-Hans": "D→E 避暑湖：暴热压来。先在干石架安置追随者、卸下木箱与皮卷，再入浅水避热。",
+    "zh-Hant": "D→E 避暑湖：暴熱壓來。先在幹石架安置追隨者、卸下木箱與皮卷，再入淺水避熱。",
+    "en": "D→E · A heat wave strikes. Set the follower and gear on the shelf, then enter the shallows."
+  },
+  "StoryLines.Line025": {
+    "zh-Hans": "大太阳临湖 · 前往避暑湖岸干石架安置追随者（E）",
+    "zh-Hant": "大太陽臨湖 · 前往避暑湖岸幹石架安置追隨者（E）",
+    "en": "Great sun · Set the follower on the shelf (E)"
+  },
+  "StoryLines.Line026": {
+    "zh-Hans": "D→E 避暑湖：皮卷与木箱还在干石架，不能空手离开湖区。",
+    "zh-Hant": "D→E 避暑湖：皮卷與木箱還在幹石架，不能空手離開湖區。",
+    "en": "D→E · You cannot leave the chest and roll on the shelf."
+  },
+  "StoryLines.Line027": {
+    "zh-Hans": "皮卷与木箱还在干石架，不能离开湖区！",
+    "zh-Hant": "皮卷與木箱還在幹石架，不能離開湖區！",
+    "en": "Retrieve the chest and roll before leaving!"
+  },
+  "StoryLines.Line028": {
+    "zh-Hans": "D–E 避暑湖：暴热退去，水位线以下仍泥泞，北脊风口已开始结霜；皮卷与木箱还在干石架。",
+    "zh-Hant": "D–E 避暑湖：暴熱退去，水位線以下仍泥濘，北脊風口已開始結霜；皮卷與木箱還在幹石架。",
+    "en": "D→E · The heat lifts. Mud below, frost on the north ridge. Your gear is on the shelf."
+  },
+  "StoryLines.Line029": {
+    "zh-Hans": "避热完成 · 回干石架取回皮卷与木箱（E），再前往 E 双星台地",
+    "zh-Hant": "避熱完成 · 回幹石架取回皮卷與木箱（E），再前往 E 雙星臺地",
+    "en": "Cooled · Retrieve your gear (E) and head to E."
+  },
+  "StoryLines.Line030": {
+    "zh-Hans": "F 巨摆外环：穿过第一道同步巨摆线，第二道方向更斜。",
+    "zh-Hant": "F 巨擺外環：穿過第一道同步巨擺線，第二道方向更斜。",
+    "en": "F · First line crossed. The second cuts across at a sharper angle."
+  },
+  "StoryLines.Line031": {
+    "zh-Hans": "第一道巨摆线已穿过 · 冲向第二道（或改走南侧外围巡道）",
+    "zh-Hant": "第一道巨擺線已穿過 · 衝向第二道（或改走南側外圍巡道）",
+    "en": "First line crossed · Sprint to the second or go south"
+  },
+  "StoryLines.Line032": {
+    "zh-Hans": "F 巨摆外环：穿过两道同步巨摆线，塔影间的宫门火点就在前方。",
+    "zh-Hant": "F 巨擺外環：穿過兩道同步巨擺線，塔影間的宮門火點就在前方。",
+    "en": "F · Both lines crossed. Palace fires shine between the towers."
+  },
+  "StoryLines.Line033": {
+    "zh-Hans": "穿过摆阵 · 前往 G 王宫洞门",
+    "zh-Hant": "穿過擺陣 · 前往 G 王宮洞門",
+    "en": "Pendulums cleared · Head to G"
+  },
+  "StoryLines.Line034": {
+    "zh-Hans": "F 外围巡道：按 C 低身穿过撑木低洞，沿南侧巡道绕行。",
+    "zh-Hant": "F 外圍巡道：按 C 低身穿過撐木低洞，沿南側巡道繞行。",
+    "en": "F · Crouch under the brace with C and follow the south path."
+  },
+  "StoryLines.Line035": {
+    "zh-Hans": "F 巨摆外环：外围巡道走通，鼓号与巨摆节拍已记入日志。",
+    "zh-Hant": "F 巨擺外環：外圍巡道走通，鼓號與巨擺節拍已記入日誌。",
+    "en": "F · Patrol route complete. The drumbeat and swing are logged."
+  },
+  "StoryLines.Line036": {
+    "zh-Hans": "外围巡道走通 · 前往 G 王宫洞门（靠近殿前向门卫通报）",
+    "zh-Hant": "外圍巡道走通 · 前往 G 王宮洞門（靠近殿前向門衛通報）",
+    "en": "Patrol complete · Announce yourself at G"
+  },
+  "StoryLines.Line037": {
+    "zh-Hans": "已低身穿入巡道 · 到前方检修台按 E 攀上",
+    "zh-Hant": "已低身穿入巡道 · 到前方檢修臺按 E 攀上",
+    "en": "Under the brace · Climb the platform with E"
+  },
+  "StoryLines.Line038": {
+    "zh-Hans": "南侧巡道撑木太低：按 C 俯身才能穿过低洞。",
+    "zh-Hant": "南側巡道撐木太低：按 C 俯身才能穿過低洞。",
+    "en": "Low brace. Crouch with C."
+  },
+  "StoryLines.Line039": {
+    "zh-Hans": "已入殿 · 黑衣伏羲立于阴影，鼎火在角落跳动；按 E 推进占卜验证（1/6）",
+    "zh-Hant": "已入殿 · 黑衣伏羲立於陰影，鼎火在角落跳動；按 E 推進佔卜驗證（1/6）",
+    "en": "Fuxi stands in shadow. Press E to test the first reading (1/6)."
+  },
+  "StoryLines.Line040": {
+    "zh-Hans": "G 王宫洞门：你退出矮门，洞外已是晴昼；浸泡湖的冰面化开了。",
+    "zh-Hant": "G 王宮洞門：你退出矮門，洞外已是晴晝；浸泡湖的冰面化開了。",
+    "en": "G · You emerge into daylight. The ice is melting."
+  },
+  "StoryLines.Line041": {
+    "zh-Hans": "洞外已从黑夜化作晴昼 · 前往 H 干仓湖岸（搬运皮卷并复苏追随者）",
+    "zh-Hant": "洞外已從黑夜化作晴晝 · 前往 H 乾倉湖岸（搬運皮卷並復甦追隨者）",
+    "en": "Daylight · Deliver rolls and revive the follower at H"
+  },
+  "StoryLines.Line042": {
+    "zh-Hans": "C 缩影岩：大太阳临空，热暴露开始上升；按 E 蒙皮遮头，进入低岩旧影停留 2 秒。",
+    "zh-Hant": "C 縮影巖：大太陽臨空，熱暴露開始上升；按 E 蒙皮遮頭，進入低巖舊影停留 2 秒。",
+    "en": "C · Heat rises. Cover your head (E) and stay in shade for 2 s."
+  },
+  "StoryLines.Line043": {
+    "zh-Hans": "观测中断：站在石台旁保持不动 2 秒。",
+    "zh-Hant": "觀測中斷：站在石臺旁保持不動 2 秒。",
+    "en": "Interrupted. Stand still by the stone for 2 s."
+  },
+  "StoryLines.Line044": {
+    "zh-Hans": "第一次观测：把固定星点刻进基线，两个亮盘的位置与先前不同。",
+    "zh-Hant": "第一次觀測：把固定星點刻進基線，兩個亮盤的位置與先前不同。",
+    "en": "First sighting · Fixed stars marked. The bright discs have moved."
+  },
+  "StoryLines.Line045": {
+    "zh-Hans": "第一次观测完成 · 按 E 再观测一次，叠合两组记录。",
+    "zh-Hant": "第一次觀測完成 · 按 E 再觀測一次，疊合兩組記錄。",
+    "en": "Press E again to compare sightings."
+  },
+  "StoryLines.Line046": {
+    "zh-Hans": "两次观测叠合：固定星点重合，两个亮盘已经移位。短恒纪元开始，昼夜约十八小时。",
+    "zh-Hant": "兩次觀測疊合：固定星點重合，兩個亮盤已經移位。短恆紀元開始，晝夜約十八小時。",
+    "en": "Fixed stars align. Two discs have moved. A short Stable Era begins with an eighteen-hour day."
+  },
+  "StoryLines.Line047": {
+    "zh-Hans": "双星对齐完成 · 短恒纪元开始；与周文王交谈听飞星与朝歌（E）",
+    "zh-Hant": "雙星對齊完成 · 短恆紀元開始；與周文王交談聽飛星與朝歌（E）",
+    "en": "Stars aligned · Ask King Wen about Chaoge (E)"
+  },
+  "StoryLines.Line048": {
+    "zh-Hans": "C 缩影岩：旧影里热浪暂退。太阳还没过顶，旧影即将缩短。",
+    "zh-Hant": "C 縮影巖：舊影裏熱浪暫退。太陽還沒過頂，舊影即將縮短。",
+    "en": "C · Heat eases in the first shadow. It will soon shrink."
+  },
+  "StoryLines.Line049": {
+    "zh-Hans": "旧影暂避成功 · 留在影中降温，等太阳过顶后绕到另一侧新影",
+    "zh-Hant": "舊影暫避成功 · 留在影中降溫，等太陽過頂後繞到另一側新影",
+    "en": "Stay cool. Move to the far side when the sun passes overhead."
+  },
+  "StoryLines.Line050": {
+    "zh-Hans": "C 缩影岩：新影里热浪退去。你学会了在太阳下换影，但大汗淋漓，日落后仍闷热。",
+    "zh-Hant": "C 縮影巖：新影裏熱浪退去。你學會了在太陽下換影，但大汗淋漓，日落後仍悶熱。",
+    "en": "C · You find the new shadow, drenched in sweat. The air stays hot after sunset."
+  },
+  "StoryLines.Line051": {
+    "zh-Hans": "换影成功 · 日落后仍闷热；到岩脚接过周文王卷好的皮卷（E，共 4 段）",
+    "zh-Hant": "換影成功 · 日落後仍悶熱；到巖腳接過周文王卷好的皮卷（E，共 4 段）",
+    "en": "Shade reached · Take the roll at the rock (E ×4)"
+  },
+  "StoryLines.Line052": {
+    "zh-Hans": "缩影岩的阴影里，热浪暂时退去。你学会了在太阳下换影。",
+    "zh-Hant": "縮影巖的陰影裏，熱浪暫時退去。你學會了在太陽下換影。",
+    "en": "Heat fades in the shade. You've learned to follow the shadow."
+  },
+  "StoryLines.Line053": {
+    "zh-Hans": "换影成功 · 热暴露开始下降。",
+    "zh-Hant": "換影成功 · 熱暴露開始下降。",
+    "en": "New shade · Heat falling"
+  },
+  "StoryLines.Line054": {
+    "zh-Hans": "热暴露达到 100：你在缩影岩前醒来。第二次失手后，烈日灼身增速降低（×0.75）。",
+    "zh-Hant": "熱暴露達到 100：你在縮影巖前醒來。第二次失手後，烈日灼身增速降低（×0.75）。",
+    "en": "Heat reached 100. You wake at Shadow Rock. After two failures, heat builds at 75% speed."
+  },
+  "StoryLines.Line055": {
+    "zh-Hans": "热暴露过度 · 已在缩影前复位；烈日稍缓，可先遮头再绕岩",
+    "zh-Hant": "熱暴露過度 · 已在縮影前復位；烈日稍緩，可先遮頭再繞巖",
+    "en": "Back at Shadow Rock · Cover your head first"
+  },
+  "StoryLines.Line056": {
+    "zh-Hans": "热暴露达到 100：你在缩影岩前醒来，皮卷仍在怀中。",
+    "zh-Hant": "熱暴露達到 100：你在縮影巖前醒來，皮卷仍在懷中。",
+    "en": "Heat reached 100. You wake by the rock, still holding the roll."
+  },
+  "StoryLines.Line057": {
+    "zh-Hans": "热暴露过度 · 已复位到缩影岩前（第 2 次失败会延长窗口）",
+    "zh-Hant": "熱暴露過度 · 已復位到縮影巖前（第 2 次失敗會延長窗口）",
+    "en": "Back at Shadow Rock · The second failure grants more time"
+  },
+  "StoryLines.Line058": {
+    "zh-Hans": "热暴露达到 100：你退回避暑湖岸干石架。第二次失手后，烈日灼身增速降低。",
+    "zh-Hant": "熱暴露達到 100：你退回避暑湖岸幹石架。第二次失手後，烈日灼身增速降低。",
+    "en": "Heat reached 100. Back at the shelf. Heat builds more slowly after two failures."
+  },
+  "StoryLines.Line059": {
+    "zh-Hans": "热暴露过度 · 退回干石架；烈日稍缓，快入浅水",
+    "zh-Hant": "熱暴露過度 · 退回幹石架；烈日稍緩，快入淺水",
+    "en": "Back at the shelf · Enter the shallows"
+  },
+  "StoryLines.Line060": {
+    "zh-Hans": "热暴露达到 100：你退回避暑湖岸干石架，皮卷与木箱仍安放在原处。",
+    "zh-Hant": "熱暴露達到 100：你退回避暑湖岸幹石架，皮卷與木箱仍安放在原處。",
+    "en": "Heat reached 100. Your gear is still on the shelf."
+  },
+  "StoryLines.Line061": {
+    "zh-Hans": "热暴露过度 · 退回干石架（先安置追随者与木箱再入浅水）",
+    "zh-Hant": "熱暴露過度 · 退回幹石架（先安置追隨者與木箱再入淺水）",
+    "en": "Back at the shelf · Stow your gear before wading in"
+  },
+  "StoryLines.Line062": {
+    "zh-Hans": "热暴露达到 100：你脱力倒下，在最近安全检查点醒来，皮卷仍随身携带。",
+    "zh-Hant": "熱暴露達到 100：你脫力倒下，在最近安全檢查點醒來，皮卷仍隨身攜帶。",
+    "en": "Heat reached 100. You wake at the nearest checkpoint with the roll."
+  },
+  "StoryLines.Line063": {
+    "zh-Hans": "热暴露过度 · 已在最近安全点恢复",
+    "zh-Hant": "熱暴露過度 · 已在最近安全點恢復",
+    "en": "Overheated · Recovered at checkpoint"
+  },
+  "StoryLines.Line064": {
+    "zh-Hans": "热暴露达到 100：你脱力倒下，在最近安全点醒来。",
+    "zh-Hant": "熱暴露達到 100：你脫力倒下，在最近安全點醒來。",
+    "en": "Heat reached 100. You collapse and wake at the nearest refuge."
+  },
+  "StoryLines.Line065": {
+    "zh-Hans": "热暴露过度 · 已送回最近安全点",
+    "zh-Hant": "熱暴露過度 · 已送回最近安全點",
+    "en": "Overheated · Returned to safety"
+  },
+  "StoryLines.Line066": {
+    "zh-Hans": "严寒夺走了最后一点体温……你在最近安全检查点醒来，皮卷仍在。",
+    "zh-Hant": "嚴寒奪走了最後一點體溫……你在最近安全檢查點醒來，皮卷仍在。",
+    "en": "The cold takes you. You wake at the checkpoint with the roll."
+  },
+  "StoryLines.Line067": {
+    "zh-Hans": "失温昏迷 6 秒 · 已在检查点苏醒",
+    "zh-Hant": "失溫昏迷 6 秒 · 已在檢查點甦醒",
+    "en": "Hypothermia · Awake after 6 s"
+  },
+  "StoryLines.Line068": {
+    "zh-Hans": "严寒夺走了最后一点体温……你在最近的安全点醒来。",
+    "zh-Hant": "嚴寒奪走了最後一點體溫……你在最近的安全點醒來。",
+    "en": "The cold takes you. You wake at the nearest refuge."
+  },
+  "StoryLines.Line069": {
+    "zh-Hans": "失温昏迷 6 秒 · 已在最近安全点苏醒",
+    "zh-Hant": "失溫昏迷 6 秒 · 已在最近安全點甦醒",
+    "en": "Hypothermia · Safe after 6 s"
+  },
+  "StoryLines.Line070": {
+    "zh-Hans": "口粮未消耗，请稍后重试",
+    "zh-Hant": "口糧未消耗，請稍後重試",
+    "en": "Ration unused. Try again."
+  },
+  "StoryLines.Line071": {
+    "zh-Hans": "连续两次被摆锤击中 · 已回安全凹室；可改走南侧外围巡道",
+    "zh-Hant": "連續兩次被擺錘擊中 · 已回安全凹室；可改走南側外圍巡道",
+    "en": "Hit twice · Back in shelter. Try the south path."
+  },
+  "StoryLines.Line072": {
+    "zh-Hans": "F 巨摆外环：连续两次被摆锤击中，你回到安全凹室；南侧外围巡道可作为替代路线。",
+    "zh-Hant": "F 巨擺外環：連續兩次被擺錘擊中，你回到安全凹室；南側外圍巡道可作爲替代路線。",
+    "en": "F · Two strikes drive you back. The southern patrol path offers another route."
+  },
+  "StoryLines.Line073": {
+    "zh-Hans": "连续两次被摆锤击中：你被送回最近的安全凹室，可等摆球荡开再走或改走巡道。",
+    "zh-Hant": "連續兩次被擺錘擊中：你被送回最近的安全凹室，可等擺球盪開再走或改走巡道。",
+    "en": "Hit twice. Wait for the stones to swing out or take the patrol path."
+  },
+  "StoryLines.Line074": {
+    "zh-Hans": "连续被摆锤击中 · 已回到最近安全凹室",
+    "zh-Hant": "連續被擺錘擊中 · 已回到最近安全凹室",
+    "en": "Multiple hits · Back in the recess"
+  },
+  "StoryLines.Line075": {
+    "zh-Hans": "连续两次被摆锤击中：你被送回最近的安全凹室。",
+    "zh-Hant": "連續兩次被擺錘擊中：你被送回最近的安全凹室。",
+    "en": "Hit twice. You return to the nearest recess."
+  },
+  "StoryLines.Line076": {
+    "zh-Hans": "连续被摆锤击中 · 已送回最近安全凹室",
+    "zh-Hant": "連續被擺錘擊中 · 已送回最近安全凹室",
+    "en": "Multiple hits · Returned to shelter"
+  },
+  "StoryLines.Line077": {
+    "zh-Hans": "三捆碎柴已在手：回到营火旁按 E 打火（前两次只溅火星，第三次点燃）。",
+    "zh-Hant": "三捆碎柴已在手：回到營火旁按 E 打火（前兩次只濺火星，第三次點燃）。",
+    "en": "Three bundles ready. Strike three times by the hearth (E)."
+  },
+  "StoryLines.Line078": {
+    "zh-Hans": "B 枯树火场：第一次打火只溅火星，枯枝受了潮。",
+    "zh-Hant": "B 枯樹火場：第一次打火只濺火星，枯枝受了潮。",
+    "en": "B · First strike. The wood is damp."
+  },
+  "StoryLines.Line079": {
+    "zh-Hans": "B 枯树火场：第二次打火仍只溅火星，掌心已攥紧火镰。",
+    "zh-Hant": "B 枯樹火場：第二次打火仍只濺火星，掌心已攥緊火鐮。",
+    "en": "B · Second strike. You tighten your grip on the steel."
+  },
+  "StoryLines.Line080": {
+    "zh-Hans": "枯树下的营火重新燃起，暖意驱散了寒气，追随者却提出烧脱水者取暖。",
+    "zh-Hant": "枯樹下的營火重新燃起，暖意驅散了寒氣，追隨者卻提出燒脫水者取暖。",
+    "en": "The fire returns. The follower suggests burning dehydrated people for warmth."
+  },
+  "StoryLines.Line081": {
+    "zh-Hans": "C 缩影岩：追随者确认断粮，追问脱水后会不会被丢下；周文王许下带他到朝歌的承诺。",
+    "zh-Hant": "C 縮影巖：追隨者確認斷糧，追問脫水後會不會被丟下；周文王許下帶他到朝歌的承諾。",
+    "en": "C · Out of food, the follower fears abandonment. King Wen promises to bring him to Chaoge."
+  },
+  "StoryLines.Line082": {
+    "zh-Hans": "C→D 下层冰沟：拾起一束未受潮的干柴（支线探索回报，垫在背风处挡寒，体温 +6）。",
+    "zh-Hant": "C→D 下層冰溝：拾起一束未受潮的乾柴（支線探索回報，墊在背風處擋寒，體溫 +6）。",
+    "en": "C→D · Dry wood shields you from the wind. Warmth +6."
+  },
+  "StoryLines.Line083": {
+    "zh-Hans": "E 双星台地：飞星与朝歌的预言已记入日志，队伍向巨摆外环进发。",
+    "zh-Hant": "E 雙星臺地：飛星與朝歌的預言已記入日誌，隊伍向巨擺外環進發。",
+    "en": "E · Prophecy logged. The party heads for the pendulums."
+  },
+  "StoryLines.Line084": {
+    "zh-Hans": "第一车皮卷入仓：推开石阶顶端的坍石，H ↔ F 运卷道开启。",
+    "zh-Hant": "第一車皮捲入倉：推開石階頂端的坍石，H ↔ F 運卷道開啓。",
+    "en": "First delivery · Rubble cleared. H–F supply route open."
+  },
+  "StoryLines.Line085": {
+    "zh-Hans": "十捆皮卷全部入仓，追随者一路看着你搬完最后一捆。",
+    "zh-Hant": "十捆皮卷全部入倉，追隨者一路看着你搬完最後一捆。",
+    "en": "Ten rolls stored. The follower watches you carry the last one."
+  },
+  "StoryRules.721": {
+    "zh-Hans": "纣王案前 · 占卜一：乱纪元，四十一日。",
+    "zh-Hant": "紂王案前 · 占卜一：亂紀元，四十一日。",
+    "en": "Reading I · 41 days of chaos"
+  },
+  "StoryRules.722": {
+    "zh-Hans": "纣王案前 · 占卜二：恒纪元，五日。",
+    "zh-Hant": "紂王案前 · 占卜二：恆紀元，五日。",
+    "en": "Reading II · 5 stable days"
+  },
+  "StoryRules.723": {
+    "zh-Hans": "纣王案前 · 占卜三：乱纪元，二十三日。",
+    "zh-Hant": "紂王案前 · 占卜三：亂紀元，二十三日。",
+    "en": "Reading III · 23 days of chaos"
+  },
+  "StoryRules.724": {
+    "zh-Hans": "纣王案前 · 占卜四：恒纪元，十八日。",
+    "zh-Hant": "紂王案前 · 占卜四：恆紀元，十八日。",
+    "en": "Reading IV · 18 stable days"
+  },
+  "StoryRules.725": {
+    "zh-Hans": "纣王案前 · 占卜五：乱纪元，八日。",
+    "zh-Hant": "紂王案前 · 占卜五：亂紀元，八日。",
+    "en": "Reading V · 8 days of chaos"
+  },
+  "StoryRules.726": {
+    "zh-Hans": "纣王案前 · 占卜六：长恒纪元，三年九个月——浸泡令下。",
+    "zh-Hant": "紂王案前 · 占卜六：長恆紀元，三年九個月——浸泡令下。",
+    "en": "Reading VI · 3 years and 9 months of stability. Rehydrate!"
+  },
+  "StoryRules.727": {
+    "zh-Hans": "C→D 上层岩缝：翻过窄岩阶，脚下碎石滚落。",
+    "zh-Hant": "C→D 上層巖縫：翻過窄巖階，腳下碎石滾落。",
+    "en": "C→D · Stones scatter as you vault the step."
+  },
+  "StoryRules.728": {
+    "zh-Hans": "C→D 上层岩缝：抓住岩缝上攀到上层台地。",
+    "zh-Hant": "C→D 上層巖縫：抓住巖縫上攀到上層臺地。",
+    "en": "C→D · You climb the cleft to the upper terrace."
+  },
+  "StoryRules.729": {
+    "zh-Hans": "C→D 绳梯：沿绳梯攀过崖壁，连上上下两层。",
+    "zh-Hant": "C→D 繩梯：沿繩梯攀過崖壁，連上上下兩層。",
+    "en": "C→D · The rope ladder connects both levels."
+  },
+  "StoryRules.730": {
+    "zh-Hans": "绳梯已连通上下层 · 沿中层台地前往 D 石窗营地",
+    "zh-Hant": "繩梯已連通上下層 · 沿中層臺地前往 D 石窗營地",
+    "en": "Ladder ready · Follow the terrace to D"
+  },
+  "StoryRules.731": {
+    "zh-Hans": "F 外围巡道：登上检修台，记下十三座巨摆同步转向的节拍（摆阵号子记录）。",
+    "zh-Hant": "F 外圍巡道：登上檢修臺，記下十三座巨擺同步轉向的節拍（擺陣號子記錄）。",
+    "en": "F · You watch thirteen pendulums reverse together. Rhythm logged."
+  },
+  "StoryRules.732": {
+    "zh-Hans": "检修台观察完成 · 还需按 C 低身穿过南侧巡道撑木低洞",
+    "zh-Hant": "檢修臺觀察完成 · 還需按 C 低身穿過南側巡道撐木低洞",
+    "en": "Platform surveyed · Duck under the south brace with C"
+  },
+  "StoryRules.733": {
+    "zh-Hans": "终局：庆典之后的第八夜，太阳再也没有升起来；计时器指向的日出时刻已过，地平线仍漆黑一片。",
+    "zh-Hant": "終局：慶典之後的第八夜，太陽再也沒有升起來；計時器指向的日出時刻已過，地平線仍漆黑一片。",
+    "en": "The eighth night · Sunrise is overdue. The horizon stays black."
+  },
+  "StoryRules.734": {
+    "zh-Hans": "终局：周文王跪求纣王，大臣跌撞入殿高呼天上有三颗飞星；周文王说那意味着能把石头冻成粉末的漫长严寒。",
+    "zh-Hant": "終局：周文王跪求紂王，大臣跌撞入殿高呼天上有三顆飛星；周文王說那意味着能把石頭凍成粉末的漫長嚴寒。",
+    "en": "King Wen pleads. A minister cries out. Three flying stars spell a cold that will grind stone to dust."
+  },
+  "StoryRules.735": {
+    "zh-Hans": "终局：纣王下令『脱水——』，又无力地说『用文火』；洞门上方亮起 exit 标志，众人穿过长隧来到大雪纷飞的洞外。",
+    "zh-Hant": "終局：紂王下令『脫水——』，又無力地說『用文火』；洞門上方亮起 exit 標誌，衆人穿過長隧來到大雪紛飛的洞外。",
+    "en": "King Zhou orders dehydration. A low flame, he adds faintly. The crowd follows the exit sign into the snow."
+  },
+  "StoryRules.736": {
+    "zh-Hans": "终局：十天后下起干冰，又过十天下起淡蓝色固态氧氮；雪埋住了金字塔：下层水的雪，中层干冰的雪，上层固态氧、氮的雪。",
+    "zh-Hant": "終局：十天後下起乾冰，又過十天下起淡藍色固態氧氮；雪埋住了金字塔：下層水的雪，中層乾冰的雪，上層固態氧、氮的雪。",
+    "en": "Ten days later dry ice falls. Ten days more and oxygen and nitrogen freeze. Three layers bury the pyramid."
+  },
+  "StoryRules.737": {
+    "zh-Hans": "终局：这一夜持续了四十八年，第 137 号文明在严寒中毁灭了，该文明进化至战国层次。文明的种子仍在，它将重新启动，欢迎您再次登录。",
+    "zh-Hant": "終局：這一夜持續了四十八年，第 137 號文明在嚴寒中毀滅了，該文明進化至戰國層次。文明的種子仍在，它將重新啓動，歡迎您再次登錄。",
+    "en": "The night lasts forty-eight years. Civilization 137 falls in the Warring States age. Its seed survives to begin again."
+  },
+  "StoryRules.738": {
+    "zh-Hans": "长夜降临 · 第 137 号文明 · 四十八年（首章完成）",
+    "zh-Hant": "長夜降臨 · 第 137 號文明 · 四十八年（首章完成）",
+    "en": "Long Night · Civilization 137 · 48 years · Chapter complete"
+  },
+  "StoryRules.739": {
+    "zh-Hans": "先看清鼎火与顶孔光斑的变化，稍候再继续占卜。",
+    "zh-Hant": "先看清鼎火與頂孔光斑的變化，稍候再繼續占卜。",
+    "en": "Watch the fire and the light from the roof before continuing."
+  },
+  "StoryRules.740": {
+    "zh-Hans": "占卜已验证：长恒纪元三年九个月；浸泡令已下。按 C 俯身沿原路退出矮门。",
+    "zh-Hant": "占卜已驗證：長恆紀元三年九個月；浸泡令已下。按 C 俯身沿原路退出矮門。",
+    "en": "A Stable Era of three years and nine months. Rehydrate! Crouch with C to leave."
+  },
+  "StoryRules.741": {
+    "zh-Hans": "六段预测全部印证：乱41日、恒5日、乱23日、恒18日、乱8日后，长恒纪元三年九个月；浸泡令下。",
+    "zh-Hant": "六段預測全部印證：亂41日、恆5日、亂23日、恆18日、亂8日後，長恆紀元三年九個月；浸泡令下。",
+    "en": "All readings confirmed. Chaos 41 days, stable 5, chaos 23, stable 18, chaos 8. Then 3 years and 9 months of stability."
+  },
+  "StoryRules.742": {
+    "zh-Hans": "占卜验证完成 · 浸泡令下：按 C 俯身，沿原路退出矮门（E）",
+    "zh-Hant": "占卜驗證完成 · 浸泡令下：按 C 俯身，沿原路退出矮門（E）",
+    "en": "Readings confirmed · Crouch with C and leave (E)"
+  },
+  "text.sky": {
+    "zh-Hans": "天象 · ",
+    "zh-Hant": "天象 · ",
+    "en": "Sky · "
+  },
+  "text.arrival": {
+    "zh-Hans": "抵达 ",
+    "zh-Hant": "抵達 ",
+    "en": "Reached "
+  },
+  "text.objectiveFallback": {
+    "zh-Hans": "任务更新中",
+    "zh-Hant": "任務更新中",
+    "en": "Updating objective"
+  },
+  "text.guardLoadFailed": {
+    "zh-Hans": "朝歌卫士资源加载失败，详见日志",
+    "zh-Hant": "朝歌衛士資源加載失敗，詳見日誌",
+    "en": "Guard assets unavailable. See log."
+  },
+  "text.boxNotReady": {
+    "zh-Hans": "木箱还在准备中",
+    "zh-Hant": "木箱還在準備中",
+    "en": "Chest loading"
+  },
+  "text.hud.map.subtitle": {
+    "zh-Hans": "第 137 号文明 · 朝歌星图",
+    "zh-Hant": "第 137 號文明 · 朝歌星圖",
+    "en": "Civilization 137 · Star Chart"
+  },
+  "text.hud.map.info": {
+    "zh-Hans": "天象 · %s   ",
+    "zh-Hant": "天象 · %s   ",
+    "en": "Sky · %s   "
+  },
+  "text.hud.map.info.750": {
+    "zh-Hans": "   浸泡湖 解冻 %d%%   ",
+    "zh-Hant": "   浸泡湖 解凍 %d%%   ",
+    "en": "   Lake thaw %d%%   "
+  },
+  "text.hud.map.info.751": {
+    "zh-Hans": "   已访 %d / %d",
+    "zh-Hant": "   已訪 %d / %d",
+    "en": "   Visited %d / %d"
+  },
+  "text.hud.map.tagline": {
+    "zh-Hans": "青铜为刻 · 火光为轮",
+    "zh-Hant": "青銅爲刻 · 火光爲輪",
+    "en": "Bronze marks · Rings of fire"
+  },
+  "text.hud.legend.gold": {
+    "zh-Hans": "主线刻痕 1946 m",
+    "zh-Hant": "主線刻痕 1946 m",
+    "en": "Main path 1946 m"
+  },
+  "text.hud.legend.alt": {
+    "zh-Hans": "侧径与巡道",
+    "zh-Hant": "側徑與巡道",
+    "en": "Side paths"
+  },
+  "text.hud.legend.transportOn": {
+    "zh-Hans": "运卷道 已启 / 崖梯",
+    "zh-Hant": "運卷道 已啓 / 崖梯",
+    "en": "Supply open / Ladder"
+  },
+  "text.hud.legend.transportOff": {
+    "zh-Hans": "运卷道 未启 / 崖梯",
+    "zh-Hant": "運卷道 未啓 / 崖梯",
+    "en": "Supply closed / Ladder"
+  },
+  "text.hud.legend.lakes": {
+    "zh-Hans": "双湖 / 裂谷",
+    "zh-Hant": "雙湖 / 裂谷",
+    "en": "Lakes / Rift"
+  },
+  "text.hud.map.rift": {
+    "zh-Hans": "裂谷 · 上层贴壁 / 下层冰沟",
+    "zh-Hant": "裂谷 · 上層貼壁 / 下層冰溝",
+    "en": "Rift · Cliff / Ice"
+  },
+  "text.hud.map.lakeHot": {
+    "zh-Hans": "避热湖",
+    "zh-Hant": "避熱湖",
+    "en": "Cooling Lake"
+  },
+  "text.hud.map.lakeSoak": {
+    "zh-Hans": "浸泡湖",
+    "zh-Hant": "浸泡湖",
+    "en": "Rehydration Lake"
+  },
+  "text.hud.map.thawed": {
+    "zh-Hans": "已解冻",
+    "zh-Hant": "已解凍",
+    "en": "Thawed"
+  },
+  "text.hud.map.frozen": {
+    "zh-Hans": "冰封",
+    "zh-Hant": "冰封",
+    "en": "Frozen"
+  },
+  "text.hud.map.pyramid": {
+    "zh-Hans": "王宫金字塔",
+    "zh-Hant": "王宮金字塔",
+    "en": "Palace Pyramid"
+  },
+  "text.hud.map.pendulumSub": {
+    "zh-Hans": "十三座同相",
+    "zh-Hant": "十三座同相",
+    "en": "13 in sync"
+  },
+  "text.hud.map.traveler": {
+    "zh-Hans": "旅人",
+    "zh-Hant": "旅人",
+    "en": "Traveller"
+  },
+  "text.hud.map.north": {
+    "zh-Hans": "北",
+    "zh-Hant": "北",
+    "en": "N"
+  },
+  "text.hud.arrivalFmt": {
+    "zh-Hans": "抵达 %s · %s",
+    "zh-Hant": "抵達 %s · %s",
+    "en": "Reached %s · %s"
+  },
+  "text.hud.index.title": {
+    "zh-Hans": "卦位索引",
+    "zh-Hant": "卦位索引",
+    "en": "Index"
+  },
+  "text.hud.index.visited": {
+    "zh-Hans": "已访 %d / %d",
+    "zh-Hant": "已訪 %d / %d",
+    "en": "Visited %d / %d"
+  },
+  "text.hud.status.here": {
+    "zh-Hans": "在此",
+    "zh-Hant": "在此",
+    "en": "Here"
+  },
+  "text.hud.status.visited": {
+    "zh-Hans": "已访",
+    "zh-Hant": "已訪",
+    "en": "Visited"
+  },
+  "text.hud.status.unvisited": {
+    "zh-Hans": "未访",
+    "zh-Hant": "未訪",
+    "en": "Unknown"
+  },
+  "text.hud.tag.click": {
+    "zh-Hans": "点击传送",
+    "zh-Hant": "點擊傳送",
+    "en": "Travel"
+  },
+  "text.hud.tag.here": {
+    "zh-Hans": "身在此处",
+    "zh-Hant": "身在此處",
+    "en": "You are here"
+  },
+  "text.hud.tag.next": {
+    "zh-Hans": "下一处",
+    "zh-Hant": "下一處",
+    "en": "Next"
+  },
+  "text.hud.index.nameFrom": {
+    "zh-Hans": "金字塔南角",
+    "zh-Hant": "金字塔南角",
+    "en": "South corner"
+  },
+  "text.hud.index.nameTo": {
+    "zh-Hans": "金字塔正面中央",
+    "zh-Hant": "金字塔正面中央",
+    "en": "Front centre"
+  },
+  "text.hud.index.help1": {
+    "zh-Hans": "M / Tab / Esc 合图 · 点击卦位索引或圆标传送",
+    "zh-Hant": "M / Tab / Esc 合圖 · 點擊卦位索引或圓標傳送",
+    "en": "M / Tab / Esc close · Select a marker to travel"
+  },
+  "text.hud.index.help2": {
+    "zh-Hans": "数字键 1-8 可直达地标 · 悬停查看地点",
+    "zh-Hant": "數字鍵 1-8 可直達地標 · 懸停查看地點",
+    "en": "1–8 travel · Hover for details"
+  },
+  "text.hud.footer.move": {
+    "zh-Hans": "WASD 移步 · Shift 奔跑 · 空格 跳/升 · C 俯/降 · E 交互 · R 鱼干 · 鼠标 视角 · 滚轮 缩放 · T 天象 · V 飞行",
+    "zh-Hant": "WASD 移步 · Shift 奔跑 · 空格 跳/升 · C 俯/降 · E 交互 · R 魚乾 · 鼠標 視角 · 滾輪 縮放 · T 天象 · V 飛行",
+    "en": "WASD move · Shift run · Space jump/up · C crouch/down · E use · R eat · Mouse look · Wheel zoom · T sky · V fly"
+  },
+  "text.hud.footer.survey": {
+    "zh-Hans": "M 合图 · Tab 切换图层 · 1-8 传送 · 左键 点选 · H 隐界 · Esc 合图",
+    "zh-Hant": "M 合圖 · Tab 切換圖層 · 1-8 傳送 · 左鍵 點選 · H 隱界 · Esc 合圖",
+    "en": "M close · Tab layer · 1–8 travel · LMB select · H hide · Esc close"
+  },
+  "text.hud.footer.surveyEditor": {
+    "zh-Hans": "M 合图 · Tab 切换图层 · 1-8 传送 · 左键 点选 · H 隐界",
+    "zh-Hant": "M 合圖 · Tab 切換圖層 · 1-8 傳送 · 左鍵 點選 · H 隱界",
+    "en": "M close · Tab layer · 1–8 travel · LMB select · H hide"
+  },
+  "text.hud.fontSample": {
+    "zh-Hans": "朝歌Ag",
+    "zh-Hant": "朝歌Ag",
+    "en": "ChaogeAg"
+  },
+  "text.hud.key.map": {
+    "zh-Hans": "舆图",
+    "zh-Hant": "輿圖",
+    "en": "Map"
+  },
+  "text.hud.key.hide": {
+    "zh-Hans": "隐界",
+    "zh-Hant": "隱界",
+    "en": "Hide"
+  },
+  "text.hud.skyFmt": {
+    "zh-Hans": "天象 · %s",
+    "zh-Hant": "天象 · %s",
+    "en": "Sky · %s"
+  },
+  "text.hud.flyHint": {
+    "zh-Hans": "飞行观景 · 按 V 落地",
+    "zh-Hant": "飛行觀景 · 按 V 落地",
+    "en": "Flying · V to land"
+  },
+  "text.hud.freeExplore": {
+    "zh-Hans": "八处已访 · 自由探索",
+    "zh-Hant": "八處已訪 · 自由探索",
+    "en": "All sites visited · Explore"
+  },
+  "text.hud.shade.prefix": {
+    "zh-Hans": "C 缩影岩 · ",
+    "zh-Hant": "C 縮影巖 · ",
+    "en": "C Shadow Rock · "
+  },
+  "text.hud.next.prefix": {
+    "zh-Hans": "下一处 · ",
+    "zh-Hant": "下一處 · ",
+    "en": "Next · "
+  },
+  "text.hud.shade.handoff": {
+    "zh-Hans": "岩脚交接",
+    "zh-Hant": "巖腳交接",
+    "en": "Handover"
+  },
+  "text.hud.shade.new": {
+    "zh-Hans": "新影",
+    "zh-Hant": "新影",
+    "en": "New shade"
+  },
+  "text.hud.shade.old": {
+    "zh-Hans": "旧影",
+    "zh-Hant": "舊影",
+    "en": "Old shade"
+  },
+  "text.hud.meta.visited": {
+    "zh-Hans": "已访 %d/%d · 海拔 +%.0f m",
+    "zh-Hant": "已訪 %d/%d · 海拔 +%.0f m",
+    "en": "Visited %d/%d · Elev. +%.0f m"
+  },
+  "text.hud.meta.road": {
+    "zh-Hans": "沿金线土路前往下一处地标",
+    "zh-Hant": "沿金線土路前往下一處地標",
+    "en": "Follow the gold path to the next landmark"
+  },
+  "text.hud.meta.follow": {
+    "zh-Hans": " · 同伴同行",
+    "zh-Hant": " · 同伴同行",
+    "en": " · In company"
+  },
+  "text.hud.banner.eyebrow": {
+    "zh-Hans": "第 137 号文明 · 地标 %d / %d",
+    "zh-Hant": "第 137 號文明 · 地標 %d / %d",
+    "en": "Civilization 137 · Site %d / %d"
+  },
+  "text.hud.banner.meta": {
+    "zh-Hans": "海拔 +%.0f m · 已访 %d / %d",
+    "zh-Hant": "海拔 +%.0f m · 已訪 %d / %d",
+    "en": "Elev. +%.0f m · Visited %d / %d"
+  },
+  "text.hud.ending": {
+    "zh-Hans": "长夜纪事 · 第 137 号文明 · 四十八年",
+    "zh-Hant": "長夜紀事 · 第 137 號文明 · 四十八年",
+    "en": "Long Night · Civilization 137 · 48 years"
+  },
+  "text.hud.sky.sub": {
+    "zh-Hans": "三体天象 · 十三刻度",
+    "zh-Hant": "三體天象 · 十三刻度",
+    "en": "Three Suns · Thirteen Marks"
+  },
+  "text.hud.state.soak": {
+    "zh-Hans": "浸泡",
+    "zh-Hant": "浸泡",
+    "en": "Rehydrate"
+  },
+  "text.hud.state.dehydrate": {
+    "zh-Hans": "脱水",
+    "zh-Hant": "脫水",
+    "en": "Dehydrate"
+  },
+  "text.hud.pendulum.cycle": {
+    "zh-Hans": "8 秒一轮 · 4 秒一隙",
+    "zh-Hant": "8 秒一輪 · 4 秒一隙",
+    "en": "8 s cycle · 4 s gap"
+  },
+  "text.hud.archive.eyebrow": {
+    "zh-Hans": "第 137 号文明 · 文明档案",
+    "zh-Hant": "第 137 號文明 · 文明檔案",
+    "en": "Civilization 137 · Archive"
+  },
+  "text.hud.archive.fireTitle": {
+    "zh-Hans": "乱纪元与五层流沙",
+    "zh-Hant": "亂紀元與五層流沙",
+    "en": "Chaos and the sand clock"
+  },
+  "text.hud.archive.fireBody": {
+    "zh-Hans": "五层木箱依次漏尽流沙，像文明在长夜中数自己的寿命。\n前两次只溅火星，第三次才点燃冻土上的营火。",
+    "zh-Hant": "五層木箱依次漏盡流沙，像文明在長夜中數自己的壽命。\n前兩次只濺火星，第三次才點燃凍土上的營火。",
+    "en": "Sand drains through five chambers, counting down a civilization's life.\nTwo strikes make sparks. The third kindles fire."
+  },
+  "text.hud.archive.pendulumTitle": {
+    "zh-Hans": "十三座巨摆",
+    "zh-Hant": "十三座巨擺",
+    "en": "Thirteen pendulums"
+  },
+  "text.hud.archive.pendulumBody": {
+    "zh-Hans": "所有巨摆的摆动都是同步的，像大地上竖立着一座座走动的钟表。\n八秒一轮，四秒一隙；穿过中线才可通行。",
+    "zh-Hant": "所有巨擺的擺動都是同步的，像大地上豎立着一座座走動的鐘表。\n八秒一輪，四秒一隙；穿過中線才可通行。",
+    "en": "The stones move as one, like clocks planted in the earth.\nEight seconds a cycle. Cross after the centre clears."
+  },
+  "text.hud.archive.endingTitle": {
+    "zh-Hans": "三颗飞星",
+    "zh-Hant": "三顆飛星",
+    "en": "Three flying stars"
+  },
+  "text.hud.archive.endingBody": {
+    "zh-Hans": "三颗飞星出现，意味着漫长的寒夜。\n文明在长夜中脱水、封存，等待下一次浸泡。",
+    "zh-Hant": "三顆飛星出現，意味着漫長的寒夜。\n文明在長夜中脫水、封存，等待下一次浸泡。",
+    "en": "Three flying stars foretell the long night.\nA civilization dries and waits for water."
+  },
+  "text.hud.archive.endingHead": {
+    "zh-Hans": "第 137 号文明 · 长夜纪事",
+    "zh-Hant": "第 137 號文明 · 長夜紀事",
+    "en": "Civilization 137 · Long Night"
+  },
+  "text.hud.archive.foot": {
+    "zh-Hans": "第 137 号文明 · 四十八年 · 长夜纪事",
+    "zh-Hant": "第 137 號文明 · 四十八年 · 長夜紀事",
+    "en": "Civilization 137 · 48 years · Long Night"
+  },
+  "text.hud.objective.title": {
+    "zh-Hans": "当前目标",
+    "zh-Hant": "當前目標",
+    "en": "Objective"
+  },
+  "text.hud.warmth": {
+    "zh-Hans": "体温",
+    "zh-Hant": "體溫",
+    "en": "Warmth"
+  },
+  "text.hud.heat": {
+    "zh-Hans": "热暴露",
+    "zh-Hant": "熱暴露",
+    "en": "Heat"
+  },
+  "text.hud.ration": {
+    "zh-Hans": "鱼干 %d",
+    "zh-Hant": "魚乾 %d",
+    "en": "Fish %d"
+  },
+  "text.hud.wood": {
+    "zh-Hans": "碎柴 %d/%d",
+    "zh-Hant": "碎柴 %d/%d",
+    "en": "Wood %d/%d"
+  },
+  "text.hud.scroll.carry": {
+    "zh-Hans": "皮卷 搬运中",
+    "zh-Hant": "皮卷 搬運中",
+    "en": "Carrying roll"
+  },
+  "text.hud.scroll.empty": {
+    "zh-Hans": "皮卷 未持",
+    "zh-Hant": "皮卷 未持",
+    "en": "No roll"
+  },
+  "text.hud.fire.title": {
+    "zh-Hans": "B 枯树火塘",
+    "zh-Hant": "B 枯樹火塘",
+    "en": "B Hearth"
+  },
+  "text.hud.fire.igniting": {
+    "zh-Hans": "营火已燃 · 火势渐旺",
+    "zh-Hant": "營火已燃 · 火勢漸旺",
+    "en": "Fire growing"
+  },
+  "text.hud.fire.lit": {
+    "zh-Hans": "营火已燃 · 回暖中",
+    "zh-Hant": "營火已燃 · 回暖中",
+    "en": "Warming up"
+  },
+  "text.hud.fire.lock": {
+    "zh-Hans": "火星刚溅起 · 引火物未燃",
+    "zh-Hant": "火星剛濺起 · 引火物未燃",
+    "en": "Sparks only"
+  },
+  "text.hud.fire.spark": {
+    "zh-Hans": "火星已起 · 引火物未燃",
+    "zh-Hant": "火星已起 · 引火物未燃",
+    "en": "Sparks · Unlit"
+  },
+  "text.hud.fire.unlit": {
+    "zh-Hans": "引火物未燃",
+    "zh-Hant": "引火物未燃",
+    "en": "Unlit"
+  },
+  "text.hud.fire.strikes": {
+    "zh-Hans": "打火 %d/%d",
+    "zh-Hant": "打火 %d/%d",
+    "en": "Strike %d/%d"
+  },
+  "text.hud.fire.wind": {
+    "zh-Hans": "西北风 → 东南",
+    "zh-Hant": "西北風 → 東南",
+    "en": "NW wind → SE"
+  },
+  "text.hud.flag.back": {
+    "zh-Hans": "背火",
+    "zh-Hant": "背火",
+    "en": "Back"
+  },
+  "text.hud.flag.crouch": {
+    "zh-Hans": "蹲下",
+    "zh-Hant": "蹲下",
+    "en": "Low"
+  },
+  "text.hud.flag.lee": {
+    "zh-Hans": "背风",
+    "zh-Hant": "背風",
+    "en": "Shelter"
+  },
+  "text.hud.fire.rule": {
+    "zh-Hans": "前两次只溅火星，第 3 次点燃",
+    "zh-Hant": "前兩次只濺火星，第 3 次點燃",
+    "en": "Two sparks. Fire on the third strike."
+  },
+  "text.hud.observe.label": {
+    "zh-Hans": "观星定盘 · 保持伫立",
+    "zh-Hant": "觀星定盤 · 保持佇立",
+    "en": "Sight stars · Stand still"
+  },
+  "text.hud.observe.match": {
+    "zh-Hans": "观测中",
+    "zh-Hant": "觀測中",
+    "en": "Observing"
+  },
+  "text.hud.seconds": {
+    "zh-Hans": "秒",
+    "zh-Hant": "秒",
+    "en": "s"
+  },
+  "text.hud.rescue.title": {
+    "zh-Hans": "失温求援",
+    "zh-Hant": "失溫求援",
+    "en": "Hypothermia"
+  },
+  "text.hud.rescue.action": {
+    "zh-Hans": "近火源取暖，或按 R 进食",
+    "zh-Hant": "近火源取暖，或按 R 進食",
+    "en": "Seek fire or press R to eat"
+  },
+  "text.hud.pendulum.title": {
+    "zh-Hans": "巨摆律 · 十三座同相",
+    "zh-Hant": "巨擺律 · 十三座同相",
+    "en": "13 pendulums in sync"
+  },
+  "text.hud.pendulum.ttc": {
+    "zh-Hans": "距中线 %.1f 秒",
+    "zh-Hant": "距中線 %.1f 秒",
+    "en": "Centre in %.1f s"
+  },
+  "text.gm.title": {
+    "zh-Hans": "观测者终端",
+    "zh-Hant": "觀測者終端",
+    "en": "Observer"
+  },
+  "text.gm.help": {
+    "zh-Hans": "F7  收起     方向键选择     Enter  执行",
+    "zh-Hant": "F7  收起     方向鍵選擇     Enter  執行",
+    "en": "F7 hide   Arrows select   Enter run"
+  },
+  "text.gm.eyebrow": {
+    "zh-Hans": "朝歌之路  /  观测者终端",
+    "zh-Hant": "朝歌之路  /  觀測者終端",
+    "en": "Chaoge / Observer"
+  },
+  "text.gm.group.teleport": {
+    "zh-Hans": "地标 · 传送",
+    "zh-Hant": "地標 · 傳送",
+    "en": "Travel"
+  },
+  "text.gm.group.rift": {
+    "zh-Hans": "断层 · 中路",
+    "zh-Hant": "斷層 · 中路",
+    "en": "Rift"
+  },
+  "text.gm.group.preview": {
+    "zh-Hans": "天象 · 预览",
+    "zh-Hant": "天象 · 預覽",
+    "en": "Sky"
+  },
+  "text.gm.group.sky": {
+    "zh-Hans": "天象 · 纪年",
+    "zh-Hant": "天象 · 紀年",
+    "en": "Era"
+  },
+  "text.gm.group.body": {
+    "zh-Hans": "行囊 · 身体",
+    "zh-Hant": "行囊 · 身體",
+    "en": "Survival"
+  },
+  "text.gm.group.flow": {
+    "zh-Hans": "流程 · 纪事",
+    "zh-Hant": "流程 · 紀事",
+    "en": "Journey"
+  },
+  "text.gm.group.system": {
+    "zh-Hans": "系统",
+    "zh-Hant": "系統",
+    "en": "System"
+  },
+  "text.gm.vitals": {
+    "zh-Hans": "体温 %.0f   ·   热暴露 %.0f   ·   朝向 %.0f°",
+    "zh-Hant": "體溫 %.0f   ·   熱暴露 %.0f   ·   朝向 %.0f°",
+    "en": "Warmth %.0f · Heat %.0f · Facing %.0f°"
+  },
+  "text.gm.searchLabel": {
+    "zh-Hans": "搜索",
+    "zh-Hant": "搜索",
+    "en": "Search"
+  },
+  "text.gm.info": {
+    "zh-Hans": "坐标   %.1f   %.1f   %.1f m       朝向  %.0f°       体温  %.0f       热暴露  %.0f",
+    "zh-Hant": "座標   %.1f   %.1f   %.1f m       朝向  %.0f°       體溫  %.0f       熱暴露  %.0f",
+    "en": "Pos %.1f %.1f %.1f m   Facing %.0f°   Warmth %.0f   Heat %.0f"
+  },
+  "text.gm.searchPlaceholder": {
+    "zh-Hans": "搜索指令…",
+    "zh-Hant": "搜索指令…",
+    "en": "Search commands..."
+  },
+  "text.gm.tabAll": {
+    "zh-Hans": "全部指令",
+    "zh-Hant": "全部指令",
+    "en": "All"
+  },
+  "text.gm.tabRecent": {
+    "zh-Hans": "最近使用",
+    "zh-Hant": "最近使用",
+    "en": "Recent"
+  },
+  "text.gm.emptyMatch": {
+    "zh-Hans": "没有匹配的指令",
+    "zh-Hant": "沒有匹配的指令",
+    "en": "No results"
+  },
+  "text.gm.emptyRecent": {
+    "zh-Hans": "还没有使用记录",
+    "zh-Hant": "還沒有使用記錄",
+    "en": "No history"
+  },
+  "text.gm.emptyFav": {
+    "zh-Hans": "还没有收藏",
+    "zh-Hant": "還沒有收藏",
+    "en": "No favourites"
+  },
+  "text.gm.emptyMatchHelp": {
+    "zh-Hans": "更换关键词，或点击 × 清空搜索",
+    "zh-Hant": "更換關鍵詞，或點擊 × 清空搜索",
+    "en": "Try another term or click × to clear"
+  },
+  "text.gm.emptyRecentHelp": {
+    "zh-Hans": "执行面板指令后，最近使用的 12 项会显示在这里",
+    "zh-Hant": "執行面板指令後，最近使用的 12 項會顯示在這裏",
+    "en": "Your last 12 commands appear here"
+  },
+  "text.gm.emptyFavHelp": {
+    "zh-Hans": "在全部列表中点击星标，或选中后按 F",
+    "zh-Hant": "在全部列表中點擊星標，或選中後按 F",
+    "en": "Click a star or press F in All"
+  },
+  "text.gm.lockOn": {
+    "zh-Hans": "恢复温度结算",
+    "zh-Hant": "恢復溫度結算",
+    "en": "Resume temperature"
+  },
+  "text.gm.lockOff": {
+    "zh-Hans": "锁定环境温度",
+    "zh-Hant": "鎖定環境溫度",
+    "en": "Freeze temperature"
+  },
+  "text.gm.saveError": {
+    "zh-Hans": "无法保存，请检查 Saved/GM 目录权限",
+    "zh-Hant": "無法保存，請檢查 Saved/GM 目錄權限",
+    "en": "Check Saved/GM permissions"
+  },
+  "text.gm.footerHelp": {
+    "zh-Hans": "F  收藏或取消     Tab  切换列表     Backspace  清空搜索",
+    "zh-Hant": "F  收藏或取消     Tab  切換列表     Backspace  清空搜索",
+    "en": "F favourite   Tab switch   Backspace clear"
+  },
+  "text.gm.count": {
+    "zh-Hans": "%d 项    /    gm help",
+    "zh-Hant": "%d 項    /    gm help",
+    "en": "%d items    /    gm help"
+  },
+  "settings.language": {
+    "zh-Hans": "语言",
+    "zh-Hant": "語言",
+    "en": "Language"
+  },
+  "settings.restart": {
+    "zh-Hans": "下次进入游戏时生效",
+    "zh-Hant": "下次進入遊戲時生效",
+    "en": "Applies on next launch"
+  },
+  "settings.off": {
+    "zh-Hans": "关闭",
+    "zh-Hant": "關閉",
+    "en": "Off"
+  },
+  "guard.idle": {
+    "zh-Hans": "站岗待机",
+    "zh-Hant": "站崗待機",
+    "en": "On duty"
+  },
+  "guard.walk": {
+    "zh-Hans": "巡行",
+    "zh-Hant": "巡行",
+    "en": "Patrol"
+  },
+  "guard.run": {
+    "zh-Hans": "疾行",
+    "zh-Hant": "疾行",
+    "en": "Run"
+  },
+  "guard.attack": {
+    "zh-Hans": "戒备劈斩",
+    "zh-Hant": "戒備劈斬",
+    "en": "Guard strike"
+  },
+  "lang.zh-Hans": {
+    "zh-Hans": "简体中文",
+    "zh-Hant": "简体中文",
+    "en": "简体中文"
+  },
+  "lang.zh-Hant": {
+    "zh-Hans": "繁體中文",
+    "zh-Hant": "繁體中文",
+    "en": "繁體中文"
+  },
+  "lang.en": {
+    "zh-Hans": "English",
+    "zh-Hant": "English",
+    "en": "English"
+  }
+}

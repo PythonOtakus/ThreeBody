@@ -1,0 +1,479 @@
+{
+  "tool": "CompanionFlow/verify_companionflow.py",
+  "timestampLocal": "2026-12-22T14:40:06",
+  "elapsedSeconds": 2.3,
+  "disclaimer": "OFFLINE ONLY: no UE process/MCP/compile/PIE was started or operated. No claim of in-engine pass.",
+  "passed": 64,
+  "failed": 0,
+  "total": 64,
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "baseline snapshot intact & current project target unchanged: Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl",
+      "pass": true,
+      "detail": {
+        "projectSha": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51",
+        "baselineSha": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51"
+      }
+    },
+    {
+      "name": "baseline snapshot intact & current project target unchanged: Source/ThreeBody/ThreeBodyBoWardrobe.inl",
+      "pass": true,
+      "detail": {
+        "projectSha": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127",
+        "baselineSha": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127"
+      }
+    },
+    {
+      "name": "other project controls unchanged since snapshot",
+      "pass": true,
+      "detail": {
+        "changed": []
+      }
+    },
+    {
+      "name": "ThreeBodyWorldDirectorFollower.inl: UTF-8 no BOM, LF-only, trailing newline, braces balanced",
+      "pass": true,
+      "detail": {
+        "bytes": 40673,
+        "sha256": "35ce307a97362ce422edadc70271cb5616d93692dd14edc3b799149fc87fd14d",
+        "lines": 979
+      }
+    },
+    {
+      "name": "ThreeBodyWorldDirectorFollower.inl: no reflection macros added/touched (UCLASS/USTRUCT/UENUM/UPROPERTY/UFUNCTION)",
+      "pass": true,
+      "detail": {
+        "count": 0
+      }
+    },
+    {
+      "name": "ThreeBodyBoWardrobe.inl: UTF-8 no BOM, LF-only, trailing newline, braces balanced",
+      "pass": true,
+      "detail": {
+        "bytes": 41239,
+        "sha256": "ff9c34b4c82a410981d1d426cd942b2117dfc107da9434f92c628f7ece815558",
+        "lines": 1057
+      }
+    },
+    {
+      "name": "ThreeBodyBoWardrobe.inl: no reflection macros added/touched (UCLASS/USTRUCT/UENUM/UPROPERTY/UFUNCTION)",
+      "pass": true,
+      "detail": {
+        "count": 0
+      }
+    },
+    {
+      "name": "make_patches.py exits 0 and replay report all ok",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "patches replay cleanly on baseline snapshots in sandbox and reproduce candidate bytes",
+      "pass": true,
+      "detail": [
+        [
+          "individual",
+          true
+        ],
+        [
+          "individual",
+          true
+        ],
+        [
+          "combined",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "added lines add no reflection macros",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "added lines add no static state",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "added lines add no TStrongObjectPtr / TFUNCTION / raw UObject strong member",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "added includes limited to Engine Animation headers",
+      "pass": true,
+      "detail": [
+        "Animation/AnimSequence.h",
+        "Animation/AnimSingleNodeInstance.h",
+        "Animation/BlendSpace.h"
+      ]
+    },
+    {
+      "name": "no forbidden files referenced in added lines (GameMode/GuardPass/Config/uproject/Content writes)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: WARDROBE_HOOK",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: HAIR_STYLE",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: BO_PERF",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: ThreeBodyFollower: ACCEPT",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: ANIM idle=",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: LeanQ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: RollQ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: ShiverYaw",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: LookYaw",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: WarmBlend",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: ApplySingleNodePose",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: DesiredMoveRate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: TryApplyBoWardrobe",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: TuneRealBoHair",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: ThreeBodyFollower: LOCO_BLEND",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: ThreeBodyFollower: LOCO_STATE",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower keeps/exposes token: ThreeBodyFollower: LOCO_FALLBACK",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wardrobe keeps/exposes token: SkinM[S] = InvRefM[B] * Pose[B].ToMatrixWithScale();",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wardrobe keeps/exposes token: RegisterOnBoneTransformsFinalizedDelegate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wardrobe keeps/exposes token: UnregisterOnBoneTransformsFinalizedDelegate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wardrobe keeps/exposes token: OnBoneTransformsFinalizedMC",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wardrobe keeps/exposes token: UpdateCloth(AnimTime);",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wardrobe keeps/exposes token: DecodeBase64",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Wardrobe keeps/exposes token: UpdateMeshSection_LinearColor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower fallback path still present (else branch with MoveAnim/IdleAnim)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower native path uses runtime transient UBlendSpace + UAnimSingleNodeInstance only (no new asset writes)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Follower guarded WITH_EDITOR for AddSample (non-editor builds keep legacy fallback)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "audit_assets.py exits 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "real engine MetaHuman locomotion: 9 selected loops exist, non-additive, no root motion, 30fps, L/R markers cyclic",
+      "pass": true,
+      "detail": {
+        "selected": 9,
+        "problems": []
+      }
+    },
+    {
+      "name": "all candidate /MetaHumanCharacter and /Game asset paths resolve to real files",
+      "pass": true,
+      "detail": {
+        "enginePaths": 10,
+        "gamePaths": 1
+      }
+    },
+    {
+      "name": "all engine APIs used by candidates found in UE 5.9 headers/sources (incl. delegate timing & editor guard)",
+      "pass": true,
+      "detail": {
+        "found": 23,
+        "total": 23,
+        "access": [
+          {
+            "check": "UBlendSpace class declaration export",
+            "pass": true
+          },
+          {
+            "check": "TargetWeightInterpolationSpeedPerSec in public section",
+            "pass": true
+          },
+          {
+            "check": "BlendParameters in protected section",
+            "pass": true
+          },
+          {
+            "check": "OnBoneTransformsFinalized delegate type declared",
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "audit_wardrobe.py exits 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wardrobe real data decoded: 17986 verts / 31695 tris / 77 joint slots, weights sum 255, indices valid",
+      "pass": true,
+      "detail": {
+        "verts": 17986,
+        "tris": 31695,
+        "jointSlots": 77,
+        "weightSumBad": 0,
+        "slotOob": 0,
+        "idxOob": 0
+      }
+    },
+    {
+      "name": "wardrobe patch keeps BO_FIT matrix order and adds same-frame delegate refresh only (no geometry/data edits)",
+      "pass": true,
+      "detail": {
+        "candidate_sha256": "ff9c34b4c82a410981d1d426cd942b2117dfc107da9434f92c628f7ece815558",
+        "candidate_bytes": 41239,
+        "diff_added_lines": 51,
+        "diff_removed_lines": 2,
+        "keeps_bo_fit_matrix_order": true,
+        "registers_bone_finalized_delegate": true,
+        "unregisters_delegate": true,
+        "delegate_refreshes_cloth": true,
+        "ticker_skips_when_delegate_active": true,
+        "no_geometry_or_weight_edits": true
+      }
+    },
+    {
+      "name": "simulate_loco.py exits 0 (control-model simulation only, not UE)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "control-model simulation checks all pass (facing limit/settle, stop/start, rate bounds, foot sync model)",
+      "pass": true,
+      "detail": {
+        "all_finite_30_60_72": true,
+        "facing_rate_within_limit": true,
+        "facing_30fps_max_step_deg": 18.0,
+        "turn180_settle_le_0_50s_30fps": true,
+        "turn90_settle_le_0_30s_30fps": true,
+        "idle_face_snap_settle_le_0_50s_30fps": true,
+        "start_to_run_le_0_25s_30fps": true,
+        "stop_to_idle_le_0_25s_30fps": true,
+        "play_rate_within_bounds": true,
+        "foot_sync_model_error_zero": true,
+        "weight_barycentric_linearity": true,
+        "baseline_fingerprint_matches": true,
+        "candidate_better_stop_than_baseline_30fps": true,
+        "candidate_facing_rate_much_lower_than_baseline_30fps": true
+      }
+    },
+    {
+      "name": "sample-coordinate foot-speed sync linearity verified numerically",
+      "pass": true,
+      "detail": {
+        "checked_points": 65,
+        "max_barycentric_velocity_error_cm_s": 5.684515355781502e-14,
+        "foot_speed_equals_input_inside_hull": true,
+        "note": "inside sample diamond weighted sample velocity == input; at 435>420 weights clamp to RunF (420) and PlayRate 435/420 restores 435"
+      }
+    },
+    {
+      "name": "installer default dry-run succeeds, writes nothing, both targets match baseline, no conflicts",
+      "pass": true,
+      "detail": [
+        {
+          "file": "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl",
+          "patch": "01_ThreeBodyWorldDirectorFollower.loco.patch",
+          "exists": true,
+          "currentBytes": 25142,
+          "currentSha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51",
+          "baselineSha256": "684da01bcb3d55a6183d71b75d04e3db732c3ff204cf1af5dd518eb297c21d51",
+          "candidateSha256": "35ce307a97362ce422edadc70271cb5616d93692dd14edc3b799149fc87fd14d",
+          "matchesBaseline": true,
+          "alreadyCandidate": false,
+          "conflict": false,
+          "action": "copy_candidate_after_backup"
+        },
+        {
+          "file": "Source/ThreeBody/ThreeBodyBoWardrobe.inl",
+          "patch": "02_ThreeBodyBoWardrobe.sameframe.patch",
+          "exists": true,
+          "currentBytes": 39214,
+          "currentSha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127",
+          "baselineSha256": "21c658dc5e05b222bdb05878ef2ab7de2fbf9b2d17ff433b52716ec8e4d15127",
+          "candidateSha256": "ff9c34b4c82a410981d1d426cd942b2117dfc107da9434f92c628f7ece815558",
+          "matchesBaseline": true,
+          "alreadyCandidate": false,
+          "conflict": false,
+          "action": "copy_candidate_after_backup"
+        }
+      ]
+    },
+    {
+      "name": "installer sandbox --apply --skip-wardrobe: backs up original & installs exact candidate bytes",
+      "pass": true,
+      "detail": {
+        "rc": 0,
+        "installedOk": true,
+        "backupOk": true,
+        "backupDir": "E:\\Projects\\ThreeBody\\Stage\\CompanionFlow\\Reports\\sandbox_installer\\backups\\20261222_144005"
+      }
+    },
+    {
+      "name": "installer refuses conflicting target (exit 3) without overwriting",
+      "pass": true,
+      "detail": {
+        "rc": 3
+      }
+    },
+    {
+      "name": "installer --restore-backup restores exact baseline bytes in sandbox",
+      "pass": true,
+      "detail": {
+        "rc": 0
+      }
+    },
+    {
+      "name": "all Stage/CompanionFlow Python tools parse cleanly (AST)",
+      "pass": true,
+      "detail": {
+        "audit_assets.py": true,
+        "audit_wardrobe.py": true,
+        "install_companionflow.py": true,
+        "make_patches.py": true,
+        "measure_bo_follow.py": true,
+        "simulate_loco.py": true,
+        "uasset_motion.py": true,
+        "verify_companionflow.py": true
+      }
+    },
+    {
+      "name": "measure_bo_follow.py imports official resident_mcp only (no pyc writes outside stage: sys.dont_write_bytecode=True)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "documentation exists & non-empty: README.md",
+      "pass": true,
+      "detail": 8054
+    },
+    {
+      "name": "documentation exists & non-empty: Docs/ROOT_CAUSE.md",
+      "pass": true,
+      "detail": 8853
+    },
+    {
+      "name": "documentation exists & non-empty: Docs/IMPLEMENTATION_NOTES.md",
+      "pass": true,
+      "detail": 13060
+    },
+    {
+      "name": "documentation exists & non-empty: Docs/MERGE_RUNBOOK.md",
+      "pass": true,
+      "detail": 5612
+    },
+    {
+      "name": "documentation exists & non-empty: Docs/MEASUREMENT_PLAN.md",
+      "pass": true,
+      "detail": 8058
+    },
+    {
+      "name": "after verification real project target still baseline: Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "after verification real project target still baseline: Source/ThreeBody/ThreeBodyBoWardrobe.inl",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

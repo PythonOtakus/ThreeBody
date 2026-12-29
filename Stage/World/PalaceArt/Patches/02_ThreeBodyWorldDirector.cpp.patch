@@ -1,0 +1,38 @@
+--- a/Source/ThreeBody/ThreeBodyWorldDirector.cpp
++++ b/Source/ThreeBody/ThreeBodyWorldDirector.cpp
+@@ -41,6 +41,7 @@
+ #include "ThreeBodyGuardPass01.inl"
+ #include "ThreeBodyDarkRuinsPass01.inl"
+ #include "ThreeBodyPortraitLight.inl"
++#include "ThreeBodyPalaceArt.inl"
+ 
+ namespace
+ {
+@@ -124,6 +125,7 @@
+ 	ThreeBodyDirectorPrivate::ResetExtras(this);
+ 	ThreeBodyFollower::ResetFollower(this);
+ 	ThreeBodyPortraitLight::ResetDirector(this);
++	ThreeBodyPalaceArt::ResetDirector(this);
+ 	SetActorLocation(FVector::ZeroVector);
+ 	EnsureEngineAssets();
+ 	if (!SceneRoot || !CubeMesh || !SphereMesh || !CylinderMesh || !ConeMesh)
+@@ -136,7 +138,10 @@
+ 	BuildLandscapeDetail();
+ 	BuildApron();
+ 	BuildWater();
+-	BuildPyramidAndGate();
++	if (!ThreeBodyPalaceArt::TryBuild(this, SceneRoot))
++	{
++		BuildPyramidAndGate();
++	}
+ 	BuildLandmarksAndProps();
+ 	BuildRoutes();
+ 	BuildPendulums();
+@@ -1594,6 +1599,7 @@
+ 
+ void AThreeBodyWorldDirector::UpdateVisuals(float Time, float DeltaTime, EThreeBodySky Sky, const FVector& FocusCm, float Thaw)
+ {
++	ThreeBodyPalaceArt::Tick(this, FocusCm);
+ 	FVector CamLocCm = FocusCm + FVector(-620.0f, -80.0f, 180.0f);
+ 	bool bHasCamera = false;
+ 	if (UWorld* World = GetWorld())

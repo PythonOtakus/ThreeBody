@@ -1,0 +1,662 @@
+{
+  "schema": 1,
+  "tool": "Stage/GaitStudio extra clips for MotionTransfer/ue_ik_retarget.py run_apply(manifest_path=...)",
+  "engine": {
+    "version": "5.9.0",
+    "changelist": 61469031,
+    "branch": "++UE5+Release-5.9",
+    "engine_root": "E:/DevTools/UE_5.9"
+  },
+  "source_pack": {
+    "name": "GameAnimationSample (Epic official, UE 5.9)",
+    "cache_root": "E:/Epic/VaultCache/GameAnimationSample_5.9/data/Content",
+    "uproject_sha256": "2b4ff822aff63908a9cd9dcfd1c1c8c5962942f6ff1525778be55b467913472b",
+    "read_only": true,
+    "license_note": "User-confirmed authorized Epic official sample; source cache is never modified."
+  },
+  "target": {
+    "mode": "manny",
+    "source_mesh": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin",
+    "source_ik_rig": "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin",
+    "retargeter_template": "/Game/Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin",
+    "target_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+    "target_ik_rig": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple",
+    "target_skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin",
+    "output_root": "/Game/Guard/MotionTransfer/Anims",
+    "retargeter_output": "/Game/Guard/MotionTransfer/Rigs/RTG_UEFN_to_Manny",
+    "stub_notify_root": "/Game/Blueprints/AnimNotifies",
+    "guard_eval": {
+      "target_mesh": "/Game/Guard/Characters/Guard/SK_Guard",
+      "target_ik_rig": "/Game/Guard/Characters/Guard/IK_Guard",
+      "target_skeleton": "/Game/Guard/Characters/Guard/SKEL_Guard",
+      "output_root": "/Game/Guard/MotionTransfer/Anims_Guard",
+      "retargeter_output": "/Game/Guard/MotionTransfer/Rigs/RTG_UEFN_to_Guard"
+    }
+  },
+  "resident_script_allowlist": [
+    "/Script/AnimGraph",
+    "/Script/AnimGraphRuntime",
+    "/Script/AnimationData",
+    "/Script/AnimationModifiers",
+    "/Script/BlueprintGraph",
+    "/Script/ControlRig",
+    "/Script/CoreUObject",
+    "/Script/Engine",
+    "/Script/GameplayTags",
+    "/Script/IKRig",
+    "/Script/IKRigDeveloper",
+    "/Script/IKRigEditor",
+    "/Script/InterchangeEngine",
+    "/Script/InterchangeImport",
+    "/Script/InterchangePipelines",
+    "/Script/MovieScene",
+    "/Script/PhysicsCore",
+    "/Script/UnrealEd"
+  ],
+  "extra_only": true,
+  "usage": "install_extra_sources.py --apply, then ue_ik_retarget.run_apply(scope='all', target_mode='manny', only_ids=[...], manifest_path='Stage/GaitStudio/Selection/gait_extra_manifest.json', run_id='gs_extra_v1')",
+  "clips": [
+    {
+      "id": "M_Neutral_Crouch_Loop_F",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_F",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_F.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_F.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Crouch\\M_Neutral_Crouch_Loop_F.uasset",
+      "category": "crouch",
+      "role": "crouch_walk_forward_main",
+      "pilot": true,
+      "extra": true,
+      "note": "Forward crouch loop. High-value extra: pilot only selected the diagonal-left FL loop. Tier B preflight-gated.",
+      "tier": "B",
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (preflight-gated)",
+      "bytes": 1054656,
+      "sha256": "d9e2f6383ae8942f9015831a33ceafe4dc5419908ec649b4d1749282da6dacc6",
+      "ue5_version": 0,
+      "ue4_version": 0,
+      "length_sec": 3.7,
+      "frames": 111,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "output_asset_name": "MT_M_Neutral_Crouch_Loop_F",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Loop_F",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Relaxed_Crouch_Loop_F",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Crouch_Loop_F",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Crouch_Loop_F.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Crouch_Loop_F.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Crouch\\M_Relaxed_Crouch_Loop_F.uasset",
+      "category": "crouch",
+      "role": "crouch_walk_forward_alt",
+      "pilot": true,
+      "extra": true,
+      "note": "Relaxed forward crouch loop fallback. Tier B preflight-gated.",
+      "tier": "B",
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (preflight-gated)",
+      "bytes": 1526472,
+      "sha256": "1e9501d01e5342eb830a7abcd8212a5a2f4157fe6b22faf08d7cdee2945a1616",
+      "ue5_version": 0,
+      "ue4_version": 0,
+      "length_sec": 4.133333,
+      "frames": 124,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "Phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "output_asset_name": "MT_M_Relaxed_Crouch_Loop_F",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Crouch_Loop_F",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Walk_Loop_BL",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_BL",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_BL.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_BL.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Walk\\M_Neutral_Walk_Loop_BL.uasset",
+      "category": "walk",
+      "role": "walk_back_diag_left",
+      "pilot": true,
+      "extra": true,
+      "note": "Tier A backward-left walk loop (no PoseSearch import). Completes the 8-way direction ring with pilot FL/FR and extra BR.",
+      "tier": "A",
+      "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+      "bytes": 1079516,
+      "sha256": "c0de76353a05256377125263dbd3e618b4bf12287a715c46929abfe9b2653c58",
+      "ue5_version": 0,
+      "ue4_version": 0,
+      "length_sec": 4.033333,
+      "frames": 121,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "output_asset_name": "MT_M_Neutral_Walk_Loop_BL",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_BL",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Walk_Loop_BR",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_BR",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_BR.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_BR.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Walk\\M_Neutral_Walk_Loop_BR.uasset",
+      "category": "walk",
+      "role": "walk_back_diag_right",
+      "pilot": true,
+      "extra": true,
+      "note": "Tier A backward-right walk loop.",
+      "tier": "A",
+      "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+      "bytes": 1079478,
+      "sha256": "90cae993043a5487755c7c381703cd177071d2c6e91214f580baff6157b934ea",
+      "ue5_version": 0,
+      "ue4_version": 0,
+      "length_sec": 4.033333,
+      "frames": 121,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "output_asset_name": "MT_M_Neutral_Walk_Loop_BR",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_BR",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Run_Loop_FR",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_FR",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_FR.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_FR.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Run\\M_Neutral_Run_Loop_FR.uasset",
+      "category": "run",
+      "role": "run_diag_right",
+      "pilot": true,
+      "extra": true,
+      "note": "Tier A forward-right run loop (pilot selected only diagonal-left FL).",
+      "tier": "A",
+      "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+      "bytes": 767561,
+      "sha256": "2a272705007357eb19498e9a987f00e444bdb6d729bd44767e4cd8d3bc35d833",
+      "ue5_version": 0,
+      "ue4_version": 0,
+      "length_sec": 2.5,
+      "frames": 75,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "output_asset_name": "MT_M_Neutral_Run_Loop_FR",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_FR",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Run_Loop_BL",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_BL",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_BL.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_BL.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Run\\M_Neutral_Run_Loop_BL.uasset",
+      "category": "run",
+      "role": "run_back_diag_left",
+      "pilot": true,
+      "extra": true,
+      "note": "Tier A backward-left run loop.",
+      "tier": "A",
+      "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+      "bytes": 769139,
+      "sha256": "96f4cd552b14537a976b725fa3a04fa21ffe915666fe077623d62be1c9f7f5d2",
+      "ue5_version": 0,
+      "ue4_version": 0,
+      "length_sec": 2.566667,
+      "frames": 77,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "output_asset_name": "MT_M_Neutral_Run_Loop_BL",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_BL",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Run_Loop_BR",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_BR",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_BR.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_BR.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Run\\M_Neutral_Run_Loop_BR.uasset",
+      "category": "run",
+      "role": "run_back_diag_right",
+      "pilot": true,
+      "extra": true,
+      "note": "Tier A backward-right run loop.",
+      "tier": "A",
+      "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+      "bytes": 746053,
+      "sha256": "a14818e3a5a91aeb82092891515ad10039a868848fbec951fa55bb0d74318e5d",
+      "ue5_version": 0,
+      "ue4_version": 0,
+      "length_sec": 2.566667,
+      "frames": 77,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "output_asset_name": "MT_M_Neutral_Run_Loop_BR",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_BR",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Run_Loop_F",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_F",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_F.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_F.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Run\\M_Neutral_Run_Loop_F.uasset",
+      "category": "run",
+      "role": "run_forward_alt",
+      "pilot": true,
+      "extra": true,
+      "note": "Neutral forward run loop (Tier B preflight; pilot's Relaxed F is the primary, LookAtPOI sprint is the Tier A fallback).",
+      "tier": "B",
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (preflight-gated)",
+      "bytes": 767191,
+      "sha256": "4c2886f9a2c3e1693fe54c5d9fc20772120dee38b83908302cad5cc8db52db79",
+      "ue5_version": 0,
+      "ue4_version": 0,
+      "length_sec": 2.5,
+      "frames": 75,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "output_asset_name": "MT_M_Neutral_Run_Loop_F",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_F",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Sprint_Loop_F",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_F",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_F.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_F.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Sprint\\M_Neutral_Sprint_Loop_F.uasset",
+      "category": "sprint",
+      "role": "sprint_forward_alt",
+      "pilot": true,
+      "extra": true,
+      "note": "Neutral forward sprint loop (Tier B preflight; expansion already carries Relaxed F, LookAtPOI sprint is the Tier A fallback).",
+      "tier": "B",
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (preflight-gated)",
+      "bytes": 1069813,
+      "sha256": "39de01846329b0b23c6229ee40c48f5c32baaaf3783c7f2610a6354de952aad6",
+      "ue5_version": 0,
+      "ue4_version": 0,
+      "length_sec": 2.0,
+      "frames": 60,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L"
+      ],
+      "output_asset_name": "MT_M_Neutral_Sprint_Loop_F",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_F",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Sprint_Loop_FR",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_FR",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_FR.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_FR.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Sprint\\M_Neutral_Sprint_Loop_FR.uasset",
+      "category": "sprint",
+      "role": "sprint_diag_right",
+      "pilot": true,
+      "extra": true,
+      "note": "Tier A forward-right sprint loop (pilot selected only diagonal-left FL).",
+      "tier": "A",
+      "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+      "bytes": 1063194,
+      "sha256": "cf27c51010dc26b6e3452ab619f65e91c06c8afc752728609df87f35b608f69a",
+      "ue5_version": 0,
+      "ue4_version": 0,
+      "length_sec": 2.0,
+      "frames": 60,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "output_asset_name": "MT_M_Neutral_Sprint_Loop_FR",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FR",
+      "pilot_batch": null
+    }
+  ],
+  "support_assets": [],
+  "existing_project_support_refs": [],
+  "excluded_dependencies": {
+    "script_packages": [
+      {
+        "package": "/Script/PoseSearch",
+        "reason": "PoseSearch plugin is not loaded by the resident ThreeBody editor; Tier A clips avoid it, Tier B clips are gated by a load/sanitize preflight.",
+        "used_by_tier_b_clips": [
+          "M_Neutral_Run_Loop_B",
+          "M_Neutral_Run_Stop_FL_Lfoot",
+          "M_Neutral_Stand_Turn_090_L",
+          "M_Neutral_Stand_Turn_090_R",
+          "M_Neutral_Stand_Turn_180_L",
+          "M_Neutral_Walk_Loop_B",
+          "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+          "M_Relaxed_Jump_F_Start_Stand_Lfoot",
+          "M_Relaxed_Run_Loop_F",
+          "M_Relaxed_Sprint_Loop_F",
+          "M_Relaxed_Stand_Idle_Loop",
+          "M_Relaxed_Transition_Crouch_to_Stand",
+          "M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+          "M_Relaxed_Transition_Run_to_Walk_Lfoot",
+          "M_Relaxed_Transition_Stand_to_Crouch",
+          "M_Relaxed_Transition_Walk_to_Run_Lfoot",
+          "M_Relaxed_Walk_Loop_F"
+        ]
+      }
+    ],
+    "blueprint_notifies": [
+      {
+        "name": "BP_AnimNotify_FoleyEvent_Run_L",
+        "reason": "not copied; a minimal AnimNotify Blueprint stub is created at runtime under /Game/Blueprints/AnimNotifies and removed after source sanitization",
+        "referenced_by": [
+          "M_Neutral_Run_Loop_B",
+          "M_Neutral_Run_Stop_FL_Lfoot",
+          "M_Neutral_Sprint_Loop_FL",
+          "M_Neutral_Sprint_Stop_FL_Lfoot",
+          "M_Relaxed_Run_Loop_F",
+          "M_Relaxed_Sprint_Loop_F",
+          "M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+          "M_Relaxed_Transition_Run_to_Walk_Lfoot"
+        ]
+      },
+      {
+        "name": "BP_AnimNotify_FoleyEvent_Run_R",
+        "reason": "not copied; a minimal AnimNotify Blueprint stub is created at runtime under /Game/Blueprints/AnimNotifies and removed after source sanitization",
+        "referenced_by": [
+          "M_Neutral_Run_Loop_B",
+          "M_Neutral_Run_Stop_FL_Lfoot",
+          "M_Neutral_Sprint_Loop_FL",
+          "M_Neutral_Sprint_Stop_FL_Lfoot",
+          "M_Relaxed_Run_Loop_F",
+          "M_Relaxed_Sprint_Loop_F",
+          "M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+          "M_Relaxed_Transition_Run_to_Walk_Lfoot"
+        ]
+      },
+      {
+        "name": "BP_AnimNotify_FoleyEvent_Scuff_R",
+        "reason": "not copied; a minimal AnimNotify Blueprint stub is created at runtime under /Game/Blueprints/AnimNotifies and removed after source sanitization",
+        "referenced_by": [
+          "M_Neutral_Stand_Turn_180_L"
+        ]
+      },
+      {
+        "name": "BP_AnimNotify_FoleyEvent_Walk_L",
+        "reason": "not copied; a minimal AnimNotify Blueprint stub is created at runtime under /Game/Blueprints/AnimNotifies and removed after source sanitization",
+        "referenced_by": [
+          "M_Neutral_Crouch_Loop_FL",
+          "M_Neutral_Crouch_Start_F_Lfoot",
+          "M_Neutral_Crouch_Stop_FL_Lfoot",
+          "M_Neutral_Stand_Turn_090_L",
+          "M_Neutral_Stand_Turn_090_R",
+          "M_Neutral_Stand_Turn_180_L",
+          "M_Neutral_Walk_Loop_B",
+          "M_Neutral_Walk_Start_FL_Lfoot",
+          "M_Relaxed_Transition_Crouch_to_Stand",
+          "M_Relaxed_Transition_Stand_to_Crouch",
+          "M_Relaxed_Transition_Walk_to_Run_Lfoot",
+          "M_Relaxed_Walk_Loop_F",
+          "M_Relaxed_Walk_Loop_FL",
+          "M_Relaxed_Walk_Loop_FR"
+        ]
+      },
+      {
+        "name": "BP_AnimNotify_FoleyEvent_Walk_R",
+        "reason": "not copied; a minimal AnimNotify Blueprint stub is created at runtime under /Game/Blueprints/AnimNotifies and removed after source sanitization",
+        "referenced_by": [
+          "M_Neutral_Stand_Turn_090_L",
+          "M_Neutral_Stand_Turn_090_R",
+          "M_Neutral_Stand_Turn_180_L",
+          "M_Neutral_Walk_Loop_B",
+          "M_Neutral_Walk_Start_FL_Lfoot",
+          "M_Relaxed_Transition_Crouch_to_Stand",
+          "M_Relaxed_Transition_Stand_to_Crouch",
+          "M_Relaxed_Transition_Walk_to_Run_Lfoot",
+          "M_Relaxed_Walk_Loop_F",
+          "M_Relaxed_Walk_Loop_FL",
+          "M_Relaxed_Walk_Loop_FR"
+        ]
+      }
+    ],
+    "poseseach_psds": [
+      {
+        "package": "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Idles",
+        "reason": "not copied; Tier B preflight gate",
+        "referenced_by": [
+          "M_Relaxed_Transition_Crouch_to_Stand",
+          "M_Relaxed_Transition_Stand_to_Crouch"
+        ]
+      },
+      {
+        "package": "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Loops",
+        "reason": "not copied; Tier B preflight gate",
+        "referenced_by": [
+          "M_Neutral_Run_Loop_B",
+          "M_Neutral_Walk_Loop_B"
+        ]
+      }
+    ],
+    "note": "No GASP Blueprint/audio/MetaSound/PoseSearch dependency chain is copied. Tier B source clips are temporary installed copies; their notifies are stripped in-editor before retargeting and temporary copies/stubs are deleted afterwards."
+  },
+  "runtime_plan": {
+    "scope_default": "extra",
+    "pilot_batch_size": 4,
+    "pilot_clips": [
+      "M_Neutral_Crouch_Loop_F",
+      "M_Relaxed_Crouch_Loop_F",
+      "M_Neutral_Walk_Loop_BL",
+      "M_Neutral_Walk_Loop_BR",
+      "M_Neutral_Run_Loop_FR",
+      "M_Neutral_Run_Loop_BL",
+      "M_Neutral_Run_Loop_BR",
+      "M_Neutral_Run_Loop_F",
+      "M_Neutral_Sprint_Loop_F",
+      "M_Neutral_Sprint_Loop_FR"
+    ],
+    "expansion_clips": [],
+    "stub_blueprints": [
+      "BP_AnimNotify_FoleyEvent_Run_L",
+      "BP_AnimNotify_FoleyEvent_Run_R",
+      "BP_AnimNotify_FoleyEvent_Scuff_R",
+      "BP_AnimNotify_FoleyEvent_Walk_L",
+      "BP_AnimNotify_FoleyEvent_Walk_R"
+    ],
+    "root_drift_policy": {
+      "capture_before_clean": [
+        "extract_root_track_transform at sample frames"
+      ],
+      "clean": [
+        "remove_all_animation_notify_tracks",
+        "remove_bone_animation('root', include_children=False)",
+        "set_root_motion_enabled(False)",
+        "set_is_root_motion_lock_forced(True)",
+        "set_root_motion_lock_type(ZERO)"
+      ],
+      "verify_after": [
+        "root track absent",
+        "root_motion disabled",
+        "root lock forced",
+        "root pose XY/Z drift <= 0.01 cm"
+      ]
+    },
+    "extraction": {
+      "pose_eval": "AnimPoseExtensions.get_anim_pose_at_frame (COMPRESSED fallback RAW), curves enabled",
+      "bones": [
+        "root",
+        "pelvis",
+        "foot_l",
+        "foot_r",
+        "ball_l",
+        "ball_r"
+      ],
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "phase",
+        "enable_warping"
+      ],
+      "sample_step_frames": 1,
+      "max_samples": 360
+    }
+  },
+  "totals": {
+    "clips": 10,
+    "tier_a": 6,
+    "tier_b": 4,
+    "bytes": 9923073
+  }
+}

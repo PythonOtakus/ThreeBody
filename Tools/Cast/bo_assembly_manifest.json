@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-12-21 20:06:00",
+  "editor": {
+    "pid": 24160,
+    "engine_version": "5.9.0-61469031",
+    "project_directory": "E:/Projects/ThreeBody/",
+    "mcp_endpoint": "http://127.0.0.1:8000/mcp",
+    "client": "Tools/ResidentReview/resident_mcp.py",
+    "pie_running_at_end": false,
+    "editor_restarted_or_closed": false
+  },
+  "source_preset": {
+    "ue_path": "/MetaHumanCharacter/Optional/Presets/Bo",
+    "disk": "E:/DevTools/UE_5.9/Engine/Plugins/MetaHuman/MetaHumanCharacter/Content/Optional/Presets/Bo.uasset",
+    "bytes": 9411635,
+    "mtime": "2026-12-21 19:11:52",
+    "modified": false
+  },
+  "candidate": {
+    "ue_path": "/Game/Chaoge/Cast/MHC_Bo_Candidate",
+    "disk": "Content/Chaoge/Cast/MHC_Bo_Candidate.uasset",
+    "bytes": 146489824,
+    "sha256": "7b0078923378b8a19287b48d71cb36ed9af7f374a9e2d6f560283013e6963e5a",
+    "mtime": "2026-12-21 19:43:52",
+    "has_face_dna_blendshapes": true,
+    "has_high_resolution_textures": true,
+    "rig_request_submitted_again_after_login": false
+  },
+  "rigging": {
+    "rig_type": "JOINTS_AND_BLEND_SHAPES",
+    "requested_at": "2026-12-21 19:30:26",
+    "resumed_after_epic_auth_at": "2026-12-21 19:34:02",
+    "completed_at": "2026-12-21 19:35:24",
+    "duration_seconds": 211.167,
+    "verified_and_saved_at": "2026-12-21 19:37:12",
+    "size_before_bytes": 9399677,
+    "size_after_bytes": 49188218,
+    "has_face_dna_blendshapes": true,
+    "can_build_before_textures": false
+  },
+  "source_textures": {
+    "requested_at": "2026-12-21 19:38:19",
+    "request_params": {"report_progress": true, "blocking": false},
+    "resolutions": {"face": "2k albedo/normal/cavity/animated maps", "body": "2k albedo/normal/cavity/masks"},
+    "body_finished_at": "2026-12-21 19:42:32",
+    "body_duration_seconds": 242.318,
+    "face_finished_at": "2026-12-21 19:42:44",
+    "face_duration_seconds": 252.928,
+    "verified_and_saved_at": "2026-12-21 19:43:52",
+    "size_after_bytes": 146489824,
+    "face_texture_count": 9,
+    "body_texture_count": 11,
+    "face_texture_keys": ["Basecolor", "Basecolor_Animated_CM1", "Basecolor_Animated_CM2", "Basecolor_Animated_CM3", "Normal", "Normal_Animated_WM1", "Normal_Animated_WM2", "Normal_Animated_WM3", "Cavity"],
+    "body_texture_keys": ["Body_Basecolor", "Body_Normal", "Body_Cavity", "Body_Underwear_Basecolor", "Body_Underwear_Normal", "Body_Underwear_Mask", "Chest_Basecolor", "Chest_Normal", "Chest_Cavity", "Chest_Underwear_Basecolor", "Chest_Underwear_Normal"],
+    "has_high_resolution_textures": true,
+    "can_build_after_textures": true
+  },
+  "assembly": {
+    "api": "MetaHumanCharacterEditorSubsystem.build_meta_human",
+    "params": {
+      "pipeline_type": "OPTIMIZED",
+      "pipeline_quality": "LOW",
+      "animation_system_name": "AnimBP",
+      "absolute_build_path": "/Game/Chaoge/Cast/MH_Bo_Optimized",
+      "name_override": "Bo_UE_Optimized_Low",
+      "common_folder_path": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common",
+      "enable_wardrobe_item_validation": true
+    },
+    "pipeline_asset": "/MetaHumanCharacter/BuildPipeline/BP_DefaultLegacyPipeline_Low.BP_DefaultLegacyPipeline_Low_C",
+    "started_at": "2026-12-21 19:46:20",
+    "log_success_at": "2026-12-21 19:52:18",
+    "duration_seconds": 358.108,
+    "output_root": "/Game/Chaoge/Cast/MH_Bo_Optimized",
+    "character_root": "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low",
+    "common_root": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common",
+    "blueprint": "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/BP_Bo_UE_Optimized_Low",
+    "saved_at": "2026-12-21 19:57:23",
+    "asset_count_on_disk": 250,
+    "asset_count_in_registry": 250,
+    "disk_bytes": 493912128,
+    "default_metahumans_dir_created": false,
+    "nonfatal_build_note": "Log printed assembly success; Python call raised a ControlRig graph fixup message on Common/Face/Face_ControlBoard_CtrlRig after success notification. Asset was saved and verified loaded with status BS_UP_TO_DATE; blueprint BS_UP_TO_DATE."
+  },
+  "verification": {
+    "blueprint": {
+      "loaded": true,
+      "status": "BS_UP_TO_DATE",
+      "mh_export_quality": "Low",
+      "generated_class": "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/BP_Bo_UE_Optimized_Low.BP_Bo_UE_Optimized_Low_C",
+      "parent_class": "/Script/Engine.Actor",
+      "dependency_count": 18,
+      "dependencies_include_built_meshes": true,
+      "dependencies_include_plugin_metahuman_assets": false
+    },
+    "meshes": {
+      "body": {
+        "path": "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Body/SKM_MHC_Bo_Candidate_BodyMesh",
+        "class": "SkeletalMesh",
+        "skeleton": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel",
+        "lod_count": 2,
+        "bone_count": 342,
+        "root_bone": "root",
+        "morph_target_count": 0,
+        "material_slots": ["body_shader_shader"],
+        "physics_asset": "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Body/PHYS_MHC_Bo_Candidate",
+        "lod_settings": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Body/IdentityTemplate/Body_LODSettings_Low"
+      },
+      "face": {
+        "path": "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Face/SKM_MHC_Bo_Candidate_FaceMesh",
+        "class": "SkeletalMesh",
+        "skeleton": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Face/Face_Archetype_Skeleton",
+        "lod_count": 2,
+        "bone_count": 875,
+        "facial_prefix_bone_count": 843,
+        "facial_region_bone_count": 415,
+        "root_bone": "root",
+        "morph_target_count": 0,
+        "material_slots": ["teeth_shader_shader", "eyeLeft_shader_shader", "eyeRight_shader_shader", "head_LOD57_shader_shader"],
+        "physics_asset": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Face/PHYS_Face",
+        "lod_settings": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Face/Face_LODSettings_Low"
+      },
+      "outfits": {
+        "path": "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Clothing/MHC_Bo_Candidate_Outfits",
+        "class": "SkeletalMesh",
+        "skeleton": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel",
+        "lod_count": 4,
+        "bone_count": 342,
+        "root_bone": "Root",
+        "morph_target_count": 0,
+        "material_slot_count": 8
+      }
+    },
+    "dna": {
+      "body_dna": {
+        "path": "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Body/SKM_MHC_Bo_Candidate_BodyMesh_DNA",
+        "class": "DNA",
+        "load_joints": true,
+        "load_blend_shapes": true,
+        "load_animated_maps": true,
+        "bytes": 438475
+      },
+      "face_dna": {
+        "path": "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/Face/SKM_MHC_Bo_Candidate_FaceMesh_DNA",
+        "class": "DNA",
+        "load_joints": true,
+        "load_blend_shapes": true,
+        "load_animated_maps": true,
+        "bytes": 474874
+      },
+      "common_face_dna": {
+        "path": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Face/SKM_Face_DNA",
+        "class": "DNA",
+        "load_joints": true,
+        "load_blend_shapes": true,
+        "load_animated_maps": true,
+        "bytes": 11048701
+      },
+      "note": "MetaHuman facial blend shapes are evaluated through RigLogic DNA; UE SkeletalMesh morph targets are 0."
+    },
+    "skeletons": {
+      "body_skeleton": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel",
+      "face_skeleton": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Face/Face_Archetype_Skeleton",
+      "face_controlrig": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Face/Face_ControlBoard_CtrlRig",
+      "face_controlrig_status": "BS_UP_TO_DATE"
+    },
+    "preview_screenshot": {
+      "file": "Saved/ResidentReview/mhc_bo_preview_rigged_textured.png",
+      "width": 1936,
+      "height": 1056,
+      "bytes": 901758,
+      "sha256": "037dce4f0e9f3a035146e9af1e90e72dffa1597f80d47b9a5d9f77bf19da81e8",
+      "shows_status": ["纹理源：最新", "绑定状态：关节和混合形状"],
+      "source_window": "existing MHC_Bo_Candidate asset editor window (restored, not newly opened)"
+    },
+    "dirty_content_packages_remaining": [
+      "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/T_PreBakedGroom_Color_LOD5to7",
+      "/Game/Chaoge/Cast/MH_Bo_Optimized/Bo_UE_Optimized_Low/T_PreBakedGroom_NSR_LOD5to7"
+    ],
+    "dirty_packages_note": "Transient preview-generated groom textures; not loadable/savable, not on disk, not in AssetRegistry; not part of the 250 assembled assets.",
+    "log_warnings": [
+      "2 material compile warnings only for inactive platform PCD3D_SM5 (MF_skin_fuzzApply, MF_skin_bakedInputs); no PCD3D_SM6 failures.",
+      "No D3D12 device removed / DXGI errors during this session."
+    ]
+  },
+  "key_files_sha256": {
+    "candidate": "7b0078923378b8a19287b48d71cb36ed9af7f374a9e2d6f560283013e6963e5a",
+    "blueprint": "a09668a75372f661c2f2711fe546c6cd2bf6d3bc934649d599aefe573cf0c6e6",
+    "body_mesh": "e7f1dc5222eae9f8005de915c43e595458a367e9891a8d2e04e87ec6e9c06a95",
+    "face_mesh": "21c00865fdacaafc8c632743a9f7684263be8384e4d2afc18226151a15862218",
+    "outfits_mesh": "e5473d562a9f5bfaf561b4531f6eff5e6e151aee6728f1d1320de8e1a7862fad",
+    "body_dna": "4066bc170e82c526dbb7a639dfa378934a71c740c7c77a8ff9c469360230a32c",
+    "face_dna": "6cb9e92525f9a289d90ac8e1062800c82f9fc82072ed73de4b97cb0ceda9b4c0",
+    "body_skeleton": "b4e2afa1432c0a08e9f7f1820f6a9e799b2c9a4818a836ed457949ffcd99918f",
+    "face_skeleton": "d23a065160f255f4b7e3a4ea563adcf0239b9191f17e4778e9977e9af9b1611c",
+    "common_face_dna": "9e4f98bb56d5770b19774aab44a190aa2920262bc9865908e72d762b363073a1",
+    "face_controlrig": "61946fe3176e53afa5f0b909e0c0f98881bcb141b574237dd39e97c9e2e71e1a",
+    "preview_screenshot": "037dce4f0e9f3a035146e9af1e90e72dffa1597f80d47b9a5d9f77bf19da81e8"
+  },
+  "evidence_files": [
+    "Saved/ResidentReview/mhc_rig_status_check.json",
+    "Saved/ResidentReview/mhc_step2_request_textures.json",
+    "Saved/ResidentReview/mhc_texture_status.json",
+    "Saved/ResidentReview/mhc_prebuild_check.json",
+    "Saved/ResidentReview/mhc_step3_build_optimized_low.json",
+    "Saved/ResidentReview/mhc_postbuild_inspect.json",
+    "Saved/ResidentReview/mhc_step4_save_built.json",
+    "Saved/ResidentReview/mhc_step5_verify_built.json",
+    "Saved/ResidentReview/mhc_step6_verify_detail.json",
+    "Saved/ResidentReview/mhc_step7_verify_bp_bones.json",
+    "Saved/ResidentReview/mhc_step8_verify_final.json",
+    "Saved/ResidentReview/mhc_dirty_packages.json",
+    "Saved/ResidentReview/mhc_dirty_textures_probe.json",
+    "Saved/ResidentReview/mhc_final_hashes.json",
+    "Saved/ResidentReview/mhc_bo_preview_rigged_textured.png"
+  ],
+  "constraints_observed": {
+    "only_pid_24160_via_resident_mcp": true,
+    "no_editor_restart_close": true,
+    "no_new_ue_or_game_window": true,
+    "no_pie_started": true,
+    "no_map_modified": true,
+    "no_config_uproject_source_changes": true,
+    "no_payment_or_terms_acceptance": true,
+    "no_credential_reads": true,
+    "no_upload_of_project_novel_photos_other_characters": true,
+    "only_official_bo_data_to_epic": true,
+    "source_and_old_assets_preserved": true,
+    "written_paths": ["Content/Chaoge/Cast", "Tools/Cast", "Saved/ResidentReview", "docs/UE5/MH_BO.md"]
+  }
+}

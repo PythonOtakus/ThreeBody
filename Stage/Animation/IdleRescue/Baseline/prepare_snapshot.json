@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "tool": "Stage/IdleRescue/Tools/snapshot_inputs.py",
+  "captured_utc": "2026-12-22T10:38:01Z",
+  "note": "Read-only snapshot of live inputs. Stage/IdleRescue did not modify any of these files (except none); GaitStudio assets are owned by the running integration session and may change later.",
+  "files": {
+    "ThreeBody.uproject": {
+      "exists": true,
+      "bytes": 554,
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550",
+      "mtime_ns": 1797873078363985100
+    },
+    "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": {
+      "exists": true,
+      "bytes": 82609,
+      "sha256": "b3d6f6348a5595e429dd0685d13a4c9f7ce306e54b2b3899096d9bea45d52e7d",
+      "mtime_ns": 1797921632167517300
+    },
+    "Source/ThreeBody/ThreeBodyHeroGait.inl": {
+      "exists": true,
+      "bytes": 25435,
+      "sha256": "1051f714fc129e6b12f0203f8b346af52a92a615ef82f34c7960d3a25ba4d1c6",
+      "mtime_ns": 1797932089135188200
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.cpp": {
+      "exists": true,
+      "bytes": 3868,
+      "sha256": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122",
+      "mtime_ns": 1797888380391660500
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.h": {
+      "exists": true,
+      "bytes": 2552,
+      "sha256": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c",
+      "mtime_ns": 1797873075866907800
+    },
+    "Content/Data/threebody-hero-next.json": {
+      "exists": true,
+      "bytes": 9784,
+      "sha256": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114",
+      "mtime_ns": 1797919715006614900
+    },
+    "Config/DefaultEngine.ini": {
+      "exists": true,
+      "bytes": 4150,
+      "sha256": "c3fe8532fc7de3c096950de3c6667e8fb307e21080a732f294fef6e7518aa873",
+      "mtime_ns": 1797873073454169200
+    },
+    "Config/DefaultGame.ini": {
+      "exists": true,
+      "bytes": 780,
+      "sha256": "1143af91eb4e826e48e6fa9391383de5075b8e58a8902e28aa997cf66ba2cb5d",
+      "mtime_ns": 1797873073509661600
+    },
+    "Config/DefaultInput.ini": {
+      "exists": true,
+      "bytes": 10191,
+      "sha256": "9ff123902c8d19fb2da6d250156af6f1414ccbd6f0c10efb743dfd1164b76930",
+      "mtime_ns": 1797915243727200800
+    },
+    "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.uasset": {
+      "exists": true,
+      "bytes": 390374,
+      "sha256": "6d51767e60a01a94c5df3efebbb93dea986789c6016a9b5ddd27f6fd680ab10f",
+      "mtime_ns": 1797869876223968200
+    },
+    "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run.uasset": {
+      "exists": true,
+      "bytes": 52588,
+      "sha256": "fe232a445602fa17cbc1b974f66078076abbc7b803cae404d3433873a7c85376",
+      "mtime_ns": 1797869876280933400
+    },
+    "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.uasset": {
+      "exists": true,
+      "bytes": 1437648,
+      "sha256": "f83cf07020ff17f22baa2b8f96a9360a5ddd85bc81f90b90e70787e87b84fba8",
+      "mtime_ns": 1797869876605652200
+    },
+    "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.uasset": {
+      "exists": true,
+      "bytes": 2423167,
+      "sha256": "029df1521bb78d5e0f68127eb7dea96d6bbef22a425ea52d60f0551fb809092e",
+      "mtime_ns": 1797928371081657100
+    },
+    "Content/Guard/Blueprints/ABP_Guard.uasset": {
+      "exists": true,
+      "bytes": 43671,
+      "sha256": "dab03dc540f9b256db8a325554d6feffe8014b62f5aff1da0cc196dd1e14f8b9",
+      "mtime_ns": 1797869858081767300
+    },
+    "Content/Guard/Characters/Guard/SK_Guard.uasset": {
+      "exists": true,
+      "bytes": 24373274,
+      "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+      "mtime_ns": 1797869874604677800
+    },
+    "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.uasset": {
+      "exists": true,
+      "bytes": 165825,
+      "sha256": "7644ddbc21ff91caf4623b30d3e7ad88a2dedc6d042141f4761d9867f6fa68a4",
+      "mtime_ns": 1797869877677831900
+    },
+    "Content/Guard/GaitStudio/ABP_GuardGaitSource.uasset": {
+      "exists": true,
+      "bytes": 396031,
+      "sha256": "6c451164dce506440e6dad72869c06e2ac57fdd781430cbc0e8cff22c57c9c89",
+      "mtime_ns": 1797934440808810200
+    },
+    "Content/Guard/GaitStudio/BS_GuardGaitStand.uasset": {
+      "exists": true,
+      "bytes": 46350,
+      "sha256": "9760f3177b8e13efb93b9ae356916436fbd16862e464ca5e92785c3659778e9e",
+      "mtime_ns": 1797935050438427800
+    },
+    "Saved/GaitStudio/runtime_tuning.json": {
+      "exists": true,
+      "bytes": 2107,
+      "sha256": "bc4ab3349cf82864223c88882e678c70fe7c5525f7506486ec9d1bd7bb2c5fc5",
+      "mtime_ns": 1797935624296800000
+    },
+    "Saved/GaitStudio/Reports/build_step2_bs_v2.json": {
+      "exists": true,
+      "bytes": 5523,
+      "sha256": "f075b142f44538a76cea131c27733533764edd5f8b611d7d002c072227a6deb1",
+      "mtime_ns": 1797935050726502200
+    },
+    "Saved/GaitStudio/Reports/build_step3_abp_v2.json": {
+      "exists": true,
+      "bytes": 6547,
+      "sha256": "1ece4ce4eedea2048d324ea5bc03c791246f0ae94c07fc837971148d63e19835",
+      "mtime_ns": 1797934441210317200
+    },
+    "Tools/LocomotionQA/locomotion_qa.py": {
+      "exists": true,
+      "bytes": 85148,
+      "sha256": "437bd15e4460202e05130e51ae659662b4d2bba64e121a370e69a8f1059fd1e7",
+      "mtime_ns": 1797932155725831200
+    },
+    "Tools/LocomotionQA/qa_analysis.py": {
+      "exists": true,
+      "bytes": 89972,
+      "sha256": "df918fe47448240b62bcf3f4c0b2c77130227cb6135c3e71bd14dd094db64d0c",
+      "mtime_ns": 1797935404755304200
+    },
+    "Tools/LocomotionQA/qa_common.py": {
+      "exists": true,
+      "bytes": 12189,
+      "sha256": "48fed0a7170b311ab22dec1c36d948268c94f5f10e1392934c90ba0ddf6faded",
+      "mtime_ns": 1797917997137771500
+    },
+    "Tools/ResidentReview/resident_mcp.py": {
+      "exists": true,
+      "bytes": 15206,
+      "sha256": "dc43f5250add751093bdcd5c55a48703c122fe726eb4dbecaa45d7ce2faacb71",
+      "mtime_ns": 1797873079403391100
+    }
+  }
+}

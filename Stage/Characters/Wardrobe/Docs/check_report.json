@@ -1,0 +1,194 @@
+{
+  "timestamp": "2026-12-21 20:53:16",
+  "files": 59,
+  "total_bytes": 44570242,
+  "errors": [],
+  "warnings": [],
+  "checks": {
+    "exists:ChaogeBoWardrobe.inl": {
+      "ok": true,
+      "detail": 19456
+    },
+    "exists:ChaogeBoWardrobeData.inl": {
+      "ok": true,
+      "detail": 912417
+    },
+    "exists:import_bo_wardrobe_ue.py": {
+      "ok": true,
+      "detail": 14480
+    },
+    "atlas:T_BoWardrobe_BC.png": {
+      "ok": true,
+      "detail": "(2048, 2048) RGB min_tile_std=13.0 bytes=9237537"
+    },
+    "atlas:T_BoWardrobe_N.png": {
+      "ok": true,
+      "detail": "(2048, 2048) RGB min_tile_std=60.0 bytes=3789883"
+    },
+    "atlas:T_BoWardrobe_N_GL.png": {
+      "ok": true,
+      "detail": "(2048, 2048) RGB min_tile_std=60.1 bytes=3789956"
+    },
+    "atlas:T_BoWardrobe_ORM.png": {
+      "ok": true,
+      "detail": "(2048, 2048) RGB min_tile_std=49.3 bytes=6234933"
+    },
+    "sources:cc0_manifest": {
+      "ok": true,
+      "detail": "assets=5 maps=20"
+    },
+    "runtime:byte_sizes": {
+      "ok": true,
+      "detail": "verts=17986 tris=31695 slots=77 bytes=657806"
+    },
+    "runtime:index_bounds": {
+      "ok": true,
+      "detail": "max_idx=17985"
+    },
+    "runtime:record_stride": {
+      "ok": true,
+      "detail": 26
+    },
+    "runtime:weights_sum_255": {
+      "ok": true,
+      "detail": "min=255 max=255"
+    },
+    "runtime:joint_slots_valid": {
+      "ok": true,
+      "detail": "max=76 < 77"
+    },
+    "runtime:no_degenerate_tris": {
+      "ok": true,
+      "detail": "degen=0"
+    },
+    "runtime:pm_winding": {
+      "ok": true,
+      "detail": "agree=0.99991"
+    },
+    "runtime:uv_range": {
+      "ok": true,
+      "detail": "u=[328,65043] v=[66,64903]"
+    },
+    "runtime:joints_include_core": {
+      "ok": true,
+      "detail": "77 slots"
+    },
+    "runtime:ascii_only_data": {
+      "ok": true,
+      "detail": "no encoding pitfalls in data inl"
+    },
+    "cpp:balanced_delimiters": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:AttachToBo": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:DetachAll": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:SetVisible": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:SetPaused": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:SetUpdateRateHz": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:GetStats": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:FTSTicker::GetCoreTicker().AddTicker": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:UpdateMeshSection_LinearColor": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:CreateMeshSection_LinearColor": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:GetComponentSpaceTransforms": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:GetRefBonePose": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:ChaogeWardrobeData::JointNames": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:ChaogeWardrobeData::VertexDataB64": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:#include \"ChaogeBoWardrobeData.inl\"": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:token:/Game/Chaoge/Wardrobe/M_BoWardrobe.M_BoWardrobe": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:no_accidental_escaped_paren": {
+      "ok": true,
+      "detail": ""
+    },
+    "cpp:ascii_safe_source": {
+      "ok": true,
+      "detail": "UTF-8 with BOM not required; comments Chinese only"
+    },
+    "report:export_matches_inl": {
+      "ok": true,
+      "detail": ""
+    },
+    "report:lbs_bind_identity": {
+      "ok": true,
+      "detail": "pos=7.72e-06cm n=5.10e-03"
+    },
+    "report:lbs_pose_finite": {
+      "ok": true,
+      "detail": "mean move=2.56cm"
+    },
+    "report:weights_normalised": {
+      "ok": true,
+      "detail": ""
+    },
+    "glb:Bo_Follower_Outfit.glb": {
+      "ok": true,
+      "detail": "bytes=2836912"
+    },
+    "glb:Bo_BronzeSword.glb": {
+      "ok": true,
+      "detail": "bytes=2005868"
+    },
+    "import_script:py_compile": {
+      "ok": true,
+      "detail": ""
+    },
+    "import_script:mock_flow_not_ue": {
+      "ok": true,
+      "detail": "{\"success\": true, \"node_count\": 15, \"texture_params\": [\"BaseColorTex\", \"NormalTex\", \"OrmTex\"]}"
+    }
+  },
+  "metrics": {
+    "num_verts": 17986,
+    "num_tris": 31695,
+    "joint_slots": 77,
+    "vertex_bytes": 467636,
+    "index_bytes": 190170,
+    "inl_data_bytes": 912417
+  },
+  "mock_import_note": "import_bo_wardrobe_ue.py was executed only against a local mock unreal module; not run in UE."
+}

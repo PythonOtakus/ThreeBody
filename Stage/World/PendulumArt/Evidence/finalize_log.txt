@@ -1,0 +1,16 @@
+[20:35:14] RUN E:\Blender\blender.exe -b --factory-startup -t 6 --python E:\Projects\ThreeBody\Stage\PendulumArt\Scripts\01_prep_bob.py
+[20:35:19] DONE rc=0 5.1s tail=FBX export starting... 'E:\\Projects\\ThreeBody\\Stage\\PendulumArt\\Assets\\FBX\\SM_Pendulum_Bob.fbx' | export finished in 0.0701 sec. | Info: Saved as "01_Bob.blend" | BOB {"tris": 30000, "verts": 15002, "size": [1.7684, 1.7684, 1.7682], "materials": ["M_PendulumBob"], "radius_stats_m": {"min": 0.7531, "mean": 0.9067, "max": 1.0, "std": 0.0483, "mean_over_max": 0.9067}}
+[20:35:19] RUN E:\Blender\blender.exe -b --factory-startup -t 6 --python E:\Projects\ThreeBody\Stage\PendulumArt\Scripts\02_build_towers.py
+[20:35:23] DONE rc=0 4.3s tail=FBX export starting... 'E:\\Projects\\ThreeBody\\Stage\\PendulumArt\\Assets\\FBX\\SM_Pendulum_TowerB.fbx' | export finished in 0.0736 sec. | Info: Saved as "02_SM_Pendulum_TowerB.blend" | TOWER SM_Pendulum_TowerB 30288 15652 [3.4743, 3.3561, 20.9688] ['M_PendulumStone', 'M_PendulumIron'] [0, 1]
+[20:35:23] RUN E:\Blender\blender.exe -b --factory-startup -t 6 --python E:\Projects\ThreeBody\Stage\PendulumArt\Scripts\03_build_lintel.py
+[20:35:25] DONE rc=0 2.1s tail=FBX export starting... 'E:\\Projects\\ThreeBody\\Stage\\PendulumArt\\Assets\\FBX\\SM_Pendulum_Lintel.fbx' | export finished in 0.0377 sec. | Info: Saved as "03_Lintel.blend" | LINTEL {"tris": 18392, "verts": 10136, "size": [14.3172, 2.29, 2.0529], "materials": ["M_PendulumStone", "M_PendulumRope", "M_PendulumIron", "M_PendulumWood"], "material_slots_used": [0, 1, 2, 3]}
+[20:35:25] RUN E:\Blender\blender.exe -b --factory-startup -t 6 --python E:\Projects\ThreeBody\Stage\PendulumArt\Scripts\04_build_swing.py
+[20:35:28] DONE rc=0 3.1s tail=export finished in 0.1043 sec. | Info: Saved as "04_SwingRig.blend" | SWING {"tris": 59488, "verts": 33520, "size": [2.91, 2.9849, 20.1702], "materials": ["M_PendulumRope", "M_PendulumStoneWear"], "material_slots_used": [0, 1]} | SWING_CLEAR band= [0.0047, 0.0043] vert_min= 0.0048 sling_min= 0.0043 eye= 0.006
+[20:35:28] RUN E:\Blender\blender.exe -b --factory-startup -t 6 --python E:\Projects\ThreeBody\Stage\PendulumArt\Scripts\05_build_pulley.py
+[20:36:34] DONE rc=0 65.7s tail=export finished in 0.0073 sec. | Info: Saved as "08_PullRopeLong.blend" | SM_PullRope_Long 1392 794 [0.1018, 0.0999, 2.7324] | Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+[20:36:34] RUN E:\Blender\blender.exe -b --factory-startup -t 6 --python E:\Projects\ThreeBody\Stage\PendulumArt\Scripts\06_assemble_preview.py -- --all
+[20:41:27] DONE rc=0 293.0s tail=04:22.703  render           | Saved: 'E:\Projects\ThreeBody\Stage\PendulumArt\Previews\06_pulley_rig_closeup.png' | RENDER 07_wide_array | 04:52.703  render           | Saved: 'E:\Projects\ThreeBody\Stage\PendulumArt\Previews\07_wide_array.png' | Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+[20:41:30] PY verify_pendulumart.py rc=1 out=STATIC_VERIFY 83/84 PASS |   FAIL our_scripts_default_root_is_stage_or_manual_apply
+[20:41:33] PY build_delivery_manifest.py rc=0 out=MANIFEST assets=9 textures=18 files=210 bytes=610.6MB
+[20:41:33] PY rollback_drill.py rc=0 out=ROLLBACK_DRILL ok=True apply_rc=0 rollback_rc=0 restored=True new_removed=True backup=20261222_204133
+[20:41:33] FINALIZE COMPLETE

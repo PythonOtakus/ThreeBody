@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "note": "Optional explicit promotion (official duplicate_asset) of two rootless outputs to paths already referenced by Source/ThreeBody/ThreeBodyHeroGait.inl. Destination must not exist; no runtime code/config diff is required or performed by this map.",
+  "promotion_map": {
+    "/Game/Guard/MotionSourceReview/Anims/MSR_M_Relaxed_Jump_F_Start_Stand_Lfoot": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Start_Stand_Lfoot",
+    "/Game/Guard/MotionSourceReview/Anims/MSR_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot"
+  },
+  "runtime_evidence": {
+    "file": "Source/ThreeBody/ThreeBodyHeroGait.inl",
+    "candidate_lines": [93, 97],
+    "rootless_gate": "FGaitRuntime::PickSequence rejects Seq->HasRootMotion()==true (ThreeBodyHeroGait.inl:271)",
+    "existing_destination_exists": false,
+    "runtime_tuning_modified": false
+  }
+}

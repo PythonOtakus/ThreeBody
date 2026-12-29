@@ -1,0 +1,159 @@
+{
+  "stage": "Stage/HUDNext",
+  "task": "Third-person adventure HUDNext detail redesign (ThreeBodyHUD.cpp / ThreeBodyHUDLook.inl)",
+  "generated_local": "2026-12-22 04:39:16",
+  "ue_tested": false,
+  "header_modified": false,
+  "compiled_or_ran_ue": false,
+  "baseline_sha256": {
+    "Source/ThreeBody/ThreeBodyHUD.cpp": "20bb174c42886d16a368b8637c54e52c60d989968495deed6797e4563abce1cc",
+    "Source/ThreeBody/ThreeBodyHUDLook.inl": "9c495d9c92d866dad2f6ddb3c10b0f12bcb67f9087eaaa9346fc2c182efa6b23",
+    "Source/ThreeBody/ThreeBodyHUD.h": "9e6962540a5e0221e1cd849b01ae2c4f50bc63cd90d2da907dfaa5aa9b191f70"
+  },
+  "baseline_bytes": {
+    "Source/ThreeBody/ThreeBodyHUD.cpp": 55037,
+    "Source/ThreeBody/ThreeBodyHUDLook.inl": 85707,
+    "Source/ThreeBody/ThreeBodyHUD.h": 2415
+  },
+  "overlay_sha256": {
+    "Source/ThreeBody/ThreeBodyHUD.cpp": "c66fb794393cb70c5921850531efa06505d940a6f5504b089787a52ada360605",
+    "Source/ThreeBody/ThreeBodyHUDLook.inl": "6a82f098ae1aabe91511be6843b9563108b2b29d42019b87fa7c611b0874e9cb"
+  },
+  "overlay_bytes": {
+    "Source/ThreeBody/ThreeBodyHUD.cpp": 56722,
+    "Source/ThreeBody/ThreeBodyHUDLook.inl": 118501
+  },
+  "overlay_files_same_structure_as_project": true,
+  "allowed_overlay_files": [
+    "Source/ThreeBody/ThreeBodyHUD.cpp",
+    "Source/ThreeBody/ThreeBodyHUDLook.inl"
+  ],
+  "not_modified_live_paths": [
+    "Source/",
+    "Config/",
+    "Content/",
+    "Tools/",
+    "Web/",
+    "Script/",
+    "ThreeBody.uproject"
+  ],
+  "no_new_assets_or_dependencies": true,
+  "live_coding_guards": [
+    "ThreeBodyHUD.h unchanged (sha256 equals baseline)",
+    "no UCLASS/USTRUCT/UENUM/UPROPERTY/UFUNCTION/GENERATED_BODY",
+    "no new static storage/destructors; FUiAssets/EUiShape/FUI fields unchanged",
+    "no new textures/fonts/materials/UMG/Content uassets; shape atlas remains 3x 64x64",
+    "all new helpers live in anonymous namespace inside ThreeBodyHUD.cpp translation unit",
+    "HUD state only reuses existing AThreeBodyHUD fields (ToastAge negative = cross-fade phase)"
+  ],
+  "applicable_conditions": [
+    "Source/ThreeBody/ThreeBodyHUD.h sha256 equals baseline 9e696254…b191f70 (unchanged)",
+    "Source/ThreeBody/ThreeBodyHUD.cpp sha256 equals baseline 20bb174c…abce1cc",
+    "Source/ThreeBody/ThreeBodyHUDLook.inl sha256 equals baseline 9c495d9c…efa6b23",
+    "If conflicts: use Patches/ThreeBodyHUD_HUDNext.patch with manual 3-way merge; installer refuses overwrite without --force"
+  ],
+  "merge_options": {
+    "patch": "git apply --check Stage/HUDNext/Patches/ThreeBodyHUD_HUDNext.patch && git apply Stage/HUDNext/Patches/ThreeBodyHUD_HUDNext.patch",
+    "installer_dry_run": "python Stage/HUDNext/Scripts/install_hud_next.py",
+    "installer_apply": "python Stage/HUDNext/Scripts/install_hud_next.py --apply",
+    "rollback_patch": "git apply --reverse Stage/HUDNext/Patches/ThreeBodyHUD_HUDNext.patch",
+    "rollback_installer": "python Stage/HUDNext/Scripts/install_hud_next.py --revert Stage/HUDNext/Backups/<timestamp>"
+  },
+  "verification_commands": [
+    "python Stage/HUDNext/Scripts/check_hud_next.py --report Stage/HUDNext/Docs/check_report.json",
+    "python Stage/HUDNext/Scripts/check_hud_next.py --preview Stage/HUDNext/Docs/preview --report Stage/HUDNext/Docs/check_report.json",
+    "python Stage/HUDNext/Scripts/install_hud_next.py"
+  ],
+  "patch": {
+    "path": "Stage/HUDNext/Patches/ThreeBodyHUD_HUDNext.patch",
+    "sha256": "d06667a3dbaccdb2f072b49382c2c64580cebce61110faf53a4eb4b807ecf831",
+    "files_changed": 2,
+    "insertions": 1386,
+    "deletions": 565,
+    "note": "UTF-8 (with BOM char preserved in first context line); LF; paths a/Source/ThreeBody/... -> b/Source/ThreeBody/..."
+  },
+  "deliverable_files": [
+    {
+      "path": "Stage/HUDNext/Baseline/Source/ThreeBody/ThreeBodyHUD.cpp",
+      "bytes": 55037,
+      "sha256": "20bb174c42886d16a368b8637c54e52c60d989968495deed6797e4563abce1cc"
+    },
+    {
+      "path": "Stage/HUDNext/Overlay/Source/ThreeBody/ThreeBodyHUD.cpp",
+      "bytes": 56722,
+      "sha256": "c66fb794393cb70c5921850531efa06505d940a6f5504b089787a52ada360605"
+    },
+    {
+      "path": "Stage/HUDNext/Baseline/Source/ThreeBody/ThreeBodyHUDLook.inl",
+      "bytes": 85707,
+      "sha256": "9c495d9c92d866dad2f6ddb3c10b0f12bcb67f9087eaaa9346fc2c182efa6b23"
+    },
+    {
+      "path": "Stage/HUDNext/Overlay/Source/ThreeBody/ThreeBodyHUDLook.inl",
+      "bytes": 118501,
+      "sha256": "6a82f098ae1aabe91511be6843b9563108b2b29d42019b87fa7c611b0874e9cb"
+    },
+    {
+      "path": "Stage/HUDNext/Baseline/Source/ThreeBody/ThreeBodyHUD.h",
+      "bytes": 2415,
+      "sha256": "9e6962540a5e0221e1cd849b01ae2c4f50bc63cd90d2da907dfaa5aa9b191f70"
+    },
+    {
+      "path": "Stage/HUDNext/Patches/ThreeBodyHUD_HUDNext.patch",
+      "bytes": 121172,
+      "sha256": "d06667a3dbaccdb2f072b49382c2c64580cebce61110faf53a4eb4b807ecf831"
+    },
+    {
+      "path": "Stage/HUDNext/Scripts/check_hud_next.py",
+      "bytes": 66359,
+      "sha256": "7a97edba75d09e7a7866819c4b80064652ee64446356fd0e6a562beb3d8fd52b"
+    },
+    {
+      "path": "Stage/HUDNext/Scripts/hud_layout_model.py",
+      "bytes": 80351,
+      "sha256": "ba9f1ec1a6a9c29aabc918952633e18451d6e63ef11ee9a771b7249baca87f52"
+    },
+    {
+      "path": "Stage/HUDNext/Scripts/install_hud_next.py",
+      "bytes": 13393,
+      "sha256": "e47365a239c02eaf6008b54fa81319da86b62b63d12c86b8abb23b848609201c"
+    },
+    {
+      "path": "Stage/HUDNext/Scripts/make_manifest.py",
+      "bytes": 6603,
+      "sha256": "72087613b5bd06df23414c95c94b46507380a9bfd49f0e88a99e10aa88864078"
+    },
+    {
+      "path": "Stage/HUDNext/README.md",
+      "bytes": 24396,
+      "sha256": "5cfec0097ac6e0a8197ffe5e7a7fe0c947d2f0f0a6878767a602627b51bab33b"
+    }
+  ],
+  "verification_outputs": [
+    {
+      "path": "Stage/HUDNext/Docs/preview/preview_1280x720_explore.png",
+      "bytes": 108734,
+      "sha256": "36221c379ea5e0dfa5d618e7a84127b1c8837d86c3a69270256160768ead32d2"
+    },
+    {
+      "path": "Stage/HUDNext/Docs/preview/preview_1280x720_fire_arrival.png",
+      "bytes": 156383,
+      "sha256": "60d74e4252e7f96c590988a9bb074e5344812e1d66a26ab7bf0945fc0ff9db76"
+    },
+    {
+      "path": "Stage/HUDNext/Docs/preview/preview_1024x576_fire_arrival.png",
+      "bytes": 126651,
+      "sha256": "9c8a6a49620058192a93d26642c807907f2b50c97c6dc6b07940133c83016ee5"
+    },
+    {
+      "path": "Stage/HUDNext/Docs/preview/preview_1280x720_fire_lit.png",
+      "bytes": 131163,
+      "sha256": "bf022fc994111d39c6f3a9d7fe254fb055072eb1e56dc37a8d4ae52e37cfee53"
+    },
+    {
+      "path": "Stage/HUDNext/Docs/preview/preview_1280x720_crisis.png",
+      "bytes": 134307,
+      "sha256": "79df4d46ca15ae44f909b9c14c91a0dc98d5d6fc029dd823988d19cb8f65089d"
+    }
+  ]
+}

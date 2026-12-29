@@ -1,0 +1,765 @@
+diff --git a/ChaogeUE5/Source/ChaogeUE5/ChaogeLandscape.cpp b/ChaogeUE5/Source/ChaogeUE5/ChaogeLandscape.cpp
+--- a/ChaogeUE5/Source/ChaogeUE5/ChaogeLandscape.cpp
++++ b/ChaogeUE5/Source/ChaogeUE5/ChaogeLandscape.cpp
+@@ -232,78 +232,12 @@
+ 	}
+ 
+ 	// ========================================================================
+-	// 连续地表调色：土/霜/雪、岩石、焦土三条连续色带 + 位置/高度/坡度/沟谷噪声场量。
+-	// 受材质只暴露单个 ZoneTint 的约束，按 22/14/4 级细分色阶量化并用空间抖动打散等值线；
+-	// 相邻色阶只差几个 sRGB 单位，配合 PBR 细节形成连续过渡，避免大色块三角马赛克。
++	// 连续地表混合：顶点线性掩码（R 冷/霜/雪、G 岩性、B 焦土、A 层理/焦土色阶）交由
++	// M_ChaogeTerrain_Blend 与绝对世界坐标连续噪声/PBR 双尺度贴图实时混合，彻底取消按面离散材质。
++	// 顶点色由 PMC 以 bSRGBConversion=false 写入线性权重（8-bit 量化后仍连续插值）。
+ 	// ========================================================================
+-	constexpr int32 SoilToneCount = 22;
+-	constexpr int32 RockToneCount = 14;
+-	constexpr int32 BurnToneCount = 4;
+-	constexpr int32 RockToneOffset = SoilToneCount;
+-	constexpr int32 BurnToneOffset = SoilToneCount + RockToneCount;
+-	constexpr int32 TotalToneCount = SoilToneCount + RockToneCount + BurnToneCount;
+-
+-	struct FRampStop
+-	{
+-		float Pos;
+-		uint32 Hex;
+-	};
+-
+-	// 土—霜—雪连续色带：暖赭砂 → 枯橄榄/暖灰 → 冷砾/冻泥 → 霜蓝 → 霜 → 雪（压暗雪色避免日照过曝）
+-	const FRampStop SoilRamp[] = {
+-		{ 0.00f, 0x4B3A30u }, // 深沟湿暗土
+-		{ 0.13f, 0x6E4C39u }, // 赭褐
+-		{ 0.27f, 0x91623Fu }, // 锈赭
+-		{ 0.41f, 0xA67A51u }, // 赭黄
+-		{ 0.54f, 0xB28A5Du }, // 暖砂（略压暗）
+-		{ 0.66f, 0x8B8068u }, // 枯橄榄/暖灰
+-		{ 0.77f, 0x74797Au }, // 冷砾
+-		{ 0.86f, 0x636F78u }, // 板岩/冻泥
+-		{ 0.93f, 0x8C9FA9u }, // 霜蓝
+-		{ 0.975f, 0xAFBCC4u }, // 霜
+-		{ 1.00f, 0xC8D2D7u }  // 雪（冷灰细节，不纯白）
+-	};
+-
+-	// 岩石连续色带：裂隙玄武岩 → 深灰 → 中灰 → 风化浅岩 → 暖风化壳 → 冷岩 → 挂霜岩唇
+-	const FRampStop RockRamp[] = {
+-		{ 0.00f, 0x2B3037u },
+-		{ 0.16f, 0x3A3A3Du },
+-		{ 0.37f, 0x555250u },
+-		{ 0.57f, 0x7A7369u },
+-		{ 0.76f, 0x90887Cu },
+-		{ 0.90f, 0xA0A8ADu },
+-		{ 1.00f, 0xBAC3C8u }
+-	};
+-
+-	// 焦土连续色带：炭黑 → 焦褐 → 灰烬 → 暗土外缘
+-	const FRampStop BurnRamp[] = {
+-		{ 0.00f, 0x1B1715u },
+-		{ 0.34f, 0x2C231Du },
+-		{ 0.68f, 0x453B34u },
+-		{ 1.00f, 0x5D4839u }
+-	};
+-
+-	FLinearColor SampleTerrainRamp(const FRampStop* Stops, int32 NumStops, float T)
+-	{
+-		T = FMath::Clamp(T, 0.0f, 1.0f);
+-		if (T <= Stops[0].Pos) return Chaoge::FromHex(Stops[0].Hex);
+-		for (int32 I = 1; I < NumStops; ++I)
+-		{
+-			if (T <= Stops[I].Pos)
+-			{
+-				const float Span = FMath::Max(1.0e-4f, Stops[I].Pos - Stops[I - 1].Pos);
+-				const float A = FMath::Clamp((T - Stops[I - 1].Pos) / Span, 0.0f, 1.0f);
+-				const FLinearColor C0 = Chaoge::FromHex(Stops[I - 1].Hex);
+-				const FLinearColor C1 = Chaoge::FromHex(Stops[I].Hex);
+-				return FLinearColor(
+-					C0.R + (C1.R - C0.R) * A,
+-					C0.G + (C1.G - C0.G) * A,
+-					C0.B + (C1.B - C0.B) * A,
+-					1.0f);
+-			}
+-		}
+-		return Chaoge::FromHex(Stops[NumStops - 1].Hex);
+-	}
++	const TCHAR* const TerrainBlendMaterialPath = TEXT("/Game/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_Blend.M_ChaogeTerrain_Blend");
++	const TCHAR* const LegacyTerrainMaterialPath = TEXT("/Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR.M_ChaogeTerrain_PBR");
+ 
+ 	FLinearColor LimitTerrainAlbedo(const FLinearColor& In, float MaxLuma)
+ 	{
+@@ -313,13 +247,7 @@
+ 		return FLinearColor(In.R * Scale, In.G * Scale, In.B * Scale, 1.0f);
+ 	}
+ 
+-	uint32 TerrainTintHex(const FLinearColor& C)
+-	{
+-		const FColor S = C.ToFColor(true);
+-		return (static_cast<uint32>(S.R) << 16) | (static_cast<uint32>(S.G) << 8) | static_cast<uint32>(S.B);
+-	}
+-
+-	/** M_ChaogeTerrain_PBR 的每级色阶实例参数；土/霜/雪、岩、焦土共用同一张真实 PBR 母材质。 */
++	/** 旧 M_ChaogeTerrain_PBR 实例参数：仅供露头岩/碎石小件继续复用既有材质，不重建、不改动旧 uasset。 */
+ 	struct FTonePreset
+ 	{
+ 		FLinearColor Tint = FLinearColor::White;
+@@ -328,43 +256,6 @@
+ 		float NormalStrength = 0.74f;
+ 		float RoughnessScale = 1.0f;
+ 	};
+-
+-	FTonePreset TerrainTonePreset(int32 ToneIndex)
+-	{
+-		FTonePreset P;
+-		if (ToneIndex < RockToneOffset)
+-		{
+-			const float U = static_cast<float>(ToneIndex) / static_cast<float>(SoilToneCount - 1);
+-			const float Cold = Chaoge::SmoothStep(0.42f, 0.96f, U);
+-			const float Snow = Chaoge::SmoothStep(0.92f, 1.0f, U);
+-			P.Tint = LimitTerrainAlbedo(SampleTerrainRamp(SoilRamp, UE_ARRAY_COUNT(SoilRamp), U), 0.56f);
+-			P.TintStrength = FMath::Clamp(FMath::Lerp(0.54f, 0.70f, Cold) + 0.04f * (1.0f - Chaoge::SmoothStep(0.0f, 0.25f, U)), 0.50f, 0.74f);
+-			P.RockAmount = 0.0f;
+-			P.NormalStrength = FMath::Lerp(0.73f, 0.80f, Chaoge::SmoothStep(0.50f, 0.82f, U)) - 0.10f * Snow;
+-			P.RoughnessScale = 1.0f + 0.025f * Cold + 0.025f * Snow;
+-		}
+-		else if (ToneIndex < BurnToneOffset)
+-		{
+-			const float V = static_cast<float>(ToneIndex - RockToneOffset) / static_cast<float>(RockToneCount - 1);
+-			P.Tint = LimitTerrainAlbedo(SampleTerrainRamp(RockRamp, UE_ARRAY_COUNT(RockRamp), V), 0.52f);
+-			P.TintStrength = FMath::Lerp(0.64f, 0.36f, Chaoge::SmoothStep(0.05f, 0.78f, V));
+-			P.TintStrength = FMath::Clamp(P.TintStrength, 0.36f, 0.64f);
+-			P.RockAmount = 1.0f;
+-			// 陡坡整块进入岩石照片纹理；法线强度取中等，减弱俯视投影在陡壁上的拉丝感
+-			P.NormalStrength = 0.74f;
+-			P.RoughnessScale = 1.0f;
+-		}
+-		else
+-		{
+-			const float W = static_cast<float>(ToneIndex - BurnToneOffset) / static_cast<float>(BurnToneCount - 1);
+-			P.Tint = LimitTerrainAlbedo(SampleTerrainRamp(BurnRamp, UE_ARRAY_COUNT(BurnRamp), W), 0.34f);
+-			P.TintStrength = FMath::Lerp(0.86f, 0.80f, W);
+-			P.RockAmount = FMath::Lerp(0.16f, 0.10f, W);
+-			P.NormalStrength = 0.76f;
+-			P.RoughnessScale = FMath::Lerp(1.03f, 1.06f, W);
+-		}
+-		return P;
+-	}
+ 
+ 	UMaterialInstanceDynamic* CreateTerrainToneMID(UObject* Outer, UMaterialInterface* Parent, const FTonePreset& Preset)
+ 	{
+@@ -379,7 +270,19 @@
+ 		return Mat;
+ 	}
+ 
+-	/** 每顶点的连续地表场量：一个三角形取三顶点平均后再量化到细分色阶。 */
++	/** 新地表/焦土/脚印共用同一母材质；只创建少量常量参数实例，不逐面/逐色阶建材质。 */
++	UMaterialInstanceDynamic* CreateTerrainBlendInstance(UObject* Outer, UMaterialInterface* Parent, float NormalStrength, float RoughnessScale, float MaxAlbedoLuma)
++	{
++		if (!Parent) return nullptr;
++		UMaterialInstanceDynamic* Mat = UMaterialInstanceDynamic::Create(Parent, Outer);
++		if (!Mat) return nullptr;
++		Mat->SetScalarParameterValue(FName(TEXT("NormalStrength")), NormalStrength);
++		Mat->SetScalarParameterValue(FName(TEXT("RoughnessScale")), RoughnessScale);
++		Mat->SetScalarParameterValue(FName(TEXT("MaxAlbedoLuma")), MaxAlbedoLuma);
++		return Mat;
++	}
++
++	/** 每顶点连续地表场量（不做逐三角形离散量化）。 */
+ 	struct FTerrainField
+ 	{
+ 		float SoilCold = 0.5f;
+@@ -451,49 +354,52 @@
+ 		F.RockTone = FMath::Clamp(0.12f + 0.48f * Strata + 0.24f * Cold + 0.20f * Alt + 0.18f * North
+ 			+ 0.16f * (NMid - 0.5f), 0.0f, 1.0f);
+ 
+-		// B 枯树火塘焦土：不规则多瓣边界 + 外围零散炭斑
++		// B 枯树火塘焦土：多瓣不规则核心 + 边缘缺口 + 外围零散灰烬/炭斑（材质再叠加世界坐标噪声细化）
+ 		const float Bx = X + 503.0f;
+ 		const float Bz = Z - 86.0f;
+ 		const float DistB = FMath::Sqrt(Bx * Bx + Bz * Bz);
+ 		const float Ang = FMath::Atan2(Bz, Bx);
+-		const float BurnR = 5.9f + 1.7f * FMath::Sin(Ang * 3.0f + 0.7f) + 1.0f * FMath::Sin(Ang * 7.0f - 1.2f) + 1.6f * (NMid - 0.5f);
+-		const float Core = 1.0f - Chaoge::SmoothStep(BurnR * 0.84f, BurnR * 1.10f,
+-			DistB + 0.55f * (NMid - 0.5f) + 0.35f * (NGrit - 0.5f));
+-		F.BurnWeight = Core;
+-		F.BurnTone = FMath::Clamp(0.08f + 0.30f * Grain + 0.46f * Chaoge::SmoothStep(0.20f, 1.02f, DistB / FMath::Max(BurnR, 1.0f))
+-			+ 0.22f * (NMid - 0.5f) + 0.12f * (NGrit - 0.5f), 0.0f, 1.0f);
+-		if (BWeight > 0.18f && Slope < 0.42f)
+-		{
+-			const float Speck = Chaoge::SmoothStep(0.60f, 0.74f, NMid) * Chaoge::SmoothStep(0.56f, 0.70f, NHi);
+-			if (Speck > 0.05f)
+-			{
+-				F.BurnWeight = FMath::Max(F.BurnWeight, Speck);
+-				F.BurnTone = FMath::Min(F.BurnTone, 0.30f + 0.25f * Grain);
++		const float BurnR = 5.7f
++			+ 1.80f * FMath::Sin(Ang * 3.0f + 0.7f)
++			+ 1.10f * FMath::Sin(Ang * 7.0f - 1.2f)
++			+ 0.55f * FMath::Sin(Ang * 11.0f + 2.1f)
++			+ 1.50f * (NMid - 0.5f)
++			+ 0.80f * (NGrit - 0.5f);
++		const float BurnDist = DistB + 0.75f * (NMid - 0.5f) + 0.45f * (NGrit - 0.5f) + 0.25f * (NHi - 0.5f);
++		const float Core = 1.0f - Chaoge::SmoothStep(BurnR * 0.76f, BurnR * 1.12f, BurnDist);
++		const float HaloBand = (1.0f - Chaoge::SmoothStep(BurnR * 0.92f, BurnR * 1.50f, BurnDist)) * BWeight;
++		const float Speck = Chaoge::SmoothStep(0.50f, 0.72f, NMid) * Chaoge::SmoothStep(0.38f, 0.66f, NHi);
++		F.BurnWeight = FMath::Clamp(FMath::Max(Core, HaloBand * (0.22f + 0.58f * Speck)), 0.0f, 1.0f);
++		F.BurnTone = FMath::Clamp(0.06f + 0.26f * Grain + 0.50f * Chaoge::SmoothStep(0.16f, 1.04f, DistB / FMath::Max(BurnR, 1.0f))
++			+ 0.24f * (NMid - 0.5f) + 0.14f * (NGrit - 0.5f) + 0.20f * Speck * (1.0f - Core), 0.0f, 1.0f);
++		const float NearBurn = 1.0f - Chaoge::SmoothStep(8.0f, 17.0f, DistB);
++		if (NearBurn > 0.08f && Slope < 0.42f)
++		{
++			const float FarSpeck = Chaoge::SmoothStep(0.58f, 0.74f, NMid) * Chaoge::SmoothStep(0.54f, 0.72f, NHi) * NearBurn;
++			if (FarSpeck > 0.04f)
++			{
++				F.BurnWeight = FMath::Max(F.BurnWeight, FarSpeck * 0.62f);
++				F.BurnTone = FMath::Max(F.BurnTone, 0.52f + 0.28f * Grain);
+ 			}
+ 		}
+ 		return F;
+ 	}
+ 
+-	int32 PickTerrainTone(const FTerrainField& F0, const FTerrainField& F1, const FTerrainField& F2, float Cx, float Cz)
+-	{
+-		const float Dither = (Chaoge::VNoise(Cx * 0.71f + 13.1f, Cz * 0.71f - 7.3f) - 0.5f) * 0.38f
+-			+ (Chaoge::VNoise(Cx * 1.93f - 4.7f, Cz * 1.93f + 8.9f) - 0.5f) * 0.20f;
+-		const float BurnW = (F0.BurnWeight + F1.BurnWeight + F2.BurnWeight) * (1.0f / 3.0f);
+-		if (BurnW + Dither * 0.16f > 0.5f)
+-		{
+-			const float W = (F0.BurnTone + F1.BurnTone + F2.BurnTone) * (1.0f / 3.0f);
+-			const int32 Idx = FMath::Clamp(FMath::RoundToInt(W * (BurnToneCount - 1) + Dither * 0.30f), 0, BurnToneCount - 1);
+-			return BurnToneOffset + Idx;
+-		}
+-		const float RockW = (F0.RockWeight + F1.RockWeight + F2.RockWeight) * (1.0f / 3.0f);
+-		if (RockW + Dither * 0.13f > 0.5f)
+-		{
+-			const float V = (F0.RockTone + F1.RockTone + F2.RockTone) * (1.0f / 3.0f);
+-			const int32 Idx = FMath::Clamp(FMath::RoundToInt(V * (RockToneCount - 1) + Dither * 0.28f), 0, RockToneCount - 1);
+-			return RockToneOffset + Idx;
+-		}
+-		const float U = (F0.SoilCold + F1.SoilCold + F2.SoilCold) * (1.0f / 3.0f);
+-		return FMath::Clamp(FMath::RoundToInt(U * (SoilToneCount - 1) + Dither * 0.34f), 0, SoilToneCount - 1);
++	/** 顶点色：R=冷/霜/雪，G=岩性权重，B=焦土权重，A=层理/焦土色阶；线性写入、不经过 sRGB。 */
++	FLinearColor MakeTerrainMaskColor(const FTerrainField& F)
++	{
++		const float Cold = FMath::Clamp(F.SoilCold, 0.0f, 1.0f);
++		const float Rock = FMath::Clamp(F.RockWeight, 0.0f, 1.0f);
++		const float Burn = FMath::Clamp(F.BurnWeight, 0.0f, 1.0f);
++		const float ToneBlend = Chaoge::SmoothStep(0.04f, 0.35f, Burn);
++		const float Tone = FMath::Clamp(FMath::Lerp(F.RockTone, F.BurnTone, ToneBlend), 0.0f, 1.0f);
++		return FLinearColor(Cold, Rock, Burn, Tone);
++	}
++
++	/** 脚印顶点色：低冷度=暖暗土，中等冷度=灰褐土；G=0、B 极低，不带焦土斑。 */
++	FLinearColor MakeFootprintMaskColor(float Cold)
++	{
++		return FLinearColor(FMath::Clamp(Cold, 0.0f, 1.0f), 0.0f, 0.02f, 0.5f);
+ 	}
+ 
+ 	/** 按精细地表网格的真实三角剖分取高度，让足迹严格贴合渲染地面而不是悬在连续噪声上。 */
+@@ -713,43 +619,39 @@
+ 
+ // ============================================================================
+ // 1. 可见地表：粗网格 2 块合并（3 m）+ A–B 焦点精修覆盖层 1 块（2 m）
+-//    连续法线/切线 + 连续场量调色（40 级细分色阶：22 土霜雪 + 14 岩石 + 4 焦土），
+-//    全部 Section 共用真实 M_ChaogeTerrain_PBR 动态实例（绝对世界 XY 双尺度 PBR）；
+-//    uasset 缺失时无损回退 BasicShapeMaterial 纯色。不创建碰撞；原 72 块碰撞地形不动。
++//    连续法线/切线 + 每顶点线性连续掩码（R 冷/霜/雪、G 岩性、B 焦土、A 层理/焦土色阶），
++//    粗/精修各仅 1 个 Section，共用 M_ChaogeTerrain_Blend 单实例（世界 XY 连续大中尺度噪声 +
++//    双尺度 PBR）；彻底取消按面选离散色阶材质。不创建碰撞；原 72 块碰撞地形不动。
+ // ============================================================================
+ 
+ void AChaogeWorldDirector::BuildVisualTerrain()
+ {
+-	UMaterialInterface* TerrainPBR = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR.M_ChaogeTerrain_PBR"));
+-	TArray<UMaterialInstanceDynamic*> ToneMIDs;
+-	ToneMIDs.SetNum(TotalToneCount);
+-	int32 PbrMids = 0;
+-	int32 FallbackMids = 0;
+-	for (int32 Tone = 0; Tone < TotalToneCount; ++Tone)
+-	{
+-		const FTonePreset Preset = TerrainTonePreset(Tone);
+-		UMaterialInstanceDynamic* Mat = CreateTerrainToneMID(this, TerrainPBR, Preset);
+-		if (Mat)
+-		{
+-			MaterialRoots.Add(Mat);
+-			++PbrMids;
+-		}
+-		else
+-		{
+-			Mat = GetMaterialHex(TerrainTintHex(Preset.Tint));
+-			++FallbackMids;
+-		}
+-		ToneMIDs[Tone] = Mat;
+-	}
+-	if (TerrainPBR && PbrMids == TotalToneCount)
+-	{
+-		UE_LOG(LogChaoge, Log, TEXT("Land PBR 地表已真实启用：M_ChaogeTerrain_PBR（%d 级连续色阶：%d 土霜雪 + %d 岩石 + %d 焦土；世界 XY 双尺度 PBR）。"),
+-			TotalToneCount, SoilToneCount, RockToneCount, BurnToneCount);
++	UMaterialInterface* TerrainBlend = LoadObject<UMaterialInterface>(nullptr, TerrainBlendMaterialPath);
++	UMaterialInstanceDynamic* TerrainMat = CreateTerrainBlendInstance(this, TerrainBlend, 0.80f, 1.0f, 0.44f);
++	if (TerrainMat)
++	{
++		MaterialRoots.Add(TerrainMat);
++		UE_LOG(LogChaoge, Log, TEXT("Land 连续混合地表已启用：M_ChaogeTerrain_Blend（顶点线性掩码 + 世界坐标连续大中尺度噪声 + 双尺度 PBR；粗/精修各 1 Section，不再按面拆分材质）。"));
+ 	}
+ 	else
+ 	{
+-		UE_LOG(LogChaoge, Warning, TEXT("Land PBR 未完整启用（PBR 实例 %d / 纯色回退 %d）；请检查 /Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR 与 ZoneTint 等参数。"),
+-			PbrMids, FallbackMids);
++		UE_LOG(LogChaoge, Warning, TEXT("Land 未找到 /Game/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_Blend，尝试回退旧 PBR 单材质；请先运行 Stage/SurfaceNext/Scripts/import_surface_next_ue.py。"));
++		if (UMaterialInterface* LegacyPBR = LoadObject<UMaterialInterface>(nullptr, LegacyTerrainMaterialPath))
++		{
++			FTonePreset FallbackPreset;
++			FallbackPreset.Tint = Chaoge::FromHex(PaletteHex(P_Sand));
++			FallbackPreset.TintStrength = 0.62f;
++			FallbackPreset.RockAmount = 0.0f;
++			FallbackPreset.NormalStrength = 0.74f;
++			FallbackPreset.RoughnessScale = 1.0f;
++			TerrainMat = CreateTerrainToneMID(this, LegacyPBR, FallbackPreset);
++			if (TerrainMat) MaterialRoots.Add(TerrainMat);
++		}
++		if (!TerrainMat)
++		{
++			TerrainMat = GetMaterialHex(PaletteHex(P_Sand));
++			UE_LOG(LogChaoge, Warning, TEXT("Land 新旧 PBR 母材质均缺失：可见地表整块回退暖砂纯色（无三角马赛克，但无 PBR/焦土混合）。"));
++		}
+ 	}
+ 
+ 	struct FTerrainBuffer
+@@ -757,13 +659,11 @@
+ 		TArray<FVector> Verts;
+ 		TArray<FVector> Normals;
+ 		TArray<FVector2D> UVs;
+-		TArray<FTerrainField> Fields;
+-		TArray<TArray<int32>> ToneTris;
++		TArray<FLinearColor> Colors;
++		TArray<int32> Tris;
+ 	};
+ 	FTerrainBuffer Coarse;
+-	Coarse.ToneTris.SetNum(TotalToneCount);
+ 	FTerrainBuffer Fine;
+-	Fine.ToneTris.SetNum(TotalToneCount);
+ 
+ 	auto AppendTile = [](FTerrainBuffer& Buf, float X0, float Z0, float X1, float Z1, float Step, float Lift)
+ 	{
+@@ -775,7 +675,8 @@
+ 		Buf.Verts.Reserve(BaseVert + W * H);
+ 		Buf.Normals.Reserve(BaseVert + W * H);
+ 		Buf.UVs.Reserve(BaseVert + W * H);
+-		Buf.Fields.Reserve(BaseVert + W * H);
++		Buf.Colors.Reserve(BaseVert + W * H);
++		Buf.Tris.Reserve(Buf.Tris.Num() + NX * NZ * 6);
+ 		for (int32 Iz = 0; Iz < H; ++Iz)
+ 		{
+ 			const float Z = Z0 + (Z1 - Z0) * static_cast<float>(Iz) / static_cast<float>(NZ);
+@@ -786,7 +687,7 @@
+ 				Buf.Verts.Add(FVector(X * 100.0f, Z * 100.0f, Y * 100.0f));
+ 				Buf.Normals.Add(ChaogeLand::VisualNormal(X, Z));
+ 				Buf.UVs.Add(FVector2D(X * 0.08f, Z * 0.08f));
+-				Buf.Fields.Add(EvaluateTerrainField(X, Z, Chaoge::TerrainHeightM(X, Z)));
++				Buf.Colors.Add(MakeTerrainMaskColor(EvaluateTerrainField(X, Z, Chaoge::TerrainHeightM(X, Z))));
+ 			}
+ 		}
+ 		for (int32 Iz = 0; Iz < NZ; ++Iz)
+@@ -798,30 +699,21 @@
+ 				const int32 C = A + W;
+ 				const int32 D = C + 1;
+ 				// UE 正面绕序：地表朝上可见要求 cross(B-A, C-A).Z < 0（与引擎 BasicShapes 顶面一致）。
+-				const int32 Tri[2][3] = { { A, C, B }, { B, C, D } };
+-				for (int32 T = 0; T < 2; ++T)
+-				{
+-					const FVector& P0 = Buf.Verts[Tri[T][0]];
+-					const FVector& P1 = Buf.Verts[Tri[T][1]];
+-					const FVector& P2 = Buf.Verts[Tri[T][2]];
+-					const float Cx = (P0.X + P1.X + P2.X) * (1.0f / 300.0f);
+-					const float Cz = (P0.Y + P1.Y + P2.Y) * (1.0f / 300.0f);
+-					const int32 Tone = PickTerrainTone(
+-						Buf.Fields[Tri[T][0]], Buf.Fields[Tri[T][1]], Buf.Fields[Tri[T][2]], Cx, Cz);
+-					TArray<int32>& Tris = Buf.ToneTris[Tone];
+-					Tris.Add(Tri[T][0]);
+-					Tris.Add(Tri[T][1]);
+-					Tris.Add(Tri[T][2]);
+-				}
+-			}
+-		}
+-	};
+-	// 粗网格两块合入同一 PMC：同一色阶 Section 跨两块共用一次绘制，总 draw call 低于原先三块独立分组。
++				Buf.Tris.Add(A);
++				Buf.Tris.Add(C);
++				Buf.Tris.Add(B);
++				Buf.Tris.Add(B);
++				Buf.Tris.Add(C);
++				Buf.Tris.Add(D);
++			}
++		}
++	};
++	// 粗网格两块仍合入同一 PMC；A–B 焦点 2 m 精修层单独一块，但材质/顶点语义完全一致。
+ 	AppendTile(Coarse, -768.0f, -384.0f, 0.0f, 384.0f, 3.0f, 0.0f);
+ 	AppendTile(Coarse, 0.0f, -384.0f, 768.0f, 384.0f, 3.0f, 0.0f);
+ 	AppendTile(Fine, FineX0, FineZ0, FineX1, FineZ1, FineStep, FineLift);
+ 
+-	auto CommitTerrain = [this, &ToneMIDs](FTerrainBuffer& Buf, bool bCastShadow) -> UProceduralMeshComponent*
++	auto CommitTerrain = [this, TerrainMat](FTerrainBuffer& Buf, bool bCastShadow) -> UProceduralMeshComponent*
+ 	{
+ 		UProceduralMeshComponent* PMC = NewObject<UProceduralMeshComponent>(this);
+ 		if (!PMC) return nullptr;
+@@ -835,50 +727,19 @@
+ 		PMC->SetCastShadow(bCastShadow);
+ 		PMC->SetReceivesDecals(false);
+ 		MeshRoots.Add(PMC);
+-
+-		int32 Section = 0;
+-		for (int32 Tone = 0; Tone < TotalToneCount; ++Tone)
+-		{
+-			const TArray<int32>& Tris = Buf.ToneTris[Tone];
+-			if (Tris.Num() == 0) continue;
+-			TArray<int32> Remap;
+-			Remap.Init(-1, Buf.Verts.Num());
+-			TArray<FVector> LVerts;
+-			TArray<FVector> LNormals;
+-			TArray<FVector2D> LUVs;
+-			TArray<FLinearColor> LColors;
+-			TArray<FProcMeshTangent> LTangents;
+-			TArray<int32> LTris;
+-			const int32 VCount = Tris.Num();
+-			LVerts.Reserve(VCount);
+-			LNormals.Reserve(VCount);
+-			LUVs.Reserve(VCount);
+-			LColors.Reserve(VCount);
+-			LTangents.Reserve(VCount);
+-			LTris.Reserve(VCount);
+-			for (int32 K = 0; K < VCount; ++K)
+-			{
+-				const int32 G = Tris[K];
+-				int32 L = Remap[G];
+-				if (L < 0)
+-				{
+-					L = LVerts.Num();
+-					Remap[G] = L;
+-					const FVector& N = Buf.Normals[G];
+-					LVerts.Add(Buf.Verts[G]);
+-					LNormals.Add(N);
+-					LUVs.Add(Buf.UVs[G]);
+-					LColors.Add(FLinearColor::White);
+-					LTangents.Add(TerrainTangent(N));
+-				}
+-				LTris.Add(L);
+-			}
+-			PMC->CreateMeshSection_LinearColor(Section, LVerts, LTris, LNormals, LUVs, LColors, LTangents, false, false);
+-			if (ToneMIDs[Tone])
+-			{
+-				PMC->SetMaterial(Section, ToneMIDs[Tone]);
+-			}
+-			++Section;
++		if (Buf.Verts.Num() == 0 || Buf.Tris.Num() == 0) return PMC;
++
++		TArray<FProcMeshTangent> Tangents;
++		Tangents.Reserve(Buf.Normals.Num());
++		for (const FVector& N : Buf.Normals)
++		{
++			Tangents.Add(TerrainTangent(N));
++		}
++		// 顶点色为线性连续掩码：PMC 的 bSRGBConversion=false（材质 VertexColor 直接读原始字节，不做 sRGB 解码）。
++		PMC->CreateMeshSection_LinearColor(0, Buf.Verts, Buf.Tris, Buf.Normals, Buf.UVs, Buf.Colors, Tangents, false, false);
++		if (TerrainMat)
++		{
++			PMC->SetMaterial(0, TerrainMat);
+ 		}
+ 		return PMC;
+ 	};
+@@ -1370,15 +1231,24 @@
+ }
+ 
+ // ============================================================================
+-// 4. 两串可追踪脚印：周文王（步幅大、深褐靴印）+ 追随者（步幅小、冷灰靴印）
+-//    每只靴印按精细地表真实三角面插值贴地（土缘 + 靴底），沿金线外侧并行指向 B 火场。
++// 4. 两串可追踪脚印：周文王（步幅大、暖暗土印）+ 追随者（步幅小、灰褐土印）
++//    每步轮廓/朝向/尺寸确定性抖动并贴合精细地表；整串单 Section 共用 M_ChaogeTerrain_Blend，
++//    顶点线性掩码取低冷度土色（非纯黑纯色），整体更淡、边缘不规则，仍沿金线外侧指向 B 火场。
+ // ============================================================================
+ 
+ void AChaogeWorldDirector::BuildFootprintTrails()
+ {
+-	// 单块无碰撞 PMC、三个颜色分区（土缘 / 周文王靴印 / 追随者靴印）：
+-	// 每只靴印是贴合视觉地表的靴底轮廓多边形（15 顶点、14 三角形），比叠圆片更清晰且三角形更少。
+-	struct FSectionData
++	// 单块无碰撞 PMC、单 Section：脚印不再使用离散黑/灰纯色分区，而是把连续顶点掩码交给
++	// M_ChaogeTerrain_Blend 的同一套土/霜色带与细颗粒 PBR，整体更淡、随世界噪声自然斑驳。
++	UMaterialInterface* TerrainBlend = LoadObject<UMaterialInterface>(nullptr, TerrainBlendMaterialPath);
++	UMaterialInstanceDynamic* TrailMat = CreateTerrainBlendInstance(this, TerrainBlend, 0.80f, 1.0f, 0.44f);
++	if (TrailMat) MaterialRoots.Add(TrailMat);
++	if (!TrailMat)
++	{
++		TrailMat = GetMaterialHex(0x6E5A49u); // 新母材质缺失时回退单一淡土色，避免退回纯黑靴印
++	}
++
++	struct FTrailBuffer
+ 	{
+ 		TArray<FVector> Verts;
+ 		TArray<FVector> Normals;
+@@ -1387,9 +1257,9 @@
+ 		TArray<FProcMeshTangent> Tangents;
+ 		TArray<int32> Tris;
+ 	};
+-	FSectionData Sections[3];
+-
+-	// 靴底轮廓（单位米）：前掌宽、足弓收、后跟圆，沿前向 F 与左向 L 逆时针排列。
++	FTrailBuffer Trail;
++
++	// 靴底轮廓（单位米）：前掌宽、足弓收、后跟圆；每个顶点再叠加确定性径向抖动，使每步轮廓不同。
+ 	static const float Outline[14][2] = {
+ 		{ 0.215f, 0.000f }, { 0.195f, 0.060f }, { 0.130f, 0.085f }, { 0.050f, 0.080f },
+ 		{ -0.015f, 0.050f }, { -0.070f, 0.062f }, { -0.135f, 0.045f }, { -0.160f, 0.000f },
+@@ -1397,55 +1267,64 @@
+ 		{ 0.130f, -0.085f }, { 0.195f, -0.060f }
+ 	};
+ 
+-	auto AppendPrint = [&](FSectionData& Sec, const FVector2D& Center, const FVector2D& Fwd2D, const FVector2D& Nrm2D, float Scale, float LiftM)
+-	{
+-		const int32 Base = Sec.Verts.Num();
+-		auto MakeVert = [&](float F, float L) -> FVector
+-		{
+-			const float Px = Center.X + (Fwd2D.X * F + Nrm2D.X * L) * Scale;
+-			const float Pz = Center.Y + (Fwd2D.Y * F + Nrm2D.Y * L) * Scale;
++	FRandomStream Rng(0x0F0075);
++	auto AppendPrint = [&](const FVector2D& Center, const FVector2D& Fwd2D, const FVector2D& Nrm2D, float Scale, float LiftM,
++		const FLinearColor& CenterColor, const FLinearColor& EdgeColor)
++	{
++		const int32 Base = Trail.Verts.Num();
++		auto AddVert = [&](float LocalF, float LocalL, const FLinearColor& Color) -> int32
++		{
++			const float Px = Center.X + (Fwd2D.X * LocalF + Nrm2D.X * LocalL) * Scale;
++			const float Pz = Center.Y + (Fwd2D.Y * LocalF + Nrm2D.Y * LocalL) * Scale;
+ 			const float G = FineRenderedHeightM(Px, Pz) + LiftM;
+-			return FVector(Px * 100.0f, Pz * 100.0f, G * 100.0f);
++			const FVector P(Px * 100.0f, Pz * 100.0f, G * 100.0f);
++			const FVector N = ChaogeLand::VisualNormal(Px, Pz);
++			const int32 Idx = Trail.Verts.Num();
++			Trail.Verts.Add(P);
++			Trail.Normals.Add(N);
++			Trail.UVs.Add(FVector2D(0.5f + LocalF, 0.5f + LocalL));
++			Trail.Colors.Add(Color);
++			Trail.Tangents.Add(TerrainTangent(N));
++			return Idx;
+ 		};
+-		Sec.Verts.Add(MakeVert(0.0f, 0.0f));
+-		Sec.Normals.Add(ChaogeLand::VisualNormal(Center.X, Center.Y));
+-		Sec.UVs.Add(FVector2D(0.5f, 0.5f));
+-		Sec.Colors.Add(FLinearColor::White);
+-		Sec.Tangents.Add(FProcMeshTangent(1.0f, 0.0f, 0.0f));
++		AddVert(0.0f, 0.0f, CenterColor);
+ 		for (int32 I = 0; I < 14; ++I)
+ 		{
+-			const FVector P = MakeVert(Outline[I][0], Outline[I][1]);
+-			Sec.Verts.Add(P);
+-			Sec.Normals.Add(ChaogeLand::VisualNormal(P.X * 0.01f, P.Y * 0.01f));
+-			Sec.UVs.Add(FVector2D(0.5f + Outline[I][0], 0.5f + Outline[I][1]));
+-			Sec.Colors.Add(FLinearColor::White);
+-			Sec.Tangents.Add(FProcMeshTangent(1.0f, 0.0f, 0.0f));
++			// 每步独立径向/前后抖动：不规则靴印边缘，不再像规则椭圆贴片
++			const float EdgeJitter = 1.0f + Rng.FRandRange(-0.17f, 0.15f);
++			const float FwdJitter = 0.010f * Rng.FRandRange(-1.0f, 1.0f);
++			FLinearColor C = EdgeColor;
++			C.R = FMath::Clamp(C.R + 0.035f * Rng.FRandRange(-1.0f, 1.0f), 0.0f, 1.0f);
++			AddVert(Outline[I][0] * EdgeJitter + FwdJitter, Outline[I][1] * EdgeJitter, C);
+ 		}
+ 		for (int32 I = 0; I < 14; ++I)
+ 		{
+ 			// 朝上靴印在 UE 中需顺时针正面：cross 指向地面（负 Z）。
+-			Sec.Tris.Add(Base);
+-			Sec.Tris.Add(Base + 1 + ((I + 1) % 14));
+-			Sec.Tris.Add(Base + 1 + I);
++			Trail.Tris.Add(Base);
++			Trail.Tris.Add(Base + 1 + ((I + 1) % 14));
++			Trail.Tris.Add(Base + 1 + I);
+ 		}
+ 	};
+ 
+ 	int32 PrintCount = 0;
+ 	auto EmitTrail = [&](bool bWenwang)
+ 	{
+-		const int32 SoleSec = bWenwang ? 1 : 2;
+-		const float Stride = bWenwang ? 0.86f : 0.72f; // 步幅差让两串脚印可一眼区分、可追踪
+-		const float Scale = bWenwang ? 1.0f : 0.86f;
++		const float Stride = bWenwang ? 0.86f : 0.72f; // 步幅差保留两串脚印可区分
++		const float Scale = bWenwang ? 0.88f : 0.76f;   // 略收小，避免大块黑斑感
++		// 冷度：周文王=暖暗土（冷度低），追随者=偏灰褐土（冷度略高）；整体比旧纯黑靴印淡得多
++		const FLinearColor SoleCenter = bWenwang ? MakeFootprintMaskColor(0.16f) : MakeFootprintMaskColor(0.25f);
++		const FLinearColor SoleEdge = bWenwang ? MakeFootprintMaskColor(0.23f) : MakeFootprintMaskColor(0.33f);
++		const FLinearColor RimCenter = bWenwang ? MakeFootprintMaskColor(0.35f) : MakeFootprintMaskColor(0.38f);
++		const FLinearColor RimEdge = bWenwang ? MakeFootprintMaskColor(0.43f) : MakeFootprintMaskColor(0.45f);
+ 		int32 Step = 0;
+ 		for (float S = TrailS0(); S <= TrailS1(); S += Stride, ++Step)
+ 		{
+ 			const FGoldPathSample PS = SampleGoldPrefix(S);
+ 			const FVector2D Nrm(-PS.Tan.Y, PS.Tan.X);
+ 			const float Side = ((Step & 1) == 0) ? 1.0f : -1.0f;
+-			const float FootLat = Side * (bWenwang ? 0.145f : 0.125f);
++			const float FootLat = Side * (bWenwang ? 0.145f : 0.125f) + Rng.FRandRange(-0.020f, 0.020f);
+ 			const float TrailLat = (bWenwang ? TrailLatWenwang(S) : TrailLatFollower(S)) + FootLat;
+ 			FVector2D Center(PS.Pos.X + Nrm.X * TrailLat, PS.Pos.Y + Nrm.Y * TrailLat);
+-			// 急弯处偏移曲线会向内收：按到金线中心线的实际横向距离外推，确保靴印不压到 1.25 m 半宽的路线色带。
+ 			float ChkS = 0.0f;
+ 			float ChkLat = 0.0f;
+ 			NearestOnGoldPrefix(Center.X, Center.Y, ChkS, ChkLat);
+@@ -1457,9 +1336,16 @@
+ 				Center.X += Nrm.X * Sign * Push;
+ 				Center.Y += Nrm.Y * Sign * Push;
+ 			}
+-			// 按渲染地表插值后只需 0.8 cm 土缘 / 1.6 cm 靴底，紧贴地面且不穿面闪烁
+-			AppendPrint(Sections[0], Center, PS.Tan, Nrm, Scale * 1.20f, 0.008f);
+-			AppendPrint(Sections[SoleSec], Center, PS.Tan, Nrm, Scale, 0.016f);
++			// 每步朝向小抖动 + 尺寸抖动；旋转基仍与路线切向大致一致，保持可追踪性
++			const float YawJit = Rng.FRandRange(-0.11f, 0.11f);
++			const float Cy = FMath::Cos(YawJit);
++			const float Sy = FMath::Sin(YawJit);
++			const FVector2D FwdJ(PS.Tan.X * Cy - PS.Tan.Y * Sy, PS.Tan.X * Sy + PS.Tan.Y * Cy);
++			const FVector2D NrmJ(-FwdJ.Y, FwdJ.X);
++			const float ScaleJit = Scale * Rng.FRandRange(0.90f, 1.04f);
++			// 仅 0.5 cm 土缘 / 1.0 cm 靴底微抬，避免悬空与 z-fighting；比旧版更低
++			AppendPrint(Center, FwdJ, NrmJ, ScaleJit * 1.16f, 0.005f, RimCenter, RimEdge);
++			AppendPrint(Center, FwdJ, NrmJ, ScaleJit, 0.010f, SoleCenter, SoleEdge);
+ 			++PrintCount;
+ 		}
+ 	};
+@@ -1477,21 +1363,13 @@
+ 	PMC->SetGenerateOverlapEvents(false);
+ 	PMC->SetCastShadow(false);
+ 	PMC->SetReceivesDecals(false);
+-	const uint32 SectionHex[3] = { 0x7B7368u, 0x241C18u, 0x1D2227u };
+-	int32 SectionIdx = 0;
+-	for (int32 I = 0; I < 3; ++I)
+-	{
+-		FSectionData& Sec = Sections[I];
+-		if (Sec.Tris.Num() == 0) continue;
+-		PMC->CreateMeshSection_LinearColor(SectionIdx, Sec.Verts, Sec.Tris, Sec.Normals, Sec.UVs, Sec.Colors, Sec.Tangents, false, false);
+-		if (UMaterialInstanceDynamic* Mat = GetMaterialHex(SectionHex[I]))
+-		{
+-			PMC->SetMaterial(SectionIdx, Mat);
+-		}
+-		++SectionIdx;
++	if (Trail.Verts.Num() > 0 && Trail.Tris.Num() > 0)
++	{
++		PMC->CreateMeshSection_LinearColor(0, Trail.Verts, Trail.Tris, Trail.Normals, Trail.UVs, Trail.Colors, Trail.Tangents, false, false);
++		if (TrailMat) PMC->SetMaterial(0, TrailMat);
+ 	}
+ 	MeshRoots.Add(PMC);
+-	UE_LOG(LogChaoge, Verbose, TEXT("Land 两串脚印：%d 步（周文王 + 追随者）。"), PrintCount);
++	UE_LOG(LogChaoge, Verbose, TEXT("Land 两串脚印：%d 步（周文王 + 追随者；单 Section 连续土色 + 不规则轮廓）。"), PrintCount);
+ }
+ 
+ // ============================================================================
+@@ -1583,85 +1461,46 @@
+ }
+ 
+ // ============================================================================
+-// 6. B 枯树火场焦土：不规则炭黑/灰烬叠片 + 放射状烟炱 + 散落炭枝（全部贴地无碰撞）
++// 6. B 枯树火场焦土：焦土/灰烬/碎炭斑由地形顶点连续掩码（BurnWeight/BurnTone）+ 新母材质
++//    世界坐标连续大中尺度噪声生成；不创建任何 Cylinder 圆片、悬空叠片或放射烟炱条，
++//    仅保留 24 段半埋 3D 碎炭（无碰撞/无投影）作为接地实物细节。
+ // ============================================================================
+ 
+ void AChaogeWorldDirector::BuildScorchedEarth()
+ {
++	// B 火塘焦土/灰烬/碎炭斑已完全写入地形顶点连续掩码（BurnWeight/BurnTone），由
++	// M_ChaogeTerrain_Blend 按世界坐标连续大中尺度噪声生成不规则焦土、灰烬与碎炭屑；
++	// 此处不再创建任何 Cylinder 圆片、悬空叠片或放射烟炱条，只保留少量半埋 3D 碎炭接地。
+ 	const float FireX = -503.0f;
+ 	const float FireZ = 86.0f;
+-	const uint32 DiscHex[4] = { 0x4A3627u, 0x5B432Fu, 0x6C533Bu, 0x3F2E22u }; // 暖焦褐 / 焦褐 / 暖灰烬 / 深炭褐
+-	UInstancedStaticMeshComponent* DiscISM[4] = { nullptr, nullptr, nullptr, nullptr };
+-	for (int32 I = 0; I < 4; ++I) DiscISM[I] = NewISM(CylinderMesh, DiscHex[I], false);
+-	UInstancedStaticMeshComponent* TwigISM[2] = { nullptr, nullptr };
+-	TwigISM[0] = NewISM(CubeMesh, 0x38291Eu, false);
+-	TwigISM[1] = NewISM(CubeMesh, 0x473323u, false);
++	UInstancedStaticMeshComponent* CharISM[2] = { nullptr, nullptr };
++	CharISM[0] = NewISM(CubeMesh, 0x2C221Cu, false);
++	CharISM[1] = NewISM(CubeMesh, 0x403023u, false);
+ 
+ 	FRandomStream Rng(0x0B5C0);
+-	int32 PatchCount = 0;
+-
+-	auto AddDisc = [&](float X, float Z, float Len, float Wid, float Thick, float YawDeg, int32 CI, float LiftCm)
+-	{
+-		if (!DiscISM[CI]) return;
+-		const FVector N = ChaogeLand::VisualNormal(X, Z);
+-		const float G = ChaogeLand::VisualHeightM(X, Z);
+-		const float YawRad = FMath::DegreesToRadians(YawDeg);
+-		FVector Fwd(FMath::Cos(YawRad), FMath::Sin(YawRad), 0.0f);
+-		Fwd = (Fwd - N * FVector::DotProduct(Fwd, N)).GetSafeNormal();
+-		const FRotator Rot = FRotationMatrix::MakeFromZX(N, Fwd).Rotator();
+-		DiscISM[CI]->AddInstance(FTransform(Rot, FVector(X * 100.0f, Z * 100.0f, G * 100.0f) + N * LiftCm, FVector(Len, Wid, Thick)), false);
+-		++PatchCount;
+-	};
+-
+-	// 连续主体：10 片大椭圆沿火塘叠合，形成完整焦土核心（不出现孤立圆斑或黑洞感）
+-	for (int32 I = 0; I < 10; ++I)
+-	{
+-		const float A = 2.0f * PI * static_cast<float>(I) / 10.0f + Rng.FRandRange(-0.18f, 0.18f);
+-		const float R = Rng.FRandRange(0.45f, 1.35f);
++	int32 CharCount = 0;
++	for (int32 I = 0; I < 24; ++I)
++	{
++		const float A = Rng.FRandRange(0.0f, 2.0f * PI);
++		const float R = 0.8f + 5.6f * FMath::Sqrt(Rng.FRand());
+ 		const float X = FireX + FMath::Cos(A) * R;
+ 		const float Z = FireZ + FMath::Sin(A) * R;
+-		AddDisc(X, Z, Rng.FRandRange(2.4f, 3.2f), Rng.FRandRange(1.7f, 2.3f), 0.016f,
+-			FMath::RadiansToDegrees(A) + Rng.FRandRange(-12.0f, 12.0f), (I % 3 == 0) ? 3 : 0, 2.0f + 0.4f * Rng.FRand());
+-	}
+-
+-	// 过渡外圈：10 片焦褐/暖灰烬椭圆柔化不规则边界
+-	for (int32 I = 0; I < 10; ++I)
+-	{
+-		const float A = 2.0f * PI * (static_cast<float>(I) + 0.5f) / 10.0f + Rng.FRandRange(-0.22f, 0.22f);
+-		const float R = Rng.FRandRange(2.0f, 2.9f);
+-		const float X = FireX + FMath::Cos(A) * R;
+-		const float Z = FireZ + FMath::Sin(A) * R;
+-		const float Len = Rng.FRandRange(1.5f, 2.1f);
+-		AddDisc(X, Z, Len, Len * Rng.FRandRange(0.62f, 0.82f), 0.014f,
+-			FMath::RadiansToDegrees(A) + Rng.FRandRange(-15.0f, 15.0f), (I % 2 == 0) ? 1 : 2, 1.9f + 0.3f * Rng.FRand());
+-	}
+-
+-	// 外围 6 片小灰烬斑：低对比贴近地面，不形成放射状黑条
+-	for (int32 I = 0; I < 6; ++I)
+-	{
+-		const float A = 2.0f * PI * static_cast<float>(I) / 6.0f + Rng.FRandRange(-0.28f, 0.28f);
+-		const float R = Rng.FRandRange(3.3f, 4.2f);
+-		const float Len = Rng.FRandRange(0.85f, 1.25f);
+-		AddDisc(FireX + FMath::Cos(A) * R, FireZ + FMath::Sin(A) * R, Len, Len * Rng.FRandRange(0.55f, 0.72f), 0.012f,
+-			FMath::RadiansToDegrees(A) + Rng.FRandRange(-20.0f, 20.0f), 2, 1.7f + 0.2f * Rng.FRand());
+-	}
+-
+-	// 散落炭枝
+-	for (int32 I = 0; I < 24; ++I)
+-	{
+-		const float A = Rng.FRandRange(0.0f, 2.0f * PI);
+-		const float R = 0.8f + 5.8f * FMath::Sqrt(Rng.FRand());
+-		const float X = FireX + FMath::Cos(A) * R;
+-		const float Z = FireZ + FMath::Sin(A) * R;
+-		const float G = ChaogeLand::VisualHeightM(X, Z);
+-		const float Len = Rng.FRandRange(0.28f, 0.85f);
+-		const float Thk = Rng.FRandRange(0.035f, 0.075f);
+-		const FRotator Rot(Rng.FRandRange(-7.0f, 7.0f), Rng.FRandRange(0.0f, 360.0f), Rng.FRandRange(-7.0f, 7.0f));
+-		UInstancedStaticMeshComponent* Twig = TwigISM[I % 2];
+-		if (Twig)
+-		{
+-			Twig->AddInstance(FTransform(Rot, FVector(X * 100.0f, Z * 100.0f, (G + Thk * 0.45f) * 100.0f), FVector(Len, Thk, Thk * 0.8f)), false);
+-		}
+-	}
+-	UE_LOG(LogChaoge, Verbose, TEXT("Land 焦土：%d 叠片 + 24 炭枝。"), PatchCount);
++		const float Len = Rng.FRandRange(0.18f, 0.62f);
++		const float Thk = Rng.FRandRange(0.026f, 0.058f);
++		const float G = FineRenderedHeightM(X, Z);
++		const FVector N = ChaogeLand::VisualNormal(X, Z);
++		const float Yaw = A + Rng.FRandRange(-1.15f, 1.15f);
++		FVector Fwd(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.0f);
++		Fwd = (Fwd - N * FVector::DotProduct(Fwd, N)).GetSafeNormal();
++		if (Fwd.SizeSquared() < 0.5f) Fwd = FVector(1.0f, 0.0f, 0.0f);
++		const FRotator Rot = FRotationMatrix::MakeFromZX(N, Fwd).Rotator();
++		// 半埋进精细地表：沿法向只露约 0.3~0.8 cm，避免看似悬空
++		const FVector Center = FVector(X * 100.0f, Z * 100.0f, G * 100.0f) + N * (Thk * 10.0f);
++		if (UInstancedStaticMeshComponent* ISM = CharISM[I % 2])
++		{
++			ISM->AddInstance(FTransform(Rot, Center, FVector(Len, Thk, Thk * 0.45f)), false);
++			++CharCount;
++		}
++	}
++	UE_LOG(LogChaoge, Verbose, TEXT("Land 焦土：顶点/材质连续焦土灰烬 + %d 段半埋碎炭（0 圆片 / 0 悬空叠片）。"), CharCount);
+ }

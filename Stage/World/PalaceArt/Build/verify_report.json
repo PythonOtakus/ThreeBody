@@ -1,0 +1,306 @@
+{
+  "schema": "palaceart_verify_report_v1",
+  "ran_local": "2026-12-22T20:56:52+08:00",
+  "memory_recovery_context_at_verify": {
+    "saved_recoverywen_restored_md_exists": true,
+    "stage_assemblybudget_assembly_active_flag_exists": false,
+    "note": "Offline verifier only checks marker existence; no UE or process interaction."
+  },
+  "checks": {
+    "protected_files_checked": 15,
+    "protected_changed": 0,
+    "protected_missing": 0,
+    "protected_changes": [],
+    "alignment_pass": true,
+    "fbx_files": 12,
+    "fbx_all_valid_binary_headers": true,
+    "textures_missing": 0,
+    "texture_missing_list": [],
+    "clearance_pass": true,
+    "clearance_violations": 0,
+    "previews_present": [
+      "01_day_side_3q.png",
+      "02_night_side_3q.png",
+      "03_portal_close_dusk.png",
+      "04_tunnel_interior.png",
+      "Sky_Night_Equirect.png"
+    ],
+    "previews_final_ok": true,
+    "previews": {
+      "01_day_side_3q.png": {
+        "exists": true,
+        "width": 1440,
+        "height": 900,
+        "bytes": 1420855,
+        "sha256": "44def2236e7a7ef9c342c791b9b537949c2497e0348459d6004c9e830392ef0b"
+      },
+      "02_night_side_3q.png": {
+        "exists": true,
+        "width": 1440,
+        "height": 900,
+        "bytes": 1363893,
+        "sha256": "3941bd97d4ecb44a4bdacb55bc494de33a73c6ec69db9374d127356ba605daf2"
+      },
+      "03_portal_close_dusk.png": {
+        "exists": true,
+        "width": 1440,
+        "height": 900,
+        "bytes": 1724069,
+        "sha256": "1f9892c9d8f90769b71fcb5346d1b8265828cca3da68c64d38fd9abff82efe7d"
+      },
+      "04_tunnel_interior.png": {
+        "exists": true,
+        "width": 1440,
+        "height": 900,
+        "bytes": 2095915,
+        "sha256": "40953a32057cefb85447cbdf9290788816572d22e924f0b5197d64151b1e6ad8"
+      }
+    },
+    "no_c_drive_stage_residue": true
+  },
+  "budget": {
+    "triangles": {
+      "BlackPyramid": [
+        135794,
+        36718,
+        17974,
+        2026
+      ],
+      "GateTunnel": [
+        50844,
+        12316,
+        336
+      ],
+      "GateFlanks": [
+        111353,
+        41791,
+        8443
+      ]
+    },
+    "lod_totals": {
+      "LOD0": 297991,
+      "LOD1": 90825,
+      "LOD2": 26753,
+      "LOD3_pyramid_only": 2026
+    },
+    "collision_tris": {
+      "gate_tunnel": 204,
+      "pyramid": 228
+    }
+  },
+  "fbx": [
+    {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD0.fbx",
+      "bytes": 3993804,
+      "sha256": "95da9979789e4d37442f27a31aa87b6d0512ba9ad3ed917daffea7aa7400810d",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD1.fbx",
+      "bytes": 996300,
+      "sha256": "8959ed3eb581f235f90ed064807e37042beb5e396c557ecfcea1199a4fc632dd",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD2.fbx",
+      "bytes": 492972,
+      "sha256": "99cd6faf911741c37717fa64f78c5132c8f7c84b15519a434d3bf3b51128016e",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD3.fbx",
+      "bytes": 66876,
+      "sha256": "3a016a14da727352b4ab27bdd63be457fbe220c4aa636b0c35c601848ff32e3a",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/SM_Palace_GateFlanks_LOD0.fbx",
+      "bytes": 3951548,
+      "sha256": "13922c8f42f00bc6d244e49584d786ed86a9bfa208acdf0d5606a62e37571b25",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/SM_Palace_GateFlanks_LOD1.fbx",
+      "bytes": 1558908,
+      "sha256": "1dfdda68d8f82790fe03991e76fbdcf9a51f320f2fb34ac3dd262660bf076acc",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/SM_Palace_GateFlanks_LOD2.fbx",
+      "bytes": 381228,
+      "sha256": "b6f334b94fee1e26f218b252ac3355aecd70fa49e96d121d375ec6a9fc3b7900",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/SM_Palace_GateTunnel_LOD0.fbx",
+      "bytes": 1217276,
+      "sha256": "c0802dfe9c70aeb26c60676e9ccc6819e8df25442bda6a7ccd4b756a088abd62",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/SM_Palace_GateTunnel_LOD1.fbx",
+      "bytes": 356460,
+      "sha256": "dbb59f0e8ff51c19aaef5d9764e2727bf38fb08ca9802574ccc7af4785655971",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/SM_Palace_GateTunnel_LOD2.fbx",
+      "bytes": 42236,
+      "sha256": "527f5e8cb47565999d57ce08155095f3cd914b9d69ba923c1f0b4a507d2d5960",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/Collision/SM_Palace_BlackPyramid_Col.fbx",
+      "bytes": 22748,
+      "sha256": "cad66067fc158ecc6562207f54ed44918671a81e9b726e96cb57fe76295052ee",
+      "fbx_binary_header": true
+    },
+    {
+      "path": "Exports/Collision/SM_Palace_GateTunnel_Col.fbx",
+      "bytes": 28188,
+      "sha256": "ddc0f9cb1d02a5352866732ae372b23dfe68b92408ceee79dd5d63b743e826a3",
+      "fbx_binary_header": true
+    }
+  ],
+  "alignment": {
+    "schema": "palaceart_alignment_check_v1",
+    "generated_source_values": {
+      "PyramidCenterX": 676.0,
+      "PyramidCenterZ": -208.0,
+      "PyramidGround": 37.6,
+      "PortalX": 661.5,
+      "PortalZ": -151.9,
+      "PortalNormalX": -0.25,
+      "PortalNormalZ": 0.9683
+    },
+    "portal_xz": [
+      661.5,
+      -151.9
+    ],
+    "center_xz": [
+      676.0,
+      -208.0
+    ],
+    "ground_z": 37.6,
+    "D_corner_radius_m": 57.943593261032746,
+    "inward": [
+      0.2502433691793722,
+      -0.968182966273295
+    ],
+    "lateral": [
+      0.968182966273295,
+      0.2502433691793722
+    ],
+    "yaw_deg": -75.50808601757973,
+    "official_corners_xz": [
+      [
+        661.5,
+        -151.9
+      ],
+      [
+        619.9,
+        -222.5
+      ],
+      [
+        690.5,
+        -264.1
+      ],
+      [
+        732.1,
+        -193.5
+      ]
+    ],
+    "computed_corners_xz": [
+      [
+        661.5,
+        -151.9
+      ],
+      [
+        619.9,
+        -222.5
+      ],
+      [
+        690.5,
+        -264.1
+      ],
+      [
+        732.1,
+        -193.5
+      ]
+    ],
+    "corner_max_error_m": 0.0,
+    "corner_matches": [
+      {
+        "computed_xz": [
+          661.5,
+          -151.9
+        ],
+        "official_xz": [
+          661.5,
+          -151.9
+        ],
+        "error_m": 0.0
+      },
+      {
+        "computed_xz": [
+          619.9,
+          -222.5
+        ],
+        "official_xz": [
+          619.9,
+          -222.5
+        ],
+        "error_m": 0.0
+      },
+      {
+        "computed_xz": [
+          690.5,
+          -264.1
+        ],
+        "official_xz": [
+          690.5,
+          -264.1
+        ],
+        "error_m": 0.0
+      },
+      {
+        "computed_xz": [
+          732.1,
+          -193.5
+        ],
+        "official_xz": [
+          732.1,
+          -193.5
+        ],
+        "error_m": 0.0
+      }
+    ],
+    "apex_world_m": [
+      676.0,
+      -208.0,
+      141.6
+    ],
+    "apex_abs_error_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "apex_ok": true,
+    "portal_axis_dot_check": 0.9999999649142813,
+    "tiers_local_z_relative_to_ground": [
+      [
+        -0.8030067682266235,
+        -58.95805358886719,
+        -0.3560621738433838
+      ],
+      [
+        116.9300308227539,
+        58.97777557373047,
+        104.0
+      ]
+    ],
+    "pendulums_and_formal_project": "not modified; protected files (including ThreeBodyWorldData.cpp/.h and ThreeBodyWorldDirector.cpp) hash-verified unchanged",
+    "pass": true
+  },
+  "pass": true
+}

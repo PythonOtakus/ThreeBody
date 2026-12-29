@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "pass": "HERO_ARMFIX",
+  "created": "2026-12-22",
+  "note": "Baseline captured read-only from E:/Projects/ThreeBody before any merge. HeroArmFix does not modify Source files; inl/cpp hashes are control invariants.",
+  "files": {
+    "Content/Data/threebody-hero-next.json": {
+      "sha256": "d8662c7d866ea4497e100e5bae3a959a210727b2cffdb04c8b85ddf0eb1d5d42",
+      "bytes": 10154
+    },
+    "Tools/HeroNext/build_hero_next.py": {
+      "sha256": "f5808145bf2e71a3aad9d1ce26a90d4c911936a37f1d4c3648aa29a149a581c3",
+      "bytes": 14341
+    },
+    "Tools/HeroNext/verify_hero_next.py": {
+      "sha256": "fd918feca99803ead1a67c945cb625862e19c13af812edf6a1be0650d617a24b",
+      "bytes": 44110
+    },
+    "Tools/HeroNext/review_hero_next.py": {
+      "sha256": "88f16b90b819127d056f3314765a21c06f25fba286199d1a305501eca176032c",
+      "bytes": 44568
+    },
+    "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": {
+      "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+      "bytes": 80875
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.cpp": {
+      "sha256": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122",
+      "bytes": 3868
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.h": {
+      "sha256": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c",
+      "bytes": 2552
+    },
+    "Source/ThreeBody/ThreeBodyCharacter.cpp": {
+      "sha256": "d9a0a6463bff4dad45b16052d3f2dca96a310b13758e5d9524dfd0464a947f4d",
+      "bytes": 11951
+    },
+    "Source/ThreeBody/ThreeBodyCharacter.h": {
+      "sha256": "41b0cb43ba270f2edbd55bc5ebe01aed3fa9e27f3c5008e36694a628fb5c4d34",
+      "bytes": 2753
+    }
+  },
+  "controls": {
+    "Source/ThreeBody/ThreeBodyGuardPass01.inl": {
+      "sha256": "ce8c595ec54158614c997f92488034beb0908eea7dce18114882b9ae8637be3b",
+      "bytes": 59942
+    },
+    "Content/Data/threebody-guard-pass01.json": {
+      "sha256": "e9ffa9cd0203ca4970ed9979f5e2b7f3f1ef403e6aacac76b71bb610d1dae9db",
+      "bytes": 9782
+    },
+    "Content/Guard/Characters/Guard/SK_Guard.uasset": {
+      "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+      "bytes": 24373274
+    },
+    "Content/Guard/Characters/Guard/SK_Guard_Head.uasset": {
+      "sha256": "9126e1e9acc1e0d77a7260ac627a0edd4d9af568d5c02d3a84b651a8251b93d9",
+      "bytes": 2565215
+    },
+    "Content/Guard/Materials/MI_Guard_Head.uasset": {
+      "sha256": "eeb82348c4dd79a881a74102d2e476b0cd8e4701ecedea3a59dc55d32b66ab50",
+      "bytes": 19743
+    },
+    "Content/Guard/Materials/MI_Guard_Hair.uasset": {
+      "sha256": "5256acd6b826dddce1a7086c1b7743590bca29260f8d9eb8132d80c907126bdb",
+      "bytes": 8214
+    },
+    "Content/Guard/Materials/MI_Guard_Face_Eyelashes.uasset": {
+      "sha256": "dc48c432ae6fba9fda7ba6a92963690855cdb1db383d9408d81d4c94fe20d8d7",
+      "bytes": 10122
+    },
+    "Content/Guard/Materials/M_skin_Base.uasset": {
+      "sha256": "9dfc0a204f4d6973b69bbdbf9cec55823591868825c526873d839922e2c25636",
+      "bytes": 75083
+    },
+    "Content/Guard/Materials/Material_Functions/MF_skin_globalAdjustmentsPostBake.uasset": {
+      "sha256": "4bcef5e4cbe82f6cd9b1bf89fadd6e0894602dd61ea60d23deaef190a345d860",
+      "bytes": 51584
+    },
+    "ThreeBody.uproject": {
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550",
+      "bytes": 554
+    }
+  },
+  "sources_before_fix": {
+    "review": "Saved/ResidentReview/hero_next_20261222_061640/summary.json",
+    "lit_extra": "Saved/ResidentReview/overnight_validation/hero_extra/summary.json"
+  }
+}

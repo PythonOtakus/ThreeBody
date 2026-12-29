@@ -1,0 +1,459 @@
+{
+  "kind": "gaitstudio_companion_analysis",
+  "run": "E:\\Projects\\ThreeBody\\Saved\\LocomotionQA\\baseline_20261222_135410",
+  "runTag": "baseline",
+  "editorPid": 11876,
+  "engineVersion": "5.9.0-61469031",
+  "locomotionQa": {
+    "result": "PASS",
+    "passed": 93,
+    "failed": 0,
+    "checkCount": 93,
+    "failedNames": [],
+    "note": "Under the ABP driver LocomotionQA's snapshot anim column becomes 'ERR' and its legacy single-node asset-name check is expected to differ; all pose/visual/perf checks remain valid and are supplemented by HERO_GAIT logs here."
+  },
+  "logs": {
+    "log_path": "E:\\Projects\\ThreeBody\\Saved\\LocomotionQA\\baseline_20261222_135410\\logs\\ThreeBody_session_slice.log",
+    "log_exists": true,
+    "hero_line_count": 130,
+    "gait_ready_lines": [],
+    "gait_load_lines": [],
+    "gait_fallback_lines": [],
+    "gait_tuning_lines": [],
+    "gait_montage_fail_lines": [],
+    "gait_entry_count": 0,
+    "driver_ready": false,
+    "driver_fallback": false,
+    "roles_seen": [],
+    "overlays_seen": [],
+    "role_transitions": 0,
+    "overlay_transitions": 0,
+    "role_sequence_first": [],
+    "overlay_sequence_first": [],
+    "hero_state_keys": [
+      "fall",
+      "idle",
+      "jog",
+      "jump",
+      "land",
+      "walk"
+    ]
+  },
+  "metrics": {
+    "gait": {
+      "jog_back": {
+        "speedMedianCmS": 435.0,
+        "sampleRateHz": 15.38,
+        "cadenceStepsPerMin": 192.3,
+        "stepLengthCmMean": 132.6,
+        "cycleTimeS": 0.624,
+        "footSlideMeanCmS": 146.11,
+        "footSlideP95CmS": 273.78,
+        "slideDistCm": {
+          "l": 59.84,
+          "r": 45.99
+        },
+        "footSlideSensitivityCmS": {
+          "lift3cm": 175.3,
+          "lift6cm": 146.11,
+          "lift8cm": 147.0
+        },
+        "thighSwingRangeDeg": 107.87,
+        "kneeFlexRangeDeg": 118.05,
+        "armSwingRangeDeg": 139.0,
+        "elbowFlexRangeDeg": 28.55,
+        "torsoTwistRangeDeg": 42.04,
+        "torsoLeanRangeDeg": 7.95,
+        "pelvisBobCm": 23.78,
+        "pelvisSwayCm": 6.19,
+        "hemLegMinDistCm": 0.88,
+        "accelTimeS": 0.263,
+        "stopTimeS": 0.122,
+        "stopDistCm": 7.6,
+        "idleLatencyS": 0.287,
+        "animOrder": [
+          "MM_Idle",
+          "MF_Unarmed_Walk_Fwd",
+          "MF_Unarmed_Jog_Fwd",
+          "MF_Unarmed_Walk_Fwd",
+          "MM_Idle"
+        ],
+        "animSwitchCount": 4,
+        "animUniqueCount": 3
+      },
+      "jog_front": {
+        "speedMedianCmS": 435.0,
+        "sampleRateHz": 15.38,
+        "cadenceStepsPerMin": 199.8,
+        "stepLengthCmMean": 130.5,
+        "cycleTimeS": 0.601,
+        "footSlideMeanCmS": 171.72,
+        "footSlideP95CmS": 327.78,
+        "slideDistCm": {
+          "l": 55.61,
+          "r": 57.92
+        },
+        "footSlideSensitivityCmS": {
+          "lift3cm": 221.14,
+          "lift6cm": 171.72,
+          "lift8cm": 168.34
+        },
+        "thighSwingRangeDeg": 109.81,
+        "kneeFlexRangeDeg": 117.64,
+        "armSwingRangeDeg": 135.78,
+        "elbowFlexRangeDeg": 28.83,
+        "torsoTwistRangeDeg": 43.01,
+        "torsoLeanRangeDeg": 7.88,
+        "pelvisBobCm": 25.97,
+        "pelvisSwayCm": 5.62,
+        "hemLegMinDistCm": 0.83,
+        "accelTimeS": 0.266,
+        "stopTimeS": 0.118,
+        "stopDistCm": 7.6,
+        "idleLatencyS": 0.284,
+        "animOrder": [
+          "MM_Idle",
+          "MF_Unarmed_Walk_Fwd",
+          "MF_Unarmed_Jog_Fwd",
+          "MF_Unarmed_Walk_Fwd",
+          "MM_Idle"
+        ],
+        "animSwitchCount": 4,
+        "animUniqueCount": 3
+      },
+      "jog_side_L": {
+        "speedMedianCmS": 435.0,
+        "sampleRateHz": 15.27,
+        "cadenceStepsPerMin": 192.7,
+        "stepLengthCmMean": 135.7,
+        "cycleTimeS": 0.623,
+        "footSlideMeanCmS": 146.14,
+        "footSlideP95CmS": 291.79,
+        "slideDistCm": {
+          "l": 57.2,
+          "r": 58.25
+        },
+        "footSlideSensitivityCmS": {
+          "lift3cm": 149.71,
+          "lift6cm": 146.14,
+          "lift8cm": 141.25
+        },
+        "thighSwingRangeDeg": 108.43,
+        "kneeFlexRangeDeg": 120.19,
+        "armSwingRangeDeg": 137.37,
+        "elbowFlexRangeDeg": 27.61,
+        "torsoTwistRangeDeg": 41.99,
+        "torsoLeanRangeDeg": 8.29,
+        "pelvisBobCm": 24.25,
+        "pelvisSwayCm": 6.1,
+        "hemLegMinDistCm": 1.48,
+        "accelTimeS": 0.234,
+        "stopTimeS": 0.12,
+        "stopDistCm": 1.5,
+        "idleLatencyS": 0.286,
+        "animOrder": [
+          "MM_Idle",
+          "MF_Unarmed_Walk_Fwd",
+          "MF_Unarmed_Jog_Fwd",
+          "MF_Unarmed_Walk_Fwd",
+          "MM_Idle"
+        ],
+        "animSwitchCount": 4,
+        "animUniqueCount": 3
+      },
+      "jog_side_R": {
+        "speedMedianCmS": 435.0,
+        "sampleRateHz": 15.38,
+        "cadenceStepsPerMin": 199.2,
+        "stepLengthCmMean": 130.9,
+        "cycleTimeS": 0.602,
+        "footSlideMeanCmS": 171.94,
+        "footSlideP95CmS": 331.49,
+        "slideDistCm": {
+          "l": 67.32,
+          "r": 43.64
+        },
+        "footSlideSensitivityCmS": {
+          "lift3cm": 122.43,
+          "lift6cm": 171.94,
+          "lift8cm": 161.0
+        },
+        "thighSwingRangeDeg": 106.48,
+        "kneeFlexRangeDeg": 116.64,
+        "armSwingRangeDeg": 134.88,
+        "elbowFlexRangeDeg": 28.02,
+        "torsoTwistRangeDeg": 43.21,
+        "torsoLeanRangeDeg": 7.95,
+        "pelvisBobCm": 25.31,
+        "pelvisSwayCm": 5.75,
+        "hemLegMinDistCm": 1.41,
+        "accelTimeS": 0.265,
+        "stopTimeS": 0.091,
+        "stopDistCm": 7.2,
+        "idleLatencyS": 0.325,
+        "animOrder": [
+          "MM_Idle",
+          "MF_Unarmed_Walk_Fwd",
+          "MF_Unarmed_Jog_Fwd",
+          "MF_Unarmed_Walk_Fwd",
+          "MM_Idle"
+        ],
+        "animSwitchCount": 4,
+        "animUniqueCount": 3
+      },
+      "sprint_back": {
+        "speedMedianCmS": 810.0,
+        "sampleRateHz": 15.15,
+        "cadenceStepsPerMin": 193.7,
+        "stepLengthCmMean": 250.6,
+        "cycleTimeS": 0.62,
+        "footSlideMeanCmS": 393.68,
+        "footSlideP95CmS": 590.52,
+        "slideDistCm": {
+          "l": 27.46,
+          "r": 19.49
+        },
+        "footSlideSensitivityCmS": {
+          "lift3cm": null,
+          "lift6cm": 393.68,
+          "lift8cm": 251.39
+        },
+        "thighSwingRangeDeg": 109.49,
+        "kneeFlexRangeDeg": 120.5,
+        "armSwingRangeDeg": 133.39,
+        "elbowFlexRangeDeg": 28.73,
+        "torsoTwistRangeDeg": 41.08,
+        "torsoLeanRangeDeg": 7.64,
+        "pelvisBobCm": 26.46,
+        "pelvisSwayCm": 5.9,
+        "hemLegMinDistCm": 2.8,
+        "accelTimeS": 0.338,
+        "stopTimeS": 0.161,
+        "stopDistCm": 46.0,
+        "idleLatencyS": 0.356,
+        "animOrder": [
+          "MM_Idle",
+          "MF_Unarmed_Walk_Fwd",
+          "MF_Unarmed_Jog_Fwd",
+          "MF_Unarmed_Walk_Fwd",
+          "MM_Idle"
+        ],
+        "animSwitchCount": 4,
+        "animUniqueCount": 3
+      },
+      "sprint_front": {
+        "speedMedianCmS": 810.0,
+        "sampleRateHz": 15.38,
+        "cadenceStepsPerMin": 365.9,
+        "stepLengthCmMean": 134.1,
+        "cycleTimeS": 0.328,
+        "footSlideMeanCmS": 394.16,
+        "footSlideP95CmS": 494.3,
+        "slideDistCm": {
+          "l": 28.87,
+          "r": 37.74
+        },
+        "footSlideSensitivityCmS": {
+          "lift3cm": 409.67,
+          "lift6cm": 394.16,
+          "lift8cm": 319.98
+        },
+        "thighSwingRangeDeg": 104.49,
+        "kneeFlexRangeDeg": 116.16,
+        "armSwingRangeDeg": 138.75,
+        "elbowFlexRangeDeg": 26.96,
+        "torsoTwistRangeDeg": 41.1,
+        "torsoLeanRangeDeg": 8.08,
+        "pelvisBobCm": 20.17,
+        "pelvisSwayCm": 5.35,
+        "hemLegMinDistCm": 4.56,
+        "accelTimeS": 0.365,
+        "stopTimeS": 0.092,
+        "stopDistCm": 17.9,
+        "idleLatencyS": 0.387,
+        "animOrder": [
+          "MM_Idle",
+          "MF_Unarmed_Walk_Fwd",
+          "MF_Unarmed_Jog_Fwd",
+          "MF_Unarmed_Walk_Fwd",
+          "MM_Idle"
+        ],
+        "animSwitchCount": 4,
+        "animUniqueCount": 3
+      },
+      "crouch_walk_back": {
+        "speedMedianCmS": 230.0,
+        "sampleRateHz": 15.38,
+        "cadenceStepsPerMin": 228.4,
+        "stepLengthCmMean": 60.4,
+        "cycleTimeS": 0.525,
+        "footSlideMeanCmS": 241.94,
+        "footSlideP95CmS": 846.53,
+        "slideDistCm": {
+          "l": 182.73,
+          "r": 165.24
+        },
+        "footSlideSensitivityCmS": {
+          "lift3cm": 211.94,
+          "lift6cm": 241.94,
+          "lift8cm": 261.38
+        },
+        "thighSwingRangeDeg": 73.14,
+        "kneeFlexRangeDeg": 66.44,
+        "armSwingRangeDeg": 57.53,
+        "elbowFlexRangeDeg": 55.3,
+        "torsoTwistRangeDeg": 26.52,
+        "torsoLeanRangeDeg": 8.03,
+        "pelvisBobCm": 7.64,
+        "pelvisSwayCm": 4.43,
+        "hemLegMinDistCm": 1.64,
+        "accelTimeS": 0.162,
+        "stopTimeS": 0.053,
+        "stopDistCm": 0.0,
+        "idleLatencyS": 0.219,
+        "animOrder": [
+          "MM_Idle",
+          "MF_Unarmed_Walk_Fwd",
+          "MM_Idle"
+        ],
+        "animSwitchCount": 2,
+        "animUniqueCount": 2
+      }
+    },
+    "turns": {
+      "turn_90": {
+        "speedDropPctVsPre": 77.4,
+        "minSpeedDuringTurnCmS": 98.2,
+        "slipAngleTurnMaxDeg": 49.3,
+        "slipBelow12DegTimeS": 0.184,
+        "actorYawReach90PctTimeS": 0.184,
+        "footSlideDuringTurnMeanCmS": 213.78,
+        "footSlideDuringTurnP95CmS": 373.2,
+        "footSlideTotalCm": 50.64,
+        "animOrder": [
+          "MM_Idle",
+          "MF_Unarmed_Walk_Fwd",
+          "MF_Unarmed_Jog_Fwd",
+          "MF_Unarmed_Walk_Fwd",
+          "MF_Unarmed_Jog_Fwd",
+          "MF_Unarmed_Walk_Fwd",
+          "MM_Idle"
+        ],
+        "animSwitchCount": 6
+      },
+      "turn_180": {
+        "speedDropPctVsPre": 86.5,
+        "minSpeedDuringTurnCmS": 58.7,
+        "slipAngleTurnMaxDeg": 138.7,
+        "slipBelow12DegTimeS": 0.352,
+        "actorYawReach90PctTimeS": 0.352,
+        "footSlideDuringTurnMeanCmS": 315.32,
+        "footSlideDuringTurnP95CmS": 577.08,
+        "footSlideTotalCm": 59.79,
+        "animOrder": [
+          "MM_Idle",
+          "MF_Unarmed_Walk_Fwd",
+          "MF_Unarmed_Jog_Fwd",
+          "MF_Unarmed_Walk_Fwd",
+          "MF_Unarmed_Jog_Fwd",
+          "MF_Unarmed_Walk_Fwd",
+          "MM_Idle"
+        ],
+        "animSwitchCount": 6
+      }
+    },
+    "jump": {
+      "airborneEstimatedS": 0.732,
+      "takeoffTimeAfterPressS": 0.097,
+      "maxFeetClearanceCm": 102.2,
+      "maxVzCmS": 500.0,
+      "peakPelvisAboveGroundCm": 221.6,
+      "animAssetOrder": [
+        "MM_Idle",
+        "MM_Jump",
+        "MM_Fall_Loop",
+        "MM_Land",
+        "MM_Idle"
+      ],
+      "landToIdleAnimLatencyS": 0.799,
+      "caphValues": [
+        88.0
+      ]
+    }
+  },
+  "crouchPosture": {
+    "ok": true,
+    "idleStanding": {
+      "n": 32,
+      "pelvisAboveGroundMedianCm": 104.59,
+      "pelvisAboveGroundMinCm": 104.46,
+      "pelvisAboveGroundMaxCm": 104.82,
+      "caph": [
+        "88.0"
+      ],
+      "crouchFlags": [
+        "False"
+      ],
+      "animSeen": [
+        "MM_Idle"
+      ]
+    },
+    "crouchWalk": {
+      "n": 76,
+      "pelvisAboveGroundMedianCm": 98.335,
+      "pelvisAboveGroundMinCm": 92.52,
+      "pelvisAboveGroundMaxCm": 105.19,
+      "caph": [
+        "40.0"
+      ],
+      "crouchFlags": [
+        "True"
+      ],
+      "animSeen": [
+        "MF_Unarmed_Walk_Fwd",
+        "MM_Idle"
+      ]
+    },
+    "jogReference": {
+      "n": 82,
+      "pelvisAboveGroundMedianCm": 97.32,
+      "pelvisAboveGroundMinCm": 78.47,
+      "pelvisAboveGroundMaxCm": 104.83,
+      "caph": [
+        "88.0"
+      ],
+      "crouchFlags": [
+        "False"
+      ],
+      "animSeen": [
+        "MF_Unarmed_Jog_Fwd",
+        "MF_Unarmed_Walk_Fwd",
+        "MM_Idle"
+      ]
+    },
+    "crouchPelvisDropVsIdleCm": 6.255,
+    "crouchPelvisDropVsJogCm": -1.015,
+    "visualCrouchPostureDetected": false
+  },
+  "checks": [
+    {
+      "name": "GaitStudio ABP logs present",
+      "pass": false,
+      "status": "INFO",
+      "detail": "no HERO_GAIT_READY/HERO_GAIT lines (baseline legacy single-node or not captured)"
+    },
+    {
+      "name": "visual crouch posture baseline observation",
+      "pass": false,
+      "status": "INFO",
+      "detail": {
+        "dropCm": 6.255,
+        "note": "baseline expected to fail (standing animation under crouched capsule)"
+      }
+    }
+  ],
+  "ok": true,
+  "notExecuted": [
+    "No UE/PIE execution was performed by this offline analyzer; it only reads an existing LocomotionQA run directory."
+  ]
+}

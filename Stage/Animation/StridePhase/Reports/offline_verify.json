@@ -1,0 +1,664 @@
+{
+  "kind": "stridephase_offline_verify",
+  "utc": "2026-12-22T09:25:10Z",
+  "scope": "offline only; no UE/MCP/compile/PIE/git commit/clean; real reports + real UE5.9 engine source + mock-UE rehearsal",
+  "engine_root": "E:\\DevTools\\UE_5.9",
+  "plan": "E:\\Projects\\ThreeBody\\Stage\\StridePhase\\Selection\\stride_plan.json",
+  "ok": true,
+  "total": 75,
+  "passed": 75,
+  "failed": [],
+  "checks": [
+    {
+      "category": "engine_source",
+      "name": "UE 5.9 source root exists",
+      "pass": true,
+      "detail": "E:\\DevTools\\UE_5.9"
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Public/AnimationBlueprintLibrary.h contains 'meta=(ScriptName=\"AnimationLibrary\")'",
+      "pass": true,
+      "detail": {
+        "line": 66
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Public/AnimationBlueprintLibrary.h contains 'AddAnimationSyncMarker(UAnimSequence* AnimationSequence, FName MarkerName, float Time, FName NotifyTrackName)'",
+      "pass": true,
+      "detail": {
+        "line": 211
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Public/AnimationBlueprintLibrary.h contains 'GetAnimationSyncMarkers(const UAnimSequence* AnimationSequence, TArray<FAnimSyncMarker>& Markers)'",
+      "pass": true,
+      "detail": {
+        "line": 203
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Public/AnimationBlueprintLibrary.h contains 'RemoveAllAnimationSyncMarkers(UAnimSequence* AnimationSequence)'",
+      "pass": true,
+      "detail": {
+        "line": 227
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Public/AnimationBlueprintLibrary.h contains 'GetAnimationNotifyTrackNames(const UAnimSequenceBase* AnimationSequenceBase, TArray<FName>& TrackNames)'",
+      "pass": true,
+      "detail": {
+        "line": 296
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Public/AnimationBlueprintLibrary.h contains 'AddAnimationNotifyTrack(UAnimSequenceBase* AnimationSequenceBase, FName NotifyTrackName'",
+      "pass": true,
+      "detail": {
+        "line": 300
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Public/AnimationBlueprintLibrary.h contains 'GetAnimationSyncMarkersForTrack(const UAnimSequence* AnimationSequence, FName NotifyTrackName'",
+      "pass": true,
+      "detail": {
+        "line": 327
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Private/AnimationBlueprintLibrary.cpp contains 'IsValidAnimNotifyTrackName(AnimationSequence, TrackName)'",
+      "pass": true,
+      "detail": {
+        "line": 495
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Private/AnimationBlueprintLibrary.cpp contains 'IsValidTimeInternal(AnimationSequence, Time)'",
+      "pass": true,
+      "detail": {
+        "line": 496
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Private/AnimationBlueprintLibrary.cpp contains 'AnimationSequence->AuthoredSyncMarkers.Add(NewMarker);'",
+      "pass": true,
+      "detail": {
+        "line": 506
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Private/AnimationBlueprintLibrary.cpp contains 'AnimationSequence->RefreshSyncMarkerDataFromAuthored();'",
+      "pass": true,
+      "detail": {
+        "line": 509
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Private/AnimationBlueprintLibrary.cpp contains 'AnimationSequenceBase->AnimNotifyTracks.SetNum(1);'",
+      "pass": true,
+      "detail": {
+        "line": 1247
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Public/Animation/AnimTypes.h contains 'struct FAnimSyncMarker'",
+      "pass": true,
+      "detail": {
+        "line": 480
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Public/Animation/AnimTypes.h contains 'FName MarkerName;'",
+      "pass": true,
+      "detail": {
+        "line": 494
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Public/Animation/AnimTypes.h contains 'float Time;'",
+      "pass": true,
+      "detail": {
+        "line": 498
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Public/Animation/AnimTypes.h contains 'struct FAnimNotifyTrack'",
+      "pass": true,
+      "detail": {
+        "line": 542
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/BlendSpace.h contains 'bool bLoop = true;'",
+      "pass": true,
+      "detail": {
+        "line": 969
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/BlendSpace.h contains 'bool bAllowMarkerBasedSync = true;'",
+      "pass": true,
+      "detail": {
+        "line": 973
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/BlendSpace.h contains 'bool bShouldMatchSyncPhases = false;'",
+      "pass": true,
+      "detail": {
+        "line": 977
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/BlendSpace.h contains 'int32 GetSampleIndexWithMarkers() const;'",
+      "pass": true,
+      "detail": {
+        "line": 747
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/BlendSpace.h contains 'TConstArrayView<FAnimSyncMarker> GetAuthoredSyncMarkers() const;'",
+      "pass": true,
+      "detail": {
+        "line": 562
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpace.cpp contains 'SampleIndexWithMarkers = bAllMarkerPatternsMatch ? SampleWithMarkers : INDEX_NONE;'",
+      "pass": true,
+      "detail": {
+        "line": 2061
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpace.cpp contains 'if (Sample.Animation->AuthoredSyncMarkers.Num() > 0)'",
+      "pass": true,
+      "detail": {
+        "line": 1955
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpace.cpp contains 'bool bCanDoMarkerSync = (SampleIndexWithMarkers != INDEX_NONE)'",
+      "pass": true,
+      "detail": {
+        "line": 656
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpace.cpp contains 'Sample.Animation->AuthoredSyncMarkers.Num() == 0) //Have already updated time'",
+      "pass": true,
+      "detail": {
+        "line": 943
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpace.cpp contains 'if (Sample.Animation->AuthoredSyncMarkers.Num() > 0)'",
+      "pass": true,
+      "detail": {
+        "line": 1955
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpace.cpp contains 'Sample.Animation->TickByMarkerAsFollower('",
+      "pass": true,
+      "detail": {
+        "line": 2480
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpace.cpp contains 'GetHighestWeightMarkerSyncSample(SampleDataList, SampleData)'",
+      "pass": true,
+      "detail": {
+        "line": 715
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpace.cpp contains 'ResetBlendSamples(SampleDataList, NormalizedCurrentTime, Instance.bLooping, true);'",
+      "pass": true,
+      "detail": {
+        "line": 758
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpaceUtilities.cpp contains 'bool FSyncPattern::DoesPatternMatch(const TArray<FName>& TestMarkerNames)'",
+      "pass": true,
+      "detail": {
+        "line": 37
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpaceUtilities.cpp contains 'bool FSyncPattern::DoOneMatch(const TArray<FName>& TestMarkerNames, int32 StartIndex)'",
+      "pass": true,
+      "detail": {
+        "line": 20
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpaceUtilities.cpp contains 'while (MyMarkerIndex != StartIndex || TestMarkerIndex != 0); // Did we get back to the start without failing'",
+      "pass": true,
+      "detail": {
+        "line": 33
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/BlendSpaceUtilities.cpp contains 'int32 FBlendSpaceUtilities::GetHighestWeightMarkerSyncSample('",
+      "pass": true,
+      "detail": {
+        "line": 70
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/AnimSequence.cpp contains 'void UAnimSequence::RefreshSyncMarkerDataFromAuthored()'",
+      "pass": true,
+      "detail": {
+        "line": 3344
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/AnimSequence.cpp contains 'It->RuntimeValidateMarkerData();'",
+      "pass": true,
+      "detail": {
+        "line": 3380
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/AnimSequence.cpp contains 'void UAnimSequence::AdvanceMarkerPhaseAsFollower('",
+      "pass": true,
+      "detail": {
+        "line": 4012
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/AnimSequence.cpp contains 'AdvanceMarkerForwards(NextMarker.MarkerIndex, MarkerPassedByLeader.PassedMarkerName, bLooping, AuthoredSyncMarkers, MirrorTable);'",
+      "pass": true,
+      "detail": {
+        "line": 4044
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Private/Animation/AnimSequence.cpp contains 'void UAnimSequence::GetMarkerIndicesForPosition('",
+      "pass": true,
+      "detail": {
+        "line": 4278
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/AnimSequence.h contains 'TArray<FAnimSyncMarker>\\t\\tAuthoredSyncMarkers;'",
+      "pass": true,
+      "detail": {
+        "line": 703
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Public/BlendSpaceScriptingLibrary.h contains 'static UE_API int32 Setup(UBlendSpace* BlendSpace'",
+      "pass": true,
+      "detail": {
+        "line": 46
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Editor/AnimationBlueprintLibrary/Public/BlendSpaceController.h contains 'ReplaceSampleAnimation(int32 SampleIndex, const UAnimSequence* Animation'",
+      "pass": true,
+      "detail": {
+        "line": 128
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/AnimData/IAnimationDataController.h contains 'virtual void ResizeNumberOfFrames(FFrameNumber NewLengthInFrames'",
+      "pass": true,
+      "detail": {
+        "line": 146
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/AnimData/IAnimationDataController.h contains 'virtual bool SetBoneTrackKeys(FName BoneName'",
+      "pass": true,
+      "detail": {
+        "line": 249
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/AnimData/IAnimationDataModel.h contains 'struct FBoneAnimationTrack'",
+      "pass": true,
+      "detail": {
+        "line": 67
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/AnimData/IAnimationDataModel.h contains 'FRawAnimSequenceTrack InternalTrackData;'",
+      "pass": true,
+      "detail": {
+        "line": 73
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/AnimData/IAnimationDataModel.h contains 'virtual const TArray<FBoneAnimationTrack>& GetBoneAnimationTracks() const = 0;'",
+      "pass": true,
+      "detail": {
+        "line": 188
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/AnimSequenceBase.h contains 'IAnimationDataController& GetController();'",
+      "pass": true,
+      "detail": {
+        "line": 250
+      }
+    },
+    {
+      "category": "engine_source",
+      "name": "Engine/Source/Runtime/Engine/Classes/Animation/AnimSequenceBase.h contains 'TScriptInterface<IAnimationDataController> Controller;'",
+      "pass": true,
+      "detail": {
+        "line": 299
+      }
+    },
+    {
+      "category": "engine_semantics",
+      "name": "BlendSpace disables marker sync for whole asset when any marked pattern mismatches",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine_semantics",
+      "name": "Unmarked follower samples tick normally (idle/fall need no markers)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine_semantics",
+      "name": "bShouldMatchSyncPhases default false in BlendSpace.h",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine_semantics",
+      "name": "bAllowMarkerBasedSync default true in BlendSpace.h",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine_semantics",
+      "name": "GetMarkerIndicesForPosition handles cyclic loop markers and marker names",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "engine_semantics",
+      "name": "No AnimationLibrary Python trim/crop function; trim_duplicate relies on UAnimDataController exposed through AnimSequence.editor properties (experimental)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "real_data",
+      "name": "loaded 20 real MotionTransfer outputs",
+      "pass": true,
+      "detail": [
+        "LookAtPOI_test_crouch_loop",
+        "LookAtPOI_test_relaxed_gesture_agree_v2",
+        "LookAtPOI_test_relaxed_gesture_come_on_in",
+        "LookAtPOI_test_relaxed_gesture_disagree_v2",
+        "LookAtPOI_test_relaxed_idle_loop",
+        "LookAtPOI_test_sprint_loop",
+        "LookAtPOI_test_walk_loop",
+        "M_Neutral_Slide_FootOut_Into_Lfoot",
+        "M_Neutral_Slide_FootOut_Loop",
+        "M_Neutral_Slide_FootOut_Out_Idle_Stand",
+        "M_Neutral_Stand_Idle_Break_v01",
+        "M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+        "M_Relaxed_Jump_Loop_Fall",
+        "M_Relaxed_Run_Loop_BL",
+        "M_Relaxed_Run_Loop_BR",
+        "M_Relaxed_Run_Loop_FL",
+        "M_Relaxed_Run_Loop_FR",
+        "M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+        "M_interaction_bench_idle_loop",
+        "M_relaxed_ragdoll_shove_stand_F_A"
+      ]
+    },
+    {
+      "category": "real_data",
+      "name": "7 locomotion loops detected (walk, sprint, crouch_walk, 4x run diagonals)",
+      "pass": true,
+      "detail": [
+        "LookAtPOI_test_crouch_loop",
+        "LookAtPOI_test_sprint_loop",
+        "LookAtPOI_test_walk_loop",
+        "M_Relaxed_Run_Loop_BL",
+        "M_Relaxed_Run_Loop_BR",
+        "M_Relaxed_Run_Loop_FL",
+        "M_Relaxed_Run_Loop_FR"
+      ]
+    },
+    {
+      "category": "real_data",
+      "name": "all 7 loops have 4 cycles and 8 alternating markers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "real_data",
+      "name": "L/R alternation offsets ~half cycle (0.45-0.52)",
+      "pass": true,
+      "detail": {
+        "LookAtPOI_test_walk_loop": 0.5008,
+        "LookAtPOI_test_sprint_loop": 0.5136,
+        "M_Relaxed_Run_Loop_FL": 0.5058,
+        "LookAtPOI_test_crouch_loop": 0.5045,
+        "M_Relaxed_Run_Loop_FR": 0.5058,
+        "M_Relaxed_Run_Loop_BL": 0.4754,
+        "M_Relaxed_Run_Loop_BR": 0.4754
+      }
+    },
+    {
+      "category": "real_data",
+      "name": "walk natural speed 170.45 cm/s / period ~1.025 s / cadence ~117.1 spm",
+      "pass": true,
+      "detail": {
+        "period": 1.025,
+        "cadence": 117.07
+      }
+    },
+    {
+      "category": "real_data",
+      "name": "run FL/FR stance ball residual slip > BL/BR despite same 387.39 cm/s root speed",
+      "pass": true,
+      "detail": {
+        "FL_ball_residual": 39.934,
+        "BL_ball_residual": 13.975
+      }
+    },
+    {
+      "category": "plan",
+      "name": "UE script plan semantics validation (marker order, alternating, BS cyclic pattern)",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "issues": [],
+        "blendspace": {
+          "current": {
+            "marked_samples": 13,
+            "expected_index": 9,
+            "pattern_match": true
+          },
+          "recommended": {
+            "marked_samples": 13,
+            "expected_index": 9,
+            "pattern_match": true
+          }
+        },
+        "target_count": 7,
+        "marker_count": 56
+      }
+    },
+    {
+      "category": "plan",
+      "name": "plan has 7 marker targets / 56 markers; covers all 7 loops",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "plan",
+      "name": "current & recommended BlendSpace marker sync activates with expected SampleIndexWithMarkers=9",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "plan",
+      "name": "all 9 idle/unmarked samples stay unmarked; 13 moving samples marked",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "plan",
+      "name": "recommended role overrides fix run diagonals (direction mismatch 9 -> 6 samples) and disable moving crouch loop as crouch_idle",
+      "pass": true,
+      "detail": {
+        "current_dir_mismatch": 9,
+        "recommended_dir_mismatch": 6,
+        "recommended_mean_ball_residual": 199.88
+      }
+    },
+    {
+      "category": "plan",
+      "name": "marker sync reduces pairwise phase RMS (45.35 deg -> 9.76 deg) and worst contact disagreement (0.480 -> 0.240)",
+      "pass": true,
+      "detail": {
+        "no_marker_phase": 45.35,
+        "marker_phase": 9.76,
+        "no_marker_contact_disagree": 0.48,
+        "marker_contact_disagree": 0.24
+      }
+    },
+    {
+      "category": "scope",
+      "name": "raw_motion_evidence.json unchanged vs hash recorded in plan",
+      "pass": true,
+      "detail": {
+        "sha256": "d5e448d3e14344b31782b7fd82275b84911b81b4570d515a7c4da445b98be468"
+      }
+    },
+    {
+      "category": "scope",
+      "name": "Stage/GaitStudio/Selection/gait_asset_map.json unchanged vs plan hash",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "scope",
+      "name": "protected files match Stage/GaitStudio baseline hashes (16 files)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "scope",
+      "name": "no Saved/StridePhase directory created by offline stage (only Stage/StridePhase written)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "category": "scope",
+      "name": "stage deliverables enumerated",
+      "pass": true,
+      "detail": [
+        "Docs/StridePhase.md",
+        "README.md",
+        "Reports/analysis_summary.json",
+        "Reports/bs_current_plan.json",
+        "Reports/bs_current_samples.csv",
+        "Reports/bs_recommended_plan.json",
+        "Reports/bs_recommended_samples.csv",
+        "Reports/clip_metrics.csv",
+        "Reports/clip_metrics.json",
+        "Reports/gait_adjustments.json",
+        "Reports/gaitstudio_role_overrides_suggested.json",
+        "Reports/offline_verify.json",
+        "Reports/pair_sync_metrics.json",
+        "Selection/stride_plan.json",
+        "Tools/StridePhase/__pycache__/gait_metrics.cpython-314.pyc",
+        "Tools/StridePhase/__pycache__/offline_mock_unreal.cpython-314.pyc",
+        "Tools/StridePhase/__pycache__/stride_analyze.cpython-314.pyc",
+        "Tools/StridePhase/__pycache__/test_gait_metrics.cpython-314.pyc",
+        "Tools/StridePhase/__pycache__/ue_stride_sync.cpython-314.pyc",
+        "Tools/StridePhase/gait_metrics.py",
+        "Tools/StridePhase/offline_mock_unreal.py",
+        "Tools/StridePhase/stride_analyze.py",
+        "Tools/StridePhase/test_gait_metrics.py",
+        "Tools/StridePhase/ue_stride_sync.py",
+        "Tools/StridePhase/verify_offline.py"
+      ]
+    },
+    {
+      "category": "scope",
+      "name": "no subprocess calls in offline/UE tools",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "scope",
+      "name": "no compile calls in offline/UE tools",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "category": "tests",
+      "name": "test_gait_metrics.py (11 tests incl. mock-UE apply/verify/rollback & auto-include extra outputs)",
+      "pass": true,
+      "detail": {
+        "exit_code": 0,
+        "tail": "test_corpus_20_and_loop_detection (__main__.RealCorpusTests.test_corpus_20_and_loop_detection) ... ok\ntest_current_and_recommended_bs_plan (__main__.RealCorpusTests.test_current_and_recommended_bs_plan) ... ok\ntest_pair_sync_benefit (__main__.RealCorpusTests.test_pair_sync_benefit) ... ok\ntest_plan_semantics_and_trim_window (__main__.RealCorpusTests.test_plan_semantics_and_trim_window) ... ok\ntest_real_gait_numbers (__main__.RealCorpusTests.test_real_gait_numbers) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.668s\n\nOK"
+      }
+    }
+  ],
+  "not_executed": [
+    "Any UE editor load/save/apply (probe/apply/verify/rollback inside the resident editor)",
+    "BlendSpace actor/ABP rebuild, ControlRig FootIK, PIE visual/foot-slide capture, frame time/VRAM",
+    "Any git operation"
+  ]
+}

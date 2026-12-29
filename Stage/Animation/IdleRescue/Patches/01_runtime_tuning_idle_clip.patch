@@ -1,0 +1,11 @@
+--- a/Saved/GaitStudio/runtime_tuning.json
++++ b/Saved/GaitStudio/runtime_tuning.json
+@@ -7,7 +7,7 @@
+     "source_abp_asset": "/Game/Guard/GaitStudio/ABP_GuardGaitSource",
+     "source_abp_class": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource_C",
+     "blendspace": "/Game/Guard/GaitStudio/BS_GuardGaitStand",
+-    "idle_clip": "LookAtPOI_test_relaxed_idle_loop",
++    "idle_clip": "MM_Idle",
+     "fall_clip": "M_Relaxed_Jump_Loop_Fall",
+     "crouch_idle_clip": "M_Neutral_Crouch_Idle_Break_v01",
+     "crouch_idle_fallback_clip": "M_Neutral_Crouch_Idle_Break_v04",

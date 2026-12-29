@@ -1,0 +1,599 @@
+{
+  "schema": 1,
+  "stage": "OpeningArt",
+  "generator": "Scripts/extract_textures.py",
+  "note": "Outputs are downsampled from original scan source payloads; no procedural texture or geometry.",
+  "textures": [
+    {
+      "out": "T_OpeningArt_Crate_D",
+      "file": "SourceAssets/Textures/T_OpeningArt_Crate_D.png",
+      "kind": "D",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Crate_vkgrchzga/T_Old_Wooden_Crate_vkgrchzga_D.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 33554432,
+      "source_payload_compressed": 20002104,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_linear_to_srgb_box",
+        "linear_mean": [
+          0.12919999659061432,
+          0.0731000006198883,
+          0.03759999945759773
+        ],
+        "stats_mean": [
+          98.42,
+          74.51,
+          52.77
+        ]
+      },
+      "bytes": 7640876,
+      "sha256": "a95d7c088a80f54a676e0236c7749b72503acae86b9ece64fc3c3f03eb736d07",
+      "elapsed_s": 2.37
+    },
+    {
+      "out": "T_OpeningArt_Crate_N",
+      "file": "SourceAssets/Textures/T_OpeningArt_Crate_N.png",
+      "kind": "N",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Crate_vkgrchzga/T_Old_Wooden_Crate_vkgrchzga_N.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 33554432,
+      "source_payload_compressed": 14179044,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_normal_vector_box_normalize",
+        "vector_mean": [
+          -0.010999999940395355,
+          -0.006300000008195639,
+          0.9937000274658203
+        ],
+        "z_mean": 0.9871,
+        "stats_mean": [
+          126.11,
+          126.7,
+          253.42
+        ]
+      },
+      "bytes": 6677199,
+      "sha256": "f85bed7075f86ae4b3b8bed7a099b3f1a7d66259f774ddd17863b1c7cad4a08d",
+      "elapsed_s": 2.0
+    },
+    {
+      "out": "T_OpeningArt_DeadTreeA_D",
+      "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeA_D.png",
+      "kind": "D",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_qlEtl/T_Dead_Tree_qlEtl_D.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_JPEG",
+      "source_payload_method": 0,
+      "source_payload_raw": 3980547,
+      "source_payload_compressed": 3980611,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "jpeg_srgb",
+        "stats_mean": [
+          128.87,
+          117.28,
+          100.6
+        ]
+      },
+      "bytes": 7427724,
+      "sha256": "b37d776f27b7aa2a38cddfe2d65652c6d9a22495866e80135951d11737f48456",
+      "elapsed_s": 1.71
+    },
+    {
+      "out": "T_OpeningArt_DeadTreeA_N",
+      "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeA_N.png",
+      "kind": "N",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_qlEtl/T_Dead_Tree_qlEtl_N.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 134217728,
+      "source_payload_compressed": 69888813,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_normal_vector_box_normalize",
+        "vector_mean": [
+          -0.007600000128149986,
+          -0.010999999940395355,
+          0.9476000070571899
+        ],
+        "z_mean": 0.9367,
+        "stats_mean": [
+          126.53,
+          126.1,
+          246.95
+        ]
+      },
+      "bytes": 8344094,
+      "sha256": "91f303b9ce9f3e57597cd90d9f764db0933ef5634985d39b21a5497859508af5",
+      "elapsed_s": 6.43
+    },
+    {
+      "out": "T_OpeningArt_DeadTreeA_R",
+      "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeA_R.png",
+      "kind": "R_DPR",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_qlEtl/T_DeadTree_qlEtl_DpR.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_JPEG",
+      "source_payload_method": 0,
+      "source_payload_raw": 311473,
+      "source_payload_compressed": 311537,
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "L",
+      "decode": {
+        "mode": "dpr_jpeg_G_channel",
+        "g_min": 199,
+        "g_max": 255,
+        "g_mean": 223.5
+      },
+      "bytes": 381902,
+      "sha256": "d918768d47a50255315c3ec3845767c74d44980df6edf61c7842366b4a8b467f",
+      "elapsed_s": 0.28
+    },
+    {
+      "out": "T_OpeningArt_DeadTreeB_D",
+      "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeB_D.png",
+      "kind": "D",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_rlthg/T_Dead_Tree_rlthg_D.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_JPEG",
+      "source_payload_method": 0,
+      "source_payload_raw": 4611842,
+      "source_payload_compressed": 4611906,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "jpeg_srgb",
+        "stats_mean": [
+          159.47,
+          142.23,
+          120.42
+        ]
+      },
+      "bytes": 8187107,
+      "sha256": "614f1c775c2c3a681128fcd59074d3e9b8e55c184771ea754960360a832aa361",
+      "elapsed_s": 1.92
+    },
+    {
+      "out": "T_OpeningArt_DeadTreeB_N",
+      "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeB_N.png",
+      "kind": "N",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_rlthg/T_Dead_Tree_rlthg_N.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 134217728,
+      "source_payload_compressed": 72808395,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_normal_vector_box_normalize",
+        "vector_mean": [
+          -0.00139999995008111,
+          -0.004699999932199717,
+          0.9459999799728394
+        ],
+        "z_mean": 0.9339,
+        "stats_mean": [
+          127.32,
+          126.9,
+          246.58
+        ]
+      },
+      "bytes": 8778161,
+      "sha256": "979895ee9d24832c97fb5625a5c3682b9ad5320658b24e225740b93268bfdfdc",
+      "elapsed_s": 6.32
+    },
+    {
+      "out": "T_OpeningArt_DeadTreeB_R",
+      "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeB_R.png",
+      "kind": "R_DPR",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_rlthg/T_DeadTree_rlthg_DpR.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_JPEG",
+      "source_payload_method": 0,
+      "source_payload_raw": 263362,
+      "source_payload_compressed": 263426,
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "L",
+      "decode": {
+        "mode": "dpr_jpeg_G_channel",
+        "g_min": 200,
+        "g_max": 255,
+        "g_mean": 224.33
+      },
+      "bytes": 374670,
+      "sha256": "c998f84ad71926edf0693e09540abb9fc7f2be3bc9462fde573bccd3ba1ddcb9",
+      "elapsed_s": 0.32
+    },
+    {
+      "out": "T_OpeningArt_BranchA_D",
+      "file": "SourceAssets/Textures/T_OpeningArt_BranchA_D.png",
+      "kind": "D",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pcsvQ/T_Tree_Branch_pcsvQ_D.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_UEDELTA",
+      "source_payload_method": 3,
+      "source_payload_raw": 16777216,
+      "source_payload_compressed": 9779414,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "bgra8_to_rgb_box",
+        "stats_mean": [
+          101.18,
+          100.43,
+          100.07
+        ]
+      },
+      "bytes": 9062753,
+      "sha256": "7af2613f0db0ffca441050cc15a83148c2cb2403356eadf87696f5a5cbcb9a69",
+      "elapsed_s": 1.2
+    },
+    {
+      "out": "T_OpeningArt_BranchA_N",
+      "file": "SourceAssets/Textures/T_OpeningArt_BranchA_N.png",
+      "kind": "N",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pcsvQ/T_Tree_Branch_pcsvQ_N.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 33554432,
+      "source_payload_compressed": 14110502,
+      "output_size": [
+        2048,
+        2048
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_normal_vector_box_normalize",
+        "vector_mean": [
+          -0.017100000753998756,
+          -0.01590000092983246,
+          0.9939000010490417
+        ],
+        "z_mean": 0.9867,
+        "stats_mean": [
+          125.34,
+          125.48,
+          253.35
+        ]
+      },
+      "bytes": 6431168,
+      "sha256": "dc66176d30c21579a8db4a1a450827d4af25a7a4e89676b5153fd33cbe3df8d4",
+      "elapsed_s": 1.94
+    },
+    {
+      "out": "T_OpeningArt_BranchA_R",
+      "file": "SourceAssets/Textures/T_OpeningArt_BranchA_R.png",
+      "kind": "R_DPR",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pcsvQ/T_TreeBranch_pcsvQ_DpR.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_JPEG",
+      "source_payload_method": 0,
+      "source_payload_raw": 301223,
+      "source_payload_compressed": 301287,
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "L",
+      "decode": {
+        "mode": "dpr_jpeg_G_channel",
+        "g_min": 199,
+        "g_max": 255,
+        "g_mean": 226.68
+      },
+      "bytes": 361652,
+      "sha256": "34a9ae058204f6f4ac308971136b1d20eb263f406a8101ed4184a7e53b60a194",
+      "elapsed_s": 0.25
+    },
+    {
+      "out": "T_OpeningArt_BranchB_D",
+      "file": "SourceAssets/Textures/T_OpeningArt_BranchB_D.png",
+      "kind": "D",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pbbau/T_Tree_Branch_pbbau_D.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_UEDELTA",
+      "source_payload_method": 3,
+      "source_payload_raw": 16777216,
+      "source_payload_compressed": 8267691,
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "bgra8_to_rgb_box",
+        "stats_mean": [
+          84.59,
+          83.77,
+          83.15
+        ]
+      },
+      "bytes": 2147699,
+      "sha256": "94c98129006117ca58becf5c3f5044eada41a389ca17c67ff2f3e3508a1811ee",
+      "elapsed_s": 0.62
+    },
+    {
+      "out": "T_OpeningArt_BranchB_N",
+      "file": "SourceAssets/Textures/T_OpeningArt_BranchB_N.png",
+      "kind": "N",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pbbau/T_Tree_Branch_pbbau_N.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 33554432,
+      "source_payload_compressed": 10956131,
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_normal_vector_box_normalize",
+        "vector_mean": [
+          -0.011699999682605267,
+          -0.011500000022351742,
+          0.9970999956130981
+        ],
+        "z_mean": 0.9954,
+        "stats_mean": [
+          126.05,
+          126.08,
+          254.46
+        ]
+      },
+      "bytes": 1251353,
+      "sha256": "578e550d72f8422cbddc2b6ed3650dcf93db748550899bd43e9251c642de3a1b",
+      "elapsed_s": 1.38
+    },
+    {
+      "out": "T_OpeningArt_BranchB_R",
+      "file": "SourceAssets/Textures/T_OpeningArt_BranchB_R.png",
+      "kind": "R_DPR",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pbbau/T_TreeBranch_pbbau_DpR.uasset",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "TSF_BGRA8",
+      "source_compression": "TSCF_JPEG",
+      "source_payload_method": 0,
+      "source_payload_raw": 301211,
+      "source_payload_compressed": 301275,
+      "output_size": [
+        512,
+        512
+      ],
+      "output_mode": "L",
+      "decode": {
+        "mode": "dpr_jpeg_G_channel",
+        "g_min": 202,
+        "g_max": 255,
+        "g_mean": 231.24
+      },
+      "bytes": 97138,
+      "sha256": "4a07abd3bc6240fe452c9390551c6afc3bf64af6092d131e1a7e680a73f68042",
+      "elapsed_s": 0.15
+    },
+    {
+      "out": "T_OpeningArt_Grass_D",
+      "file": "SourceAssets/Textures/T_OpeningArt_Grass_D.png",
+      "kind": "D",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dry_Grass_tbbqejqr/T_Dry_Grass_tbbqejqr_D.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 134217728,
+      "source_payload_compressed": 34281453,
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_linear_to_srgb_box",
+        "linear_mean": [
+          0.8051000237464905,
+          0.6331999897956848,
+          0.34950000047683716
+        ],
+        "stats_mean": [
+          231.42,
+          207.78,
+          158.54
+        ]
+      },
+      "bytes": 633878,
+      "sha256": "801974bf59b5a706c3aa02813e9e3617a2cc0a74ba93f625a686b1fea81b527e",
+      "elapsed_s": 3.77
+    },
+    {
+      "out": "T_OpeningArt_Grass_N",
+      "file": "SourceAssets/Textures/T_OpeningArt_Grass_N.png",
+      "kind": "N",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dry_Grass_tbbqejqr/T_Dry_Grass_tbbqejqr_N.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 134217728,
+      "source_payload_compressed": 42439510,
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "RGB",
+      "decode": {
+        "mode": "rgba16f_normal_vector_box_normalize",
+        "vector_mean": [
+          0.03099999949336052,
+          -0.028599999845027924,
+          0.8959000110626221
+        ],
+        "z_mean": 0.8947,
+        "stats_mean": [
+          131.46,
+          123.85,
+          241.58
+        ]
+      },
+      "bytes": 958853,
+      "sha256": "08eda9976a88c6c5708c20587f84da1343ac082bb9c3fa05e00edc08e1e0c4ac",
+      "elapsed_s": 3.86
+    },
+    {
+      "out": "T_OpeningArt_Grass_R",
+      "file": "SourceAssets/Textures/T_OpeningArt_Grass_R.png",
+      "kind": "R_ART",
+      "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dry_Grass_tbbqejqr/T_DryGrass_tbbqejqr_ART.uasset",
+      "source_size": [
+        4096,
+        4096
+      ],
+      "source_format": "TSF_RGBA16F",
+      "source_compression": "TSCF_None",
+      "source_payload_method": 3,
+      "source_payload_raw": 134217728,
+      "source_payload_compressed": 26984562,
+      "output_size": [
+        512,
+        512
+      ],
+      "output_mode": "L",
+      "decode": {
+        "mode": "art_rgba16f_G_channel",
+        "stats_mean": 203.03
+      },
+      "bytes": 77104,
+      "sha256": "bf573a809bd64695bc84206beff5594aa947734c829d1cf7e0ce4ae2bed89a66",
+      "elapsed_s": 1.77
+    },
+    {
+      "out": "T_OpeningArt_Crate_R",
+      "file": "SourceAssets/Textures/T_OpeningArt_Crate_R.png",
+      "kind": "R_DERIVED",
+      "source_asset": "derived from T_OpeningArt_Crate_D.png luminance (original scan albedo)",
+      "source_size": [
+        2048,
+        2048
+      ],
+      "source_format": "sRGB albedo luminance",
+      "source_compression": "n/a",
+      "source_payload_method": "n/a",
+      "source_payload_raw": 0,
+      "source_payload_compressed": 0,
+      "output_size": [
+        1024,
+        1024
+      ],
+      "output_mode": "L",
+      "decode": {
+        "mode": "albedo_luma_derived_roughness",
+        "formula": "clamp(0.95 - 0.20*luma, 0.70, 0.97)",
+        "stats_mean": 226.64
+      },
+      "bytes": 372920,
+      "sha256": "8373841bb7b8b33577c7193449da53438e67ded87c48ac09a4b2e34b76fc0027",
+      "elapsed_s": 0.0,
+      "derived_from": "T_OpeningArt_Crate_D.png"
+    }
+  ],
+  "total_bytes": 69206251
+}

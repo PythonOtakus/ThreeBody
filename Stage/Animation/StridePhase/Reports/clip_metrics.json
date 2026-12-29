@@ -1,0 +1,3962 @@
+{
+  "kind": "stridephase_clip_metrics",
+  "utc": "2026-12-22T09:25:09Z",
+  "corpus": {
+    "base_evidence": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\raw_motion_evidence.json",
+    "sources": [
+      {
+        "path": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\raw_motion_evidence.json",
+        "kind": "evidence",
+        "clips_added": 20,
+        "override": true
+      }
+    ]
+  },
+  "geometry_params": {
+    "height_thresh_cm": 4.0,
+    "backward_frac": 0.2
+  },
+  "clips": {
+    "LookAtPOI_test_crouch_loop": {
+      "id": "LookAtPOI_test_crouch_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_crouch_loop",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 3.7,
+      "frames": 111,
+      "fps": 30.0,
+      "curves": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "has_contact_curves": false,
+      "motion_class": "locomotion_loop",
+      "is_loop": true,
+      "root_motion": {
+        "root_speed_cm_s": 232.44,
+        "path_xy_cm": 860.026,
+        "net_xy_cm": 860.026,
+        "root_dir_xy": [
+          0.0,
+          1.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": 232.44,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [
+          0.9167,
+          1.8167,
+          2.75,
+          3.6833
+        ],
+        "r": [
+          0.45,
+          1.3833,
+          2.2718,
+          3.2167
+        ]
+      },
+      "strike_counts": {
+        "l": 4,
+        "r": 4
+      },
+      "strike_sources": {
+        "l": "geometry:ball_height_4cm+backward_0.2",
+        "r": "geometry:ball_height_4cm+backward_0.2"
+      },
+      "cycles": 4,
+      "period_sec": 0.925,
+      "period_cv": 0.0199,
+      "cadence_steps_per_min": 129.73,
+      "stride_length_cm": 215.01,
+      "step_length_cm": 107.5,
+      "lr_offset_sec": 0.4667,
+      "lr_offset_frac": 0.5045,
+      "start_phase_from_L": 0.0225,
+      "contact_duty": {
+        "l": 0.3839,
+        "r": 0.4821
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            0.3333
+          ],
+          [
+            0.9333,
+            1.2333
+          ],
+          [
+            1.8333,
+            2.1333
+          ],
+          [
+            2.7667,
+            3.1
+          ],
+          [
+            3.7,
+            3.7
+          ]
+        ],
+        "r": [
+          [
+            0.4667,
+            0.9
+          ],
+          [
+            1.4,
+            1.8
+          ],
+          [
+            2.3,
+            2.7
+          ],
+          [
+            3.2333,
+            3.6667
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 34,
+            "method": "interior_central_diff",
+            "vx": 6.551,
+            "vy": -171.87,
+            "back_speed_cm_s": 171.87,
+            "back_speed_sd_cm_s": 22.455,
+            "speed_mag_cm_s": 172.295,
+            "lateral_mean_cm_s": -6.551,
+            "lateral_rms_cm_s": 12.19,
+            "along_residual_cm_s": 60.57,
+            "residual_natural_cm_s": 61.784,
+            "stance_root_ratio": 0.7394
+          },
+          "ball": {
+            "n": 34,
+            "method": "interior_central_diff",
+            "vx": 4.954,
+            "vy": -198.37,
+            "back_speed_cm_s": 198.37,
+            "back_speed_sd_cm_s": 23.344,
+            "speed_mag_cm_s": 198.504,
+            "lateral_mean_cm_s": -4.954,
+            "lateral_rms_cm_s": 7.32,
+            "along_residual_cm_s": 34.07,
+            "residual_natural_cm_s": 34.848,
+            "stance_root_ratio": 0.8534
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 46,
+            "method": "interior_central_diff",
+            "vx": 2.272,
+            "vy": -180.945,
+            "back_speed_cm_s": 180.945,
+            "back_speed_sd_cm_s": 28.226,
+            "speed_mag_cm_s": 182.047,
+            "lateral_mean_cm_s": -2.272,
+            "lateral_rms_cm_s": 19.341,
+            "along_residual_cm_s": 51.495,
+            "residual_natural_cm_s": 55.007,
+            "stance_root_ratio": 0.7785
+          },
+          "ball": {
+            "n": 46,
+            "method": "interior_central_diff",
+            "vx": 4.068,
+            "vy": -207.839,
+            "back_speed_cm_s": 207.839,
+            "back_speed_sd_cm_s": 22.82,
+            "speed_mag_cm_s": 208.128,
+            "lateral_mean_cm_s": -4.068,
+            "lateral_rms_cm_s": 10.91,
+            "along_residual_cm_s": 24.601,
+            "residual_natural_cm_s": 26.911,
+            "stance_root_ratio": 0.8942
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 80,
+          "vx": 4.091,
+          "vy": -177.088,
+          "back_speed_cm_s": 177.088,
+          "lateral_rms_cm_s": 16.681,
+          "along_residual_cm_s": 55.352,
+          "residual_natural_cm_s": 58.395,
+          "stance_root_ratio": 0.7619
+        },
+        "ball": {
+          "n": 80,
+          "vx": 4.445,
+          "vy": -203.815,
+          "back_speed_cm_s": 203.815,
+          "lateral_rms_cm_s": 9.551,
+          "along_residual_cm_s": 28.625,
+          "residual_natural_cm_s": 30.88,
+          "stance_root_ratio": 0.8768
+        }
+      },
+      "markers": [
+        {
+          "name": "R_Foot",
+          "time": 0.45,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.9167,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.3833,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.8167,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.2718,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.75,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "R_Foot",
+          "time": 3.2167,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 3.6833,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        }
+      ],
+      "marker_pattern_ok": true,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 14.2762,
+        "foot_l_loop_seam_cm": 27.4251,
+        "foot_r_loop_seam_cm": 24.4891
+      },
+      "pelvis_height_avg_cm": 69.42,
+      "pelvis_height_min_cm": 60.6907,
+      "pelvis_height_max_cm": 80.2118,
+      "issues": [],
+      "samples_count": 112
+    },
+    "LookAtPOI_test_relaxed_gesture_agree_v2": {
+      "id": "LookAtPOI_test_relaxed_gesture_agree_v2",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_agree_v2",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_agree_v2",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 10.8,
+      "frames": 324,
+      "fps": 30.0,
+      "curves": [
+        "DisableFaceOverride",
+        "LookAtPOI_eyes_limit_h_neg",
+        "LookAtPOI_eyes_limit_h_pos",
+        "LookAtPOI_eyes_limit_v_neg",
+        "LookAtPOI_eyes_limit_v_pos",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v",
+        "lookatpoi_LArm_limit_h_neg",
+        "lookatpoi_LArm_limit_h_pos",
+        "lookatpoi_LArm_limit_v_neg",
+        "lookatpoi_LArm_limit_v_pos",
+        "lookatpoi_LArm_override",
+        "lookatpoi_LArm_weight",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_override",
+        "lookatpoi_hips_limit_h_neg",
+        "lookatpoi_hips_limit_h_pos",
+        "lookatpoi_hips_limit_v_neg",
+        "lookatpoi_hips_override",
+        "lookatpoi_torso_limit_h_pos",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_override"
+      ],
+      "has_contact_curves": false,
+      "motion_class": "stationary",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 0.0,
+        "path_xy_cm": 0.0,
+        "net_xy_cm": 0.0,
+        "root_dir_xy": [
+          0.0,
+          0.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": null,
+      "natural_speed_source": "no_usable_speed",
+      "strikes": {
+        "l": [],
+        "r": []
+      },
+      "strike_counts": {
+        "l": 0,
+        "r": 0
+      },
+      "strike_sources": {
+        "l": "stationary_assumed_grounded",
+        "r": "stationary_assumed_grounded"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            10.8
+          ]
+        ],
+        "r": [
+          [
+            0.0,
+            10.8
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 0.0,
+        "foot_l_loop_seam_cm": 0.0001,
+        "foot_r_loop_seam_cm": 0.0001
+      },
+      "pelvis_height_avg_cm": 90.597,
+      "pelvis_height_min_cm": 90.0469,
+      "pelvis_height_max_cm": 91.2866,
+      "issues": [],
+      "samples_count": 325
+    },
+    "LookAtPOI_test_relaxed_gesture_come_on_in": {
+      "id": "LookAtPOI_test_relaxed_gesture_come_on_in",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_come_on_in",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_come_on_in",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 5.8,
+      "frames": 174,
+      "fps": 30.0,
+      "curves": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v",
+        "lookatpoi_RArm_limit_h_neg",
+        "lookatpoi_RArm_limit_h_pos",
+        "lookatpoi_RArm_limit_v_neg",
+        "lookatpoi_RArm_limit_v_pos",
+        "lookatpoi_RArm_override",
+        "lookatpoi_RArm_weight",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_override",
+        "lookatpoi_torso_limit_h_neg",
+        "lookatpoi_torso_limit_h_pos",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_override"
+      ],
+      "has_contact_curves": false,
+      "motion_class": "stationary",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 0.0,
+        "path_xy_cm": 0.0,
+        "net_xy_cm": 0.0,
+        "root_dir_xy": [
+          0.0,
+          0.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": null,
+      "natural_speed_source": "no_usable_speed",
+      "strikes": {
+        "l": [],
+        "r": []
+      },
+      "strike_counts": {
+        "l": 0,
+        "r": 0
+      },
+      "strike_sources": {
+        "l": "stationary_assumed_grounded",
+        "r": "stationary_assumed_grounded"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            5.8
+          ]
+        ],
+        "r": [
+          [
+            0.0,
+            5.8
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 0.0029,
+        "foot_l_loop_seam_cm": 0.0436,
+        "foot_r_loop_seam_cm": 0.0032
+      },
+      "pelvis_height_avg_cm": 90.748,
+      "pelvis_height_min_cm": 87.5426,
+      "pelvis_height_max_cm": 92.1502,
+      "issues": [],
+      "samples_count": 175
+    },
+    "LookAtPOI_test_relaxed_gesture_disagree_v2": {
+      "id": "LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 7.23333,
+      "frames": 217,
+      "fps": 30.0,
+      "curves": [
+        "disablefaceoverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v",
+        "lookatpoi_LArm_limit_h_neg",
+        "lookatpoi_LArm_limit_h_pos",
+        "lookatpoi_LArm_limit_v_neg",
+        "lookatpoi_LArm_limit_v_pos",
+        "lookatpoi_LArm_override",
+        "lookatpoi_LArm_weight",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_override",
+        "lookatpoi_hips_limit_h_neg",
+        "lookatpoi_hips_limit_h_pos",
+        "lookatpoi_hips_limit_v_neg",
+        "lookatpoi_hips_override",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_override"
+      ],
+      "has_contact_curves": false,
+      "motion_class": "stationary",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 0.0,
+        "path_xy_cm": 0.0,
+        "net_xy_cm": 0.0,
+        "root_dir_xy": [
+          0.0,
+          0.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": null,
+      "natural_speed_source": "no_usable_speed",
+      "strikes": {
+        "l": [],
+        "r": []
+      },
+      "strike_counts": {
+        "l": 0,
+        "r": 0
+      },
+      "strike_sources": {
+        "l": "stationary_assumed_grounded",
+        "r": "stationary_assumed_grounded"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            7.2333
+          ]
+        ],
+        "r": [
+          [
+            0.0,
+            7.2333
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 0.0001,
+        "foot_l_loop_seam_cm": 0.0001,
+        "foot_r_loop_seam_cm": 0.0001
+      },
+      "pelvis_height_avg_cm": 90.535,
+      "pelvis_height_min_cm": 87.9148,
+      "pelvis_height_max_cm": 92.2465,
+      "issues": [],
+      "samples_count": 218
+    },
+    "LookAtPOI_test_relaxed_idle_loop": {
+      "id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_idle_loop",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 11.66667,
+      "frames": 350,
+      "fps": 30.0,
+      "curves": [
+        "disablefaceoverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "has_contact_curves": false,
+      "motion_class": "stationary",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 0.0,
+        "path_xy_cm": 0.0,
+        "net_xy_cm": 0.0,
+        "root_dir_xy": [
+          0.0,
+          0.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": null,
+      "natural_speed_source": "no_usable_speed",
+      "strikes": {
+        "l": [],
+        "r": []
+      },
+      "strike_counts": {
+        "l": 0,
+        "r": 0
+      },
+      "strike_sources": {
+        "l": "stationary_assumed_grounded",
+        "r": "stationary_assumed_grounded"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            11.6667
+          ]
+        ],
+        "r": [
+          [
+            0.0,
+            11.6667
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 0.0,
+        "foot_l_loop_seam_cm": 0.0,
+        "foot_r_loop_seam_cm": 0.0
+      },
+      "pelvis_height_avg_cm": 90.388,
+      "pelvis_height_min_cm": 89.4262,
+      "pelvis_height_max_cm": 91.6317,
+      "issues": [],
+      "samples_count": 351
+    },
+    "LookAtPOI_test_sprint_loop": {
+      "id": "LookAtPOI_test_sprint_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_sprint_loop",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 2.0,
+      "frames": 60,
+      "fps": 30.0,
+      "curves": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "has_contact_curves": false,
+      "motion_class": "locomotion_loop",
+      "is_loop": true,
+      "root_motion": {
+        "root_speed_cm_s": 723.14,
+        "path_xy_cm": 1446.27,
+        "net_xy_cm": 1446.27,
+        "root_dir_xy": [
+          0.0,
+          1.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": 723.14,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [
+          0.4757,
+          1.0051,
+          1.4716,
+          1.9694
+        ],
+        "r": [
+          0.2223,
+          0.7325,
+          1.2471,
+          1.7592
+        ]
+      },
+      "strike_counts": {
+        "l": 4,
+        "r": 4
+      },
+      "strike_sources": {
+        "l": "geometry:ball_height_4cm+backward_0.2",
+        "r": "geometry:ball_height_4cm+backward_0.2"
+      },
+      "cycles": 4,
+      "period_sec": 0.5,
+      "period_cv": 0.0439,
+      "cadence_steps_per_min": 240.0,
+      "stride_length_cm": 361.57,
+      "step_length_cm": 180.78,
+      "lr_offset_sec": 0.2568,
+      "lr_offset_frac": 0.5136,
+      "start_phase_from_L": 0.0393,
+      "contact_duty": {
+        "l": 0.1803,
+        "r": 0.1803
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            0.0667
+          ],
+          [
+            0.5,
+            0.5667
+          ],
+          [
+            1.0333,
+            1.0667
+          ],
+          [
+            1.5,
+            1.5333
+          ],
+          [
+            2.0,
+            2.0
+          ]
+        ],
+        "r": [
+          [
+            0.2333,
+            0.3333
+          ],
+          [
+            0.7333,
+            0.8333
+          ],
+          [
+            1.2667,
+            1.3
+          ],
+          [
+            1.7667,
+            1.7667
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 2,
+            "method": "interior_central_diff",
+            "vx": -33.001,
+            "vy": -634.942,
+            "back_speed_cm_s": 634.942,
+            "back_speed_sd_cm_s": 1.945,
+            "speed_mag_cm_s": 635.989,
+            "lateral_mean_cm_s": 33.001,
+            "lateral_rms_cm_s": 36.45,
+            "along_residual_cm_s": 88.198,
+            "residual_natural_cm_s": 95.434,
+            "stance_root_ratio": 0.878
+          },
+          "ball": {
+            "n": 2,
+            "method": "interior_central_diff",
+            "vx": -33.165,
+            "vy": -703.038,
+            "back_speed_cm_s": 703.038,
+            "back_speed_sd_cm_s": 3.604,
+            "speed_mag_cm_s": 703.927,
+            "lateral_mean_cm_s": 33.165,
+            "lateral_rms_cm_s": 35.419,
+            "along_residual_cm_s": 20.102,
+            "residual_natural_cm_s": 40.726,
+            "stance_root_ratio": 0.9722
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 4,
+            "method": "interior_central_diff",
+            "vx": 49.79,
+            "vy": -556.501,
+            "back_speed_cm_s": 556.501,
+            "back_speed_sd_cm_s": 55.503,
+            "speed_mag_cm_s": 559.702,
+            "lateral_mean_cm_s": -49.79,
+            "lateral_rms_cm_s": 57.273,
+            "along_residual_cm_s": 166.639,
+            "residual_natural_cm_s": 176.206,
+            "stance_root_ratio": 0.7696
+          },
+          "ball": {
+            "n": 4,
+            "method": "interior_central_diff",
+            "vx": 39.399,
+            "vy": -624.697,
+            "back_speed_cm_s": 624.697,
+            "back_speed_sd_cm_s": 59.037,
+            "speed_mag_cm_s": 626.415,
+            "lateral_mean_cm_s": -39.399,
+            "lateral_rms_cm_s": 44.378,
+            "along_residual_cm_s": 98.443,
+            "residual_natural_cm_s": 107.983,
+            "stance_root_ratio": 0.8639
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 6,
+          "vx": 22.193,
+          "vy": -582.648,
+          "back_speed_cm_s": 582.648,
+          "lateral_rms_cm_s": 51.28,
+          "along_residual_cm_s": 140.492,
+          "residual_natural_cm_s": 135.82,
+          "stance_root_ratio": 0.8057
+        },
+        "ball": {
+          "n": 6,
+          "vx": 15.211,
+          "vy": -650.811,
+          "back_speed_cm_s": 650.811,
+          "lateral_rms_cm_s": 41.607,
+          "along_residual_cm_s": 72.329,
+          "residual_natural_cm_s": 74.355,
+          "stance_root_ratio": 0.9
+        }
+      },
+      "markers": [
+        {
+          "name": "R_Foot",
+          "time": 0.2223,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.4757,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "R_Foot",
+          "time": 0.7325,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.0051,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.2471,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.4716,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.7592,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.9694,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        }
+      ],
+      "marker_pattern_ok": true,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 25.6941,
+        "foot_l_loop_seam_cm": 44.4523,
+        "foot_r_loop_seam_cm": 45.1616
+      },
+      "pelvis_height_avg_cm": 87.623,
+      "pelvis_height_min_cm": 78.9142,
+      "pelvis_height_max_cm": 97.4487,
+      "issues": [],
+      "samples_count": 61
+    },
+    "LookAtPOI_test_walk_loop": {
+      "id": "LookAtPOI_test_walk_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_walk_loop",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 4.1,
+      "frames": 123,
+      "fps": 30.0,
+      "curves": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "has_contact_curves": false,
+      "motion_class": "locomotion_loop",
+      "is_loop": true,
+      "root_motion": {
+        "root_speed_cm_s": 170.45,
+        "path_xy_cm": 698.859,
+        "net_xy_cm": 698.859,
+        "root_dir_xy": [
+          0.0,
+          1.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": 170.45,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [
+          1.0034,
+          2.0167,
+          3.0028,
+          4.0833
+        ],
+        "r": [
+          0.4833,
+          1.5167,
+          2.5167,
+          3.5437
+        ]
+      },
+      "strike_counts": {
+        "l": 4,
+        "r": 4
+      },
+      "strike_sources": {
+        "l": "geometry:ball_height_4cm+backward_0.2",
+        "r": "geometry:ball_height_4cm+backward_0.2"
+      },
+      "cycles": 4,
+      "period_sec": 1.025,
+      "period_cv": 0.026,
+      "cadence_steps_per_min": 117.07,
+      "stride_length_cm": 174.71,
+      "step_length_cm": 87.36,
+      "lr_offset_sec": 0.5133,
+      "lr_offset_frac": 0.5008,
+      "start_phase_from_L": 0.035,
+      "contact_duty": {
+        "l": 0.5081,
+        "r": 0.4758
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            1.0333,
+            1.5
+          ],
+          [
+            2.0333,
+            2.5
+          ],
+          [
+            3.0333,
+            3.5333
+          ],
+          [
+            4.1,
+            4.1
+          ]
+        ],
+        "r": [
+          [
+            0.5,
+            0.9333
+          ],
+          [
+            1.5333,
+            2.0
+          ],
+          [
+            2.5333,
+            3.0
+          ],
+          [
+            3.5667,
+            4.0333
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 54,
+            "method": "interior_central_diff",
+            "vx": -1.014,
+            "vy": -147.247,
+            "back_speed_cm_s": 147.247,
+            "back_speed_sd_cm_s": 16.964,
+            "speed_mag_cm_s": 147.372,
+            "lateral_mean_cm_s": 1.014,
+            "lateral_rms_cm_s": 6.038,
+            "along_residual_cm_s": 23.203,
+            "residual_natural_cm_s": 23.976,
+            "stance_root_ratio": 0.8639
+          },
+          "ball": {
+            "n": 54,
+            "method": "interior_central_diff",
+            "vx": -0.575,
+            "vy": -159.481,
+            "back_speed_cm_s": 159.481,
+            "back_speed_sd_cm_s": 15.797,
+            "speed_mag_cm_s": 159.7,
+            "lateral_mean_cm_s": 0.575,
+            "lateral_rms_cm_s": 7.968,
+            "along_residual_cm_s": 10.969,
+            "residual_natural_cm_s": 13.558,
+            "stance_root_ratio": 0.9356
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 51,
+            "method": "interior_central_diff",
+            "vx": 3.007,
+            "vy": -148.019,
+            "back_speed_cm_s": 148.019,
+            "back_speed_sd_cm_s": 20.189,
+            "speed_mag_cm_s": 148.431,
+            "lateral_mean_cm_s": -3.007,
+            "lateral_rms_cm_s": 10.529,
+            "along_residual_cm_s": 22.431,
+            "residual_natural_cm_s": 24.78,
+            "stance_root_ratio": 0.8684
+          },
+          "ball": {
+            "n": 51,
+            "method": "interior_central_diff",
+            "vx": 3.357,
+            "vy": -160.234,
+            "back_speed_cm_s": 160.234,
+            "back_speed_sd_cm_s": 17.704,
+            "speed_mag_cm_s": 160.716,
+            "lateral_mean_cm_s": -3.357,
+            "lateral_rms_cm_s": 11.529,
+            "along_residual_cm_s": 10.216,
+            "residual_natural_cm_s": 15.405,
+            "stance_root_ratio": 0.9401
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 105,
+          "vx": 0.939,
+          "vy": -147.622,
+          "back_speed_cm_s": 147.622,
+          "lateral_rms_cm_s": 8.52,
+          "along_residual_cm_s": 22.828,
+          "residual_natural_cm_s": 24.378,
+          "stance_root_ratio": 0.8661
+        },
+        "ball": {
+          "n": 105,
+          "vx": 1.335,
+          "vy": -159.847,
+          "back_speed_cm_s": 159.847,
+          "lateral_rms_cm_s": 9.86,
+          "along_residual_cm_s": 10.603,
+          "residual_natural_cm_s": 14.482,
+          "stance_root_ratio": 0.9378
+        }
+      },
+      "markers": [
+        {
+          "name": "R_Foot",
+          "time": 0.4833,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.0034,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.5167,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.0167,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.5167,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 3.0028,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "R_Foot",
+          "time": 3.5437,
+          "side": "r",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        },
+        {
+          "name": "L_Foot",
+          "time": 4.0833,
+          "side": "l",
+          "source": "geometry:ball_height_4cm+backward_0.2"
+        }
+      ],
+      "marker_pattern_ok": true,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 10.5152,
+        "foot_l_loop_seam_cm": 22.4325,
+        "foot_r_loop_seam_cm": 20.8414
+      },
+      "pelvis_height_avg_cm": 87.991,
+      "pelvis_height_min_cm": 80.859,
+      "pelvis_height_max_cm": 94.4794,
+      "issues": [],
+      "samples_count": 124
+    },
+    "M_Neutral_Slide_FootOut_Into_Lfoot": {
+      "id": "M_Neutral_Slide_FootOut_Into_Lfoot",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Into_Lfoot",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Into_Lfoot",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 6.06667,
+      "frames": 182,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "nonperiodic_motion",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 471.4,
+        "path_xy_cm": 2859.828,
+        "net_xy_cm": 2859.828,
+        "root_dir_xy": [
+          0.0,
+          1.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": 471.4,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [
+          0.5878
+        ],
+        "r": [
+          0.2878
+        ]
+      },
+      "strike_counts": {
+        "l": 1,
+        "r": 1
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 0.0219,
+        "r": 0.0164
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            0.0333
+          ],
+          [
+            0.6,
+            0.6333
+          ]
+        ],
+        "r": [
+          [
+            0.3,
+            0.3667
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 2,
+            "method": "consecutive_contact_diff",
+            "vx": 30.72,
+            "vy": -426.466,
+            "back_speed_cm_s": 426.466,
+            "back_speed_sd_cm_s": 2.175,
+            "speed_mag_cm_s": 427.852,
+            "lateral_mean_cm_s": -30.72,
+            "lateral_rms_cm_s": 34.36,
+            "along_residual_cm_s": 44.934,
+            "residual_natural_cm_s": 56.566,
+            "stance_root_ratio": 0.9047
+          },
+          "ball": {
+            "n": 2,
+            "method": "consecutive_contact_diff",
+            "vx": 26.101,
+            "vy": -472.711,
+            "back_speed_cm_s": 472.711,
+            "back_speed_sd_cm_s": 2.84,
+            "speed_mag_cm_s": 473.625,
+            "lateral_mean_cm_s": -26.101,
+            "lateral_rms_cm_s": 29.35,
+            "along_residual_cm_s": -1.311,
+            "residual_natural_cm_s": 29.379,
+            "stance_root_ratio": 1.0028
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 1,
+            "method": "interior_central_diff",
+            "vx": -12.265,
+            "vy": -420.94,
+            "back_speed_cm_s": 420.94,
+            "back_speed_sd_cm_s": 0.0,
+            "speed_mag_cm_s": 421.119,
+            "lateral_mean_cm_s": 12.265,
+            "lateral_rms_cm_s": 12.265,
+            "along_residual_cm_s": 50.46,
+            "residual_natural_cm_s": 51.929,
+            "stance_root_ratio": 0.893
+          },
+          "ball": {
+            "n": 1,
+            "method": "interior_central_diff",
+            "vx": -5.118,
+            "vy": -469.939,
+            "back_speed_cm_s": 469.939,
+            "back_speed_sd_cm_s": 0.0,
+            "speed_mag_cm_s": 469.966,
+            "lateral_mean_cm_s": 5.118,
+            "lateral_rms_cm_s": 5.118,
+            "along_residual_cm_s": 1.461,
+            "residual_natural_cm_s": 5.322,
+            "stance_root_ratio": 0.9969
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 3,
+          "vx": 16.392,
+          "vy": -424.624,
+          "back_speed_cm_s": 424.624,
+          "lateral_rms_cm_s": 28.935,
+          "along_residual_cm_s": 46.776,
+          "residual_natural_cm_s": 54.248,
+          "stance_root_ratio": 0.9008
+        },
+        "ball": {
+          "n": 3,
+          "vx": 15.695,
+          "vy": -471.787,
+          "back_speed_cm_s": 471.787,
+          "lateral_rms_cm_s": 24.146,
+          "along_residual_cm_s": -0.387,
+          "residual_natural_cm_s": 17.351,
+          "stance_root_ratio": 1.0008
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {
+        "l": {
+          "duty": 0.0273,
+          "intervals_sec": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5333,
+              0.6333
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        },
+        "r": {
+          "duty": 0.0,
+          "intervals_sec": [],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        }
+      },
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 78.5778,
+        "foot_l_loop_seam_cm": 20.4259,
+        "foot_r_loop_seam_cm": 81.4052
+      },
+      "pelvis_height_avg_cm": 34.489,
+      "pelvis_height_min_cm": 19.4315,
+      "pelvis_height_max_cm": 88.1467,
+      "issues": [
+        "unequal_or_insufficient_strikes(L=1,R=1)"
+      ],
+      "samples_count": 183
+    },
+    "M_Neutral_Slide_FootOut_Loop": {
+      "id": "M_Neutral_Slide_FootOut_Loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Loop",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 10.0,
+      "frames": 300,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "nonperiodic_motion",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 464.87,
+        "path_xy_cm": 4648.727,
+        "net_xy_cm": 4648.727,
+        "root_dir_xy": [
+          0.0,
+          1.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": 464.87,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [],
+        "r": []
+      },
+      "strike_counts": {
+        "l": 0,
+        "r": 0
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "stance_intervals_sec": {
+        "l": [],
+        "r": []
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {
+        "l": {
+          "duty": 0.0,
+          "intervals_sec": [],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        },
+        "r": {
+          "duty": 0.0,
+          "intervals_sec": [],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        }
+      },
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 125.0392,
+        "foot_l_loop_seam_cm": 145.6773,
+        "foot_r_loop_seam_cm": 139.8913
+      },
+      "pelvis_height_avg_cm": 28.319,
+      "pelvis_height_min_cm": 23.0117,
+      "pelvis_height_max_cm": 31.3726,
+      "issues": [],
+      "samples_count": 301
+    },
+    "M_Neutral_Slide_FootOut_Out_Idle_Stand": {
+      "id": "M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 6.0,
+      "frames": 180,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "nonperiodic_motion",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 38.74,
+        "path_xy_cm": 232.436,
+        "net_xy_cm": 232.436,
+        "root_dir_xy": [
+          0.0,
+          1.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": 38.74,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [
+          0.4788
+        ],
+        "r": [
+          0.8212
+        ]
+      },
+      "strike_counts": {
+        "l": 1,
+        "r": 1
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 0.9171,
+        "r": 0.8619
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.5,
+            6.0
+          ]
+        ],
+        "r": [
+          [
+            0.8333,
+            6.0
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 164,
+            "method": "interior_central_diff",
+            "vx": 0.241,
+            "vy": -1.925,
+            "back_speed_cm_s": 1.925,
+            "back_speed_sd_cm_s": 10.993,
+            "speed_mag_cm_s": 3.13,
+            "lateral_mean_cm_s": -0.241,
+            "lateral_rms_cm_s": 3.533,
+            "along_residual_cm_s": 36.815,
+            "residual_natural_cm_s": 36.984,
+            "stance_root_ratio": 0.0497
+          },
+          "ball": {
+            "n": 164,
+            "method": "interior_central_diff",
+            "vx": -0.107,
+            "vy": -2.19,
+            "back_speed_cm_s": 2.19,
+            "back_speed_sd_cm_s": 12.029,
+            "speed_mag_cm_s": 3.187,
+            "lateral_mean_cm_s": 0.107,
+            "lateral_rms_cm_s": 3.351,
+            "along_residual_cm_s": 36.55,
+            "residual_natural_cm_s": 36.703,
+            "stance_root_ratio": 0.0565
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 154,
+            "method": "interior_central_diff",
+            "vx": 0.323,
+            "vy": -0.069,
+            "back_speed_cm_s": 0.069,
+            "back_speed_sd_cm_s": 1.06,
+            "speed_mag_cm_s": 0.629,
+            "lateral_mean_cm_s": -0.323,
+            "lateral_rms_cm_s": 1.806,
+            "along_residual_cm_s": 38.671,
+            "residual_natural_cm_s": 38.713,
+            "stance_root_ratio": 0.0018
+          },
+          "ball": {
+            "n": 154,
+            "method": "interior_central_diff",
+            "vx": 0.212,
+            "vy": 0.006,
+            "back_speed_cm_s": -0.006,
+            "back_speed_sd_cm_s": 0.523,
+            "speed_mag_cm_s": 0.51,
+            "lateral_mean_cm_s": -0.212,
+            "lateral_rms_cm_s": 1.437,
+            "along_residual_cm_s": 38.746,
+            "residual_natural_cm_s": 38.773,
+            "stance_root_ratio": -0.0002
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 318,
+          "vx": 0.281,
+          "vy": -1.026,
+          "back_speed_cm_s": 1.026,
+          "lateral_rms_cm_s": 2.831,
+          "along_residual_cm_s": 37.714,
+          "residual_natural_cm_s": 37.849,
+          "stance_root_ratio": 0.0265
+        },
+        "ball": {
+          "n": 318,
+          "vx": 0.047,
+          "vy": -1.127,
+          "back_speed_cm_s": 1.127,
+          "lateral_rms_cm_s": 2.606,
+          "along_residual_cm_s": 37.613,
+          "residual_natural_cm_s": 37.738,
+          "stance_root_ratio": 0.0291
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {
+        "l": {
+          "duty": 0.0773,
+          "intervals_sec": [
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.4,
+              0.7
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        },
+        "r": {
+          "duty": 0.0718,
+          "intervals_sec": [
+            [
+              0.0,
+              0.0333
+            ],
+            [
+              0.1,
+              0.3667
+            ],
+            [
+              0.4333,
+              0.4667
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        }
+      },
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 73.7161,
+        "foot_l_loop_seam_cm": 58.6811,
+        "foot_r_loop_seam_cm": 47.5993
+      },
+      "pelvis_height_avg_cm": 84.06,
+      "pelvis_height_min_cm": 20.5415,
+      "pelvis_height_max_cm": 90.6944,
+      "issues": [
+        "unequal_or_insufficient_strikes(L=1,R=1)"
+      ],
+      "samples_count": 181
+    },
+    "M_Neutral_Stand_Idle_Break_v01": {
+      "id": "M_Neutral_Stand_Idle_Break_v01",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Stand_Idle_Break_v01",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Idle_Break_v01",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 4.73333,
+      "frames": 142,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "stationary",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 0.0,
+        "path_xy_cm": 0.0,
+        "net_xy_cm": 0.0,
+        "root_dir_xy": [
+          0.0,
+          0.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": null,
+      "natural_speed_source": "no_usable_speed",
+      "strikes": {
+        "l": [],
+        "r": []
+      },
+      "strike_counts": {
+        "l": 0,
+        "r": 0
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            4.7333
+          ]
+        ],
+        "r": [
+          [
+            0.0,
+            4.7333
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 0.0,
+        "foot_l_loop_seam_cm": 0.0,
+        "foot_r_loop_seam_cm": 0.0
+      },
+      "pelvis_height_avg_cm": 89.888,
+      "pelvis_height_min_cm": 89.5449,
+      "pelvis_height_max_cm": 90.1961,
+      "issues": [],
+      "samples_count": 143
+    },
+    "M_Neutral_avoid_idle_move_0_6m_F_Rfoot": {
+      "id": "M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Avoidance/M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 2.83333,
+      "frames": 85,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "nonperiodic_motion",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 21.88,
+        "path_xy_cm": 61.983,
+        "net_xy_cm": 61.983,
+        "root_dir_xy": [
+          0.0,
+          1.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": null,
+      "natural_speed_source": "no_usable_speed",
+      "strikes": {
+        "l": [
+          0.8122
+        ],
+        "r": [
+          0.3212,
+          1.1788
+        ]
+      },
+      "strike_counts": {
+        "l": 1,
+        "r": 2
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 0,
+      "period_sec": 1.4167,
+      "period_cv": 0.3946,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 0.8953,
+        "r": 0.814
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            0.5
+          ],
+          [
+            0.8333,
+            2.8333
+          ]
+        ],
+        "r": [
+          [
+            0.0,
+            0.0333
+          ],
+          [
+            0.3333,
+            0.9
+          ],
+          [
+            1.2,
+            2.8333
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 73,
+            "method": "interior_central_diff",
+            "vx": -1.197,
+            "vy": -13.407,
+            "back_speed_cm_s": 13.407,
+            "back_speed_sd_cm_s": 35.203,
+            "speed_mag_cm_s": 16.298,
+            "lateral_mean_cm_s": 1.197,
+            "lateral_rms_cm_s": 5.137,
+            "along_residual_cm_s": 8.473,
+            "residual_natural_cm_s": 9.908,
+            "stance_root_ratio": 0.6128
+          },
+          "ball": {
+            "n": 73,
+            "method": "interior_central_diff",
+            "vx": -0.227,
+            "vy": -17.258,
+            "back_speed_cm_s": 17.258,
+            "back_speed_sd_cm_s": 41.129,
+            "speed_mag_cm_s": 18.799,
+            "lateral_mean_cm_s": 0.227,
+            "lateral_rms_cm_s": 4.326,
+            "along_residual_cm_s": 4.622,
+            "residual_natural_cm_s": 6.33,
+            "stance_root_ratio": 0.7888
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 64,
+            "method": "interior_central_diff",
+            "vx": 2.059,
+            "vy": -7.598,
+            "back_speed_cm_s": 7.598,
+            "back_speed_sd_cm_s": 18.04,
+            "speed_mag_cm_s": 8.839,
+            "lateral_mean_cm_s": -2.059,
+            "lateral_rms_cm_s": 4.336,
+            "along_residual_cm_s": 14.282,
+            "residual_natural_cm_s": 14.926,
+            "stance_root_ratio": 0.3473
+          },
+          "ball": {
+            "n": 64,
+            "method": "interior_central_diff",
+            "vx": 1.286,
+            "vy": -7.223,
+            "back_speed_cm_s": 7.223,
+            "back_speed_sd_cm_s": 19.523,
+            "speed_mag_cm_s": 8.21,
+            "lateral_mean_cm_s": -1.286,
+            "lateral_rms_cm_s": 3.163,
+            "along_residual_cm_s": 14.657,
+            "residual_natural_cm_s": 14.995,
+            "stance_root_ratio": 0.3301
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 137,
+          "vx": 0.324,
+          "vy": -10.693,
+          "back_speed_cm_s": 10.693,
+          "lateral_rms_cm_s": 4.78,
+          "along_residual_cm_s": 11.187,
+          "residual_natural_cm_s": 12.417,
+          "stance_root_ratio": 0.4887
+        },
+        "ball": {
+          "n": 137,
+          "vx": 0.48,
+          "vy": -12.57,
+          "back_speed_cm_s": 12.57,
+          "lateral_rms_cm_s": 3.827,
+          "along_residual_cm_s": 9.31,
+          "residual_natural_cm_s": 10.662,
+          "stance_root_ratio": 0.5745
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {
+        "l": {
+          "duty": 0.093,
+          "intervals_sec": [
+            [
+              0.0,
+              0.1667
+            ],
+            [
+              0.8333,
+              0.8667
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        },
+        "r": {
+          "duty": 0.314,
+          "intervals_sec": [
+            [
+              0.0,
+              0.0667
+            ],
+            [
+              0.3,
+              0.5667
+            ],
+            [
+              0.8333,
+              1.0667
+            ],
+            [
+              1.1667,
+              1.3667
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        }
+      },
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 1.0798,
+        "foot_l_loop_seam_cm": 1.9421,
+        "foot_r_loop_seam_cm": 1.8837
+      },
+      "pelvis_height_avg_cm": 88.983,
+      "pelvis_height_min_cm": 82.3991,
+      "pelvis_height_max_cm": 91.2874,
+      "issues": [
+        "unequal_or_insufficient_strikes(L=1,R=2)"
+      ],
+      "samples_count": 86
+    },
+    "M_Relaxed_Jump_Loop_Fall": {
+      "id": "M_Relaxed_Jump_Loop_Fall",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_Loop_Fall",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 3.33333,
+      "frames": 100,
+      "fps": 30.0,
+      "curves": [],
+      "has_contact_curves": false,
+      "motion_class": "stationary",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 0.0,
+        "path_xy_cm": 0.0,
+        "net_xy_cm": 0.0,
+        "root_dir_xy": [
+          0.0,
+          0.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          -3082.0735,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": null,
+      "natural_speed_source": "no_usable_speed",
+      "strikes": {
+        "l": [],
+        "r": []
+      },
+      "strike_counts": {
+        "l": 0,
+        "r": 0
+      },
+      "strike_sources": {
+        "l": "stationary_assumed_grounded",
+        "r": "stationary_assumed_grounded"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 1.0,
+        "r": 1.0
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            3.3333
+          ]
+        ],
+        "r": [
+          [
+            0.0,
+            3.3333
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 57.5638,
+        "foot_l_loop_seam_cm": 88.6635,
+        "foot_r_loop_seam_cm": 96.0371
+      },
+      "pelvis_height_avg_cm": 96.624,
+      "pelvis_height_min_cm": 75.3723,
+      "pelvis_height_max_cm": 138.2463,
+      "issues": [],
+      "samples_count": 101
+    },
+    "M_Relaxed_Run_Loop_BL": {
+      "id": "M_Relaxed_Run_Loop_BL",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BL",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_BL",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 2.6,
+      "frames": 78,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "locomotion_loop",
+      "is_loop": true,
+      "root_motion": {
+        "root_speed_cm_s": 387.39,
+        "path_xy_cm": 1007.224,
+        "net_xy_cm": 1007.224,
+        "root_dir_xy": [
+          0.70711,
+          -0.70711
+        ],
+        "root_angle_deg_from_fwd_y": 135.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": 387.39,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [
+          0.1122,
+          0.7788,
+          1.4545,
+          2.0455
+        ],
+        "r": [
+          0.4212,
+          1.0545,
+          1.7212,
+          2.3788
+        ]
+      },
+      "strike_counts": {
+        "l": 4,
+        "r": 4
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 4,
+      "period_sec": 0.65,
+      "period_cv": 0.0399,
+      "cadence_steps_per_min": 184.62,
+      "stride_length_cm": 251.8,
+      "step_length_cm": 125.9,
+      "lr_offset_sec": 0.309,
+      "lr_offset_frac": 0.4754,
+      "start_phase_from_L": 0.8112,
+      "contact_duty": {
+        "l": 0.2025,
+        "r": 0.2658
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.1333,
+            0.2333
+          ],
+          [
+            0.8,
+            0.9
+          ],
+          [
+            1.4667,
+            1.5667
+          ],
+          [
+            2.0667,
+            2.1667
+          ]
+        ],
+        "r": [
+          [
+            0.4333,
+            0.5667
+          ],
+          [
+            1.0667,
+            1.2333
+          ],
+          [
+            1.7333,
+            1.8667
+          ],
+          [
+            2.4,
+            2.5333
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 8,
+            "method": "interior_central_diff",
+            "vx": -251.246,
+            "vy": 268.895,
+            "back_speed_cm_s": 367.797,
+            "back_speed_sd_cm_s": 6.409,
+            "speed_mag_cm_s": 368.075,
+            "lateral_mean_cm_s": 12.48,
+            "lateral_rms_cm_s": 14.481,
+            "along_residual_cm_s": 19.593,
+            "residual_natural_cm_s": 24.364,
+            "stance_root_ratio": 0.9494
+          },
+          "ball": {
+            "n": 8,
+            "method": "interior_central_diff",
+            "vx": -271.272,
+            "vy": 286.799,
+            "back_speed_cm_s": 394.617,
+            "back_speed_sd_cm_s": 6.232,
+            "speed_mag_cm_s": 394.779,
+            "lateral_mean_cm_s": 10.98,
+            "lateral_rms_cm_s": 11.387,
+            "along_residual_cm_s": -7.227,
+            "residual_natural_cm_s": 13.487,
+            "stance_root_ratio": 1.0187
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 13,
+            "method": "interior_central_diff",
+            "vx": -265.061,
+            "vy": 241.968,
+            "back_speed_cm_s": 358.525,
+            "back_speed_sd_cm_s": 7.013,
+            "speed_mag_cm_s": 359.106,
+            "lateral_mean_cm_s": -16.329,
+            "lateral_rms_cm_s": 20.541,
+            "along_residual_cm_s": 28.865,
+            "residual_natural_cm_s": 35.428,
+            "stance_root_ratio": 0.9255
+          },
+          "ball": {
+            "n": 13,
+            "method": "interior_central_diff",
+            "vx": -281.219,
+            "vy": 268.156,
+            "back_speed_cm_s": 388.469,
+            "back_speed_sd_cm_s": 8.143,
+            "speed_mag_cm_s": 388.73,
+            "lateral_mean_cm_s": -9.237,
+            "lateral_rms_cm_s": 14.423,
+            "along_residual_cm_s": -1.079,
+            "residual_natural_cm_s": 14.463,
+            "stance_root_ratio": 1.0028
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 21,
+          "vx": -259.798,
+          "vy": 252.226,
+          "back_speed_cm_s": 362.057,
+          "lateral_rms_cm_s": 18.468,
+          "along_residual_cm_s": 25.333,
+          "residual_natural_cm_s": 29.896,
+          "stance_root_ratio": 0.9346
+        },
+        "ball": {
+          "n": 21,
+          "vx": -277.43,
+          "vy": 275.258,
+          "back_speed_cm_s": 390.811,
+          "lateral_rms_cm_s": 13.348,
+          "along_residual_cm_s": -3.421,
+          "residual_natural_cm_s": 13.975,
+          "stance_root_ratio": 1.0088
+        }
+      },
+      "markers": [
+        {
+          "name": "L_Foot",
+          "time": 0.1122,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 0.4212,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.7788,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.0545,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.4545,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.7212,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.0455,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.3788,
+          "side": "r",
+          "source": "curve:contact_r"
+        }
+      ],
+      "marker_pattern_ok": true,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {
+        "l": {
+          "duty": 0.3165,
+          "intervals_sec": [
+            [
+              0.0667,
+              0.2333
+            ],
+            [
+              0.7333,
+              0.9333
+            ],
+            [
+              1.4,
+              1.5667
+            ],
+            [
+              2.0333,
+              2.2
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        },
+        "r": {
+          "duty": 0.0633,
+          "intervals_sec": [
+            [
+              1.8667,
+              1.9
+            ],
+            [
+              2.5,
+              2.5667
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        }
+      },
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 17.0043,
+        "foot_l_loop_seam_cm": 26.9132,
+        "foot_r_loop_seam_cm": 34.1646
+      },
+      "pelvis_height_avg_cm": 90.146,
+      "pelvis_height_min_cm": 82.6582,
+      "pelvis_height_max_cm": 100.643,
+      "issues": [],
+      "samples_count": 79
+    },
+    "M_Relaxed_Run_Loop_BR": {
+      "id": "M_Relaxed_Run_Loop_BR",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BR",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_BR",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 2.6,
+      "frames": 78,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "locomotion_loop",
+      "is_loop": true,
+      "root_motion": {
+        "root_speed_cm_s": 387.39,
+        "path_xy_cm": 1007.224,
+        "net_xy_cm": 1007.224,
+        "root_dir_xy": [
+          -0.70711,
+          -0.70711
+        ],
+        "root_angle_deg_from_fwd_y": -135.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": 387.39,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [
+          0.1122,
+          0.7788,
+          1.4545,
+          2.0455
+        ],
+        "r": [
+          0.4212,
+          1.0545,
+          1.7212,
+          2.3788
+        ]
+      },
+      "strike_counts": {
+        "l": 4,
+        "r": 4
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 4,
+      "period_sec": 0.65,
+      "period_cv": 0.0399,
+      "cadence_steps_per_min": 184.62,
+      "stride_length_cm": 251.8,
+      "step_length_cm": 125.9,
+      "lr_offset_sec": 0.309,
+      "lr_offset_frac": 0.4754,
+      "start_phase_from_L": 0.8112,
+      "contact_duty": {
+        "l": 0.2025,
+        "r": 0.2658
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.1333,
+            0.2333
+          ],
+          [
+            0.8,
+            0.9
+          ],
+          [
+            1.4667,
+            1.5667
+          ],
+          [
+            2.0667,
+            2.1667
+          ]
+        ],
+        "r": [
+          [
+            0.4333,
+            0.5667
+          ],
+          [
+            1.0667,
+            1.2333
+          ],
+          [
+            1.7333,
+            1.8667
+          ],
+          [
+            2.4,
+            2.5333
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 8,
+            "method": "interior_central_diff",
+            "vx": 275.165,
+            "vy": 244.487,
+            "back_speed_cm_s": 367.452,
+            "back_speed_sd_cm_s": 5.318,
+            "speed_mag_cm_s": 368.145,
+            "lateral_mean_cm_s": 21.693,
+            "lateral_rms_cm_s": 22.673,
+            "along_residual_cm_s": 19.938,
+            "residual_natural_cm_s": 30.193,
+            "stance_root_ratio": 0.9485
+          },
+          "ball": {
+            "n": 8,
+            "method": "interior_central_diff",
+            "vx": 286.816,
+            "vy": 270.192,
+            "back_speed_cm_s": 393.865,
+            "back_speed_sd_cm_s": 4.411,
+            "speed_mag_cm_s": 394.059,
+            "lateral_mean_cm_s": 11.755,
+            "lateral_rms_cm_s": 12.45,
+            "along_residual_cm_s": -6.475,
+            "residual_natural_cm_s": 14.033,
+            "stance_root_ratio": 1.0167
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 13,
+            "method": "interior_central_diff",
+            "vx": 253.789,
+            "vy": 252.516,
+            "back_speed_cm_s": 358.013,
+            "back_speed_sd_cm_s": 9.017,
+            "speed_mag_cm_s": 359.137,
+            "lateral_mean_cm_s": 0.9,
+            "lateral_rms_cm_s": 28.515,
+            "along_residual_cm_s": 29.377,
+            "residual_natural_cm_s": 40.94,
+            "stance_root_ratio": 0.9242
+          },
+          "ball": {
+            "n": 13,
+            "method": "interior_central_diff",
+            "vx": 268.06,
+            "vy": 277.993,
+            "back_speed_cm_s": 386.119,
+            "back_speed_sd_cm_s": 10.484,
+            "speed_mag_cm_s": 386.794,
+            "lateral_mean_cm_s": -7.024,
+            "lateral_rms_cm_s": 22.89,
+            "along_residual_cm_s": 1.271,
+            "residual_natural_cm_s": 22.925,
+            "stance_root_ratio": 0.9967
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 21,
+          "vx": 261.932,
+          "vy": 249.457,
+          "back_speed_cm_s": 361.609,
+          "lateral_rms_cm_s": 26.442,
+          "along_residual_cm_s": 25.781,
+          "residual_natural_cm_s": 35.566,
+          "stance_root_ratio": 0.9334
+        },
+        "ball": {
+          "n": 21,
+          "vx": 275.205,
+          "vy": 275.021,
+          "back_speed_cm_s": 389.07,
+          "lateral_rms_cm_s": 19.581,
+          "along_residual_cm_s": -1.68,
+          "residual_natural_cm_s": 18.479,
+          "stance_root_ratio": 1.0043
+        }
+      },
+      "markers": [
+        {
+          "name": "L_Foot",
+          "time": 0.1122,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 0.4212,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.7788,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.0545,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.4545,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.7212,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.0455,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.3788,
+          "side": "r",
+          "source": "curve:contact_r"
+        }
+      ],
+      "marker_pattern_ok": true,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {
+        "l": {
+          "duty": 0.3038,
+          "intervals_sec": [
+            [
+              0.0667,
+              0.2333
+            ],
+            [
+              0.7333,
+              0.9
+            ],
+            [
+              1.4,
+              1.5667
+            ],
+            [
+              2.0333,
+              2.2
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        },
+        "r": {
+          "duty": 0.0253,
+          "intervals_sec": [
+            [
+              2.5333,
+              2.5667
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        }
+      },
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 16.5002,
+        "foot_l_loop_seam_cm": 27.4967,
+        "foot_r_loop_seam_cm": 33.2782
+      },
+      "pelvis_height_avg_cm": 88.655,
+      "pelvis_height_min_cm": 80.3165,
+      "pelvis_height_max_cm": 100.9866,
+      "issues": [],
+      "samples_count": 79
+    },
+    "M_Relaxed_Run_Loop_FL": {
+      "id": "M_Relaxed_Run_Loop_FL",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_FL",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 2.9,
+      "frames": 87,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "locomotion_loop",
+      "is_loop": true,
+      "root_motion": {
+        "root_speed_cm_s": 387.39,
+        "path_xy_cm": 1123.442,
+        "net_xy_cm": 1123.442,
+        "root_dir_xy": [
+          0.70711,
+          0.70711
+        ],
+        "root_angle_deg_from_fwd_y": 45.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": 387.39,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [
+          0.0455,
+          0.7545,
+          1.4455,
+          2.1878
+        ],
+        "r": [
+          0.3788,
+          1.1212,
+          1.8122,
+          2.5545
+        ]
+      },
+      "strike_counts": {
+        "l": 4,
+        "r": 4
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 4,
+      "period_sec": 0.725,
+      "period_cv": 0.0329,
+      "cadence_steps_per_min": 165.52,
+      "stride_length_cm": 280.86,
+      "step_length_cm": 140.43,
+      "lr_offset_sec": 0.3667,
+      "lr_offset_frac": 0.5058,
+      "start_phase_from_L": 0.9713,
+      "contact_duty": {
+        "l": 0.2273,
+        "r": 0.2386
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0667,
+            0.2
+          ],
+          [
+            0.7667,
+            0.9
+          ],
+          [
+            1.4667,
+            1.6
+          ],
+          [
+            2.2,
+            2.3333
+          ]
+        ],
+        "r": [
+          [
+            0.4,
+            0.5333
+          ],
+          [
+            1.1333,
+            1.2667
+          ],
+          [
+            1.8333,
+            1.9667
+          ],
+          [
+            2.5667,
+            2.7333
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 12,
+            "method": "interior_central_diff",
+            "vx": -207.81,
+            "vy": -204.006,
+            "back_speed_cm_s": 291.199,
+            "back_speed_sd_cm_s": 51.451,
+            "speed_mag_cm_s": 291.648,
+            "lateral_mean_cm_s": 2.69,
+            "lateral_rms_cm_s": 15.799,
+            "along_residual_cm_s": 96.191,
+            "residual_natural_cm_s": 97.48,
+            "stance_root_ratio": 0.7517
+          },
+          "ball": {
+            "n": 12,
+            "method": "interior_central_diff",
+            "vx": -245.048,
+            "vy": -241.829,
+            "back_speed_cm_s": 344.276,
+            "back_speed_sd_cm_s": 35.653,
+            "speed_mag_cm_s": 344.503,
+            "lateral_mean_cm_s": 2.276,
+            "lateral_rms_cm_s": 12.458,
+            "along_residual_cm_s": 43.114,
+            "residual_natural_cm_s": 44.878,
+            "stance_root_ratio": 0.8887
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 13,
+            "method": "interior_central_diff",
+            "vx": -226.386,
+            "vy": -202.857,
+            "back_speed_cm_s": 303.522,
+            "back_speed_sd_cm_s": 46.058,
+            "speed_mag_cm_s": 304.402,
+            "lateral_mean_cm_s": 16.638,
+            "lateral_rms_cm_s": 21.269,
+            "along_residual_cm_s": 83.868,
+            "residual_natural_cm_s": 86.523,
+            "stance_root_ratio": 0.7835
+          },
+          "ball": {
+            "n": 13,
+            "method": "interior_central_diff",
+            "vx": -256.375,
+            "vy": -244.752,
+            "back_speed_cm_s": 354.352,
+            "back_speed_sd_cm_s": 31.712,
+            "speed_mag_cm_s": 354.556,
+            "lateral_mean_cm_s": 8.218,
+            "lateral_rms_cm_s": 11.523,
+            "along_residual_cm_s": 33.038,
+            "residual_natural_cm_s": 34.99,
+            "stance_root_ratio": 0.9147
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 25,
+          "vx": -217.47,
+          "vy": -203.409,
+          "back_speed_cm_s": 297.607,
+          "lateral_rms_cm_s": 18.843,
+          "along_residual_cm_s": 89.783,
+          "residual_natural_cm_s": 92.001,
+          "stance_root_ratio": 0.7682
+        },
+        "ball": {
+          "n": 25,
+          "vx": -250.938,
+          "vy": -243.349,
+          "back_speed_cm_s": 349.516,
+          "lateral_rms_cm_s": 11.981,
+          "along_residual_cm_s": 37.874,
+          "residual_natural_cm_s": 39.934,
+          "stance_root_ratio": 0.9022
+        }
+      },
+      "markers": [
+        {
+          "name": "L_Foot",
+          "time": 0.0455,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 0.3788,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.7545,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.1212,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.4455,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.8122,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.1878,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.5545,
+          "side": "r",
+          "source": "curve:contact_r"
+        }
+      ],
+      "marker_pattern_ok": true,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {
+        "l": {
+          "duty": 0.2273,
+          "intervals_sec": [
+            [
+              0.0,
+              0.1333
+            ],
+            [
+              0.7,
+              0.8667
+            ],
+            [
+              1.4333,
+              1.5667
+            ],
+            [
+              2.1667,
+              2.2667
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        },
+        "r": {
+          "duty": 0.1932,
+          "intervals_sec": [
+            [
+              0.3333,
+              0.5
+            ],
+            [
+              1.0667,
+              1.2
+            ],
+            [
+              1.8,
+              1.8667
+            ],
+            [
+              2.5333,
+              2.6
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        }
+      },
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 23.3767,
+        "foot_l_loop_seam_cm": 35.8737,
+        "foot_r_loop_seam_cm": 30.1577
+      },
+      "pelvis_height_avg_cm": 93.292,
+      "pelvis_height_min_cm": 82.0558,
+      "pelvis_height_max_cm": 103.7598,
+      "issues": [],
+      "samples_count": 88
+    },
+    "M_Relaxed_Run_Loop_FR": {
+      "id": "M_Relaxed_Run_Loop_FR",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FR",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_FR",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 2.9,
+      "frames": 87,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "locomotion_loop",
+      "is_loop": true,
+      "root_motion": {
+        "root_speed_cm_s": 387.39,
+        "path_xy_cm": 1123.442,
+        "net_xy_cm": 1123.442,
+        "root_dir_xy": [
+          -0.70711,
+          0.70711
+        ],
+        "root_angle_deg_from_fwd_y": -45.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": 387.39,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [
+          0.0455,
+          0.7545,
+          1.4455,
+          2.1878
+        ],
+        "r": [
+          0.3788,
+          1.1212,
+          1.8122,
+          2.5545
+        ]
+      },
+      "strike_counts": {
+        "l": 4,
+        "r": 4
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 4,
+      "period_sec": 0.725,
+      "period_cv": 0.0329,
+      "cadence_steps_per_min": 165.52,
+      "stride_length_cm": 280.86,
+      "step_length_cm": 140.43,
+      "lr_offset_sec": 0.3667,
+      "lr_offset_frac": 0.5058,
+      "start_phase_from_L": 0.9713,
+      "contact_duty": {
+        "l": 0.2273,
+        "r": 0.2386
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0667,
+            0.2
+          ],
+          [
+            0.7667,
+            0.9
+          ],
+          [
+            1.4667,
+            1.6
+          ],
+          [
+            2.2,
+            2.3333
+          ]
+        ],
+        "r": [
+          [
+            0.4,
+            0.5333
+          ],
+          [
+            1.1333,
+            1.2667
+          ],
+          [
+            1.8333,
+            1.9667
+          ],
+          [
+            2.5667,
+            2.7333
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 12,
+            "method": "interior_central_diff",
+            "vx": 215.94,
+            "vy": -198.928,
+            "back_speed_cm_s": 293.357,
+            "back_speed_sd_cm_s": 52.881,
+            "speed_mag_cm_s": 293.883,
+            "lateral_mean_cm_s": -12.03,
+            "lateral_rms_cm_s": 16.464,
+            "along_residual_cm_s": 94.033,
+            "residual_natural_cm_s": 95.463,
+            "stance_root_ratio": 0.7573
+          },
+          "ball": {
+            "n": 12,
+            "method": "interior_central_diff",
+            "vx": 247.793,
+            "vy": -239.728,
+            "back_speed_cm_s": 344.731,
+            "back_speed_sd_cm_s": 36.302,
+            "speed_mag_cm_s": 344.878,
+            "lateral_mean_cm_s": -5.703,
+            "lateral_rms_cm_s": 9.947,
+            "along_residual_cm_s": 42.659,
+            "residual_natural_cm_s": 43.803,
+            "stance_root_ratio": 0.8899
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 13,
+            "method": "interior_central_diff",
+            "vx": 211.851,
+            "vy": -209.149,
+            "back_speed_cm_s": 297.693,
+            "back_speed_sd_cm_s": 41.85,
+            "speed_mag_cm_s": 297.959,
+            "lateral_mean_cm_s": -1.911,
+            "lateral_rms_cm_s": 12.414,
+            "along_residual_cm_s": 89.697,
+            "residual_natural_cm_s": 90.552,
+            "stance_root_ratio": 0.7685
+          },
+          "ball": {
+            "n": 13,
+            "method": "interior_central_diff",
+            "vx": 249.032,
+            "vy": -246.725,
+            "back_speed_cm_s": 350.555,
+            "back_speed_sd_cm_s": 28.558,
+            "speed_mag_cm_s": 350.674,
+            "lateral_mean_cm_s": -1.632,
+            "lateral_rms_cm_s": 9.251,
+            "along_residual_cm_s": 36.835,
+            "residual_natural_cm_s": 37.979,
+            "stance_root_ratio": 0.9049
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 25,
+          "vx": 213.814,
+          "vy": -204.243,
+          "back_speed_cm_s": 295.612,
+          "lateral_rms_cm_s": 14.5,
+          "along_residual_cm_s": 91.778,
+          "residual_natural_cm_s": 93.007,
+          "stance_root_ratio": 0.7631
+        },
+        "ball": {
+          "n": 25,
+          "vx": 248.437,
+          "vy": -243.366,
+          "back_speed_cm_s": 347.759,
+          "lateral_rms_cm_s": 9.591,
+          "along_residual_cm_s": 39.631,
+          "residual_natural_cm_s": 40.891,
+          "stance_root_ratio": 0.8977
+        }
+      },
+      "markers": [
+        {
+          "name": "L_Foot",
+          "time": 0.0455,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 0.3788,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 0.7545,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.1212,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 1.4455,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 1.8122,
+          "side": "r",
+          "source": "curve:contact_r"
+        },
+        {
+          "name": "L_Foot",
+          "time": 2.1878,
+          "side": "l",
+          "source": "curve:contact_l"
+        },
+        {
+          "name": "R_Foot",
+          "time": 2.5545,
+          "side": "r",
+          "source": "curve:contact_r"
+        }
+      ],
+      "marker_pattern_ok": true,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {
+        "l": {
+          "duty": 0.2273,
+          "intervals_sec": [
+            [
+              0.0,
+              0.1333
+            ],
+            [
+              0.7,
+              0.8667
+            ],
+            [
+              1.4333,
+              1.5667
+            ],
+            [
+              2.1667,
+              2.2667
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        },
+        "r": {
+          "duty": 0.1932,
+          "intervals_sec": [
+            [
+              0.3333,
+              0.5
+            ],
+            [
+              1.0667,
+              1.2
+            ],
+            [
+              1.8,
+              1.8667
+            ],
+            [
+              2.5333,
+              2.6
+            ]
+          ],
+          "note": "geometry cross-check only; source contact curve is authoritative"
+        }
+      },
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 19.9083,
+        "foot_l_loop_seam_cm": 36.0587,
+        "foot_r_loop_seam_cm": 30.8186
+      },
+      "pelvis_height_avg_cm": 93.454,
+      "pelvis_height_min_cm": 82.5007,
+      "pelvis_height_max_cm": 104.2122,
+      "issues": [],
+      "samples_count": 88
+    },
+    "M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot": {
+      "id": "M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Traversal/Vault/M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 2.56667,
+      "frames": 77,
+      "fps": 30.0,
+      "curves": [],
+      "has_contact_curves": false,
+      "motion_class": "nonperiodic_motion",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 300.52,
+        "path_xy_cm": 771.342,
+        "net_xy_cm": 771.342,
+        "root_dir_xy": [
+          0.0,
+          1.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          -1562.844,
+          103.305
+        ]
+      },
+      "natural_speed_cm_s": 300.52,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "strikes": {
+        "l": [
+          0.3578
+        ],
+        "r": [
+          0.05
+        ]
+      },
+      "strike_counts": {
+        "l": 1,
+        "r": 1
+      },
+      "strike_sources": {
+        "l": "geometry:ball_height_4cm+backward_0.2",
+        "r": "geometry:ball_height_4cm+backward_0.2"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 0.0256,
+        "r": 0.0641
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.3667,
+            0.4
+          ]
+        ],
+        "r": [
+          [
+            0.0667,
+            0.2
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 1,
+            "method": "consecutive_contact_diff",
+            "vx": -1.209,
+            "vy": -141.803,
+            "back_speed_cm_s": 141.803,
+            "back_speed_sd_cm_s": 0.0,
+            "speed_mag_cm_s": 141.808,
+            "lateral_mean_cm_s": 1.209,
+            "lateral_rms_cm_s": 1.209,
+            "along_residual_cm_s": 158.717,
+            "residual_natural_cm_s": 158.721,
+            "stance_root_ratio": 0.4719
+          },
+          "ball": {
+            "n": 1,
+            "method": "consecutive_contact_diff",
+            "vx": 78.503,
+            "vy": -243.324,
+            "back_speed_cm_s": 243.324,
+            "back_speed_sd_cm_s": 0.0,
+            "speed_mag_cm_s": 255.674,
+            "lateral_mean_cm_s": -78.503,
+            "lateral_rms_cm_s": 78.503,
+            "along_residual_cm_s": 57.196,
+            "residual_natural_cm_s": 97.129,
+            "stance_root_ratio": 0.8097
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 3,
+            "method": "interior_central_diff",
+            "vx": 4.874,
+            "vy": -116.849,
+            "back_speed_cm_s": 116.849,
+            "back_speed_sd_cm_s": 16.309,
+            "speed_mag_cm_s": 116.974,
+            "lateral_mean_cm_s": -4.874,
+            "lateral_rms_cm_s": 5.236,
+            "along_residual_cm_s": 183.671,
+            "residual_natural_cm_s": 183.745,
+            "stance_root_ratio": 0.3888
+          },
+          "ball": {
+            "n": 3,
+            "method": "interior_central_diff",
+            "vx": 12.694,
+            "vy": -131.695,
+            "back_speed_cm_s": 131.695,
+            "back_speed_sd_cm_s": 15.278,
+            "speed_mag_cm_s": 132.404,
+            "lateral_mean_cm_s": -12.694,
+            "lateral_rms_cm_s": 13.227,
+            "along_residual_cm_s": 168.825,
+            "residual_natural_cm_s": 169.342,
+            "stance_root_ratio": 0.4382
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 4,
+          "vx": 3.353,
+          "vy": -123.088,
+          "back_speed_cm_s": 123.088,
+          "lateral_rms_cm_s": 4.575,
+          "along_residual_cm_s": 177.432,
+          "residual_natural_cm_s": 171.233,
+          "stance_root_ratio": 0.4096
+        },
+        "ball": {
+          "n": 4,
+          "vx": 29.146,
+          "vy": -159.602,
+          "back_speed_cm_s": 159.602,
+          "lateral_rms_cm_s": 40.889,
+          "along_residual_cm_s": 140.918,
+          "residual_natural_cm_s": 133.236,
+          "stance_root_ratio": 0.5311
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 34.6762,
+        "foot_l_loop_seam_cm": 66.4705,
+        "foot_r_loop_seam_cm": 56.5443
+      },
+      "pelvis_height_avg_cm": 80.483,
+      "pelvis_height_min_cm": 48.8918,
+      "pelvis_height_max_cm": 97.9342,
+      "issues": [
+        "unequal_or_insufficient_strikes(L=1,R=1)"
+      ],
+      "samples_count": 78
+    },
+    "M_interaction_bench_idle_loop": {
+      "id": "M_interaction_bench_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_interaction_bench_idle_loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Interactions/Bench/M_interaction_bench_idle_loop",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 25.0,
+      "frames": 750,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "stationary",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 0.0,
+        "path_xy_cm": 0.0,
+        "net_xy_cm": 0.0,
+        "root_dir_xy": [
+          0.0,
+          0.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": null,
+      "natural_speed_source": "no_usable_speed",
+      "strikes": {
+        "l": [],
+        "r": []
+      },
+      "strike_counts": {
+        "l": 0,
+        "r": 0
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "stance_intervals_sec": {
+        "l": [],
+        "r": []
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 0.0,
+        "foot_l_loop_seam_cm": 0.0,
+        "foot_r_loop_seam_cm": 0.0
+      },
+      "pelvis_height_avg_cm": 50.859,
+      "pelvis_height_min_cm": 49.7352,
+      "pelvis_height_max_cm": 51.4125,
+      "issues": [],
+      "samples_count": 251
+    },
+    "M_relaxed_ragdoll_shove_stand_F_A": {
+      "id": "M_relaxed_ragdoll_shove_stand_F_A",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_relaxed_ragdoll_shove_stand_F_A",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Interactions/Shoves/M_relaxed_ragdoll_shove_stand_F_A",
+      "tier": "",
+      "category": "",
+      "role": "",
+      "length_sec": 3.33333,
+      "frames": 100,
+      "fps": 30.0,
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "has_contact_curves": true,
+      "motion_class": "stationary",
+      "is_loop": false,
+      "root_motion": {
+        "root_speed_cm_s": 0.0,
+        "path_xy_cm": 0.0,
+        "net_xy_cm": 0.0,
+        "root_dir_xy": [
+          0.0,
+          0.0
+        ],
+        "root_angle_deg_from_fwd_y": 0.0,
+        "pre_root_z_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "natural_speed_cm_s": null,
+      "natural_speed_source": "no_usable_speed",
+      "strikes": {
+        "l": [],
+        "r": []
+      },
+      "strike_counts": {
+        "l": 0,
+        "r": 0
+      },
+      "strike_sources": {
+        "l": "curve:contact_l",
+        "r": "curve:contact_r"
+      },
+      "cycles": 0,
+      "period_sec": null,
+      "period_cv": null,
+      "cadence_steps_per_min": null,
+      "stride_length_cm": null,
+      "step_length_cm": null,
+      "lr_offset_sec": null,
+      "lr_offset_frac": null,
+      "start_phase_from_L": null,
+      "contact_duty": {
+        "l": 0.7822,
+        "r": 0.8812
+      },
+      "stance_intervals_sec": {
+        "l": [
+          [
+            0.0,
+            0.2333
+          ],
+          [
+            0.6,
+            0.9
+          ],
+          [
+            1.3333,
+            3.3333
+          ]
+        ],
+        "r": [
+          [
+            0.0,
+            0.6
+          ],
+          [
+            1.0333,
+            3.3333
+          ]
+        ]
+      },
+      "stance": {
+        "l": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        },
+        "r": {
+          "ankle": {
+            "n": 0
+          },
+          "ball": {
+            "n": 0
+          }
+        }
+      },
+      "stance_overall": {
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        }
+      },
+      "markers": [],
+      "marker_pattern_ok": false,
+      "marker_track_hint": "first_existing_notify_track",
+      "geometry_crosscheck": {},
+      "geometry_params": {
+        "height_thresh_cm": 4.0,
+        "backward_frac": 0.2
+      },
+      "loop_seam": {
+        "pelvis_loop_seam_cm": 0.0,
+        "foot_l_loop_seam_cm": 0.0,
+        "foot_r_loop_seam_cm": 0.0
+      },
+      "pelvis_height_avg_cm": 89.166,
+      "pelvis_height_min_cm": 78.4101,
+      "pelvis_height_max_cm": 92.2608,
+      "issues": [],
+      "samples_count": 101
+    }
+  }
+}

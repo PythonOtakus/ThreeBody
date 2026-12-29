@@ -1,0 +1,421 @@
+{
+  "schema": 1,
+  "generator": "Scripts/generate_footprint_masks.py",
+  "strips": {
+    "Leader": {
+      "tile_px": [
+        512,
+        2048
+      ],
+      "tile_m": [
+        0.84,
+        16.0
+      ],
+      "steps_per_tile": 19,
+      "stride_m": 0.8421,
+      "covered_fraction_gt_8": 0.0359,
+      "covered_fraction_gt_35": 0.0191,
+      "max_alpha": 0.9495,
+      "mean_alpha": 0.01604,
+      "low_intensity_prints": 3,
+      "scuff_prints": 4,
+      "partial_prints": 0,
+      "prints": [
+        {
+          "step": 0,
+          "side": 1,
+          "s_m": 0.471,
+          "lat_m": 0.077,
+          "intensity": 0.835,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 1,
+          "side": -1,
+          "s_m": 1.323,
+          "lat_m": -0.051,
+          "intensity": 0.948,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 2,
+          "side": 1,
+          "s_m": 2.169,
+          "lat_m": 0.038,
+          "intensity": 0.778,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 3,
+          "side": -1,
+          "s_m": 3.021,
+          "lat_m": -0.078,
+          "intensity": 0.951,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 4,
+          "side": 1,
+          "s_m": 3.878,
+          "lat_m": 0.05,
+          "intensity": 0.864,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 5,
+          "side": -1,
+          "s_m": 4.719,
+          "lat_m": -0.073,
+          "intensity": 0.423,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 6,
+          "side": 1,
+          "s_m": 5.562,
+          "lat_m": 0.087,
+          "intensity": 0.769,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 7,
+          "side": -1,
+          "s_m": 6.396,
+          "lat_m": -0.059,
+          "intensity": 0.812,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 8,
+          "side": 1,
+          "s_m": 7.251,
+          "lat_m": 0.049,
+          "intensity": 0.941,
+          "scuff": 0.56,
+          "partial": false
+        },
+        {
+          "step": 9,
+          "side": -1,
+          "s_m": 8.079,
+          "lat_m": -0.079,
+          "intensity": 0.95,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 10,
+          "side": 1,
+          "s_m": 8.887,
+          "lat_m": 0.045,
+          "intensity": 0.847,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 11,
+          "side": -1,
+          "s_m": 9.758,
+          "lat_m": -0.038,
+          "intensity": 0.91,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 12,
+          "side": 1,
+          "s_m": 10.595,
+          "lat_m": 0.062,
+          "intensity": 0.843,
+          "scuff": 0.71,
+          "partial": false
+        },
+        {
+          "step": 13,
+          "side": -1,
+          "s_m": 11.427,
+          "lat_m": -0.09,
+          "intensity": 0.81,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 14,
+          "side": 1,
+          "s_m": 12.282,
+          "lat_m": 0.07,
+          "intensity": 0.727,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 15,
+          "side": -1,
+          "s_m": 13.137,
+          "lat_m": -0.093,
+          "intensity": 0.492,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 16,
+          "side": 1,
+          "s_m": 13.984,
+          "lat_m": 0.051,
+          "intensity": 0.765,
+          "scuff": 0.59,
+          "partial": false
+        },
+        {
+          "step": 17,
+          "side": -1,
+          "s_m": 14.81,
+          "lat_m": -0.091,
+          "intensity": 0.383,
+          "scuff": 0.58,
+          "partial": false
+        },
+        {
+          "step": 18,
+          "side": 1,
+          "s_m": 15.651,
+          "lat_m": 0.057,
+          "intensity": 0.732,
+          "scuff": 0.0,
+          "partial": false
+        }
+      ],
+      "file": "T_OpeningLand_Footprint_Leader.png",
+      "bytes": 45579
+    },
+    "Follower": {
+      "tile_px": [
+        512,
+        2048
+      ],
+      "tile_m": [
+        0.84,
+        16.0
+      ],
+      "steps_per_tile": 22,
+      "stride_m": 0.7273,
+      "covered_fraction_gt_8": 0.0409,
+      "covered_fraction_gt_35": 0.0216,
+      "max_alpha": 0.968,
+      "mean_alpha": 0.01786,
+      "low_intensity_prints": 5,
+      "scuff_prints": 2,
+      "partial_prints": 1,
+      "prints": [
+        {
+          "step": 0,
+          "side": 1,
+          "s_m": 0.454,
+          "lat_m": 0.045,
+          "intensity": 0.408,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 1,
+          "side": -1,
+          "s_m": 1.148,
+          "lat_m": -0.034,
+          "intensity": 0.887,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 2,
+          "side": 1,
+          "s_m": 1.902,
+          "lat_m": 0.056,
+          "intensity": 0.471,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 3,
+          "side": -1,
+          "s_m": 2.615,
+          "lat_m": -0.044,
+          "intensity": 0.75,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 4,
+          "side": 1,
+          "s_m": 3.352,
+          "lat_m": 0.072,
+          "intensity": 0.91,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 5,
+          "side": -1,
+          "s_m": 4.073,
+          "lat_m": -0.081,
+          "intensity": 0.833,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 6,
+          "side": 1,
+          "s_m": 4.809,
+          "lat_m": 0.061,
+          "intensity": 0.965,
+          "scuff": 0.0,
+          "partial": true
+        },
+        {
+          "step": 7,
+          "side": -1,
+          "s_m": 5.527,
+          "lat_m": -0.062,
+          "intensity": 0.859,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 8,
+          "side": 1,
+          "s_m": 6.232,
+          "lat_m": 0.049,
+          "intensity": 0.365,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 9,
+          "side": -1,
+          "s_m": 6.991,
+          "lat_m": -0.084,
+          "intensity": 0.809,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 10,
+          "side": 1,
+          "s_m": 7.73,
+          "lat_m": 0.076,
+          "intensity": 0.419,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 11,
+          "side": -1,
+          "s_m": 8.442,
+          "lat_m": -0.036,
+          "intensity": 0.781,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 12,
+          "side": 1,
+          "s_m": 9.146,
+          "lat_m": 0.053,
+          "intensity": 0.882,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 13,
+          "side": -1,
+          "s_m": 9.879,
+          "lat_m": -0.059,
+          "intensity": 0.711,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 14,
+          "side": 1,
+          "s_m": 10.621,
+          "lat_m": 0.081,
+          "intensity": 0.795,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 15,
+          "side": -1,
+          "s_m": 11.322,
+          "lat_m": -0.044,
+          "intensity": 0.899,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 16,
+          "side": 1,
+          "s_m": 12.051,
+          "lat_m": 0.032,
+          "intensity": 0.728,
+          "scuff": 0.43,
+          "partial": false
+        },
+        {
+          "step": 17,
+          "side": -1,
+          "s_m": 12.794,
+          "lat_m": -0.067,
+          "intensity": 0.503,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 18,
+          "side": 1,
+          "s_m": 13.532,
+          "lat_m": 0.055,
+          "intensity": 0.777,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 19,
+          "side": -1,
+          "s_m": 14.241,
+          "lat_m": -0.08,
+          "intensity": 0.829,
+          "scuff": 0.0,
+          "partial": false
+        },
+        {
+          "step": 20,
+          "side": 1,
+          "s_m": 15.001,
+          "lat_m": 0.041,
+          "intensity": 0.893,
+          "scuff": 0.92,
+          "partial": false
+        },
+        {
+          "step": 21,
+          "side": -1,
+          "s_m": 15.685,
+          "lat_m": -0.081,
+          "intensity": 0.819,
+          "scuff": 0.0,
+          "partial": false
+        }
+      ],
+      "file": "T_OpeningLand_Footprint_Follower.png",
+      "bytes": 51850
+    }
+  }
+}

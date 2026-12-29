@@ -1,0 +1,1248 @@
+{
+  "schema": 1,
+  "generated_at_utc": "2026-12-22T12:15:23Z",
+  "project": "ThreeBody (Unreal Engine 5.9, ThreeBody.uproject)",
+  "stage": "OpeningArt",
+  "title": "Chaoge opening visual upgrade - original Megascans scans replace low-poly visible props (offline-prepared merge pack)",
+  "status": "offline_ready_pending_resident_editor_import_and_live_coding",
+  "workspace_scope": {
+    "owned_dir": "Stage/OpeningArt/",
+    "new_source_file": "Source/ThreeBody/ThreeBodyOpeningArt.inl (to be copied by integration session)",
+    "patched_source_files": [
+      "Source/ThreeBody/ThreeBodyGameModeBox.inl",
+      "Source/ThreeBody/ThreeBodyWorldDirector.cpp"
+    ],
+    "untouched_by_design": [
+      "Source/ThreeBody/ThreeBodyLandscape.cpp",
+      "Source/ThreeBody/ThreeBodyLandscape.h",
+      "Content/",
+      "Config/",
+      "Tools/",
+      "ThreeBody.uproject",
+      "Source/ThreeBody/ThreeBody.Build.cs",
+      "any other Stage/* folder"
+    ],
+    "reflection_changes": "none (no new UCLASS/USTRUCT/UPROPERTY/UFUNCTION; existing persisted layouts untouched)"
+  },
+  "ue_assets": {
+    "root": "/Game/Chaoge/OpeningArt",
+    "textures_dir": "/Game/Chaoge/OpeningArt/Textures",
+    "materials_dir": "/Game/Chaoge/OpeningArt/Materials",
+    "meshes_dir": "/Game/Chaoge/OpeningArt/Meshes",
+    "texture_assets": [
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Crate_D",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Crate_N",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Crate_R",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeA_D",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeA_N",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeA_R",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeB_D",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeB_N",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeB_R",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchA_D",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchA_N",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchA_R",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchB_D",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchB_N",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchB_R",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Grass_D",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Grass_N",
+      "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Grass_R"
+    ],
+    "mesh_assets": [
+      "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_CrateShell",
+      "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_DeadTreeA",
+      "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_DeadTreeB",
+      "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_BranchA",
+      "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_BranchB",
+      "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassA",
+      "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassB",
+      "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassC",
+      "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassD"
+    ],
+    "parent_materials": [
+      "M_OpeningArt_UV",
+      "M_OpeningArt_Foliage",
+      "M_OpeningArt_Trim"
+    ],
+    "material_instances": [
+      "MI_OpeningArt_CrateShell",
+      "MI_OpeningArt_CrateTrim",
+      "MI_OpeningArt_DeadTreeA",
+      "MI_OpeningArt_DeadTreeB",
+      "MI_OpeningArt_BranchA",
+      "MI_OpeningArt_BranchB",
+      "MI_OpeningArt_Grass"
+    ],
+    "total_assets": 37,
+    "import_script": "Scripts/import_opening_art_ue.py",
+    "import_report_expected_from_real_ue": "import_report.json (absent until resident UE session runs the script; Evidence/mock_import_report.json is an offline mock only)"
+  },
+  "source_assets": {
+    "textures": [
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Crate_D",
+        "file": "SourceAssets/Textures/T_OpeningArt_Crate_D.png",
+        "bytes": 7640876,
+        "sha256": "a95d7c088a80f54a676e0236c7749b72503acae86b9ece64fc3c3f03eb736d07",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGB",
+        "kind": "D",
+        "ue_compression": "TC_DEFAULT, sRGB=True, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Crate_vkgrchzga/T_Old_Wooden_Crate_vkgrchzga_D.uasset",
+        "decode": "rgba16f_linear_to_srgb_box"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Crate_N",
+        "file": "SourceAssets/Textures/T_OpeningArt_Crate_N.png",
+        "bytes": 6677199,
+        "sha256": "f85bed7075f86ae4b3b8bed7a099b3f1a7d66259f774ddd17863b1c7cad4a08d",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGB",
+        "kind": "N",
+        "ue_compression": "TC_NORMALMAP, sRGB=False, TEXTUREGROUP_WORLD_NORMAL_MAP, FlipGreenChannel=False, normalize_normals=True",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Crate_vkgrchzga/T_Old_Wooden_Crate_vkgrchzga_N.uasset",
+        "decode": "rgba16f_normal_vector_box_normalize"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Crate_R",
+        "file": "SourceAssets/Textures/T_OpeningArt_Crate_R.png",
+        "bytes": 372920,
+        "sha256": "8373841bb7b8b33577c7193449da53438e67ded87c48ac09a4b2e34b76fc0027",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "L",
+        "kind": "R",
+        "ue_compression": "TC_MASKS, sRGB=False, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "derived from T_OpeningArt_Crate_D.png luminance (original scan albedo)",
+        "decode": "albedo_luma_derived_roughness"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeA_D",
+        "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeA_D.png",
+        "bytes": 7427724,
+        "sha256": "b37d776f27b7aa2a38cddfe2d65652c6d9a22495866e80135951d11737f48456",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGB",
+        "kind": "D",
+        "ue_compression": "TC_DEFAULT, sRGB=True, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_qlEtl/T_Dead_Tree_qlEtl_D.uasset",
+        "decode": "jpeg_srgb"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeA_N",
+        "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeA_N.png",
+        "bytes": 8344094,
+        "sha256": "91f303b9ce9f3e57597cd90d9f764db0933ef5634985d39b21a5497859508af5",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGB",
+        "kind": "N",
+        "ue_compression": "TC_NORMALMAP, sRGB=False, TEXTUREGROUP_WORLD_NORMAL_MAP, FlipGreenChannel=False, normalize_normals=True",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_qlEtl/T_Dead_Tree_qlEtl_N.uasset",
+        "decode": "rgba16f_normal_vector_box_normalize"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeA_R",
+        "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeA_R.png",
+        "bytes": 381902,
+        "sha256": "d918768d47a50255315c3ec3845767c74d44980df6edf61c7842366b4a8b467f",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "L",
+        "kind": "R",
+        "ue_compression": "TC_MASKS, sRGB=False, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_qlEtl/T_DeadTree_qlEtl_DpR.uasset",
+        "decode": "dpr_jpeg_G_channel"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeB_D",
+        "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeB_D.png",
+        "bytes": 8187107,
+        "sha256": "614f1c775c2c3a681128fcd59074d3e9b8e55c184771ea754960360a832aa361",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGB",
+        "kind": "D",
+        "ue_compression": "TC_DEFAULT, sRGB=True, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_rlthg/T_Dead_Tree_rlthg_D.uasset",
+        "decode": "jpeg_srgb"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeB_N",
+        "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeB_N.png",
+        "bytes": 8778161,
+        "sha256": "979895ee9d24832c97fb5625a5c3682b9ad5320658b24e225740b93268bfdfdc",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGB",
+        "kind": "N",
+        "ue_compression": "TC_NORMALMAP, sRGB=False, TEXTUREGROUP_WORLD_NORMAL_MAP, FlipGreenChannel=False, normalize_normals=True",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_rlthg/T_Dead_Tree_rlthg_N.uasset",
+        "decode": "rgba16f_normal_vector_box_normalize"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_DeadTreeB_R",
+        "file": "SourceAssets/Textures/T_OpeningArt_DeadTreeB_R.png",
+        "bytes": 374670,
+        "sha256": "c998f84ad71926edf0693e09540abb9fc7f2be3bc9462fde573bccd3ba1ddcb9",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "L",
+        "kind": "R",
+        "ue_compression": "TC_MASKS, sRGB=False, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_rlthg/T_DeadTree_rlthg_DpR.uasset",
+        "decode": "dpr_jpeg_G_channel"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchA_D",
+        "file": "SourceAssets/Textures/T_OpeningArt_BranchA_D.png",
+        "bytes": 9062753,
+        "sha256": "7af2613f0db0ffca441050cc15a83148c2cb2403356eadf87696f5a5cbcb9a69",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGB",
+        "kind": "D",
+        "ue_compression": "TC_DEFAULT, sRGB=True, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pcsvQ/T_Tree_Branch_pcsvQ_D.uasset",
+        "decode": "bgra8_to_rgb_box"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchA_N",
+        "file": "SourceAssets/Textures/T_OpeningArt_BranchA_N.png",
+        "bytes": 6431168,
+        "sha256": "dc66176d30c21579a8db4a1a450827d4af25a7a4e89676b5153fd33cbe3df8d4",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGB",
+        "kind": "N",
+        "ue_compression": "TC_NORMALMAP, sRGB=False, TEXTUREGROUP_WORLD_NORMAL_MAP, FlipGreenChannel=False, normalize_normals=True",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pcsvQ/T_Tree_Branch_pcsvQ_N.uasset",
+        "decode": "rgba16f_normal_vector_box_normalize"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchA_R",
+        "file": "SourceAssets/Textures/T_OpeningArt_BranchA_R.png",
+        "bytes": 361652,
+        "sha256": "34a9ae058204f6f4ac308971136b1d20eb263f406a8101ed4184a7e53b60a194",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "L",
+        "kind": "R",
+        "ue_compression": "TC_MASKS, sRGB=False, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pcsvQ/T_TreeBranch_pcsvQ_DpR.uasset",
+        "decode": "dpr_jpeg_G_channel"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchB_D",
+        "file": "SourceAssets/Textures/T_OpeningArt_BranchB_D.png",
+        "bytes": 2147699,
+        "sha256": "94c98129006117ca58becf5c3f5044eada41a389ca17c67ff2f3e3508a1811ee",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "kind": "D",
+        "ue_compression": "TC_DEFAULT, sRGB=True, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pbbau/T_Tree_Branch_pbbau_D.uasset",
+        "decode": "bgra8_to_rgb_box"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchB_N",
+        "file": "SourceAssets/Textures/T_OpeningArt_BranchB_N.png",
+        "bytes": 1251353,
+        "sha256": "578e550d72f8422cbddc2b6ed3650dcf93db748550899bd43e9251c642de3a1b",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "kind": "N",
+        "ue_compression": "TC_NORMALMAP, sRGB=False, TEXTUREGROUP_WORLD_NORMAL_MAP, FlipGreenChannel=False, normalize_normals=True",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pbbau/T_Tree_Branch_pbbau_N.uasset",
+        "decode": "rgba16f_normal_vector_box_normalize"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_BranchB_R",
+        "file": "SourceAssets/Textures/T_OpeningArt_BranchB_R.png",
+        "bytes": 97138,
+        "sha256": "4a07abd3bc6240fe452c9390551c6afc3bf64af6092d131e1a7e680a73f68042",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "L",
+        "kind": "R",
+        "ue_compression": "TC_MASKS, sRGB=False, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pbbau/T_TreeBranch_pbbau_DpR.uasset",
+        "decode": "dpr_jpeg_G_channel"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Grass_D",
+        "file": "SourceAssets/Textures/T_OpeningArt_Grass_D.png",
+        "bytes": 633878,
+        "sha256": "801974bf59b5a706c3aa02813e9e3617a2cc0a74ba93f625a686b1fea81b527e",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "kind": "D",
+        "ue_compression": "TC_DEFAULT, sRGB=True, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dry_Grass_tbbqejqr/T_Dry_Grass_tbbqejqr_D.uasset",
+        "decode": "rgba16f_linear_to_srgb_box"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Grass_N",
+        "file": "SourceAssets/Textures/T_OpeningArt_Grass_N.png",
+        "bytes": 958853,
+        "sha256": "08eda9976a88c6c5708c20587f84da1343ac082bb9c3fa05e00edc08e1e0c4ac",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "kind": "N",
+        "ue_compression": "TC_NORMALMAP, sRGB=False, TEXTUREGROUP_WORLD_NORMAL_MAP, FlipGreenChannel=False, normalize_normals=True",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dry_Grass_tbbqejqr/T_Dry_Grass_tbbqejqr_N.uasset",
+        "decode": "rgba16f_normal_vector_box_normalize"
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Textures/T_OpeningArt_Grass_R",
+        "file": "SourceAssets/Textures/T_OpeningArt_Grass_R.png",
+        "bytes": 77104,
+        "sha256": "bf573a809bd64695bc84206beff5594aa947734c829d1cf7e0ce4ae2bed89a66",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "L",
+        "kind": "R",
+        "ue_compression": "TC_MASKS, sRGB=False, TEXTUREGROUP_WORLD",
+        "virtual_texture_streaming": false,
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dry_Grass_tbbqejqr/T_DryGrass_tbbqejqr_ART.uasset",
+        "decode": "art_rgba16f_G_channel"
+      }
+    ],
+    "meshes": [
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_CrateShell",
+        "file": "SourceAssets/Meshes/SM_OpeningArt_CrateShell.glb",
+        "bytes": 454496,
+        "sha256": "8f80881bd061357aee444f6f4717d91ea75421a9d364bc73dbde6ecdf25db322",
+        "imported_to_ue": true,
+        "role": "opening five-layer sand crate outer shell (lower crate x2 stacked + plank lid, front aperture cut, interior clutter cleared); attached to Box BodyRoot",
+        "source_asset": null,
+        "source_lod": null,
+        "source_triangles": null,
+        "operation": "assembled from two transformed copies of SM_OpeningArt_Crate + SM_OpeningArt_CrateLid in existing procedural crate local coordinates; front aperture triangles cut (|Y|<39.5cm, 13.1<Z<88.5cm, X>15cm) and interior scan shelf/battens inside the sand-tray volume cleared (all-vertex cavity test); no new geometry",
+        "expected_triangles": 14104,
+        "triangles": 14104,
+        "vertices_gltf": 11525,
+        "ue_bounds_m_min": [
+          -0.29936,
+          -0.48974,
+          0.00129
+        ],
+        "ue_bounds_m_max": [
+          0.25925,
+          0.48991,
+          0.99568
+        ],
+        "ue_size_m": [
+          0.55861,
+          0.97965,
+          0.99439
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_DeadTreeA",
+        "file": "SourceAssets/Meshes/SM_OpeningArt_DeadTreeA.glb",
+        "bytes": 726780,
+        "sha256": "b9f8506e1c4ba35d4cfb6cd81cfa5a2db22f2537dc003e7d613a306438133e2e",
+        "imported_to_ue": true,
+        "role": "12 outlying dead trees (ISM)",
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_qlEtl/SM_Dead_Tree_qlEtl_01_N1.uasset",
+        "source_lod": "LOD0 (original scan 29,734 tris, no decimation)",
+        "source_triangles": 29734,
+        "operation": "original scan LOD0 welded/re-exported, 29,734 tris unchanged (sharp angle 78 deg)",
+        "expected_triangles": 29734,
+        "triangles": 29734,
+        "vertices_gltf": 17104,
+        "ue_bounds_m_min": [
+          -1.14809,
+          -1.34304,
+          0.0
+        ],
+        "ue_bounds_m_max": [
+          1.00191,
+          1.42753,
+          6.21088
+        ],
+        "ue_size_m": [
+          2.15,
+          2.77057,
+          6.21088
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_DeadTreeB",
+        "file": "SourceAssets/Meshes/SM_OpeningArt_DeadTreeB.glb",
+        "bytes": 1001112,
+        "sha256": "8fb0a878737702e5712eef186121d787aeb0e031d1ccd99401496e61fc850a2d",
+        "imported_to_ue": true,
+        "role": "B hero dead tree index 0 (ISM, 10.5 m target height)",
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dead_Tree_rlthg/SM_Dead_Tree_rlthg_01_N1.uasset",
+        "source_lod": "LOD0 (original scan 38,507 tris, no decimation)",
+        "source_triangles": 38507,
+        "operation": "original scan LOD0 welded/re-exported, 38,507 tris unchanged (sharp angle 78 deg)",
+        "expected_triangles": 38507,
+        "triangles": 38507,
+        "vertices_gltf": 24032,
+        "ue_bounds_m_min": [
+          -0.72114,
+          -2.0003,
+          0.0
+        ],
+        "ue_bounds_m_max": [
+          3.53886,
+          0.98988,
+          8.81512
+        ],
+        "ue_size_m": [
+          4.26,
+          2.99018,
+          8.81512
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_BranchA",
+        "file": "SourceAssets/Meshes/SM_OpeningArt_BranchA.glb",
+        "bytes": 138368,
+        "sha256": "3b817f62453c7358591351fbe1ad1035f78eab01ac51df5fed016b7eed7115cf",
+        "imported_to_ue": true,
+        "role": "B dry branch cluster ISM + wood pickup pieces",
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pcsvQ/SM_Tree_Branch_pcsvQ_00_N1.uasset",
+        "source_lod": "LOD0 (payload 0, original scan ~1,000,000 tris)",
+        "source_triangles": 999897,
+        "operation": "weld + Blender Decimate(Collapse) 999,897 -> 3,200 tris (UV preserved, sharp angle 70 deg)",
+        "expected_triangles": 3200,
+        "triangles": 3200,
+        "vertices_gltf": 3691,
+        "ue_bounds_m_min": [
+          -0.522,
+          -0.09157,
+          0.00027
+        ],
+        "ue_bounds_m_max": [
+          0.52405,
+          0.0888,
+          0.65961
+        ],
+        "ue_size_m": [
+          1.04605,
+          0.18037,
+          0.65934
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_BranchB",
+        "file": "SourceAssets/Meshes/SM_OpeningArt_BranchB.glb",
+        "bytes": 87456,
+        "sha256": "2deee5e8abc4a984f51d67450e20dc60c94182380273192255500cdc299dda84",
+        "imported_to_ue": true,
+        "role": "B dry branch cluster ISM + wood pickup piece",
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Tree_Branch_pbbau/SM_Tree_Branch_pbbau_00_N1.uasset",
+        "source_lod": "LOD0 (payload 0, original scan ~1,000,000 tris)",
+        "source_triangles": 999928,
+        "operation": "weld + Blender Decimate(Collapse) 999,928 -> 2,400 tris (UV preserved, sharp angle 70 deg)",
+        "expected_triangles": 2400,
+        "triangles": 2400,
+        "vertices_gltf": 2250,
+        "ue_bounds_m_min": [
+          -0.22065,
+          -0.1184,
+          0.00117
+        ],
+        "ue_bounds_m_max": [
+          0.21749,
+          0.12129,
+          0.72749
+        ],
+        "ue_size_m": [
+          0.43814,
+          0.23969,
+          0.72632
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassA",
+        "file": "SourceAssets/Meshes/SM_OpeningArt_GrassA.glb",
+        "bytes": 47572,
+        "sha256": "ddca4b4c55f23648444779cac283cf1ac6852034c0cba7475b99a4365bd7ccb0",
+        "imported_to_ue": true,
+        "role": "A-B dry grass variant A (ISM, ~230 instances across 4 variants)",
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dry_Grass_tbbqejqr/SM_Dry_Grass_tbbqejqr_01_N1.uasset",
+        "source_lod": "LOD1 (original payload 1, 1,106 tris)",
+        "source_triangles": 1106,
+        "operation": "original scan LOD1 re-exported, 1,106 tris unchanged",
+        "expected_triangles": 1106,
+        "triangles": 1106,
+        "vertices_gltf": 1247,
+        "ue_bounds_m_min": [
+          -0.0852,
+          -0.09287,
+          0.0
+        ],
+        "ue_bounds_m_max": [
+          0.0852,
+          0.09287,
+          0.34392
+        ],
+        "ue_size_m": [
+          0.1704,
+          0.18574,
+          0.34392
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassB",
+        "file": "SourceAssets/Meshes/SM_OpeningArt_GrassB.glb",
+        "bytes": 36444,
+        "sha256": "6999e4f93ad1f2e94a1c16d286c728a51e094e6202053e3b45402e7c7b580f6a",
+        "imported_to_ue": true,
+        "role": "A-B dry grass variant B (ISM)",
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dry_Grass_tbbqejqr/SM_Dry_Grass_tbbqejqr_02_N1.uasset",
+        "source_lod": "LOD1 (original payload 1, 851 tris)",
+        "source_triangles": 851,
+        "operation": "original scan LOD1 re-exported, 851 tris unchanged",
+        "expected_triangles": 851,
+        "triangles": 851,
+        "vertices_gltf": 947,
+        "ue_bounds_m_min": [
+          -0.07679,
+          -0.06979,
+          0.0
+        ],
+        "ue_bounds_m_max": [
+          0.07679,
+          0.06979,
+          0.29907
+        ],
+        "ue_size_m": [
+          0.15358,
+          0.13958,
+          0.29907
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassC",
+        "file": "SourceAssets/Meshes/SM_OpeningArt_GrassC.glb",
+        "bytes": 18348,
+        "sha256": "8d9a4ad5013cdce9266427c928148fabffcb5e385baef7cf031684b7b2e66027",
+        "imported_to_ue": true,
+        "role": "A-B dry grass variant C (ISM)",
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dry_Grass_tbbqejqr/SM_Dry_Grass_tbbqejqr_03_N1.uasset",
+        "source_lod": "LOD1 (original payload 1, 412 tris)",
+        "source_triangles": 412,
+        "operation": "original scan LOD1 re-exported, 412 tris unchanged",
+        "expected_triangles": 412,
+        "triangles": 412,
+        "vertices_gltf": 464,
+        "ue_bounds_m_min": [
+          -0.05265,
+          -0.04001,
+          0.0
+        ],
+        "ue_bounds_m_max": [
+          0.05265,
+          0.04001,
+          0.24003
+        ],
+        "ue_size_m": [
+          0.1053,
+          0.08002,
+          0.24003
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      },
+      {
+        "ue_asset": "/Game/Chaoge/OpeningArt/Meshes/SM_OpeningArt_GrassD",
+        "file": "SourceAssets/Meshes/SM_OpeningArt_GrassD.glb",
+        "bytes": 21624,
+        "sha256": "c88b0c834eb622933ebca0583f8ce2f3b3fba972f2325c2eb8549405d9ae3f1d",
+        "imported_to_ue": true,
+        "role": "A-B dry grass variant D (short clump, ISM)",
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Dry_Grass_tbbqejqr/SM_Dry_Grass_tbbqejqr_04_N1.uasset",
+        "source_lod": "LOD1 (original payload 1, 488 tris)",
+        "source_triangles": 488,
+        "operation": "original scan LOD1 re-exported, 488 tris unchanged",
+        "expected_triangles": 488,
+        "triangles": 488,
+        "vertices_gltf": 552,
+        "ue_bounds_m_min": [
+          -0.05542,
+          -0.0383,
+          0.0
+        ],
+        "ue_bounds_m_max": [
+          0.05542,
+          0.0383,
+          0.06961
+        ],
+        "ue_size_m": [
+          0.11084,
+          0.0766,
+          0.06961
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      },
+      {
+        "ue_asset": null,
+        "file": "SourceAssets/Meshes/SM_OpeningArt_Crate.glb",
+        "bytes": 238968,
+        "sha256": "716fed875462246bcdf9e39f8e93f4b37762971bcc6a33aea5ed8175bac4bbcc",
+        "imported_to_ue": false,
+        "role": "source scan lower crate body LOD (used x2 inside CrateShell; NOT imported to UE)",
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Crate_vkgrchzga/SM_Old_Wooden_Crate_vkgrchzga_01_N1.uasset",
+        "source_lod": "LOD0 (payload 0, original scan ~1,000,000 tris)",
+        "source_triangles": 1000000,
+        "operation": "weld + Blender Decimate(Collapse) 1,000,000 -> 7,999 tris (original scan LOD optimization only, UV preserved, sharp angle 42 deg)",
+        "triangles": 7999,
+        "vertices_gltf": 5935,
+        "ue_bounds_m_min": [
+          -0.37996,
+          -0.21965,
+          0.00129
+        ],
+        "ue_bounds_m_max": [
+          0.37987,
+          0.21961,
+          0.45033
+        ],
+        "ue_size_m": [
+          0.75983,
+          0.43926,
+          0.44904
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      },
+      {
+        "ue_asset": null,
+        "file": "SourceAssets/Meshes/SM_OpeningArt_CrateLid.glb",
+        "bytes": 97076,
+        "sha256": "ae0dcc1022780312c2e27e536b3fe85838f5a44e1dd9ab39e48715b3ef85a5c4",
+        "imported_to_ue": false,
+        "role": "source scan plank lid LOD (used inside CrateShell; NOT imported to UE)",
+        "source_asset": "Stage/Fab/DarkRuinsSample/Content/MS/3D/Old_Wooden_Crate_vkgrchzga/SM_Old_Wooden_Crate_vkgrchzga_02_N1.uasset",
+        "source_lod": "LOD0 (payload 0, original scan ~1,000,000 tris)",
+        "source_triangles": 1000000,
+        "operation": "weld + Blender Decimate(Collapse) 1,000,000 -> 2,600 tris (original scan LOD optimization only, UV preserved, sharp angle 42 deg)",
+        "triangles": 2600,
+        "vertices_gltf": 2513,
+        "ue_bounds_m_min": [
+          -0.38339,
+          -0.21308,
+          -0.00053
+        ],
+        "ue_bounds_m_max": [
+          0.3836,
+          0.21316,
+          0.09404
+        ],
+        "ue_size_m": [
+          0.76699,
+          0.42624,
+          0.09457
+        ],
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "has_materials": false
+      }
+    ]
+  },
+  "materials": {
+    "parents": {
+      "M_OpeningArt_UV": {
+        "samples": "D/N/R (Tex_D, Tex_N, Tex_R)",
+        "params": [
+          "Tint",
+          "UVScale",
+          "Brightness",
+          "NormalStrength",
+          "RoughnessScale",
+          "Specular"
+        ],
+        "two_sided": false,
+        "used_with_instanced_static_meshes": true
+      },
+      "M_OpeningArt_Foliage": {
+        "samples": "D/N/R (Tex_D, Tex_N, Tex_R)",
+        "params": [
+          "Tint",
+          "UVScale",
+          "Brightness",
+          "NormalStrength",
+          "RoughnessScale",
+          "Specular"
+        ],
+        "two_sided": true,
+        "used_with_instanced_static_meshes": true
+      },
+      "M_OpeningArt_Trim": {
+        "samples": "triplanar D/R (6 samples, no normal map); UV = (WorldPosition - ObjectPositionWS) * UVScale * 0.01; weights = |VertexNormalWS|^4 renormalized",
+        "params": [
+          "Tint",
+          "UVScale",
+          "Brightness",
+          "RoughnessScale",
+          "Specular"
+        ],
+        "two_sided": false,
+        "used_with_instanced_static_meshes": true,
+        "purpose": "procedural front frame columns / bottom beam / door panels / interior shelves and side boxes (previously flat-colour wood)"
+      }
+    },
+    "instances": [
+      {
+        "name": "MI_OpeningArt_CrateShell",
+        "parent": "M_OpeningArt_UV",
+        "tex": {
+          "D": "T_OpeningArt_Crate_D",
+          "N": "T_OpeningArt_Crate_N",
+          "R": "T_OpeningArt_Crate_R"
+        },
+        "scalars": {
+          "UVScale": 1.0,
+          "Brightness": 1.05,
+          "NormalStrength": 0.9,
+          "RoughnessScale": 1.0,
+          "Specular": 0.32
+        },
+        "vectors": {
+          "Tint": [
+            1.0,
+            0.98,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "MI_OpeningArt_CrateTrim",
+        "parent": "M_OpeningArt_Trim",
+        "tex": {},
+        "scalars": {
+          "UVScale": 1.0,
+          "Brightness": 0.98,
+          "RoughnessScale": 1.0,
+          "Specular": 0.3
+        },
+        "vectors": {
+          "Tint": [
+            0.9,
+            0.86,
+            0.8
+          ]
+        }
+      },
+      {
+        "name": "MI_OpeningArt_DeadTreeA",
+        "parent": "M_OpeningArt_UV",
+        "tex": {
+          "D": "T_OpeningArt_DeadTreeA_D",
+          "N": "T_OpeningArt_DeadTreeA_N",
+          "R": "T_OpeningArt_DeadTreeA_R"
+        },
+        "scalars": {
+          "UVScale": 1.0,
+          "Brightness": 0.98,
+          "NormalStrength": 0.9,
+          "RoughnessScale": 1.0,
+          "Specular": 0.28
+        },
+        "vectors": {
+          "Tint": [
+            1.0,
+            0.98,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "MI_OpeningArt_DeadTreeB",
+        "parent": "M_OpeningArt_UV",
+        "tex": {
+          "D": "T_OpeningArt_DeadTreeB_D",
+          "N": "T_OpeningArt_DeadTreeB_N",
+          "R": "T_OpeningArt_DeadTreeB_R"
+        },
+        "scalars": {
+          "UVScale": 1.0,
+          "Brightness": 1.0,
+          "NormalStrength": 0.9,
+          "RoughnessScale": 1.0,
+          "Specular": 0.28
+        },
+        "vectors": {
+          "Tint": [
+            1.0,
+            0.98,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "MI_OpeningArt_BranchA",
+        "parent": "M_OpeningArt_UV",
+        "tex": {
+          "D": "T_OpeningArt_BranchA_D",
+          "N": "T_OpeningArt_BranchA_N",
+          "R": "T_OpeningArt_BranchA_R"
+        },
+        "scalars": {
+          "UVScale": 1.0,
+          "Brightness": 1.05,
+          "NormalStrength": 0.9,
+          "RoughnessScale": 1.0,
+          "Specular": 0.28
+        },
+        "vectors": {
+          "Tint": [
+            1.0,
+            0.98,
+            0.95
+          ]
+        }
+      },
+      {
+        "name": "MI_OpeningArt_BranchB",
+        "parent": "M_OpeningArt_UV",
+        "tex": {
+          "D": "T_OpeningArt_BranchB_D",
+          "N": "T_OpeningArt_BranchB_N",
+          "R": "T_OpeningArt_BranchB_R"
+        },
+        "scalars": {
+          "UVScale": 1.0,
+          "Brightness": 1.05,
+          "NormalStrength": 0.9,
+          "RoughnessScale": 1.0,
+          "Specular": 0.28
+        },
+        "vectors": {
+          "Tint": [
+            1.0,
+            0.97,
+            0.93
+          ]
+        }
+      },
+      {
+        "name": "MI_OpeningArt_Grass",
+        "parent": "M_OpeningArt_Foliage",
+        "tex": {
+          "D": "T_OpeningArt_Grass_D",
+          "N": "T_OpeningArt_Grass_N",
+          "R": "T_OpeningArt_Grass_R"
+        },
+        "scalars": {
+          "UVScale": 1.0,
+          "Brightness": 0.86,
+          "NormalStrength": 0.7,
+          "RoughnessScale": 1.0,
+          "Specular": 0.22
+        },
+        "vectors": {
+          "Tint": [
+            0.96,
+            0.91,
+            0.82
+          ]
+        }
+      }
+    ]
+  },
+  "cplusplus": {
+    "new_inl": {
+      "file": "Source/ThreeBody/ThreeBodyOpeningArt.inl",
+      "bytes": 27125,
+      "sha256": "f8a2d0e1c11c8f01468ad7dfd54dc16d20822f8d02b9f021b04b9c02ea873d78",
+      "design": "inline functions only; NewObject components tagged OpeningArtManaged, owned by Host/Director, Reset() destroys tagged components at BuildWorld start; no static UObject cache, no static destructors"
+    },
+    "hooks": {
+      "crate_shell": "ThreeBodyGameModeBox.inl::EnsureWorld -> AttachCrateShell(Host, Body, OutTrimMat); on success skip procedural top lid/straps/brass studs, replace WoodLight/Mid/Dark/Edge with MID of MI_OpeningArt_CrateTrim, widen front columns to |Y|=37..47cm, bottom beam to Z=5.5..13.2cm / width 94cm, orientation mark Z=100.1cm",
+      "branch_cluster": "ThreeBodyWorldDirector.cpp 6.2 -> BuildDryBranchCluster(this) before old procedural branch builder (old builder kept as fallback)",
+      "dead_trees": "ThreeBodyWorldDirector.cpp 6.8 -> original hidden trunk collision loop unchanged; BuildDeadTrees(this) replaces only visible procedural tree mesh (old builder kept as fallback)",
+      "wood_pickups": "ThreeBodyWorldDirector.cpp CreateBundleRoot -> non-scroll branch tries AttachWoodPickup(this, Root, ExtraLiftM, Scale); scroll branch untouched; old cylinder bundle kept as fallback",
+      "dry_grass": "ThreeBodyWorldDirector.cpp BuildWorld end -> ThreeBodyOpeningArt::Build(this) builds scanned dry-grass ISMs and clears+hides the 4 legacy cube-grass ISMs matched by their BasicShapeMaterial Color (0xA8946A/0xBFAF86/0x7C7252/0x6B6048), without destroying them (InstancedRoots stays valid)"
+    },
+    "collision_and_gameplay": {
+      "crate": "five-layer sand state machine, door hinge, shoulder straps, lock, close-up camera, interaction radius, base and orientation mark logic unchanged; shell is visual only (NoCollision)",
+      "trees": "original hidden cylinder collision components per tree unchanged (position/radius/height/channel)",
+      "branch_cluster_and_grass": "visual ISM only, NoCollision, no overlap events, no navigation influence, no decals; old procedural branch avoids blocking route",
+      "wood_pickups": "scan branches attached under existing pickup Root, inherit SetPickupVisible()/position/yaw/scale/interaction distance; scroll pickup geometry untouched",
+      "fallback": "any missing/abnormally sized asset returns false/0 and leaves original procedural visuals previewable; no softlock"
+    },
+    "cull_distances_cm": {
+      "crate_shell_component": 14000,
+      "pickup_piece_components": 9000,
+      "grass_ism_start_end": [
+        2600,
+        11000
+      ],
+      "branch_cluster_ism_start_end": [
+        4500,
+        22000
+      ],
+      "dead_tree_a_ism_start_end": [
+        8000,
+        22000
+      ],
+      "dead_tree_b_ism_start_end": [
+        28000,
+        42000
+      ]
+    },
+    "grass_scatter": {
+      "seed": "0x0A71A27",
+      "max_instances": 230,
+      "regions": [
+        "A spawn / Wenwang / follower halo (R~26m, avoids spawn, Wenwang, follower, crate, trail, routes)",
+        "A->B gold-line corridor shoulders (4 segments, 2.3-8.0m lateral)",
+        "B dead-tree fire clearing (R~27m, avoids fire pits, trees, wood pickups, route, B spawn)"
+      ],
+      "filters": "ThreeBody::LakeQMin>=1.28, SlopeAt<=0.36, RouteDist>=2.10, ThreeBodyLand::DistanceToTrail>=0.72, tree CollideRadius+0.45, wood pickups r>=1.0, fires r 2.25/1.20, key actors/spawns/crate",
+      "grounding": "ThreeBodyLand::VisualHeightM * 100 - 1.6 cm"
+    }
+  },
+  "budget": {
+    "texture_png_bytes": 69206251,
+    "texture_png_mib": 66.0,
+    "texture_vram_estimate_bytes": 40894454,
+    "texture_vram_estimate_mib": 39.0,
+    "source_mesh_bytes": 2629276,
+    "source_mesh_mib": 2.51,
+    "mesh_import_subset_tris_lod0": 90802,
+    "trees_instances_tris_lod0": 395315,
+    "grass_max_instances": 230,
+    "grass_worst_tris_if_all_variantA": 254380
+  },
+  "validation": {
+    "validator": "Scripts/validate_opening_art.py",
+    "report": "Evidence/validation_report.json",
+    "summary": {
+      "total": 62,
+      "passed": 62,
+      "failed": 0
+    },
+    "real_ue_import": "NOT RUN in this offline pass; run Scripts/import_opening_art_ue.py inside the resident UE 5.9 editor via official MCP execute_python",
+    "mock_import_self_test": "Scripts/mock_import_test.py -> Evidence/mock_import_report.json (marked mock=True; fake unreal module)"
+  },
+  "patches": [
+    {
+      "file": "Patches/OpeningArt_GameModeBox.patch",
+      "target": "Source/ThreeBody/ThreeBodyGameModeBox.inl",
+      "bytes": 5126,
+      "sha256": "77e9af43987809ff7cea95f9b7bcc2e64c5f5cdb38b6a13a0f1098f73217e160",
+      "base_sha256": "84af61c4c0e7766f2ab440dc60a076eeb493d65b1709452076c71a4e6437b4b3",
+      "patched_sha256": "2229cca40cb48df44e0049da2010759f0eb0bffeba3c448fb7269793b532187e",
+      "base_bytes": 48520,
+      "replacements": [
+        "include OpeningArt inl",
+        "AttachCrateShell + trim MID override",
+        "skip procedural top lid/straps when shell active",
+        "frame columns/beam cover cut edge",
+        "orientation mark z on scan lid"
+      ],
+      "git_apply_check": "pass (verified offline against current Source baselines)",
+      "reverse_command": "git apply -R Stage/OpeningArt/OpeningArt_GameModeBox.patch"
+    },
+    {
+      "file": "Patches/OpeningArt_WorldDirector.patch",
+      "target": "Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+      "bytes": 3954,
+      "sha256": "9cfa55dc752f79374c7fb81efe338a615f39b279757c7f25f06a467cdb1138b1",
+      "base_sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887",
+      "patched_sha256": "3f9731bf4e78cc3b58410e81584ea4b4ec7bb71408c50c57906f6a0693a2b565",
+      "base_bytes": 79664,
+      "replacements": [
+        "include OpeningArt inl",
+        "Reset in BuildWorld",
+        "Build scan grass at end",
+        "scanned dry branch cluster hook (fallback preserved)",
+        "scanned trees hook with original collision loop preserved",
+        "scanned wood pickup hook in CreateBundleRoot (scroll untouched)"
+      ],
+      "git_apply_check": "pass (verified offline against current Source baselines)",
+      "reverse_command": "git apply -R Stage/OpeningArt/OpeningArt_WorldDirector.patch"
+    }
+  ],
+  "apply_and_revert": {
+    "apply": [
+      "git apply --check Stage/OpeningArt/Patches/OpeningArt_GameModeBox.patch",
+      "git apply --check Stage/OpeningArt/Patches/OpeningArt_WorldDirector.patch",
+      "Copy-Item Stage/OpeningArt/Source/ThreeBody/ThreeBodyOpeningArt.inl Source/ThreeBody/ThreeBodyOpeningArt.inl",
+      "git apply Stage/OpeningArt/Patches/OpeningArt_GameModeBox.patch",
+      "git apply Stage/OpeningArt/Patches/OpeningArt_WorldDirector.patch"
+    ],
+    "revert": [
+      "git apply -R Stage/OpeningArt/Patches/OpeningArt_GameModeBox.patch",
+      "git apply -R Stage/OpeningArt/Patches/OpeningArt_WorldDirector.patch",
+      "Remove-Item Source/ThreeBody/ThreeBodyOpeningArt.inl",
+      "Delete only /Game/Chaoge/OpeningArt content folder (textures/meshes/materials created by import script)"
+    ],
+    "baseline_guard": "Patches were generated against the SHA-256 baselines recorded in patches[*].base_sha256 / Evidence/patch_anchors.json. If another pass edits the two target files first, merge the hunks from Reference/Patched/* manually; do not force-overwrite other passes' changes."
+  },
+  "evidence": [
+    {
+      "file": "Evidence/crate_shell_report.json",
+      "bytes": 1136,
+      "sha256": "23c5bf8d28334fe0f07da9e2b1c794abd586617832f2b2ee62aa1227d79fc1c2"
+    },
+    {
+      "file": "Evidence/mesh_source_report.json",
+      "bytes": 7884,
+      "sha256": "b0669aed15a60292aad76abacc349541a3893a7d5b9d848c6147701a8b15dd7c"
+    },
+    {
+      "file": "Evidence/mock_import_report.json",
+      "bytes": 15273,
+      "sha256": "1e1a4dd7566f34605a1114b619314d8a64fb56eecdfd6be2a171e0be63b2eb11"
+    },
+    {
+      "file": "Evidence/patch_anchors.json",
+      "bytes": 1558,
+      "sha256": "3339f869f349211fbd859b22cf94bf50ce5efd08bef39c4e9d1b52da101daeb1"
+    },
+    {
+      "file": "Evidence/preview_report.json",
+      "bytes": 1386,
+      "sha256": "032e380f2334ba170997be447823e6cd1f2d5a39d0f526d6bdfb20a22436c2cd"
+    },
+    {
+      "file": "Evidence/previews/BranchA.png",
+      "bytes": 337753,
+      "sha256": "08779ecfa52c241c5266a0479f1865df53c1f0a28fa8a43208d23f7d323750c3"
+    },
+    {
+      "file": "Evidence/previews/BranchB.png",
+      "bytes": 346938,
+      "sha256": "42cd7e151b754bb20ae5f95495bad7461718d0ef41f743300391148a221b5669"
+    },
+    {
+      "file": "Evidence/previews/Crate_yaw000.png",
+      "bytes": 346904,
+      "sha256": "5525e590bbeb72776b659363d98e27224e857a439905f4fd877b1317f57847ff"
+    },
+    {
+      "file": "Evidence/previews/Crate_yaw090.png",
+      "bytes": 339162,
+      "sha256": "2aa87cd7bc6a9f9c3712cc1e62d63772f12e5982571332aab8060054170d35a0"
+    },
+    {
+      "file": "Evidence/previews/Crate_yaw180.png",
+      "bytes": 345300,
+      "sha256": "360348c2b6f29aa6f66cd0062e3999b2970f57edb78b503099c9106573ffeaee"
+    },
+    {
+      "file": "Evidence/previews/Crate_yaw270.png",
+      "bytes": 353604,
+      "sha256": "2cc3eb4429fdd6b68467bfcc06931aa7bf7e6f6ec4091bfab6372b5415e26d2c"
+    },
+    {
+      "file": "Evidence/previews/CrateLid_yaw000.png",
+      "bytes": 362442,
+      "sha256": "4a55337fcdf6e9d565247ade9f8bcb9947eca57e532248061f2ef654c5c53783"
+    },
+    {
+      "file": "Evidence/previews/CrateLid_yaw090.png",
+      "bytes": 342183,
+      "sha256": "42cc717388f6a28621d2c2f22e11f2a526d8ef00e37051276485280244c98ae8"
+    },
+    {
+      "file": "Evidence/previews/CrateShell_3q.png",
+      "bytes": 359259,
+      "sha256": "73b87f54559a75d3b333f1cb8652133e1f8349ce7a28b8a00d16d76b27f14020"
+    },
+    {
+      "file": "Evidence/previews/CrateShell_front.png",
+      "bytes": 344270,
+      "sha256": "59a2bc119a92658adf21f172c8e9ae9811667dac09f9fed74db5e7e763015c76"
+    },
+    {
+      "file": "Evidence/previews/CrateShell_side.png",
+      "bytes": 327075,
+      "sha256": "553a76df66bca914b6c04776a5f9f81c4db056f9dd0f615ce93579f37fc7db75"
+    },
+    {
+      "file": "Evidence/previews/DeadTreeA.png",
+      "bytes": 267262,
+      "sha256": "8ffab25c5e20191af0196f203861bce293cda3a17ad4caa0ea2747d334ae759e"
+    },
+    {
+      "file": "Evidence/previews/DeadTreeB.png",
+      "bytes": 265780,
+      "sha256": "5ac65e7334c46019a5cbacbc6357899343a638babc5d16302f0e69f39cc33c52"
+    },
+    {
+      "file": "Evidence/previews/GrassA.png",
+      "bytes": 367799,
+      "sha256": "aae019beaeb508accb9e1585d657318a3088d781cc92bc55714b6c06a408c42e"
+    },
+    {
+      "file": "Evidence/source_mesh_export_report.json",
+      "bytes": 11169,
+      "sha256": "78b2bd513c45cd4a90eefa58735a78e9d27b689e7e728aa708d502ee14bf23fb"
+    },
+    {
+      "file": "Evidence/source_mesh_preview_sheet.png",
+      "bytes": 2904621,
+      "sha256": "672a6a0573ea457905ce073618f462d4851cf7bf079ad48166aa3461a4f11041"
+    },
+    {
+      "file": "Evidence/source_texture_contact_sheet.png",
+      "bytes": 2133614,
+      "sha256": "180fbac619c663aeb6485b311d7fa7b8a991715f6fde9fd472643cc93767c18f"
+    },
+    {
+      "file": "Evidence/texture_source_report.json",
+      "bytes": 17776,
+      "sha256": "6bd7976ad0bd9a978bf6e1a6be5ea786a5239f902f331b7204e4b1e1e7af81f2"
+    },
+    {
+      "file": "Evidence/validation_report.json",
+      "bytes": 16297,
+      "sha256": "17459aba1026921993f810f47b20d50f5fbd6fcbdcd138ecf09d94a3a19b1335"
+    }
+  ],
+  "docs": {
+    "README.md": {
+      "file": "README.md",
+      "bytes": 22880,
+      "sha256": "b53d7db557061ffca9e102e46a4856426260112a6bb58bc4da32192b56bd0b02"
+    },
+    "CREDITS.md": {
+      "file": "CREDITS.md",
+      "bytes": 8395,
+      "sha256": "731be7432973ed511abcf376890e8888720f480021b665f50a74653fc9a16581"
+    },
+    "VALIDATION.md": {
+      "file": "VALIDATION.md",
+      "bytes": 10510,
+      "sha256": "03ef55e7ce4d69e861a952338dd1165891dbd9fa2297bd70b639ad84e19036a5"
+    }
+  },
+  "credits": "CREDITS.md",
+  "pending_integration_steps": [
+    "Copy ThreeBodyOpeningArt.inl and apply both patches in the resident UE 5.9 session; verify git apply -R --check after applying.",
+    "Run Scripts/import_opening_art_ue.py inside the resident editor via official MCP execute_python; confirm import_report.json status=ok (18 textures, 9 meshes, 3 parent materials, 7 material instances) and no errors/warnings from [OpeningArtUE].",
+    "Trigger Live Coding (prefer live coding; do not auto-restart the editor) and check [OpeningArt] logs in PIE.",
+    "PIE Selected Viewport review against Saved/ResidentReview/portrait_light_final/screenshots/01_default_spawn_hud_B_on.png: A spawn view, crate close-up layers/door/orientation mark, B fire/trees/branch/pickups/grass, A-side trees/grass, fallback test.",
+    "Tune MI_OpeningArt_* Brightness/Tint/RoughnessScale/Specular (and Trim UVScale = tiles per metre) only if screenshot review requires it; keep VT off and 2K/1K textures."
+  ]
+}

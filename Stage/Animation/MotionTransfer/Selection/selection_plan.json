@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "name": "GameAnimationSample UEFN_Mannequin -> project SK_Mannequin (Manny/Quinn) safe pilot",
+  "source_content_root": "E:/Epic/VaultCache/GameAnimationSample_5.9/data/Content",
+  "source_project_file": "E:/Epic/VaultCache/GameAnimationSample_5.9/data/GameAnimationSample.uproject",
+  "pilot_batch_size": 4,
+  "target": {
+    "mode": "manny",
+    "source_mesh": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin",
+    "source_ik_rig": "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin",
+    "retargeter_template": "/Game/Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin",
+    "target_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+    "target_ik_rig": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple",
+    "target_skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin",
+    "output_root": "/Game/Guard/MotionTransfer/Anims",
+    "retargeter_output": "/Game/Guard/MotionTransfer/Rigs/RTG_UEFN_to_Manny",
+    "stub_notify_root": "/Game/Blueprints/AnimNotifies",
+    "guard_eval": {
+      "target_mesh": "/Game/Guard/Characters/Guard/SK_Guard",
+      "target_ik_rig": "/Game/Guard/Characters/Guard/IK_Guard",
+      "target_skeleton": "/Game/Guard/Characters/Guard/SKEL_Guard",
+      "output_root": "/Game/Guard/MotionTransfer/Anims_Guard",
+      "retargeter_output": "/Game/Guard/MotionTransfer/Rigs/RTG_UEFN_to_Guard"
+    }
+  },
+  "clips": [
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Relaxed_Stand_Idle_Loop.uasset", "pilot": true, "category": "idle", "role": "idle_main", "expected_tier": "B", "note": "Male relaxed standing idle loop, 10s; only extra script dep is /Script/PoseSearch notify state (no PSD, no BP notify). Primary mainline idle candidate."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_idle_loop.uasset", "pilot": true, "category": "idle", "role": "idle_fallback", "expected_tier": "A", "note": "Clean standing idle loop, 11.67s; carries face/look-at curves only; Tier A fallback for mainline idle."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Idle_Break_v01.uasset", "pilot": true, "category": "idle", "role": "idle_variation", "expected_tier": "A", "note": "Clean neutral idle fidget/break, 4.73s; non-loop variation."},
+
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_F.uasset", "pilot": true, "category": "walk", "role": "walk_main", "expected_tier": "B", "note": "Forward walk loop, 4.1s; imports PoseSearch notify + 2 foley notify BPs. Primary mainline walk candidate."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_FL.uasset", "pilot": true, "category": "walk", "role": "walk_diag_left", "expected_tier": "A", "note": "Forward-left walk loop, 4.1s; no PoseSearch, only foley notify BPs (runtime stubs)."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_FR.uasset", "pilot": true, "category": "walk", "role": "walk_diag_right", "expected_tier": "A", "note": "Forward-right walk loop, 4.1s; no PoseSearch, only foley notify BPs (runtime stubs)."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_walk_loop.uasset", "pilot": true, "category": "walk", "role": "walk_fallback", "expected_tier": "A", "note": "Clean walk loop, 4.1s, root motion disabled on source; face/look-at curves only; Tier A fallback for mainline walk."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Start_FL_Lfoot.uasset", "pilot": true, "category": "walk_start", "role": "walk_start", "expected_tier": "A", "note": "Walk start forward-left L-foot, 3.1s; no PoseSearch, foley notify BPs only."},
+
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_F.uasset", "pilot": true, "category": "jog", "role": "jog_main", "expected_tier": "B", "note": "Forward jog/run loop, 2.9s; PoseSearch notify + foley notify BPs. Primary mainline jog candidate."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_FL.uasset", "pilot": true, "category": "jog", "role": "run_diag_left", "expected_tier": "A", "note": "Forward-left run loop, 2.9s; fully clean (no PoseSearch, no BP notify)."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_sprint_loop.uasset", "pilot": true, "category": "jog", "role": "run_fallback", "expected_tier": "A", "note": "Clean sprint/walk-fast loop, 2.0s, source root motion disabled; face/look-at curves only; Tier A fallback."},
+
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_FL.uasset", "pilot": true, "category": "sprint", "role": "sprint_diag_left", "expected_tier": "A", "note": "Sprint forward-left loop, 2.0s; no PoseSearch, foley notify BPs only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Stop_FL_Lfoot.uasset", "pilot": true, "category": "sprint_stop", "role": "sprint_stop", "expected_tier": "A", "note": "Sprint stop forward-left L-foot, 4.7s; no PoseSearch, foley notify BPs only."},
+
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_F_Start_Stand_Lfoot.uasset", "pilot": true, "category": "jump", "role": "jump_main", "expected_tier": "B", "note": "Standing forward jump takeoff L-foot, 2.83s; PoseSearch notify state only (no PSD, no BP notify). Primary mainline jump candidate."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_Loop_Fall.uasset", "pilot": true, "category": "fall", "role": "fall_main", "expected_tier": "A", "note": "Fall loop, 3.33s; fully clean. Primary mainline fall candidate."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_F_Land_Stand_Light_Lfoot.uasset", "pilot": true, "category": "land", "role": "land_main", "expected_tier": "B", "note": "Light landing to stand L-foot, 3.83s; PoseSearch notify state only (no PSD, no BP notify). Primary mainline land candidate."},
+
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_FL.uasset", "pilot": true, "category": "crouch", "role": "crouch_walk_diag_left", "expected_tier": "A", "note": "Crouch forward-left loop, 3.8s; no PoseSearch, foley notify BPs only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_crouch_loop.uasset", "pilot": true, "category": "crouch", "role": "crouch_idle", "expected_tier": "A", "note": "Clean crouch loop, 3.7s; face/look-at curves only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Start_F_Lfoot.uasset", "pilot": true, "category": "crouch", "role": "crouch_start", "expected_tier": "A", "note": "Crouch forward start L-foot, 2.57s; no PoseSearch, foley notify BP only."},
+
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_agree_v2.uasset", "pilot": true, "category": "interaction", "role": "gesture_agree", "expected_tier": "A", "note": "Clean social gesture (agree/nod), 10.8s; non-loop; face/look-at curves only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Interactions/Bench/M_interaction_bench_idle_loop.uasset", "pilot": true, "category": "interaction", "role": "bench_idle_loop", "expected_tier": "A", "note": "Clean bench-sit idle loop, 25s; contact curves only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Traversal/Vault/M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot.uasset", "pilot": true, "category": "interaction", "role": "traversal_vault_stand", "expected_tier": "A", "note": "Clean standing vault, 2.57s; non-loop."},
+
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Stand_to_Crouch.uasset", "pilot": false, "category": "crouch_transition", "role": "crouch_down", "expected_tier": "B", "note": "Stand-to-crouch transition, 2.5s; imports PoseSearch BranchIn + PSD + foley notify BPs; expansion only (preflight gate)."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Crouch_to_Stand.uasset", "pilot": false, "category": "crouch_transition", "role": "crouch_up", "expected_tier": "B", "note": "Crouch-to-stand transition, 2.5s; imports PoseSearch BranchIn + PSD + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_090_L.uasset", "pilot": false, "category": "turn", "role": "turn_090_left", "expected_tier": "B", "note": "Standing 90-degree turn left, 2.0s; PoseSearch notify + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_090_R.uasset", "pilot": false, "category": "turn", "role": "turn_090_right", "expected_tier": "B", "note": "Standing 90-degree turn right, 2.0s; PoseSearch notify + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_180_L.uasset", "pilot": false, "category": "turn", "role": "turn_180_left", "expected_tier": "B", "note": "Standing 180-degree turn left, 2.17s; PoseSearch notify + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_B.uasset", "pilot": false, "category": "walk", "role": "walk_backward", "expected_tier": "B", "note": "Backward walk loop, 4.03s; PoseSearch + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_B.uasset", "pilot": false, "category": "jog", "role": "run_backward", "expected_tier": "B", "note": "Backward run loop, 2.57s; PoseSearch + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Relaxed_Sprint_Loop_F.uasset", "pilot": false, "category": "sprint", "role": "sprint_main", "expected_tier": "B", "note": "Forward sprint loop, 2.27s; PoseSearch + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_FL_Lfoot.uasset", "pilot": false, "category": "run_stop", "role": "run_stop", "expected_tier": "B", "note": "Run stop forward-left L-foot, 3.43s; PoseSearch + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Transition_Walk_to_Run_Lfoot.uasset", "pilot": false, "category": "gait_transition", "role": "gait_walk_to_run", "expected_tier": "B", "note": "Walk-to-run transition L-foot, 4.3s; PoseSearch + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Transition_Run_to_Walk_Lfoot.uasset", "pilot": false, "category": "gait_transition", "role": "gait_run_to_walk", "expected_tier": "B", "note": "Run-to-walk transition L-foot, 5.03s; PoseSearch + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Relaxed_Transition_Run_to_Sprint_Lfoot.uasset", "pilot": false, "category": "gait_transition", "role": "gait_run_to_sprint", "expected_tier": "B", "note": "Run-to-sprint transition L-foot, 3.57s; PoseSearch + foley notify BPs; expansion only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_come_on_in.uasset", "pilot": false, "category": "interaction", "role": "gesture_come_on", "expected_tier": "A", "note": "Clean beckon gesture, 5.8s; non-loop."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_disagree_v2.uasset", "pilot": false, "category": "interaction", "role": "gesture_disagree", "expected_tier": "A", "note": "Clean disagree gesture, 7.23s; non-loop."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Interactions/Shoves/M_relaxed_ragdoll_shove_stand_F_A.uasset", "pilot": false, "category": "interaction", "role": "hit_react_shove", "expected_tier": "A", "note": "Clean shove hit reaction, 3.33s; contact curves only."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Into_Lfoot.uasset", "pilot": false, "category": "slide", "role": "slide_into", "expected_tier": "A", "note": "Clean slide entry, 6.07s."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Loop.uasset", "pilot": false, "category": "slide", "role": "slide_loop", "expected_tier": "A", "note": "Clean slide loop, 10.0s."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Out_Idle_Stand.uasset", "pilot": false, "category": "slide", "role": "slide_out_stand", "expected_tier": "A", "note": "Clean slide exit to standing idle, 6.0s."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Avoidance/M_Neutral_avoid_idle_move_0_6m_F_Rfoot.uasset", "pilot": false, "category": "avoidance", "role": "avoid_step", "expected_tier": "A", "note": "Clean 0.6m avoidance step, 2.83s."},
+    {"source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Stop_FL_Lfoot.uasset", "pilot": false, "category": "crouch", "role": "crouch_stop", "expected_tier": "A", "note": "Crouch forward-left stop, 5.1s; no PoseSearch, foley notify BP only."}
+  ],
+  "support_roots": [
+    "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin",
+    "/Game/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget",
+    "/Game/Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin",
+    "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin",
+    "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+    "/Game/Misc/SandboxAnimCurveCompressionSettings"
+  ],
+  "config_mapping": {
+    "idle": ["M_Relaxed_Stand_Idle_Loop", "LookAtPOI_test_relaxed_idle_loop"],
+    "walk": ["M_Relaxed_Walk_Loop_F", "LookAtPOI_test_walk_loop"],
+    "jog": ["M_Relaxed_Run_Loop_F", "M_Relaxed_Run_Loop_FL", "LookAtPOI_test_sprint_loop"],
+    "jump": ["M_Relaxed_Jump_F_Start_Stand_Lfoot"],
+    "fall": ["M_Relaxed_Jump_Loop_Fall"],
+    "land": ["M_Relaxed_Jump_F_Land_Stand_Light_Lfoot"]
+  }
+}

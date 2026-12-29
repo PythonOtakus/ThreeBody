@@ -1,0 +1,14 @@
+{
+  "object": "SK_Wenwang_BronzeSword_Bare",
+  "verts": 1946,
+  "polys": 3194,
+  "materials": [
+    "M_Elder_Bronze",
+    "M_Elder_Wood",
+    "M_Elder_Leather"
+  ],
+  "fbx": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Assets\\Export\\SK_Wenwang_BronzeSword_Bare.fbx",
+  "fbx_bytes": 112204,
+  "glb": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Assets\\Export\\SK_Wenwang_BronzeSword_Bare.glb",
+  "glb_bytes": 20943088
+}

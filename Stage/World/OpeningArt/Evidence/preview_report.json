@@ -1,0 +1,61 @@
+{
+  "note": "OFFLINE Blender Cycles CPU source-asset previews (NOT Unreal Editor screenshots).",
+  "items": [
+    {
+      "file": "Evidence/previews/CrateShell_front.png",
+      "bytes": 344270
+    },
+    {
+      "file": "Evidence/previews/CrateShell_3q.png",
+      "bytes": 359259
+    },
+    {
+      "file": "Evidence/previews/CrateShell_side.png",
+      "bytes": 327075
+    },
+    {
+      "file": "Evidence/previews/Crate_yaw000.png",
+      "bytes": 346904
+    },
+    {
+      "file": "Evidence/previews/Crate_yaw090.png",
+      "bytes": 339162
+    },
+    {
+      "file": "Evidence/previews/Crate_yaw180.png",
+      "bytes": 345300
+    },
+    {
+      "file": "Evidence/previews/Crate_yaw270.png",
+      "bytes": 353604
+    },
+    {
+      "file": "Evidence/previews/CrateLid_yaw000.png",
+      "bytes": 362442
+    },
+    {
+      "file": "Evidence/previews/CrateLid_yaw090.png",
+      "bytes": 342183
+    },
+    {
+      "file": "Evidence/previews/BranchA.png",
+      "bytes": 337753
+    },
+    {
+      "file": "Evidence/previews/BranchB.png",
+      "bytes": 346938
+    },
+    {
+      "file": "Evidence/previews/DeadTreeA.png",
+      "bytes": 267262
+    },
+    {
+      "file": "Evidence/previews/DeadTreeB.png",
+      "bytes": 265780
+    },
+    {
+      "file": "Evidence/previews/GrassA.png",
+      "bytes": 367799
+    }
+  ]
+}

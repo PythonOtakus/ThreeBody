@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "pass": "GUARD_PASS01",
+  "generated_by": "Tools/GuardPass01/build_guard_pass01.py",
+  "naming": "ThreeBody",
+  "truth": {
+    "package": "Chinese Ancient Guard (ankagamestudio, personal licence, installed under /Game/Guard)",
+    "role": "朝歌王宫洞门卫士（关隘/城门守卫）；G 键专属验收相机与 F 键动作循环，不进入 A–B 原著主线",
+    "retarget": "ABP_Guard RetargetFrom=ParentSkeletalMeshComponent；隐藏源网格播放示例序列，守卫本体原地重定向",
+    "low_spec": "仅在接近王宫洞门或按 G 进入验收时懒加载 12 个引用资产；关闭 ChaosCloth/Groom 模拟与 Groom 阴影，守卫仅 1 级 LOD 时自动钳制到 LOD0；范围外停 tick/隐藏，动作按需逐条加载",
+    "cold_load_note": "首次在编辑器加载时派生数据/贴图压缩构建约 34s；DDC 与包缓存热后同一关卡按需加载 <1s",
+    "lighting": "局部环境 5 灯（洞门火盆暖光 22000cd/3000cm、檐口冷天光 9000cd/3600cm、檐口暖补光 6500cd/1200cm、左右岩壁洗墙 9000/8000cd/1500cm）仅接近洞门或预览时启用；预览专用 4 灯（右主光 1800cd、右冷辅 900cd、右轮廓 850cd、左冷辅 900cd）；全部无阴影可移动点光，无后期曝光造假",
+    "camera": "G 总览机位 depth 8.15m / 高 1.52m / FOV88 / 目标 depth 2.65m；近景机位由验收脚本按骨骼实时计算，优先卫士朝门一侧 3/4 机位避开纯黑金字塔墙面"
+  },
+  "assets": {
+    "source_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Quinn_Simple.SKM_Quinn_Simple",
+    "source_fallback_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+    "body_mesh": "/Game/Guard/Characters/Guard/SK_Guard.SK_Guard",
+    "head_mesh": "/Game/Guard/Characters/Guard/SK_Guard_Head.SK_Guard_Head",
+    "anim_blueprint": "/Game/Guard/Blueprints/ABP_Guard.ABP_Guard_C",
+    "grooms": [
+      {
+        "name": "Groom1",
+        "asset": "/Game/Guard/Characters/Guard/GRM_Guard1.GRM_Guard1",
+        "binding": "/Game/Guard/Characters/Guard/GRM_Guard1_Binding.GRM_Guard1_Binding"
+      },
+      {
+        "name": "Groom2",
+        "asset": "/Game/Guard/Characters/Guard/GRM_Guard2.GRM_Guard2",
+        "binding": "/Game/Guard/Characters/Guard/GRM_Guard2_Binding.GRM_Guard2_Binding"
+      }
+    ],
+    "animations": {
+      "idle": {
+        "label": "@guard.idle",
+        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+        "loop": true,
+        "rate": 1.0
+      },
+      "walk": {
+        "label": "@guard.walk",
+        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Walk/MF_Unarmed_Walk_Fwd.MF_Unarmed_Walk_Fwd",
+        "loop": true,
+        "rate": 1.0
+      },
+      "jog": {
+        "label": "@guard.run",
+        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.MF_Unarmed_Jog_Fwd",
+        "loop": true,
+        "rate": 1.0
+      },
+      "attack": {
+        "label": "@guard.attack",
+        "path": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Attack/MM_Attack_01.MM_Attack_01",
+        "loop": true,
+        "rate": 1.0
+      }
+    }
+  },
+  "performance": {
+    "preload_radius_cm": 14000.0,
+    "active_radius_cm": 14000.0,
+    "body_forced_lod": 2,
+    "head_forced_lod": 2,
+    "body_cast_shadow": true,
+    "head_cast_shadow": true,
+    "groom_cast_shadow": false,
+    "disable_cloth": true,
+    "groom_simulation": false,
+    "morph_expression": true,
+    "blink_interval_sec": 5.2,
+    "blink_seconds": 0.14,
+    "stern_brow": 0.075,
+    "stern_squint": 0.032,
+    "stern_mouth_press": 0.038,
+    "action_expression_gain": {
+      "idle": 1.0,
+      "walk": 0.55,
+      "jog": 1.35,
+      "attack": 2.65
+    }
+  },
+  "guards": [
+    {
+      "id": "GuardGateL",
+      "role": "王宫洞门卫士·左",
+      "x_cm": 65674.88,
+      "y_cm": -15069.95,
+      "z_cm": 3788.0,
+      "yaw_deg": 92.48,
+      "mesh_yaw_offset_deg": -90.0,
+      "scale": 1.0,
+      "idle_phase": 0.0,
+      "idle_anim": "idle",
+      "surface": "wangong_portal_front_platform",
+      "clearance_m": {
+        "gold_route": 1.5,
+        "king_figure": 8.34,
+        "g_spawn": 6.2
+      }
+    },
+    {
+      "id": "GuardGateR",
+      "role": "王宫洞门卫士·右",
+      "x_cm": 66507.62,
+      "y_cm": -14854.95,
+      "z_cm": 3788.0,
+      "yaw_deg": 116.48,
+      "mesh_yaw_offset_deg": -90.0,
+      "scale": 1.0,
+      "idle_phase": 0.43,
+      "idle_anim": "idle",
+      "surface": "wangong_portal_front_platform",
+      "clearance_m": {
+        "gold_route": 5.99,
+        "king_figure": 8.34,
+        "g_spawn": 6.26
+      }
+    }
+  ],
+  "preview": {
+    "trigger_key": "G",
+    "action_key": "F",
+    "hint": "@SceneConfig.632",
+    "camera_location_cm": [
+      65946.25,
+      -14400.84,
+      3940.0
+    ],
+    "camera_target_cm": [
+      66083.75,
+      -14933.4,
+      3894.0
+    ],
+    "fov_deg": 88.0,
+    "blend_seconds": 0.15,
+    "env_center_cm": [
+      66065.0,
+      -14860.78,
+      3903.0
+    ],
+    "env_active_radius_cm": 3200.0,
+    "lights": [
+      {
+        "name": "EnvGateWarm",
+        "mode": "environment",
+        "role": "洞门火盆暖光·环境主光",
+        "loc_cm": [
+          66020.0,
+          -14686.48,
+          4140.0
+        ],
+        "intensity": 22000.0,
+        "radius_cm": 3000.0,
+        "color": [
+          1.0,
+          0.6,
+          0.34
+        ],
+        "source_radius_cm": 25.0,
+        "specular_scale": 0.15,
+        "pulse": 0.045,
+        "phase": 0.0
+      },
+      {
+        "name": "EnvGateCool",
+        "mode": "environment",
+        "role": "檐口天光冷辅",
+        "loc_cm": [
+          65990.0,
+          -14570.29,
+          4360.0
+        ],
+        "intensity": 9000.0,
+        "radius_cm": 3600.0,
+        "color": [
+          0.5,
+          0.64,
+          0.95
+        ],
+        "source_radius_cm": 40.0,
+        "specular_scale": 0.06,
+        "pulse": 0.015,
+        "phase": 1.3
+      },
+      {
+        "name": "EnvLintelWarm",
+        "mode": "environment",
+        "role": "洞门檐口/门柱暖补光",
+        "loc_cm": [
+          66060.0,
+          -14841.41,
+          4250.0
+        ],
+        "intensity": 6500.0,
+        "radius_cm": 1200.0,
+        "color": [
+          1.0,
+          0.65,
+          0.42
+        ],
+        "source_radius_cm": 18.0,
+        "specular_scale": 0.12,
+        "pulse": 0.035,
+        "phase": 3.3
+      },
+      {
+        "name": "EnvWallWashR",
+        "mode": "environment",
+        "role": "右翼岩壁洗墙·暖轮廓",
+        "loc_cm": [
+          66671.33,
+          -15169.01,
+          4090.0
+        ],
+        "intensity": 9000.0,
+        "radius_cm": 1500.0,
+        "color": [
+          0.92,
+          0.78,
+          0.62
+        ],
+        "source_radius_cm": 20.0,
+        "specular_scale": 0.1,
+        "pulse": 0.03,
+        "phase": 0.7
+      },
+      {
+        "name": "EnvWallWashL",
+        "mode": "environment",
+        "role": "左翼岩壁洗墙·夕阳反弹",
+        "loc_cm": [
+          65683.67,
+          -15424.01,
+          4090.0
+        ],
+        "intensity": 8000.0,
+        "radius_cm": 1500.0,
+        "color": [
+          0.95,
+          0.72,
+          0.46
+        ],
+        "source_radius_cm": 20.0,
+        "specular_scale": 0.1,
+        "pulse": 0.03,
+        "phase": 2.1
+      },
+      {
+        "name": "PreviewKeyR",
+        "mode": "preview",
+        "role": "右卫士面部主光（暖）",
+        "loc_cm": [
+          66415.63,
+          -14760.0,
+          3988.0
+        ],
+        "intensity": 1800.0,
+        "radius_cm": 650.0,
+        "color": [
+          1.0,
+          0.86,
+          0.74
+        ],
+        "source_radius_cm": 10.0,
+        "specular_scale": 0.3,
+        "pulse": 0.0,
+        "phase": 0.0
+      },
+      {
+        "name": "PreviewFillR",
+        "mode": "preview",
+        "role": "右卫士冷辅光（暗侧提亮）",
+        "loc_cm": [
+          66531.98,
+          -14713.22,
+          3948.0
+        ],
+        "intensity": 900.0,
+        "radius_cm": 600.0,
+        "color": [
+          0.58,
+          0.7,
+          1.0
+        ],
+        "source_radius_cm": 14.0,
+        "specular_scale": 0.15,
+        "pulse": 0.0,
+        "phase": 0.0
+      },
+      {
+        "name": "PreviewRimR",
+        "mode": "preview",
+        "role": "右卫士发丝/衣甲轮廓光",
+        "loc_cm": [
+          66504.86,
+          -14905.48,
+          4053.0
+        ],
+        "intensity": 850.0,
+        "radius_cm": 450.0,
+        "color": [
+          1.0,
+          0.78,
+          0.58
+        ],
+        "source_radius_cm": 8.0,
+        "specular_scale": 0.5,
+        "pulse": 0.0,
+        "phase": 0.0
+      },
+      {
+        "name": "PreviewFillL",
+        "mode": "preview",
+        "role": "左卫士阴影侧补光",
+        "loc_cm": [
+          65741.79,
+          -14950.94,
+          3963.0
+        ],
+        "intensity": 900.0,
+        "radius_cm": 600.0,
+        "color": [
+          0.62,
+          0.74,
+          1.0
+        ],
+        "source_radius_cm": 12.0,
+        "specular_scale": 0.15,
+        "pulse": 0.0,
+        "phase": 0.0
+      }
+    ],
+    "actions": [
+      "idle",
+      "walk",
+      "jog",
+      "attack"
+    ]
+  }
+}

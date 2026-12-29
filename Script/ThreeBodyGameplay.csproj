@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Plugins\UnrealSharp\UnrealSharp.Shared.props" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ThreeBodyGameplay</AssemblyName>
+    <RootNamespace>ThreeBody.Gameplay</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- UnrealSharp 启动时在 Script 下生成 ThreeBody.RuntimeGlue 项目；从用户项目默认 Compile 通配符中排除其源码与 bin/obj 生成文件，避免重复 AssemblyInfo 特性（CS0579）。 -->
+    <Compile Remove="ThreeBody.RuntimeGlue\**\*.cs" />
+    <None Remove="ThreeBody.RuntimeGlue\**" />
+    <Reference Include="ThreeBody">
+      <HintPath>..\Binaries\Managed\net10.0\ThreeBody.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <!--
+    默认 SDK Compile 项会编译本目录下 ThreeBodyFireRulesBridge.cs 与 FireRules\*.cs。
+    FireRules 源文件由 Stage\CSharp\Activate-UnrealSharp.ps1 从 Stage\CSharp\Source\ThreeBodyFireRules 复制到
+    Script\FireRules（位于 UnrealSharp 热重载目录监视范围内）；修改后编辑器自动重编译/热重载，
+    FFirePlayState 副本用于恢复托管会话。
+  -->
+</Project>

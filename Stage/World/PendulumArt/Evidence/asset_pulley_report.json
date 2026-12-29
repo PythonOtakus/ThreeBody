@@ -1,0 +1,174 @@
+{
+  "assets": [
+    {
+      "name": "SM_Pendulum_PulleyStand",
+      "verts": 13839,
+      "polys": 23922,
+      "tris": 27320,
+      "bounds_min": [
+        -0.8283,
+        -0.425,
+        -0.2774
+      ],
+      "bounds_max": [
+        0.6011,
+        0.4471,
+        1.5852
+      ],
+      "size": [
+        1.4293,
+        0.8722,
+        1.8625
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumWood",
+        "M_PendulumIron",
+        "M_PendulumRope",
+        "M_PendulumRopeCoil"
+      ],
+      "material_slots_used": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "nominal_frame": "origin = ground under pulley; sheave centre (0,0,1.12); rope exits top (0,0,1.343) toward +X",
+      "material_slot_order": [
+        "M_PendulumWood",
+        "M_PendulumIron",
+        "M_PendulumRope",
+        "M_PendulumRopeCoil"
+      ],
+      "dependencies": [
+        "T_Pendulum_Wood_D/N/R",
+        "T_Pendulum_Iron_D/N/R/M",
+        "T_Pendulum_Rope_D/N/R",
+        "T_Pendulum_RopeCoil_D/N"
+      ],
+      "scanned_parts": {
+        "post": "Old_Wooden_Pole_ueqfdi0ga (decimated)",
+        "sleeper_brace": "Worn_Wooden_Beam_tgmsdc0fa_01 (decimated)",
+        "rope_coils": "Rope_Coil_vcsoddfs (decimated, native UV0)"
+      },
+      "rope_exit_top_local_m": [
+        0.0,
+        0.0,
+        1.343
+      ]
+    },
+    {
+      "name": "SM_Pendulum_RopeAnchor",
+      "verts": 3074,
+      "polys": 4900,
+      "tris": 5980,
+      "bounds_min": [
+        -0.0881,
+        -0.1286,
+        -0.1302
+      ],
+      "bounds_max": [
+        0.2938,
+        0.1028,
+        1.2063
+      ],
+      "size": [
+        0.3818,
+        0.2314,
+        1.3365
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumWood",
+        "M_PendulumIron",
+        "M_PendulumRope"
+      ],
+      "material_slots_used": [
+        0,
+        1,
+        2
+      ],
+      "nominal_frame": "origin = ground; stake to z~1.22; iron eye at z=1.02; rope hitch to +X",
+      "material_slot_order": [
+        "M_PendulumWood",
+        "M_PendulumIron",
+        "M_PendulumRope"
+      ]
+    },
+    {
+      "name": "SM_PullRope_Short",
+      "verts": 650,
+      "polys": 576,
+      "tris": 1136,
+      "bounds_min": [
+        -0.0509,
+        -0.0499,
+        -0.0112
+      ],
+      "bounds_max": [
+        0.0509,
+        0.05,
+        2.0312
+      ],
+      "size": [
+        0.1018,
+        0.0999,
+        2.0424
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumRope"
+      ],
+      "material_slots_used": [
+        2
+      ],
+      "nominal_frame": "origin at start; +Z; nominal length 2.02 m; runtime stretch along Z <= ~8%",
+      "radius_m": 0.032,
+      "material_slot_order": [
+        "M_PendulumRope"
+      ]
+    },
+    {
+      "name": "SM_PullRope_Long",
+      "verts": 794,
+      "polys": 704,
+      "tris": 1392,
+      "bounds_min": [
+        -0.0509,
+        -0.0499,
+        -0.0112
+      ],
+      "bounds_max": [
+        0.0509,
+        0.05,
+        2.7212
+      ],
+      "size": [
+        0.1018,
+        0.0999,
+        2.7324
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumRope"
+      ],
+      "material_slots_used": [
+        2
+      ],
+      "nominal_frame": "origin at start; +Z; nominal length 2.71 m; runtime stretch along Z <= ~8%",
+      "radius_m": 0.032,
+      "material_slot_order": [
+        "M_PendulumRope"
+      ]
+    }
+  ],
+  "elapsed_s": 64.0
+}

@@ -1,0 +1,49 @@
+{
+  "stage": "ue_import_elder_garments",
+  "project": "E:\\Projects\\ThreeBody",
+  "dest": "/Game/Chaoge/WenwangCast/ElderGarments",
+  "success": true,
+  "warnings": [],
+  "mesh": "/Game/Chaoge/WenwangCast/ElderGarments/SK_Wenwang_ElderGarments.SK_Wenwang_ElderGarments",
+  "master_material": "/Game/Chaoge/WenwangCast/ElderGarments/M_WenwangElderGarments.M_WenwangElderGarments",
+  "slots": [
+    {
+      "index": 0,
+      "slot": "M_Elder_Hemp",
+      "material": "Hemp"
+    },
+    {
+      "index": 1,
+      "slot": "M_Elder_Leather",
+      "material": "Leather"
+    },
+    {
+      "index": 2,
+      "slot": "M_Elder_Rope",
+      "material": "Rope"
+    },
+    {
+      "index": 3,
+      "slot": "M_Elder_Bronze",
+      "material": "Bronze"
+    },
+    {
+      "index": 4,
+      "slot": "M_Elder_FurPelt",
+      "material": "FurPelt"
+    },
+    {
+      "index": 5,
+      "slot": "M_Elder_Wood",
+      "material": "Wood"
+    }
+  ],
+  "texture_keys": [
+    "Hemp",
+    "FurPelt",
+    "Leather",
+    "Rope",
+    "Bronze",
+    "Wood"
+  ]
+}

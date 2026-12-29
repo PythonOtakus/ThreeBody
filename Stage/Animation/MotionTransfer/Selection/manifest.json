@@ -1,0 +1,3204 @@
+{
+  "schema": 1,
+  "tool": "Stage/MotionTransfer build_manifest.py",
+  "engine": {
+    "version": "5.9.0",
+    "changelist": 61469031,
+    "branch": "++UE5+Release-5.9",
+    "engine_root": "E:/DevTools/UE_5.9"
+  },
+  "source_pack": {
+    "name": "GameAnimationSample (Epic official, UE 5.9)",
+    "cache_root": "E:/Epic/VaultCache/GameAnimationSample_5.9/data/Content",
+    "uproject_sha256": "2b4ff822aff63908a9cd9dcfd1c1c8c5962942f6ff1525778be55b467913472b",
+    "read_only": true,
+    "license_note": "User-confirmed authorized Epic official sample; source cache is never modified."
+  },
+  "target": {
+    "mode": "manny",
+    "source_mesh": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin",
+    "source_ik_rig": "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin",
+    "retargeter_template": "/Game/Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin",
+    "target_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+    "target_ik_rig": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple",
+    "target_skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin",
+    "output_root": "/Game/Guard/MotionTransfer/Anims",
+    "retargeter_output": "/Game/Guard/MotionTransfer/Rigs/RTG_UEFN_to_Manny",
+    "stub_notify_root": "/Game/Blueprints/AnimNotifies",
+    "guard_eval": {
+      "target_mesh": "/Game/Guard/Characters/Guard/SK_Guard",
+      "target_ik_rig": "/Game/Guard/Characters/Guard/IK_Guard",
+      "target_skeleton": "/Game/Guard/Characters/Guard/SKEL_Guard",
+      "output_root": "/Game/Guard/MotionTransfer/Anims_Guard",
+      "retargeter_output": "/Game/Guard/MotionTransfer/Rigs/RTG_UEFN_to_Guard"
+    }
+  },
+  "resident_script_allowlist": [
+    "/Script/AnimGraph",
+    "/Script/AnimGraphRuntime",
+    "/Script/AnimationData",
+    "/Script/AnimationModifiers",
+    "/Script/BlueprintGraph",
+    "/Script/ControlRig",
+    "/Script/CoreUObject",
+    "/Script/Engine",
+    "/Script/GameplayTags",
+    "/Script/IKRig",
+    "/Script/IKRigDeveloper",
+    "/Script/IKRigEditor",
+    "/Script/InterchangeEngine",
+    "/Script/InterchangeImport",
+    "/Script/InterchangePipelines",
+    "/Script/MovieScene",
+    "/Script/PhysicsCore",
+    "/Script/UnrealEd"
+  ],
+  "target_existing_assets": [
+    {
+      "package": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+      "rel": "Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.uasset",
+      "bytes": 15828922,
+      "sha256": "636f3a4fad31d750f51aba1e6c66c9af628c845a4ad29e6be6f2683546a44b2a",
+      "export_classes": [
+        "AnimCurveMetaData",
+        "FbxSkeletalMeshImportData",
+        "SceneThumbnailInfo",
+        "SkeletalMesh",
+        "SkeletalMeshDescriptionBulkData"
+      ],
+      "skeleton_imports": [
+        "SK_Mannequin"
+      ]
+    },
+    {
+      "package": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Quinn_Simple",
+      "rel": "Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Quinn_Simple.uasset",
+      "bytes": 16253160,
+      "sha256": "29826fd25cb92436282dd8a0142ae0fd5efeaa77f0844bd9d06dd1560ab31821",
+      "export_classes": [
+        "FbxSkeletalMeshImportData",
+        "SceneThumbnailInfo",
+        "SkeletalMesh",
+        "SkeletalMeshDescriptionBulkData"
+      ],
+      "skeleton_imports": [
+        "SK_Mannequin"
+      ]
+    },
+    {
+      "package": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple",
+      "rel": "Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple.uasset",
+      "bytes": 92794,
+      "sha256": "4fde624e4a2b12b99e848b17df561d3dd7fd2842c9d5ff5433f4ff153ae265e3",
+      "export_classes": [
+        "IKRigDefinition",
+        "IKRigEffectorGoal"
+      ],
+      "skeleton_imports": []
+    },
+    {
+      "package": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin",
+      "rel": "Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.uasset",
+      "bytes": 165825,
+      "sha256": "7644ddbc21ff91caf4623b30d3e7ad88a2dedc6d042141f4761d9867f6fa68a4",
+      "export_classes": [
+        "AnimCurveMetaData",
+        "AnimationModifiersAssetUserData",
+        "BlendProfile",
+        "SkeletalMeshSocket",
+        "Skeleton"
+      ],
+      "skeleton_imports": []
+    },
+    {
+      "package": "/Game/Guard/Characters/Guard/SK_Guard",
+      "rel": "Guard/Characters/Guard/SK_Guard.uasset",
+      "bytes": 24373274,
+      "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+      "export_classes": [
+        "AnimCurveMetaData",
+        "ChaosClothConfig",
+        "ChaosClothSharedSimConfig",
+        "ClothingAssetCommon",
+        "InterchangeAssetImportData",
+        "SkeletalMesh",
+        "SkeletalMeshDescriptionBulkData"
+      ],
+      "skeleton_imports": [
+        "SKEL_Guard"
+      ]
+    },
+    {
+      "package": "/Game/Guard/Characters/Guard/IK_Guard",
+      "rel": "Guard/Characters/Guard/IK_Guard.uasset",
+      "bytes": 121735,
+      "sha256": "4b0dd67dcc0e61d87adf75f7b1c4ee1c4ac1c6970340b1569b147b537ce76907",
+      "export_classes": [
+        "IKRigDefinition",
+        "IKRigEffectorGoal"
+      ],
+      "skeleton_imports": []
+    },
+    {
+      "package": "/Game/Guard/Characters/Guard/SKEL_Guard",
+      "rel": "Guard/Characters/Guard/SKEL_Guard.uasset",
+      "bytes": 53951,
+      "sha256": "d773b7d4b1347b3e70395e8c8b7d0d77261b9e6e567b0b06f43d1ac93e99762b",
+      "export_classes": [
+        "AnimCurveMetaData",
+        "Skeleton"
+      ],
+      "skeleton_imports": []
+    },
+    {
+      "package": "/Game/Guard/Characters/Guard/RTG_Guard",
+      "rel": "Guard/Characters/Guard/RTG_Guard.uasset",
+      "bytes": 24639,
+      "sha256": "68edae5ad063d2e5a3c101dfe75bd8cd6f4de9c56b4aba4999122be49e095f83",
+      "export_classes": [
+        "IKRetargeter"
+      ],
+      "skeleton_imports": []
+    },
+    {
+      "package": "/Game/Guard/Blueprints/ABP_Guard",
+      "rel": "Guard/Blueprints/ABP_Guard.uasset",
+      "bytes": 43671,
+      "sha256": "dab03dc540f9b256db8a325554d6feffe8014b62f5aff1da0cc196dd1e14f8b9",
+      "export_classes": [
+        "AnimBlueprint",
+        "AnimBlueprintExtension_Attributes",
+        "AnimBlueprintExtension_Base",
+        "AnimBlueprintExtension_PropertyAccess",
+        "AnimBlueprintGeneratedClass",
+        "AnimGraphNodeBinding_Base",
+        "AnimGraphNode_RetargetPoseFromMesh",
+        "AnimGraphNode_RetargetPoseFromMesh#1",
+        "AnimGraphNode_Root",
+        "AnimationGraph",
+        "EdGraph",
+        "Function",
+        "K2Node_CallFunction",
+        "K2Node_Event",
+        "SceneThumbnailInfo",
+        "ScriptStruct"
+      ],
+      "skeleton_imports": [
+        "SKEL_Guard"
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "id": "LookAtPOI_test_crouch_loop",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_crouch_loop",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_crouch_loop.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_crouch_loop.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\LookAtPOI\\LookAtPOI_test_crouch_loop.uasset",
+      "category": "crouch",
+      "role": "crouch_idle",
+      "pilot": true,
+      "note": "Clean crouch loop, 3.7s; face/look-at curves only.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1290247,
+      "sha256": "105c1d24bbe2383f82b4edfc24d9b0f57f9658d15ce47b0b920a1d9724643c67",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 3.7,
+      "frames": 111,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "DisableFaceOverride"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_LookAtPOI_test_crouch_loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop",
+      "pilot_batch": 0
+    },
+    {
+      "id": "M_Neutral_Crouch_Loop_FL",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_FL",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_FL.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Loop_FL.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Crouch\\M_Neutral_Crouch_Loop_FL.uasset",
+      "category": "crouch",
+      "role": "crouch_walk_diag_left",
+      "pilot": true,
+      "note": "Crouch forward-left loop, 3.8s; no PoseSearch, foley notify BPs only.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1066413,
+      "sha256": "460d3931d47ac931527086223cca878f87e7bc3a10aa6809fa51a50132f92036",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 3.8,
+      "frames": 114,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/MovieScene",
+        "/Script/UnrealEd"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_Crouch_Loop_FL",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Loop_FL",
+      "pilot_batch": 0
+    },
+    {
+      "id": "M_Neutral_Crouch_Start_F_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Start_F_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Start_F_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Start_F_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Crouch\\M_Neutral_Crouch_Start_F_Lfoot.uasset",
+      "category": "crouch",
+      "role": "crouch_start",
+      "pilot": true,
+      "note": "Crouch forward start L-foot, 2.57s; no PoseSearch, foley notify BP only.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 939078,
+      "sha256": "28b96a1f31777b54028e28f67112f7db9b3cc4598ffd427b037a895ede538a80",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.566667,
+      "frames": 77,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/MovieScene",
+        "/Script/UnrealEd"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_Crouch_Start_F_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Start_F_Lfoot",
+      "pilot_batch": 0
+    },
+    {
+      "id": "M_Relaxed_Jump_Loop_Fall",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_Loop_Fall",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_Loop_Fall.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_Loop_Fall.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Jump\\M_Relaxed_Jump_Loop_Fall.uasset",
+      "category": "fall",
+      "role": "fall_main",
+      "pilot": true,
+      "note": "Fall loop, 3.33s; fully clean. Primary mainline fall candidate.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1475088,
+      "sha256": "ac2e74e38e6313a4757930c945539bddc982d4fc37f3b9c38c8671f6bdc107e2",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 3.333333,
+      "frames": 100,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Relaxed_Jump_Loop_Fall",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall",
+      "pilot_batch": 0
+    },
+    {
+      "id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_idle_loop",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_idle_loop.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_idle_loop.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\LookAtPOI\\LookAtPOI_test_relaxed_idle_loop.uasset",
+      "category": "idle",
+      "role": "idle_fallback",
+      "pilot": true,
+      "note": "Clean standing idle loop, 11.67s; carries face/look-at curves only; Tier A fallback for mainline idle.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 3054326,
+      "sha256": "35058fd8213278e61cda8d19565fecb6775f47cce2ee3724f77f906f3c2a0c78",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 11.666667,
+      "frames": 350,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "disablefaceoverride",
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_LookAtPOI_test_relaxed_idle_loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "pilot_batch": 1
+    },
+    {
+      "id": "M_Neutral_Stand_Idle_Break_v01",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Idle_Break_v01",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Idle_Break_v01.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Idle_Break_v01.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Idle\\M_Neutral_Stand_Idle_Break_v01.uasset",
+      "category": "idle",
+      "role": "idle_variation",
+      "pilot": true,
+      "note": "Clean neutral idle fidget/break, 4.73s; non-loop variation.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1386632,
+      "sha256": "bc886f48f9ce985399823f9de07e55f49847650aee1d41fa25d4597b57ba7bd9",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 4.733333,
+      "frames": 142,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/MovieScene",
+        "/Script/UnrealEd"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_Stand_Idle_Break_v01",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Stand_Idle_Break_v01",
+      "pilot_batch": 1
+    },
+    {
+      "id": "M_Relaxed_Stand_Idle_Loop",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Idle/M_Relaxed_Stand_Idle_Loop",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Relaxed_Stand_Idle_Loop.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Relaxed_Stand_Idle_Loop.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Idle\\M_Relaxed_Stand_Idle_Loop.uasset",
+      "category": "idle",
+      "role": "idle_main",
+      "pilot": true,
+      "note": "Male relaxed standing idle loop, 10s; only extra script dep is /Script/PoseSearch notify state (no PSD, no BP notify). Primary mainline idle candidate.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 2984080,
+      "sha256": "f06254fb7402bbc809c03de801bf44c66a218e90bed818b99c55b10af29bdf82",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 10.0,
+      "frames": 300,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Stand_Idle_Loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Stand_Idle_Loop",
+      "pilot_batch": 1
+    },
+    {
+      "id": "LookAtPOI_test_relaxed_gesture_agree_v2",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_agree_v2",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_agree_v2.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_agree_v2.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\LookAtPOI\\LookAtPOI_test_relaxed_gesture_agree_v2.uasset",
+      "category": "interaction",
+      "role": "gesture_agree",
+      "pilot": true,
+      "note": "Clean social gesture (agree/nod), 10.8s; non-loop; face/look-at curves only.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 4346099,
+      "sha256": "a2fba6debc41238fbc5ebff599cabcdef23a896f46d4e985cbf827799d2d9ea0",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 10.8,
+      "frames": 324,
+      "root_motion_source": "False",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "lookatpoi_hips_override",
+        "lookatpoi_hips_limit_v_neg",
+        "lookatpoi_hips_limit_h_pos",
+        "lookatpoi_hips_limit_h_neg",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_eyes_override",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_override",
+        "lookatpoi_torso_limit_h_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_override",
+        "lookatpoi_LArm_weight",
+        "lookatpoi_LArm_override",
+        "lookatpoi_LArm_limit_v_neg",
+        "lookatpoi_LArm_limit_v_pos",
+        "lookatpoi_LArm_limit_h_neg",
+        "lookatpoi_LArm_limit_h_pos",
+        "LookAtPOI_eyes_limit_h_pos",
+        "LookAtPOI_eyes_limit_h_neg",
+        "LookAtPOI_eyes_limit_v_pos",
+        "LookAtPOI_eyes_limit_v_neg",
+        "DisableFaceOverride"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_LookAtPOI_test_relaxed_gesture_agree_v2",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_agree_v2",
+      "pilot_batch": 1
+    },
+    {
+      "id": "M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Traversal/Vault/M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Traversal/Vault/M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Traversal/Vault/M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Traversal\\Vault\\M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot.uasset",
+      "category": "interaction",
+      "role": "traversal_vault_stand",
+      "pilot": true,
+      "note": "Clean standing vault, 2.57s; non-loop.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1336249,
+      "sha256": "a42c570e31cd6e39b18320e0c7e0e8fe42e430db38e5130bcf40076809b1b908",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.566667,
+      "frames": 77,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "pilot_batch": 2
+    },
+    {
+      "id": "M_interaction_bench_idle_loop",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Interactions/Bench/M_interaction_bench_idle_loop",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Interactions/Bench/M_interaction_bench_idle_loop.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Interactions/Bench/M_interaction_bench_idle_loop.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Interactions\\Bench\\M_interaction_bench_idle_loop.uasset",
+      "category": "interaction",
+      "role": "bench_idle_loop",
+      "pilot": true,
+      "note": "Clean bench-sit idle loop, 25s; contact curves only.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 6335948,
+      "sha256": "8b69f36bb37228494c369fd4164c58b1d2b5c2f464a145e85b7ce26e0d0f098a",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 25.0,
+      "frames": 750,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_interaction_bench_idle_loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_interaction_bench_idle_loop",
+      "pilot_batch": 2
+    },
+    {
+      "id": "LookAtPOI_test_sprint_loop",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_sprint_loop",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_sprint_loop.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_sprint_loop.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\LookAtPOI\\LookAtPOI_test_sprint_loop.uasset",
+      "category": "jog",
+      "role": "run_fallback",
+      "pilot": true,
+      "note": "Clean sprint/walk-fast loop, 2.0s, source root motion disabled; face/look-at curves only; Tier A fallback.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 978592,
+      "sha256": "39b95ef673d38d2672a17a430defe1dc3e29b4d2e8786cd33fc871eb041fc83d",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.0,
+      "frames": 60,
+      "root_motion_source": "False",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "DisableFaceOverride"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_LookAtPOI_test_sprint_loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "pilot_batch": 2
+    },
+    {
+      "id": "M_Relaxed_Run_Loop_F",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_F",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_F.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_F.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Run\\M_Relaxed_Run_Loop_F.uasset",
+      "category": "jog",
+      "role": "jog_main",
+      "pilot": true,
+      "note": "Forward jog/run loop, 2.9s; PoseSearch notify + foley notify BPs. Primary mainline jog candidate.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1197140,
+      "sha256": "6c53c8012f991b2ce6833915baeeda59d47cea888d387fca4bbbd740a21ebb5a",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.9,
+      "frames": 87,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Run_Loop_F",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F",
+      "pilot_batch": 2
+    },
+    {
+      "id": "M_Relaxed_Run_Loop_FL",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_FL",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_FL.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_FL.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Run\\M_Relaxed_Run_Loop_FL.uasset",
+      "category": "jog",
+      "role": "run_diag_left",
+      "pilot": true,
+      "note": "Forward-left run loop, 2.9s; fully clean (no PoseSearch, no BP notify).",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1179040,
+      "sha256": "bffdb61e243b2004aacea2efc8664a2633eeec604e0aa690966da006c9582492",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.9,
+      "frames": 87,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Relaxed_Run_Loop_FL",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+      "pilot_batch": 3
+    },
+    {
+      "id": "M_Relaxed_Jump_F_Start_Stand_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_F_Start_Stand_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_F_Start_Stand_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_F_Start_Stand_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Jump\\M_Relaxed_Jump_F_Start_Stand_Lfoot.uasset",
+      "category": "jump",
+      "role": "jump_main",
+      "pilot": true,
+      "note": "Standing forward jump takeoff L-foot, 2.83s; PoseSearch notify state only (no PSD, no BP notify). Primary mainline jump candidate.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1440848,
+      "sha256": "255378e3d572933818489aa5d3f7aec661668612d9878b5f1a99841b160bc57d",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.833333,
+      "frames": 85,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Jump_F_Start_Stand_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Start_Stand_Lfoot",
+      "pilot_batch": 3
+    },
+    {
+      "id": "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_F_Land_Stand_Light_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_F_Land_Stand_Light_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Jump\\M_Relaxed_Jump_F_Land_Stand_Light_Lfoot.uasset",
+      "category": "land",
+      "role": "land_main",
+      "pilot": true,
+      "note": "Light landing to stand L-foot, 3.83s; PoseSearch notify state only (no PSD, no BP notify). Primary mainline land candidate.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1755666,
+      "sha256": "44a2a5a61296b8ebcffc63a639ab5f98546d21d924f14a5657253d4ad9945f7c",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 3.833333,
+      "frames": 115,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+      "pilot_batch": 3
+    },
+    {
+      "id": "M_Neutral_Sprint_Loop_FL",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_FL",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_FL.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Loop_FL.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Sprint\\M_Neutral_Sprint_Loop_FL.uasset",
+      "category": "sprint",
+      "role": "sprint_diag_left",
+      "pilot": true,
+      "note": "Sprint forward-left loop, 2.0s; no PoseSearch, foley notify BPs only.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1063043,
+      "sha256": "25b71c46c9a2276631ab9a15f589886d24aa51be0f7bef5d0eb9cb6e072626d2",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.0,
+      "frames": 60,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_Sprint_Loop_FL",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Loop_FL",
+      "pilot_batch": 3
+    },
+    {
+      "id": "M_Neutral_Sprint_Stop_FL_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Stop_FL_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Stop_FL_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Neutral_Sprint_Stop_FL_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Sprint\\M_Neutral_Sprint_Stop_FL_Lfoot.uasset",
+      "category": "sprint_stop",
+      "role": "sprint_stop",
+      "pilot": true,
+      "note": "Sprint stop forward-left L-foot, 4.7s; no PoseSearch, foley notify BPs only.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1776235,
+      "sha256": "e58c9436f551e48aa28645ccc9d91c72f16d4eee7f9726ee05a4f0b49a265539",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 4.7,
+      "frames": 141,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/GameplayTags",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_Sprint_Stop_FL_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Sprint_Stop_FL_Lfoot",
+      "pilot_batch": 4
+    },
+    {
+      "id": "LookAtPOI_test_walk_loop",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_walk_loop",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_walk_loop.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_walk_loop.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\LookAtPOI\\LookAtPOI_test_walk_loop.uasset",
+      "category": "walk",
+      "role": "walk_fallback",
+      "pilot": true,
+      "note": "Clean walk loop, 4.1s, root motion disabled on source; face/look-at curves only; Tier A fallback for mainline walk.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1313924,
+      "sha256": "52cd49227a9cd34d7d0d9e77ac7fff63e7e3076f0dc7be563745999b9fe599ab",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 4.1,
+      "frames": 123,
+      "root_motion_source": "False",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "DisableFaceOverride"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_LookAtPOI_test_walk_loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+      "pilot_batch": 4
+    },
+    {
+      "id": "M_Relaxed_Walk_Loop_F",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_F",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_F.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_F.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Walk\\M_Relaxed_Walk_Loop_F.uasset",
+      "category": "walk",
+      "role": "walk_main",
+      "pilot": true,
+      "note": "Forward walk loop, 4.1s; imports PoseSearch notify + 2 foley notify BPs. Primary mainline walk candidate.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1355869,
+      "sha256": "86e3aceaf80d5852f5acfb710c6de133b43c58c311003eb103c4956fc6f80cd0",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 4.1,
+      "frames": 123,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Walk_Loop_F",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_F",
+      "pilot_batch": 4
+    },
+    {
+      "id": "M_Relaxed_Walk_Loop_FL",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_FL",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_FL.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_FL.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Walk\\M_Relaxed_Walk_Loop_FL.uasset",
+      "category": "walk",
+      "role": "walk_diag_left",
+      "pilot": true,
+      "note": "Forward-left walk loop, 4.1s; no PoseSearch, only foley notify BPs (runtime stubs).",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1356606,
+      "sha256": "3eaa8fb5b0a19f0018761dd7c2a892a8dc5a2f06914d0370d8be9b53dde85e83",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 4.1,
+      "frames": 123,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Relaxed_Walk_Loop_FL",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_FL",
+      "pilot_batch": 4
+    },
+    {
+      "id": "M_Relaxed_Walk_Loop_FR",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_FR",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_FR.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Walk_Loop_FR.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Walk\\M_Relaxed_Walk_Loop_FR.uasset",
+      "category": "walk",
+      "role": "walk_diag_right",
+      "pilot": true,
+      "note": "Forward-right walk loop, 4.1s; no PoseSearch, only foley notify BPs (runtime stubs).",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1356765,
+      "sha256": "5489f58cd844c3a5e5ae236ca87f412fa73b2f0a2442c7190aac234985b58b73",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 4.1,
+      "frames": 123,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Relaxed_Walk_Loop_FR",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_FR",
+      "pilot_batch": 5
+    },
+    {
+      "id": "M_Neutral_Walk_Start_FL_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Start_FL_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Start_FL_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Start_FL_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Walk\\M_Neutral_Walk_Start_FL_Lfoot.uasset",
+      "category": "walk_start",
+      "role": "walk_start",
+      "pilot": true,
+      "note": "Walk start forward-left L-foot, 3.1s; no PoseSearch, foley notify BPs only.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1090912,
+      "sha256": "a0acb23fc3404df5dfdbe7dc4c57cc7feb335fd92f8c0a866a43aece86d0aa05",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 3.1,
+      "frames": 93,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/MovieScene",
+        "/Script/UnrealEd"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_Walk_Start_FL_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Start_FL_Lfoot",
+      "pilot_batch": 5
+    },
+    {
+      "id": "M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Avoidance/M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Avoidance/M_Neutral_avoid_idle_move_0_6m_F_Rfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Avoidance/M_Neutral_avoid_idle_move_0_6m_F_Rfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Avoidance\\M_Neutral_avoid_idle_move_0_6m_F_Rfoot.uasset",
+      "category": "avoidance",
+      "role": "avoid_step",
+      "pilot": false,
+      "note": "Clean 0.6m avoidance step, 2.83s.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1230875,
+      "sha256": "5af6b76c335fb35b8d916d048fa96bbb34d73072f03dfa3f57f44ec951262065",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.833333,
+      "frames": 85,
+      "root_motion_source": "False",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Crouch_Stop_FL_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Stop_FL_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Stop_FL_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Neutral_Crouch_Stop_FL_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Crouch\\M_Neutral_Crouch_Stop_FL_Lfoot.uasset",
+      "category": "crouch",
+      "role": "crouch_stop",
+      "pilot": false,
+      "note": "Crouch forward-left stop, 5.1s; no PoseSearch, foley notify BP only.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 2088035,
+      "sha256": "b01cbc392c9cd732fbf75cfbc619229a3011422937eee313d001382f4e6cc328",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 5.1,
+      "frames": 153,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/MovieScene",
+        "/Script/UnrealEd"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_Crouch_Stop_FL_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Stop_FL_Lfoot",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Relaxed_Transition_Crouch_to_Stand",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Crouch_to_Stand",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Crouch_to_Stand.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Crouch_to_Stand.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Crouch\\M_Relaxed_Transition_Crouch_to_Stand.uasset",
+      "category": "crouch_transition",
+      "role": "crouch_up",
+      "pilot": false,
+      "note": "Crouch-to-stand transition, 2.5s; imports PoseSearch BranchIn + PSD + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1276283,
+      "sha256": "675076a4601ee45711ccd6038ff44bef1d7863700cf220c41d25d9ff834b5720",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.5,
+      "frames": 75,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Idles",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [
+        "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Idles"
+      ],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Transition_Crouch_to_Stand",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Transition_Crouch_to_Stand",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Relaxed_Transition_Stand_to_Crouch",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Stand_to_Crouch",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Stand_to_Crouch.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Crouch/M_Relaxed_Transition_Stand_to_Crouch.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Crouch\\M_Relaxed_Transition_Stand_to_Crouch.uasset",
+      "category": "crouch_transition",
+      "role": "crouch_down",
+      "pilot": false,
+      "note": "Stand-to-crouch transition, 2.5s; imports PoseSearch BranchIn + PSD + foley notify BPs; expansion only (preflight gate).",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1247044,
+      "sha256": "64556cdde6293f4492cd1cfe5c43b38f9440e0db5294a988483883c945bdd4e5",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.5,
+      "frames": 75,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Idles",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/GameplayTags",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [
+        "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Idles"
+      ],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Transition_Stand_to_Crouch",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Transition_Stand_to_Crouch",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Sprint/M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Relaxed_Transition_Run_to_Sprint_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Relaxed_Transition_Run_to_Sprint_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Sprint\\M_Relaxed_Transition_Run_to_Sprint_Lfoot.uasset",
+      "category": "gait_transition",
+      "role": "gait_run_to_sprint",
+      "pilot": false,
+      "note": "Run-to-sprint transition L-foot, 3.57s; PoseSearch + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1516210,
+      "sha256": "bad3e1ee988072d039c375496aa077de56b05cb2c54f716db6d83f090478a772",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 3.566667,
+      "frames": 107,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Relaxed_Transition_Run_to_Walk_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Transition_Run_to_Walk_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Transition_Run_to_Walk_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Relaxed_Transition_Run_to_Walk_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Walk\\M_Relaxed_Transition_Run_to_Walk_Lfoot.uasset",
+      "category": "gait_transition",
+      "role": "gait_run_to_walk",
+      "pilot": false,
+      "note": "Run-to-walk transition L-foot, 5.03s; PoseSearch + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1995773,
+      "sha256": "1e66ad9fbe6be75fa4dac98c3336fac63c2330058deb167399d663cfc0d87880",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 5.033333,
+      "frames": 151,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/GameplayTags",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Transition_Run_to_Walk_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Transition_Run_to_Walk_Lfoot",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Relaxed_Transition_Walk_to_Run_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Transition_Walk_to_Run_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Transition_Walk_to_Run_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Transition_Walk_to_Run_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Run\\M_Relaxed_Transition_Walk_to_Run_Lfoot.uasset",
+      "category": "gait_transition",
+      "role": "gait_walk_to_run",
+      "pilot": false,
+      "note": "Walk-to-run transition L-foot, 4.3s; PoseSearch + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1555796,
+      "sha256": "68fabb2489729a3474b92855945bae98bf4a0f3cb7432018b252e5ba2793b91a",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 4.3,
+      "frames": 129,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/GameplayTags",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Transition_Walk_to_Run_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Transition_Walk_to_Run_Lfoot",
+      "pilot_batch": null
+    },
+    {
+      "id": "LookAtPOI_test_relaxed_gesture_come_on_in",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_come_on_in",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_come_on_in.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_come_on_in.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\LookAtPOI\\LookAtPOI_test_relaxed_gesture_come_on_in.uasset",
+      "category": "interaction",
+      "role": "gesture_come_on",
+      "pilot": false,
+      "note": "Clean beckon gesture, 5.8s; non-loop.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 2561103,
+      "sha256": "9415027719334f0ef726e2213f0bfbb0134d309c41d09bf7c86b989f03c4f334",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 5.8,
+      "frames": 174,
+      "root_motion_source": "False",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_head_override",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_torso_override",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_limit_h_pos",
+        "lookatpoi_torso_limit_h_neg",
+        "lookatpoi_RArm_weight",
+        "lookatpoi_RArm_override",
+        "lookatpoi_RArm_limit_v_neg",
+        "lookatpoi_RArm_limit_v_pos",
+        "lookatpoi_RArm_limit_h_neg",
+        "lookatpoi_RArm_limit_h_pos",
+        "DisableFaceOverride"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_LookAtPOI_test_relaxed_gesture_come_on_in",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_come_on_in",
+      "pilot_batch": null
+    },
+    {
+      "id": "LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_disagree_v2.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_disagree_v2.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\LookAtPOI\\LookAtPOI_test_relaxed_gesture_disagree_v2.uasset",
+      "category": "interaction",
+      "role": "gesture_disagree",
+      "pilot": false,
+      "note": "Clean disagree gesture, 7.23s; non-loop.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 3070740,
+      "sha256": "bc082c1988486590f45ee533d0d842de18e8093fc4226261b0d439f1170758ff",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 7.233333,
+      "frames": 217,
+      "root_motion_source": "False",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "disablefaceoverride",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_hips_override",
+        "lookatpoi_hips_limit_v_neg",
+        "lookatpoi_hips_limit_h_pos",
+        "lookatpoi_hips_limit_h_neg",
+        "lookatpoi_torso_override",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_head_override",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_LArm_override",
+        "lookatpoi_LArm_weight",
+        "lookatpoi_LArm_limit_h_pos",
+        "lookatpoi_LArm_limit_h_neg",
+        "lookatpoi_LArm_limit_v_pos",
+        "lookatpoi_LArm_limit_v_neg"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_relaxed_ragdoll_shove_stand_F_A",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Interactions/Shoves/M_relaxed_ragdoll_shove_stand_F_A",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Interactions/Shoves/M_relaxed_ragdoll_shove_stand_F_A.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Interactions/Shoves/M_relaxed_ragdoll_shove_stand_F_A.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Interactions\\Shoves\\M_relaxed_ragdoll_shove_stand_F_A.uasset",
+      "category": "interaction",
+      "role": "hit_react_shove",
+      "pilot": false,
+      "note": "Clean shove hit reaction, 3.33s; contact curves only.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 1440138,
+      "sha256": "b09c5d0dcf480f3a0a09b0ded8131c22125efa00423c5c4877cc430ce270ac6e",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 3.333333,
+      "frames": 100,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_relaxed_ragdoll_shove_stand_F_A",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_relaxed_ragdoll_shove_stand_F_A",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Run_Loop_B",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_B",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_B.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Loop_B.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Run\\M_Neutral_Run_Loop_B.uasset",
+      "category": "jog",
+      "role": "run_backward",
+      "pilot": false,
+      "note": "Backward run loop, 2.57s; PoseSearch + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 788174,
+      "sha256": "f4947d2cac84db28dd6c6632f733f376ffc9e8dd95dd38ef67a3cdf032a987eb",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.566667,
+      "frames": 77,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R",
+        "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Loops",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/GameplayTags",
+        "/Script/MovieScene",
+        "/Script/PoseSearch",
+        "/Script/UnrealEd"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "poseseach_psd_refs": [
+        "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Loops"
+      ],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Neutral_Run_Loop_B",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_B",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Run_Stop_FL_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_FL_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_FL_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Run/M_Neutral_Run_Stop_FL_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Run\\M_Neutral_Run_Stop_FL_Lfoot.uasset",
+      "category": "run_stop",
+      "role": "run_stop",
+      "pilot": false,
+      "note": "Run stop forward-left L-foot, 3.43s; PoseSearch + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1614205,
+      "sha256": "bcbdbaacabb410ea7472d500efa3b93fce9e0a1babf369a2e015ac9f20f1d684",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 3.433333,
+      "frames": 103,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/GameplayTags",
+        "/Script/InterchangeEngine",
+        "/Script/InterchangePipelines",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Neutral_Run_Stop_FL_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Stop_FL_Lfoot",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Slide_FootOut_Into_Lfoot",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Into_Lfoot",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Into_Lfoot.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Into_Lfoot.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Slide\\M_Neutral_Slide_FootOut_Into_Lfoot.uasset",
+      "category": "slide",
+      "role": "slide_into",
+      "pilot": false,
+      "note": "Clean slide entry, 6.07s.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 2151813,
+      "sha256": "52f1acb3cc60b10f5d74e8e96a9f7ff6efd25472d25c90888c19c713a069c761",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 6.066667,
+      "frames": 182,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_Slide_FootOut_Into_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Into_Lfoot",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Slide_FootOut_Loop",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Loop",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Loop.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Loop.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Slide\\M_Neutral_Slide_FootOut_Loop.uasset",
+      "category": "slide",
+      "role": "slide_loop",
+      "pilot": false,
+      "note": "Clean slide loop, 10.0s.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 2652664,
+      "sha256": "8965e212e5ec35cf6908ff2a1427b7e7ac94996bba76fc710250f15152a7373d",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 10.0,
+      "frames": 300,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_Slide_FootOut_Loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Loop",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Out_Idle_Stand.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Out_Idle_Stand.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Slide\\M_Neutral_Slide_FootOut_Out_Idle_Stand.uasset",
+      "category": "slide",
+      "role": "slide_out_stand",
+      "pilot": false,
+      "note": "Clean slide exit to standing idle, 6.0s.",
+      "tier": "A",
+      "load_risk": "clean: only resident engine/plugin script packages; foley notify BPs resolved by temporary runtime stubs",
+      "bytes": 2262013,
+      "sha256": "a110fbe009954516327ae5e1c77fa0870312f817ebbe84a9c9945f9066d21dc1",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 6.0,
+      "frames": 180,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "extra_script_pkgs": [],
+      "notify_bp_refs": [],
+      "stub_blueprints": [],
+      "poseseach_psd_refs": [],
+      "tier_reason": "no /Script/PoseSearch and no PSD references",
+      "output_asset_name": "MT_M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Relaxed_Sprint_Loop_F",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Sprint/M_Relaxed_Sprint_Loop_F",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Relaxed_Sprint_Loop_F.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Sprint/M_Relaxed_Sprint_Loop_F.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Sprint\\M_Relaxed_Sprint_Loop_F.uasset",
+      "category": "sprint",
+      "role": "sprint_main",
+      "pilot": false,
+      "note": "Forward sprint loop, 2.27s; PoseSearch + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1145199,
+      "sha256": "874e34f2ac1dd9f526689d9bd53cabb22c84604093a8f1bab09413ba8efc9a94",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.266667,
+      "frames": 68,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/PoseSearch"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Run_L",
+        "BP_AnimNotify_FoleyEvent_Run_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Relaxed_Sprint_Loop_F",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Sprint_Loop_F",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Stand_Turn_090_L",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_090_L",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_090_L.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_090_L.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Idle\\M_Neutral_Stand_Turn_090_L.uasset",
+      "category": "turn",
+      "role": "turn_090_left",
+      "pilot": false,
+      "note": "Standing 90-degree turn left, 2.0s; PoseSearch notify + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 782730,
+      "sha256": "30a88d1a0130d5e23859a4531dea12b2bae600210826f648f67e8a4d04731427",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.0,
+      "frames": 60,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "enable_turninplacesteering",
+        "contact_l",
+        "contact_r",
+        "steeringtargettime",
+        "movedata_speed"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/GameplayTags",
+        "/Script/MovieScene",
+        "/Script/PoseSearch",
+        "/Script/UnrealEd"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Neutral_Stand_Turn_090_L",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Stand_Turn_090_L",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Stand_Turn_090_R",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_090_R",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_090_R.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_090_R.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Idle\\M_Neutral_Stand_Turn_090_R.uasset",
+      "category": "turn",
+      "role": "turn_090_right",
+      "pilot": false,
+      "note": "Standing 90-degree turn right, 2.0s; PoseSearch notify + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 786632,
+      "sha256": "54e9a0cfc12936471b296f6072f7abf3068eaf29ddf651e3885b32203f260870",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.0,
+      "frames": 60,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "enable_turninplacesteering",
+        "contact_l",
+        "contact_r",
+        "steeringtargettime",
+        "movedata_speed"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/GameplayTags",
+        "/Script/MovieScene",
+        "/Script/PoseSearch",
+        "/Script/UnrealEd"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Neutral_Stand_Turn_090_R",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Stand_Turn_090_R",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Stand_Turn_180_L",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_180_L",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_180_L.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Turn_180_L.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Idle\\M_Neutral_Stand_Turn_180_L.uasset",
+      "category": "turn",
+      "role": "turn_180_left",
+      "pilot": false,
+      "note": "Standing 180-degree turn left, 2.17s; PoseSearch notify + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 811633,
+      "sha256": "28beeacd6f29847313da4157ca2997e33423770875fca3c7e1dc315407d57c3d",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 2.166667,
+      "frames": 65,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "enable_turninplacesteering",
+        "contact_l",
+        "contact_r",
+        "steeringtargettime",
+        "movedata_speed"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Scuff_R",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/GameplayTags",
+        "/Script/MovieScene",
+        "/Script/PoseSearch",
+        "/Script/UnrealEd"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Scuff_R",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Scuff_R",
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Neutral_Stand_Turn_180_L",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Stand_Turn_180_L",
+      "pilot_batch": null
+    },
+    {
+      "id": "M_Neutral_Walk_Loop_B",
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_B",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_B.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Walk/M_Neutral_Walk_Loop_B.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Walk\\M_Neutral_Walk_Loop_B.uasset",
+      "category": "walk",
+      "role": "walk_backward",
+      "pilot": false,
+      "note": "Backward walk loop, 4.03s; PoseSearch + foley notify BPs; expansion only.",
+      "tier": "B",
+      "load_risk": "preflight-gated: imports /Script/PoseSearch notify state and/or PSD; load may warn/drop notifies; sanitized before retarget; skipped with fallback if load fails",
+      "bytes": 1308616,
+      "sha256": "a11d11e0b08f64861b0baec7353e885cb676636808fd73b3b37f704e26695f87",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "length_sec": 4.033333,
+      "frames": 121,
+      "root_motion_source": "True",
+      "normalized_root_scale": "True",
+      "additive": "AAT_None",
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "enable_warping",
+        "phase"
+      ],
+      "skeleton_import": "SK_UEFN_Mannequin",
+      "game_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R",
+        "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Loops",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Misc/SandboxAnimCurveCompressionSettings"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/GameplayTags",
+        "/Script/MovieScene",
+        "/Script/PoseSearch",
+        "/Script/UnrealEd"
+      ],
+      "extra_script_pkgs": [
+        "/Script/PoseSearch"
+      ],
+      "notify_bp_refs": [
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+        "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "stub_blueprints": [
+        "BP_AnimNotify_FoleyEvent_Walk_L",
+        "BP_AnimNotify_FoleyEvent_Walk_R"
+      ],
+      "poseseach_psd_refs": [
+        "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Loops"
+      ],
+      "tier_reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)",
+      "output_asset_name": "MT_M_Neutral_Walk_Loop_B",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Walk_Loop_B",
+      "pilot_batch": null
+    }
+  ],
+  "support_assets": [
+    {
+      "bytes": 142436,
+      "sha256": "6ae8add1f462794e82abdd9f9c1833054d3bb29431b8722a4369998ef20ca6f1",
+      "ue5_version": 1012,
+      "ue4_version": 522,
+      "export_classes": [
+        "IKRigDefinition",
+        "IKRigEffectorGoal",
+        "IKRigFBIKSolver",
+        "IKRig_FBIKBoneSettings",
+        "IKRig_FBIKEffector",
+        "MetaData"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/IKRig"
+      ],
+      "package": "/Game/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget",
+      "source_rel": "Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget.uasset",
+      "staged_rel": "Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UE5_Mannequins\\Rigs\\IK_UE5_Mannequin_Retarget.uasset",
+      "origin": "seed"
+    },
+    {
+      "bytes": 40033,
+      "sha256": "32d4535930beaa0ecb7571ea839e611b33f35a0245462ed2cfd0b07f85b29e59",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "IKRetargeter"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [
+        "/Game/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget",
+        "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/IKRig"
+      ],
+      "package": "/Game/Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin",
+      "source_rel": "Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin.uasset",
+      "staged_rel": "Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UE5_Mannequins\\Rigs\\RTG_UEFN_to_UE5_Mannequin.uasset",
+      "origin": "seed"
+    },
+    {
+      "bytes": 521880,
+      "sha256": "9db3045bffb71028f59589d84d3df8cc179d77043340fae1166ef1552aa42c35",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "AnimSequence",
+        "AnimationModifiersAssetUserData",
+        "AnimationSequencerDataModel",
+        "FKControlRig",
+        "InterchangeAssetImportData",
+        "MovieScene",
+        "MovieSceneBuiltInEasingFunction",
+        "MovieSceneControlRigParameterSection",
+        "MovieSceneControlRigParameterTrack",
+        "MovieSceneNodeGroupCollection"
+      ],
+      "skeleton_imports": [
+        "SK_UEFN_Mannequin"
+      ],
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_Base",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_B",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_B.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_B.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Poses\\M_Relaxed_Run_Pose_Lean_B.uasset",
+      "origin": "/Game/Characters/UEFN_Mannequin/Rigs/ABP_UEFN_Mannequin_PostProcess"
+    },
+    {
+      "bytes": 521392,
+      "sha256": "711d0e5a619f8298c5dfcdaef7393d9919a978b726050adbca39b23a1d8ec746",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "AnimSequence",
+        "AnimationModifiersAssetUserData",
+        "AnimationSequencerDataModel",
+        "FKControlRig",
+        "InterchangeAssetImportData",
+        "MovieScene",
+        "MovieSceneBuiltInEasingFunction",
+        "MovieSceneControlRigParameterSection",
+        "MovieSceneControlRigParameterTrack",
+        "MovieSceneNodeGroupCollection"
+      ],
+      "skeleton_imports": [
+        "SK_UEFN_Mannequin"
+      ],
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimationData",
+        "/Script/AnimationModifiers",
+        "/Script/ControlRig",
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_Base",
+      "source_rel": "Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_Base.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_Base.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Animations\\Poses\\M_Relaxed_Run_Pose_Lean_Base.uasset",
+      "origin": "/Game/Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_B"
+    },
+    {
+      "bytes": 16407,
+      "sha256": "bcfa65da372e63730ee4b11d9f1d3229fcdcba22a75225fd224935a2fa8ef171",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "Material",
+        "MaterialEditorOnlyData",
+        "MaterialExpressionTextureSample"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_D",
+        "/Game/Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_N"
+      ],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/Engine"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Materials/M_UEFN_Mannequin",
+      "source_rel": "Characters/UEFN_Mannequin/Materials/M_UEFN_Mannequin.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Materials/M_UEFN_Mannequin.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Materials\\M_UEFN_Mannequin.uasset",
+      "origin": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin"
+    },
+    {
+      "bytes": 8856,
+      "sha256": "5b9817fb1b2956f5f9157000cad472d54745e90b0887fb1405e5681e407b3048",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "SkeletalMeshLODSettings"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/Engine"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Meshes/Character_LodSettings",
+      "source_rel": "Characters/UEFN_Mannequin/Meshes/Character_LodSettings.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Meshes/Character_LodSettings.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Meshes\\Character_LodSettings.uasset",
+      "origin": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin"
+    },
+    {
+      "bytes": 3333669,
+      "sha256": "0e8512588864e5c614ceacb9ba54481ee38f731fb2b8353de5cf3a4db933bfcf",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "AnimCurveMetaData",
+        "InterchangeAssetImportData",
+        "InterchangeFbxTranslatorSettings",
+        "InterchangeGenericAnimationPipeline",
+        "InterchangeGenericAssetsPipeline",
+        "InterchangeGenericCommonMeshesProperties",
+        "InterchangeGenericCommonSkeletalMeshesAndAnimationsProperties",
+        "InterchangeGenericGroomPipeline",
+        "InterchangeGenericMaterialPipeline",
+        "InterchangeGenericMeshPipeline",
+        "InterchangeGenericTexturePipeline",
+        "InterchangeSparseVolumeTexturePipeline",
+        "SkeletalMesh",
+        "SkeletalMeshDescriptionBulkData"
+      ],
+      "skeleton_imports": [
+        "SK_UEFN_Mannequin"
+      ],
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Materials/M_UEFN_Mannequin",
+        "/Game/Characters/UEFN_Mannequin/Meshes/Character_LodSettings",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+        "/Game/Characters/UEFN_Mannequin/Rigs/ABP_UEFN_Mannequin_PostProcess",
+        "/Game/Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine",
+        "/Script/InterchangeImport",
+        "/Script/InterchangePipelines"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin",
+      "source_rel": "Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Meshes\\SKM_UEFN_Mannequin.uasset",
+      "origin": "seed"
+    },
+    {
+      "bytes": 107472,
+      "sha256": "26aa510d87237584db9d6e27c382699f22d8ea2d0935dc0caa929faba70f2c70",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "AnimCurveMetaData",
+        "BlendProfile",
+        "SkeletalMeshSocket",
+        "Skeleton"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/Engine"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+      "source_rel": "Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Meshes\\SK_UEFN_Mannequin.uasset",
+      "origin": "seed"
+    },
+    {
+      "bytes": 140563,
+      "sha256": "4b5a7d470ce7611b5e5d37a5ff23534dd1495c59e8c2144063e013de9627e8f7",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "AnimBlueprint",
+        "AnimBlueprintExtension_Attributes",
+        "AnimBlueprintExtension_Base",
+        "AnimBlueprintExtension_LinkedInputPose",
+        "AnimBlueprintExtension_PropertyAccess",
+        "AnimBlueprintGeneratedClass",
+        "AnimGraphNodeBinding_Base",
+        "AnimGraphNode_ApplyMeshSpaceAdditive",
+        "AnimGraphNode_ApplyMeshSpaceAdditive#1",
+        "AnimGraphNode_ComponentToLocalSpace",
+        "AnimGraphNode_LinkedInputPose",
+        "AnimGraphNode_LocalToComponentSpace",
+        "AnimGraphNode_ModifyBone",
+        "AnimGraphNode_Root",
+        "AnimGraphNode_SequencePlayer",
+        "AnimationGraph",
+        "EdGraph",
+        "Function",
+        "K2Node_CallFunction",
+        "K2Node_Event",
+        "ScriptStruct"
+      ],
+      "skeleton_imports": [
+        "SK_UEFN_Mannequin"
+      ],
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_B",
+        "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/AnimGraph",
+        "/Script/AnimGraphRuntime",
+        "/Script/BlueprintGraph",
+        "/Script/CoreUObject",
+        "/Script/Engine"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Rigs/ABP_UEFN_Mannequin_PostProcess",
+      "source_rel": "Characters/UEFN_Mannequin/Rigs/ABP_UEFN_Mannequin_PostProcess.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Rigs/ABP_UEFN_Mannequin_PostProcess.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Rigs\\ABP_UEFN_Mannequin_PostProcess.uasset",
+      "origin": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin"
+    },
+    {
+      "bytes": 91255,
+      "sha256": "a8e2deb80f32df27438a905faa10e5d9c911fba81bb5f31ab5c2b0d779ae41cf",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "IKRigDefinition",
+        "IKRigEffectorGoal"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/IKRig"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin",
+      "source_rel": "Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Rigs\\IK_UEFN_Mannequin.uasset",
+      "origin": "seed"
+    },
+    {
+      "bytes": 225619,
+      "sha256": "88d2a7d4c1a578cc27de3544e7ba29b47de429c006d33d41584dd13d9d5d97e8",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "PhysicsAsset",
+        "PhysicsConstraintTemplate",
+        "SkeletalBodySetup"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [
+        "/Game/Characters/UEFN_Mannequin/Rigs/PM_UEFN_Mannequin"
+      ],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/PhysicsCore"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin",
+      "source_rel": "Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Rigs\\PA_UEFN_Mannequin.uasset",
+      "origin": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin"
+    },
+    {
+      "bytes": 1868,
+      "sha256": "6b6d4f9a37bf51bb2296414827b23d7f9b93e1e67f191174381662ca1d188229",
+      "ue5_version": 1018,
+      "ue4_version": 522,
+      "export_classes": [
+        "PhysicalMaterial"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/PhysicsCore"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Rigs/PM_UEFN_Mannequin",
+      "source_rel": "Characters/UEFN_Mannequin/Rigs/PM_UEFN_Mannequin.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Rigs/PM_UEFN_Mannequin.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Rigs\\PM_UEFN_Mannequin.uasset",
+      "origin": "/Game/Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin"
+    },
+    {
+      "bytes": 2165808,
+      "sha256": "9fc2f66ba1cce01a7b0f278697e81d1d7ee588126c9f0889c25c71be7878822e",
+      "ue5_version": 1013,
+      "ue4_version": 522,
+      "export_classes": [
+        "InterchangeAssetImportData",
+        "MetaData",
+        "Texture2D"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_D",
+      "source_rel": "Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_D.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_D.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Textures\\T_UEFN_Mannequin_D.uasset",
+      "origin": "/Game/Characters/UEFN_Mannequin/Materials/M_UEFN_Mannequin"
+    },
+    {
+      "bytes": 2465524,
+      "sha256": "3e61904f2106d7f7529f0a70d3a5560793c22b7d5970e70360267548f8fe899c",
+      "ue5_version": 1013,
+      "ue4_version": 522,
+      "export_classes": [
+        "InterchangeAssetImportData",
+        "MetaData",
+        "Texture2D"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/Engine",
+        "/Script/InterchangeEngine"
+      ],
+      "package": "/Game/Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_N",
+      "source_rel": "Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_N.uasset",
+      "staged_rel": "Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_N.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Characters\\UEFN_Mannequin\\Textures\\T_UEFN_Mannequin_N.uasset",
+      "origin": "/Game/Characters/UEFN_Mannequin/Materials/M_UEFN_Mannequin"
+    },
+    {
+      "bytes": 1763,
+      "sha256": "a78a6957190eaad8e1868a20c03e925e3b3b8158f641ec486931f82d0aba69c6",
+      "ue5_version": 1013,
+      "ue4_version": 522,
+      "export_classes": [
+        "AnimCurveCompressionCodec_CompressedRichCurve",
+        "AnimCurveCompressionSettings",
+        "MetaData"
+      ],
+      "skeleton_imports": [],
+      "game_refs": [],
+      "script_pkgs": [
+        "/Script/CoreUObject",
+        "/Script/Engine"
+      ],
+      "package": "/Game/Misc/SandboxAnimCurveCompressionSettings",
+      "source_rel": "Misc/SandboxAnimCurveCompressionSettings.uasset",
+      "staged_rel": "Misc/SandboxAnimCurveCompressionSettings.uasset",
+      "source_path": "E:\\Epic\\VaultCache\\GameAnimationSample_5.9\\data\\Content\\Misc\\SandboxAnimCurveCompressionSettings.uasset",
+      "origin": "seed"
+    }
+  ],
+  "existing_project_support_refs": [],
+  "excluded_dependencies": {
+    "script_packages": [
+      {
+        "package": "/Script/PoseSearch",
+        "reason": "PoseSearch plugin is not loaded by the resident ThreeBody editor; Tier A clips avoid it, Tier B clips are gated by a load/sanitize preflight.",
+        "used_by_tier_b_clips": [
+          "M_Neutral_Run_Loop_B",
+          "M_Neutral_Run_Stop_FL_Lfoot",
+          "M_Neutral_Stand_Turn_090_L",
+          "M_Neutral_Stand_Turn_090_R",
+          "M_Neutral_Stand_Turn_180_L",
+          "M_Neutral_Walk_Loop_B",
+          "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+          "M_Relaxed_Jump_F_Start_Stand_Lfoot",
+          "M_Relaxed_Run_Loop_F",
+          "M_Relaxed_Sprint_Loop_F",
+          "M_Relaxed_Stand_Idle_Loop",
+          "M_Relaxed_Transition_Crouch_to_Stand",
+          "M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+          "M_Relaxed_Transition_Run_to_Walk_Lfoot",
+          "M_Relaxed_Transition_Stand_to_Crouch",
+          "M_Relaxed_Transition_Walk_to_Run_Lfoot",
+          "M_Relaxed_Walk_Loop_F"
+        ]
+      }
+    ],
+    "blueprint_notifies": [
+      {
+        "name": "BP_AnimNotify_FoleyEvent_Run_L",
+        "reason": "not copied; a minimal AnimNotify Blueprint stub is created at runtime under /Game/Blueprints/AnimNotifies and removed after source sanitization",
+        "referenced_by": [
+          "M_Neutral_Run_Loop_B",
+          "M_Neutral_Run_Stop_FL_Lfoot",
+          "M_Neutral_Sprint_Loop_FL",
+          "M_Neutral_Sprint_Stop_FL_Lfoot",
+          "M_Relaxed_Run_Loop_F",
+          "M_Relaxed_Sprint_Loop_F",
+          "M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+          "M_Relaxed_Transition_Run_to_Walk_Lfoot"
+        ]
+      },
+      {
+        "name": "BP_AnimNotify_FoleyEvent_Run_R",
+        "reason": "not copied; a minimal AnimNotify Blueprint stub is created at runtime under /Game/Blueprints/AnimNotifies and removed after source sanitization",
+        "referenced_by": [
+          "M_Neutral_Run_Loop_B",
+          "M_Neutral_Run_Stop_FL_Lfoot",
+          "M_Neutral_Sprint_Loop_FL",
+          "M_Neutral_Sprint_Stop_FL_Lfoot",
+          "M_Relaxed_Run_Loop_F",
+          "M_Relaxed_Sprint_Loop_F",
+          "M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+          "M_Relaxed_Transition_Run_to_Walk_Lfoot"
+        ]
+      },
+      {
+        "name": "BP_AnimNotify_FoleyEvent_Scuff_R",
+        "reason": "not copied; a minimal AnimNotify Blueprint stub is created at runtime under /Game/Blueprints/AnimNotifies and removed after source sanitization",
+        "referenced_by": [
+          "M_Neutral_Stand_Turn_180_L"
+        ]
+      },
+      {
+        "name": "BP_AnimNotify_FoleyEvent_Walk_L",
+        "reason": "not copied; a minimal AnimNotify Blueprint stub is created at runtime under /Game/Blueprints/AnimNotifies and removed after source sanitization",
+        "referenced_by": [
+          "M_Neutral_Crouch_Loop_FL",
+          "M_Neutral_Crouch_Start_F_Lfoot",
+          "M_Neutral_Crouch_Stop_FL_Lfoot",
+          "M_Neutral_Stand_Turn_090_L",
+          "M_Neutral_Stand_Turn_090_R",
+          "M_Neutral_Stand_Turn_180_L",
+          "M_Neutral_Walk_Loop_B",
+          "M_Neutral_Walk_Start_FL_Lfoot",
+          "M_Relaxed_Transition_Crouch_to_Stand",
+          "M_Relaxed_Transition_Stand_to_Crouch",
+          "M_Relaxed_Transition_Walk_to_Run_Lfoot",
+          "M_Relaxed_Walk_Loop_F",
+          "M_Relaxed_Walk_Loop_FL",
+          "M_Relaxed_Walk_Loop_FR"
+        ]
+      },
+      {
+        "name": "BP_AnimNotify_FoleyEvent_Walk_R",
+        "reason": "not copied; a minimal AnimNotify Blueprint stub is created at runtime under /Game/Blueprints/AnimNotifies and removed after source sanitization",
+        "referenced_by": [
+          "M_Neutral_Stand_Turn_090_L",
+          "M_Neutral_Stand_Turn_090_R",
+          "M_Neutral_Stand_Turn_180_L",
+          "M_Neutral_Walk_Loop_B",
+          "M_Neutral_Walk_Start_FL_Lfoot",
+          "M_Relaxed_Transition_Crouch_to_Stand",
+          "M_Relaxed_Transition_Stand_to_Crouch",
+          "M_Relaxed_Transition_Walk_to_Run_Lfoot",
+          "M_Relaxed_Walk_Loop_F",
+          "M_Relaxed_Walk_Loop_FL",
+          "M_Relaxed_Walk_Loop_FR"
+        ]
+      }
+    ],
+    "poseseach_psds": [
+      {
+        "package": "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Idles",
+        "reason": "not copied; Tier B preflight gate",
+        "referenced_by": [
+          "M_Relaxed_Transition_Crouch_to_Stand",
+          "M_Relaxed_Transition_Stand_to_Crouch"
+        ]
+      },
+      {
+        "package": "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Loops",
+        "reason": "not copied; Tier B preflight gate",
+        "referenced_by": [
+          "M_Neutral_Run_Loop_B",
+          "M_Neutral_Walk_Loop_B"
+        ]
+      }
+    ],
+    "note": "No GASP Blueprint/audio/MetaSound/PoseSearch dependency chain is copied. Tier B source clips are temporary installed copies; their notifies are stripped in-editor before retargeting and temporary copies/stubs are deleted afterwards."
+  },
+  "runtime_plan": {
+    "scope_default": "pilot",
+    "pilot_batch_size": 4,
+    "pilot_clips": [
+      "LookAtPOI_test_crouch_loop",
+      "M_Neutral_Crouch_Loop_FL",
+      "M_Neutral_Crouch_Start_F_Lfoot",
+      "M_Relaxed_Jump_Loop_Fall",
+      "LookAtPOI_test_relaxed_idle_loop",
+      "M_Neutral_Stand_Idle_Break_v01",
+      "M_Relaxed_Stand_Idle_Loop",
+      "LookAtPOI_test_relaxed_gesture_agree_v2",
+      "M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "M_interaction_bench_idle_loop",
+      "LookAtPOI_test_sprint_loop",
+      "M_Relaxed_Run_Loop_F",
+      "M_Relaxed_Run_Loop_FL",
+      "M_Relaxed_Jump_F_Start_Stand_Lfoot",
+      "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+      "M_Neutral_Sprint_Loop_FL",
+      "M_Neutral_Sprint_Stop_FL_Lfoot",
+      "LookAtPOI_test_walk_loop",
+      "M_Relaxed_Walk_Loop_F",
+      "M_Relaxed_Walk_Loop_FL",
+      "M_Relaxed_Walk_Loop_FR",
+      "M_Neutral_Walk_Start_FL_Lfoot"
+    ],
+    "expansion_clips": [
+      "M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "M_Neutral_Crouch_Stop_FL_Lfoot",
+      "M_Relaxed_Transition_Crouch_to_Stand",
+      "M_Relaxed_Transition_Stand_to_Crouch",
+      "M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+      "M_Relaxed_Transition_Run_to_Walk_Lfoot",
+      "M_Relaxed_Transition_Walk_to_Run_Lfoot",
+      "LookAtPOI_test_relaxed_gesture_come_on_in",
+      "LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "M_relaxed_ragdoll_shove_stand_F_A",
+      "M_Neutral_Run_Loop_B",
+      "M_Neutral_Run_Stop_FL_Lfoot",
+      "M_Neutral_Slide_FootOut_Into_Lfoot",
+      "M_Neutral_Slide_FootOut_Loop",
+      "M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "M_Relaxed_Sprint_Loop_F",
+      "M_Neutral_Stand_Turn_090_L",
+      "M_Neutral_Stand_Turn_090_R",
+      "M_Neutral_Stand_Turn_180_L",
+      "M_Neutral_Walk_Loop_B"
+    ],
+    "stub_blueprints": [
+      "BP_AnimNotify_FoleyEvent_Run_L",
+      "BP_AnimNotify_FoleyEvent_Run_R",
+      "BP_AnimNotify_FoleyEvent_Scuff_R",
+      "BP_AnimNotify_FoleyEvent_Walk_L",
+      "BP_AnimNotify_FoleyEvent_Walk_R"
+    ],
+    "root_drift_policy": {
+      "capture_before_clean": [
+        "extract_root_track_transform at sample frames"
+      ],
+      "clean": [
+        "remove_all_animation_notify_tracks",
+        "remove_bone_animation('root', include_children=False)",
+        "set_root_motion_enabled(False)",
+        "set_is_root_motion_lock_forced(True)",
+        "set_root_motion_lock_type(ZERO)"
+      ],
+      "verify_after": [
+        "root track absent",
+        "root_motion disabled",
+        "root lock forced",
+        "root pose XY/Z drift <= 0.01 cm"
+      ]
+    },
+    "extraction": {
+      "pose_eval": "AnimPoseExtensions.get_anim_pose_at_frame (COMPRESSED fallback RAW), curves enabled",
+      "bones": [
+        "root",
+        "pelvis",
+        "foot_l",
+        "foot_r",
+        "ball_l",
+        "ball_r"
+      ],
+      "curves": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed",
+        "phase",
+        "enable_warping"
+      ],
+      "sample_step_frames": 1,
+      "max_samples": 360
+    }
+  },
+  "totals": {
+    "clip_count": 42,
+    "pilot_clip_count": 22,
+    "expansion_clip_count": 20,
+    "tier_a_clips": 25,
+    "tier_b_clips": 17,
+    "support_asset_count": 15,
+    "staged_file_count": 57,
+    "staged_bytes": 82149021,
+    "clip_bytes": 72364476,
+    "support_bytes": 9784545
+  }
+}

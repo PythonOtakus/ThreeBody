@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "ok": true,
+  "target": "Saved/GaitStudio/runtime_tuning.json",
+  "changed_field": "assets.idle_clip",
+  "before": "LookAtPOI_test_relaxed_idle_loop",
+  "after": "MM_Idle",
+  "sha256_before": "bc4ab3349cf82864223c88882e678c70fe7c5525f7506486ec9d1bd7bb2c5fc5",
+  "sha256_after": "bcb6a256b4fde1dee78d89c5ad7fe96d9010ed919ded353e6be13532b4c9ecca",
+  "bytes_before": 2107,
+  "bytes_after": 2082,
+  "backup": "Stage/IdleRescue/Work/backups/runtime_tuning_before_20261222_190504/runtime_tuning.json",
+  "all_other_fields_identical": true
+}

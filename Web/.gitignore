@@ -1,0 +1,11 @@
+# Local-only material: not part of the distributed repository
+/reference/
+/releases/
+/_archive/
+/tools/out/
+
+# Dependencies, OS and editor noise
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

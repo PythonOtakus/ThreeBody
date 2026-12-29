@@ -1,0 +1,70 @@
+/* 三体 · 朝歌之路 HUD & 地图 */
+body.chaoge .cg-hud{position:fixed;inset:0;pointer-events:none;z-index:26;color:#f1e8d6;font-family:"Noto Serif SC","Songti SC","Microsoft YaHei",serif;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+body.chaoge.cg-clean .cg-hud,body.chaoge.cg-clean #tools{display:none}
+.cg-card{position:absolute;left:24px;top:22px;width:min(390px,42vw);padding:15px 18px 13px;background:linear-gradient(155deg,rgba(10,14,21,.86),rgba(11,15,22,.6));border:1px solid rgba(238,202,138,.26);border-left:3px solid #e6b264;border-radius:3px;box-shadow:0 14px 44px rgba(0,0,0,.42);backdrop-filter:blur(7px)}
+.cg-kicker{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.24em;color:#d8b479;text-transform:none}
+.cg-kicker i{font-style:normal;font-size:10px;letter-spacing:.16em;color:#8da6b3;opacity:.9}
+.cg-region{display:flex;align-items:center;gap:13px;margin:11px 0 8px}
+.cg-region b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1.5px solid #f3c77e;color:#ffe1a8;font:700 18px/1 "Times New Roman",serif;background:rgba(18,28,38,.75);box-shadow:0 0 16px rgba(243,199,126,.2)}
+.cg-region strong{display:block;font-size:23px;letter-spacing:.1em;font-weight:600;line-height:1.15}
+.cg-region small{display:block;margin-top:3px;font-size:12px;color:#a9c3ce;letter-spacing:.05em}
+.cg-card p{margin:0 0 10px;font-size:13px;line-height:1.72;color:#ddd2c0;text-align:justify}
+.cg-meta{display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(240,205,140,.16);padding-top:8px;font-size:11.5px;color:#d2bd97;letter-spacing:.04em;font-family:"Microsoft YaHei",sans-serif}
+#cgSkyLabel{color:#9fc7e0}
+.cg-compass{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;border:1px solid rgba(240,205,140,.3);background:radial-gradient(circle,rgba(14,20,29,.82),rgba(10,14,21,.5));box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.cg-compass span{position:absolute;left:50%;top:4px;transform:translateX(-50%);font-size:10px;color:#f0cd8f;letter-spacing:.1em}
+.cg-compass i{position:absolute;left:50%;top:50%;width:2px;height:20px;margin:-20px 0 0 -1px;transform-origin:50% 100%;background:linear-gradient(#9ce7ff,#9ce7ff 55%,rgba(156,231,255,.15));border-radius:2px}
+.cg-compass i::after{content:"";position:absolute;left:-4px;top:-3px;border:5px solid transparent;border-bottom:7px solid #9ce7ff;border-top:0}
+.cg-btns{position:absolute;right:22px;top:78px;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:auto}
+.cg-btns button{display:flex;align-items:center;gap:8px;padding:7px 11px 7px 13px;font:13px "Microsoft YaHei",sans-serif;color:#f2e5cd;background:rgba(11,16,24,.78);border:1px solid rgba(238,202,138,.26);border-radius:2px;cursor:pointer;letter-spacing:.04em;transition:background .18s,border-color .18s}
+.cg-btns button:hover{background:rgba(34,42,52,.92);border-color:#ecc17c}
+.cg-btns button.on{border-color:#9ce7ff;color:#c8f1ff;box-shadow:0 0 14px rgba(156,231,255,.25)}
+.cg-btns kbd,.cg-map kbd,.cg-hints kbd{font:10px/1 "Consolas",monospace;padding:2px 5px;border:1px solid rgba(240,215,170,.34);border-radius:2px;background:rgba(0,0,0,.34);color:#f4d69f}
+.cg-hints{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);max-width:min(1100px,94vw);text-align:center;font:12px/1.5 "Microsoft YaHei",sans-serif;color:#e2d7c5;background:rgba(8,11,17,.5);padding:7px 14px;border-radius:3px;border:1px solid rgba(240,205,140,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-toast{position:absolute;left:50%;bottom:86px;transform:translate(-50%,8px);padding:8px 18px;background:rgba(10,16,24,.82);border:1px solid rgba(240,205,140,.35);border-left:3px solid #f0bf72;border-radius:2px;font:14px "Microsoft YaHei",sans-serif;color:#ffe9c4;letter-spacing:.06em;opacity:0;transition:opacity .35s,transform .35s;white-space:nowrap}
+.cg-toast.show{opacity:1;transform:translate(-50%,0)}
+.cg-fly{position:absolute;left:50%;top:88px;transform:translateX(-50%);padding:6px 16px;font:12px "Microsoft YaHei",sans-serif;color:#c9efff;background:rgba(10,24,34,.72);border:1px solid rgba(156,231,255,.35);border-radius:2px;letter-spacing:.05em;opacity:0;transition:opacity .25s}
+.cg-fly.show{opacity:1}
+
+/* 全屏地图 */
+.cg-map{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(5,8,13,.78);backdrop-filter:blur(5px);padding:18px}
+.cg-map[hidden]{display:none}
+.cg-map-panel{width:min(1400px,97vw);max-height:96vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#0d141d,#0b1118);border:1px solid rgba(238,202,138,.32);box-shadow:0 30px 90px rgba(0,0,0,.65);border-radius:4px;overflow:hidden;color:#eee5d3;font-family:"Microsoft YaHei",sans-serif}
+.cg-map-panel header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 12px;border-bottom:1px solid rgba(238,202,138,.16);background:rgba(14,21,31,.8)}
+.cg-map-panel header strong{display:block;margin-top:4px;font:600 20px "Noto Serif SC","Songti SC",serif;letter-spacing:.08em;color:#f6e8cd}
+.cg-map-close{padding:8px 14px;background:rgba(34,44,56,.7);color:#f0e1c4;border:1px solid rgba(238,202,138,.3);border-radius:2px;cursor:pointer;font:13px "Microsoft YaHei",sans-serif}
+.cg-map-close:hover{border-color:#f0c17a;background:rgba(52,62,74,.85)}
+.cg-map-body{display:flex;min-height:0;flex:1;gap:0}
+.cg-map-body canvas{display:block;width:min(1220px,72vw);height:auto;max-height:76vh;object-fit:contain;background:#0b1118}
+#cgMapSide{width:300px;min-width:250px;overflow-y:auto;border-left:1px solid rgba(238,202,138,.14);padding:10px;display:flex;flex-direction:column;gap:6px;background:rgba(10,15,23,.65)}
+#cgMapSide button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;background:rgba(18,26,36,.72);border:1px solid rgba(238,202,138,.12);border-radius:2px;color:#e9dfcc;cursor:pointer;transition:border-color .16s,background .16s}
+#cgMapSide button:hover{border-color:#ecc17c;background:rgba(34,44,56,.9)}
+#cgMapSide button b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #f3c77e;color:#ffe1a8;font:700 14px "Times New Roman",serif}
+#cgMapSide button div{flex:1;min-width:0}
+#cgMapSide button strong{display:block;font:600 14px "Noto Serif SC","Songti SC",serif;letter-spacing:.05em}
+#cgMapSide button small{display:block;font-size:11px;color:#9fb6c2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cgMapSide button em{font-style:normal;font-size:11px;color:#d9ba85}
+.cg-map-panel footer{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:9px 20px;border-top:1px solid rgba(238,202,138,.14);font-size:12px;color:#c5c9c4;background:rgba(10,15,23,.8)}
+.cg-map-panel footer .lg{display:inline-block;width:22px;height:0;border-top:3px solid #f6bf66;margin-right:6px;vertical-align:middle}
+.cg-map-panel footer .lg.alt{border-top:2px dashed #83d5e5}
+.cg-map-panel footer .lg.unlock{border-top:2px dotted #f2ecdc}
+.cg-map-panel footer .lg.cliff{border-top:3px solid #0c131b;box-shadow:0 0 0 1px #6b8b98}
+.cg-map-panel footer .lg.tower{width:9px;height:9px;border:1.5px solid #c6d1d6;border-radius:50%;border-top-width:1.5px;display:inline-block;margin-right:6px}
+.cg-map-panel footer .tip{margin-left:auto;color:#8fa7b3}
+
+/* 主菜单入口 */
+.home .cg-entry{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:9px 20px;background:rgba(12,15,20,.5);border:1px solid rgba(240,204,140,.4);color:#f4dfb8;font:13px "Microsoft YaHei",sans-serif;letter-spacing:.16em;cursor:pointer;border-radius:2px;transition:background .2s,border-color .2s,color .2s}
+.home .cg-entry::before{content:"◇";color:#e9b96c}
+.home .cg-entry:hover{background:rgba(240,204,140,.14);border-color:#f3cf94;color:#fff2d8}
+@media (max-width:820px){
+ .cg-card{width:min(330px,62vw);left:12px;top:12px;padding:11px 12px 10px}
+ .cg-card p{display:none}
+ .cg-region strong{font-size:18px}
+ .cg-btns{top:64px;right:10px}
+ .cg-btns button{padding:6px 8px;font-size:12px}
+ .cg-hints{font-size:10px;white-space:normal}
+ .cg-map-body{flex-direction:column}
+ .cg-map-body canvas{width:96vw;max-height:44vh}
+ #cgMapSide{width:auto;min-width:0;max-height:26vh;flex-direction:row;flex-wrap:wrap;border-left:0;border-top:1px solid rgba(238,202,138,.14)}
+ #cgMapSide button{width:calc(50% - 4px)}
+}

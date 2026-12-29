@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "pass": "CONTACT_MOTION",
+  "stage": "ContactMotion",
+  "guarded_root": "/Game/Guard/ContactMotion/",
+  "source_root": "/Game/Guard/ContactMotion/_Src",
+  "output_root": "/Game/Guard/ContactMotion/Anims",
+  "rig_root": "/Game/Guard/ContactMotion/Rigs",
+  "abp_root": "/Game/Guard/ContactMotion/Blueprints",
+  "inputs": {
+    "ik_guard": "/Game/Guard/Characters/Guard/IK_Guard",
+    "rtg_guard": "/Game/Guard/Characters/Guard/RTG_Guard",
+    "abp_guard": "/Game/Guard/Blueprints/ABP_Guard",
+    "rtg_uefn_to_manny": "/Game/Guard/MotionTransfer/Rigs/RTG_UEFN_to_Manny",
+    "skm_uefn": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin",
+    "sk_uefn": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+    "skm_manny": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+    "sk_manny": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin",
+    "sk_guard": "/Game/Guard/Characters/Guard/SK_Guard",
+    "skel_guard": "/Game/Guard/Characters/Guard/SKEL_Guard"
+  },
+  "derived": {
+    "ik_guard_cm": "/Game/Guard/ContactMotion/Rigs/IK_Guard_ContactMotion",
+    "rtg_guard_cm": "/Game/Guard/ContactMotion/Rigs/RTG_Guard_ContactMotion",
+    "abp_guard_cm": "/Game/Guard/ContactMotion/Blueprints/ABP_Guard_ContactMotion",
+    "abp_guard_cm_class": "/Game/Guard/ContactMotion/Blueprints/ABP_Guard_ContactMotion.ABP_Guard_ContactMotion_C",
+    "rtg_uefn_to_manny_cm": "/Game/Guard/ContactMotion/Rigs/RTG_UEFN_to_Manny_ContactMotion"
+  },
+  "settings": {
+    "ik_guard_cm": {
+      "solver_index": 0,
+      "root_behavior": "PIN_TO_INPUT",
+      "reason": "Pin pelvis solver root to Pelvis Motion output so deep crouch FBIK cannot translate pelvis/head down 12-18cm or push calf below ground; limbs still solve to goals."
+    },
+    "rtg_guard_cm": {
+      "target_ik_rig": "/Game/Guard/ContactMotion/Rigs/IK_Guard_ContactMotion",
+      "validate_source_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+      "validate_target_mesh": "/Game/Guard/Characters/Guard/SK_Guard"
+    },
+    "rtg_uefn_to_manny_cm": {
+      "keep_ops": [
+        "Pelvis Motion",
+        "Retarget FK Chains",
+        "Remap Curves"
+      ],
+      "disable_ops": [
+        "Blend to Source",
+        "Offset Goals",
+        "Speed Plant IK Goals",
+        "Run IK Rig",
+        "Pole Vector Alignment"
+      ],
+      "pelvis_translation_offset_global": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validate_source_mesh": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin",
+      "validate_target_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+      "reason": "Existing RTG_UEFN_to_Manny distorts deep crouch (pelvis -6.9cm, knees folded to 23/19deg, feet lifted 9-15cm) because Run IK Rig uses IK_SKM_Manny_Simple with FBIK root=pelvis Free. Clean retarget keeps proportional Pelvis Motion + FK rotations + curve remap only; -1cm global pelvis offset removed."
+    }
+  },
+  "clips": [
+    {
+      "clip_id": "Crouch_Loop_F",
+      "bundle_file": "Data/bundles/MSR_M_Neutral_Crouch_Loop_F.json",
+      "bundle_sha256": "5ce02b53a829758bed58ed8479e20a567d0bbcb2726e778e206e2a96093b88d4",
+      "source_asset_name": "M_Neutral_Crouch_Loop_F",
+      "output_asset_name": "CM_M_Neutral_Crouch_Loop_F",
+      "root_policy": "remove_root_zero_lock"
+    },
+    {
+      "clip_id": "Stand_to_Crouch",
+      "bundle_file": "Data/bundles/MSR_M_Relaxed_Transition_Stand_to_Crouch.json",
+      "bundle_sha256": "b5d6b67bda3c11197c0d83e324c8ce12e10aea7a82dc0ab3e906d21d0707c9a9",
+      "source_asset_name": "M_Relaxed_Transition_Stand_to_Crouch",
+      "output_asset_name": "CM_M_Relaxed_Transition_Stand_to_Crouch",
+      "root_policy": "remove_root_zero_lock"
+    },
+    {
+      "clip_id": "Crouch_to_Stand",
+      "bundle_file": "Data/bundles/MSR_M_Relaxed_Transition_Crouch_to_Stand.json",
+      "bundle_sha256": "26cd4e58840f6aa729545f77839747edb1f348a33ff7c57c81ae8a8bf51404e0",
+      "source_asset_name": "M_Relaxed_Transition_Crouch_to_Stand",
+      "output_asset_name": "CM_M_Relaxed_Transition_Crouch_to_Stand",
+      "root_policy": "remove_root_zero_lock"
+    },
+    {
+      "clip_id": "CM_Crouch_Idle_Loop",
+      "bundle_file": "Data/bundles/CM_M_Neutral_Crouch_Idle_Loop.json",
+      "bundle_sha256": "a05f6430e3defe5cf28f75b9ed3a1f5270aa1a5d876844e2905144038f425c63",
+      "source_asset_name": "M_Neutral_Crouch_Idle_Loop",
+      "output_asset_name": "CM_M_Neutral_Crouch_Idle_Loop",
+      "root_policy": "remove_root_zero_lock"
+    }
+  ]
+}

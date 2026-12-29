@@ -1,0 +1,547 @@
+{
+  "schema": "palaceart_textures_v2",
+  "stone": {
+    "Basalt": {
+      "source_provider": "ambientCG",
+      "source_id": "Rock031",
+      "source_page": "https://ambientcg.com/a/Rock031",
+      "license": "CC0 1.0",
+      "base_color_gain_linear": [
+        0.94,
+        0.97,
+        1.05
+      ],
+      "desaturation": 0.1,
+      "roughness_scale": 0.92,
+      "roughness_clamp": [
+        0.38,
+        0.95
+      ],
+      "normal_xy_strength": 0.66,
+      "world_tile_m": 4.0,
+      "maps": {
+        "BC": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock031\\Rock031_2K-PNG_Color.png",
+          "mean_linear_rgb": [
+            0.03304,
+            0.0346,
+            0.03452
+          ],
+          "p05_p50_p95_linear_luma": [
+            0.00259,
+            0.02413,
+            0.09443
+          ]
+        },
+        "N_DX": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock031\\Rock031_2K-PNG_NormalDX.png",
+          "xy_strength": 0.66,
+          "dx": "T_Palace_Basalt_N_DX.png",
+          "gl": "T_Palace_Basalt_N_GL.png"
+        },
+        "R": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock031\\Rock031_2K-PNG_Roughness.png",
+          "mean": 0.6321,
+          "min": 0.38,
+          "max": 0.92
+        },
+        "AO": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock031\\Rock031_2K-PNG_AmbientOcclusion.png",
+          "mean": 0.8927,
+          "min": 0.3216,
+          "max": 1.0
+        },
+        "H": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock031\\Rock031_2K-PNG_Displacement.png",
+          "path": "Exports/Textures/Stone/T_Palace_Basalt_H.png"
+        }
+      }
+    },
+    "Tunnel": {
+      "source_provider": "ambientCG",
+      "source_id": "Rock035",
+      "source_page": "https://ambientcg.com/a/Rock035",
+      "license": "CC0 1.0",
+      "base_color_gain_linear": [
+        1.75,
+        1.8,
+        1.86
+      ],
+      "desaturation": 0.22,
+      "roughness_scale": 0.92,
+      "roughness_clamp": [
+        0.38,
+        0.94
+      ],
+      "normal_xy_strength": 0.72,
+      "world_tile_m": 3.2,
+      "maps": {
+        "BC": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock035\\Rock035_2K-PNG_Color.png",
+          "mean_linear_rgb": [
+            0.01506,
+            0.02428,
+            0.02865
+          ],
+          "p05_p50_p95_linear_luma": [
+            0.00214,
+            0.01393,
+            0.06675
+          ]
+        },
+        "N_DX": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock035\\Rock035_2K-PNG_NormalDX.png",
+          "xy_strength": 0.72,
+          "dx": "T_Palace_Tunnel_N_DX.png",
+          "gl": "T_Palace_Tunnel_N_GL.png"
+        },
+        "R": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock035\\Rock035_2K-PNG_Roughness.png",
+          "mean": 0.6339,
+          "min": 0.38,
+          "max": 0.92
+        },
+        "AO": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock035\\Rock035_2K-PNG_AmbientOcclusion.png",
+          "mean": 0.8942,
+          "min": 0.3216,
+          "max": 1.0
+        },
+        "H": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock035\\Rock035_2K-PNG_Displacement.png",
+          "path": "Exports/Textures/Stone/T_Palace_Tunnel_H.png"
+        }
+      }
+    },
+    "Outcrop": {
+      "source_provider": "ambientCG",
+      "source_id": "Rock062",
+      "source_page": "https://ambientcg.com/a/Rock062",
+      "license": "CC0 1.0",
+      "base_color_gain_linear": [
+        0.36,
+        0.4,
+        0.47
+      ],
+      "desaturation": 0.48,
+      "roughness_scale": 0.94,
+      "roughness_clamp": [
+        0.42,
+        0.96
+      ],
+      "normal_xy_strength": 0.6,
+      "world_tile_m": 3.4,
+      "maps": {
+        "BC": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock062\\Rock062_2K-JPG_Color.jpg",
+          "mean_linear_rgb": [
+            0.03061,
+            0.03276,
+            0.0333
+          ],
+          "p05_p50_p95_linear_luma": [
+            0.02094,
+            0.03042,
+            0.04898
+          ]
+        },
+        "N_DX": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock062\\Rock062_2K-JPG_NormalDX.jpg",
+          "xy_strength": 0.6,
+          "dx": "T_Palace_Outcrop_N_DX.png",
+          "gl": "T_Palace_Outcrop_N_GL.png"
+        },
+        "R": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock062\\Rock062_2K-JPG_Roughness.jpg",
+          "mean": 0.6809,
+          "min": 0.42,
+          "max": 0.94
+        },
+        "AO": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock062\\Rock062_2K-JPG_AmbientOcclusion.jpg",
+          "mean": 0.9199,
+          "min": 0.0353,
+          "max": 1.0
+        },
+        "H": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\Rock062\\Rock062_2K-JPG_Displacement.jpg",
+          "path": "Exports/Textures/Stone/T_Palace_Outcrop_H.jpg"
+        }
+      }
+    },
+    "Floor": {
+      "source_provider": "ambientCG",
+      "source_id": "PavingStones127",
+      "source_page": "https://ambientcg.com/a/PavingStones127",
+      "license": "CC0 1.0",
+      "base_color_gain_linear": [
+        0.56,
+        0.58,
+        0.63
+      ],
+      "desaturation": 0.2,
+      "roughness_scale": 1.0,
+      "roughness_clamp": [
+        0.55,
+        0.95
+      ],
+      "normal_xy_strength": 0.72,
+      "world_tile_m": 3.4,
+      "maps": {
+        "BC": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\PavingStones127\\PavingStones127_2K-PNG_Color.png",
+          "mean_linear_rgb": [
+            0.0493,
+            0.04974,
+            0.05055
+          ],
+          "p05_p50_p95_linear_luma": [
+            0.02213,
+            0.04783,
+            0.08215
+          ]
+        },
+        "N_DX": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\PavingStones127\\PavingStones127_2K-PNG_NormalDX.png",
+          "xy_strength": 0.72,
+          "dx": "T_Palace_Floor_N_DX.png",
+          "gl": "T_Palace_Floor_N_GL.png"
+        },
+        "R": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\PavingStones127\\PavingStones127_2K-PNG_Roughness.png",
+          "mean": 0.5535,
+          "min": 0.55,
+          "max": 0.7804
+        },
+        "AO": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\PavingStones127\\PavingStones127_2K-PNG_AmbientOcclusion.png",
+          "mean": 0.9161,
+          "min": 0.0431,
+          "max": 1.0
+        },
+        "H": {
+          "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\ambientCG\\PavingStones127\\PavingStones127_2K-PNG_Displacement.png",
+          "path": "Exports/Textures/Stone/T_Palace_Floor_H.png"
+        }
+      }
+    },
+    "Core": {
+      "source_provider": "ambientCG",
+      "source_id": "Rock031 (derived dark joint backing)",
+      "source_page": "https://ambientcg.com/a/Rock031",
+      "license": "CC0 1.0",
+      "base_color_gain_linear": [
+        0.36,
+        0.39,
+        0.44
+      ],
+      "world_tile_m": 4.0,
+      "maps": {
+        "BC": {
+          "path": "Exports/Textures/Stone/T_Palace_Core_BC.png",
+          "mean_linear_rgb": [
+            0.01192,
+            0.01353,
+            0.01521
+          ]
+        },
+        "N_DX": {
+          "reuse": "T_Palace_Basalt_N_DX.png"
+        },
+        "N_GL": {
+          "reuse": "T_Palace_Basalt_N_GL.png"
+        },
+        "R": {
+          "reuse": "T_Palace_Basalt_R.png"
+        },
+        "AO": {
+          "reuse": "T_Palace_Basalt_AO.png"
+        },
+        "H": {
+          "reuse": "T_Palace_Basalt_H.png"
+        }
+      }
+    }
+  },
+  "scans": {
+    "namaqualand_cliff_01": {
+      "source_provider": "Poly Haven",
+      "source_id": "namaqualand_cliff_01",
+      "source_page": "https://polyhaven.com/a/namaqualand_cliff_01",
+      "license": "CC0 1.0",
+      "normal_xy_strength": 0.72,
+      "normal_convention": "DX + GL supplied",
+      "arm_split": {
+        "R": "AO",
+        "G": "Roughness",
+        "B": "Metallic (typically 0)"
+      },
+      "bc_gain_linear": [
+        0.4,
+        0.43,
+        0.47
+      ],
+      "desaturation": 0.72,
+      "bc_stats": {
+        "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\PolyHaven\\namaqualand_cliff_01\\textures\\namaqualand_cliff_01_diff_2k.jpg",
+        "mean_linear_rgb": [
+          0.04287,
+          0.04199,
+          0.04188
+        ],
+        "p05_p50_p95_linear_luma": [
+          0.01654,
+          0.03831,
+          0.08392
+        ]
+      },
+      "outputs": {
+        "BC": "Exports/Textures/Scans/namaqualand_cliff_01/T_Scan_namaqualand_cliff_01_BC.jpg",
+        "R": "Exports/Textures/Scans/namaqualand_cliff_01/T_Scan_namaqualand_cliff_01_R.jpg",
+        "AO": "Exports/Textures/Scans/namaqualand_cliff_01/T_Scan_namaqualand_cliff_01_AO.jpg",
+        "N_DX": "Exports/Textures/Scans/namaqualand_cliff_01/T_Scan_namaqualand_cliff_01_N_DX.jpg",
+        "N_GL": "Exports/Textures/Scans/namaqualand_cliff_01/T_Scan_namaqualand_cliff_01_N_GL.jpg"
+      }
+    },
+    "rock_face_01": {
+      "source_provider": "Poly Haven",
+      "source_id": "rock_face_01",
+      "source_page": "https://polyhaven.com/a/rock_face_01",
+      "license": "CC0 1.0",
+      "normal_xy_strength": 0.72,
+      "normal_convention": "DX + GL supplied",
+      "arm_split": {
+        "R": "AO",
+        "G": "Roughness",
+        "B": "Metallic (typically 0)"
+      },
+      "bc_gain_linear": [
+        0.4,
+        0.43,
+        0.47
+      ],
+      "desaturation": 0.72,
+      "bc_stats": {
+        "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\PolyHaven\\rock_face_01\\textures\\rock_face_01_diff_2k.jpg",
+        "mean_linear_rgb": [
+          0.05786,
+          0.05727,
+          0.05578
+        ],
+        "p05_p50_p95_linear_luma": [
+          0.00951,
+          0.04983,
+          0.12231
+        ]
+      },
+      "outputs": {
+        "BC": "Exports/Textures/Scans/rock_face_01/T_Scan_rock_face_01_BC.jpg",
+        "R": "Exports/Textures/Scans/rock_face_01/T_Scan_rock_face_01_R.jpg",
+        "AO": "Exports/Textures/Scans/rock_face_01/T_Scan_rock_face_01_AO.jpg",
+        "N_DX": "Exports/Textures/Scans/rock_face_01/T_Scan_rock_face_01_N_DX.jpg",
+        "N_GL": "Exports/Textures/Scans/rock_face_01/T_Scan_rock_face_01_N_GL.jpg"
+      }
+    },
+    "rock_face_02": {
+      "source_provider": "Poly Haven",
+      "source_id": "rock_face_02",
+      "source_page": "https://polyhaven.com/a/rock_face_02",
+      "license": "CC0 1.0",
+      "normal_xy_strength": 0.72,
+      "normal_convention": "DX + GL supplied",
+      "arm_split": {
+        "R": "AO",
+        "G": "Roughness",
+        "B": "Metallic (typically 0)"
+      },
+      "bc_gain_linear": [
+        0.4,
+        0.43,
+        0.47
+      ],
+      "desaturation": 0.72,
+      "bc_stats": {
+        "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\PolyHaven\\rock_face_02\\textures\\rock_face_02_diff_2k.jpg",
+        "mean_linear_rgb": [
+          0.06385,
+          0.06289,
+          0.05936
+        ],
+        "p05_p50_p95_linear_luma": [
+          0.02211,
+          0.05628,
+          0.12063
+        ]
+      },
+      "outputs": {
+        "BC": "Exports/Textures/Scans/rock_face_02/T_Scan_rock_face_02_BC.jpg",
+        "R": "Exports/Textures/Scans/rock_face_02/T_Scan_rock_face_02_R.jpg",
+        "AO": "Exports/Textures/Scans/rock_face_02/T_Scan_rock_face_02_AO.jpg",
+        "N_DX": "Exports/Textures/Scans/rock_face_02/T_Scan_rock_face_02_N_DX.jpg",
+        "N_GL": "Exports/Textures/Scans/rock_face_02/T_Scan_rock_face_02_N_GL.jpg"
+      }
+    },
+    "namaqualand_boulder_04": {
+      "source_provider": "Poly Haven",
+      "source_id": "namaqualand_boulder_04",
+      "source_page": "https://polyhaven.com/a/namaqualand_boulder_04",
+      "license": "CC0 1.0",
+      "normal_xy_strength": 0.72,
+      "normal_convention": "DX + GL supplied",
+      "arm_split": {
+        "R": "AO",
+        "G": "Roughness",
+        "B": "Metallic (typically 0)"
+      },
+      "bc_gain_linear": [
+        0.4,
+        0.43,
+        0.47
+      ],
+      "desaturation": 0.72,
+      "bc_stats": {
+        "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\PolyHaven\\namaqualand_boulder_04\\textures\\namaqualand_boulder_04_diff_2k.jpg",
+        "mean_linear_rgb": [
+          0.05522,
+          0.04885,
+          0.04672
+        ],
+        "p05_p50_p95_linear_luma": [
+          0.01447,
+          0.0458,
+          0.10256
+        ]
+      },
+      "outputs": {
+        "BC": "Exports/Textures/Scans/namaqualand_boulder_04/T_Scan_namaqualand_boulder_04_BC.jpg",
+        "R": "Exports/Textures/Scans/namaqualand_boulder_04/T_Scan_namaqualand_boulder_04_R.jpg",
+        "AO": "Exports/Textures/Scans/namaqualand_boulder_04/T_Scan_namaqualand_boulder_04_AO.jpg",
+        "N_DX": "Exports/Textures/Scans/namaqualand_boulder_04/T_Scan_namaqualand_boulder_04_N_DX.jpg",
+        "N_GL": "Exports/Textures/Scans/namaqualand_boulder_04/T_Scan_namaqualand_boulder_04_N_GL.jpg"
+      }
+    },
+    "rock_09": {
+      "source_provider": "Poly Haven",
+      "source_id": "rock_09",
+      "source_page": "https://polyhaven.com/a/rock_09",
+      "license": "CC0 1.0",
+      "normal_xy_strength": 0.72,
+      "normal_convention": "DX + GL supplied",
+      "arm_split": {
+        "R": "AO",
+        "G": "Roughness",
+        "B": "Metallic (typically 0)"
+      },
+      "bc_gain_linear": [
+        0.4,
+        0.43,
+        0.47
+      ],
+      "desaturation": 0.72,
+      "bc_stats": {
+        "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\PolyHaven\\rock_09\\textures\\rock_09_diff_2k.jpg",
+        "mean_linear_rgb": [
+          0.02596,
+          0.02373,
+          0.02245
+        ],
+        "p05_p50_p95_linear_luma": [
+          0.00812,
+          0.02147,
+          0.04731
+        ]
+      },
+      "outputs": {
+        "BC": "Exports/Textures/Scans/rock_09/T_Scan_rock_09_BC.jpg",
+        "R": "Exports/Textures/Scans/rock_09/T_Scan_rock_09_R.jpg",
+        "AO": "Exports/Textures/Scans/rock_09/T_Scan_rock_09_AO.jpg",
+        "N_DX": "Exports/Textures/Scans/rock_09/T_Scan_rock_09_N_DX.jpg",
+        "N_GL": "Exports/Textures/Scans/rock_09/T_Scan_rock_09_N_GL.jpg"
+      }
+    },
+    "rock_07": {
+      "source_provider": "Poly Haven",
+      "source_id": "rock_07",
+      "source_page": "https://polyhaven.com/a/rock_07",
+      "license": "CC0 1.0",
+      "normal_xy_strength": 0.72,
+      "normal_convention": "DX + GL supplied",
+      "arm_split": {
+        "R": "AO",
+        "G": "Roughness",
+        "B": "Metallic (typically 0)"
+      },
+      "bc_gain_linear": [
+        0.4,
+        0.43,
+        0.47
+      ],
+      "desaturation": 0.72,
+      "bc_stats": {
+        "src": "E:\\Projects\\ThreeBody\\Stage\\PalaceArt\\Source\\PolyHaven\\rock_07\\textures\\rock_07_diff_2k.jpg",
+        "mean_linear_rgb": [
+          0.05946,
+          0.05591,
+          0.05492
+        ],
+        "p05_p50_p95_linear_luma": [
+          0.01325,
+          0.05183,
+          0.11547
+        ]
+      },
+      "outputs": {
+        "BC": "Exports/Textures/Scans/rock_07/T_Scan_rock_07_BC.jpg",
+        "R": "Exports/Textures/Scans/rock_07/T_Scan_rock_07_R.jpg",
+        "AO": "Exports/Textures/Scans/rock_07/T_Scan_rock_07_AO.jpg",
+        "N_DX": "Exports/Textures/Scans/rock_07/T_Scan_rock_07_N_DX.jpg",
+        "N_GL": "Exports/Textures/Scans/rock_07/T_Scan_rock_07_N_GL.jpg"
+      }
+    }
+  },
+  "bronze": {
+    "schema": "palaceart_bronze_texture_v1",
+    "origin": "procedural original generated for this task (numpy FFT noise)",
+    "seed": 20261222,
+    "size": 1024,
+    "metallic_scale": 1.0,
+    "world_tile_m": 1.2,
+    "layers": {
+      "base_bronze_linear": [
+        0.20499999821186066,
+        0.11800000071525574,
+        0.05000000074505806
+      ],
+      "oxide_patina_linear": [
+        0.041999999433755875,
+        0.09399999678134918,
+        0.07800000160932541
+      ],
+      "furnace_soot_linear": [
+        0.014000000432133675,
+        0.014000000432133675,
+        0.013000000268220901
+      ],
+      "rubbed_highpoint_linear": [
+        0.32499998807907104,
+        0.19499999284744263,
+        0.08500000089406967
+      ]
+    },
+    "maps": {
+      "BC": "T_Palace_Bronze_BC.png",
+      "R": "T_Palace_Bronze_R.png",
+      "M": "T_Palace_Bronze_M.png",
+      "AO": "T_Palace_Bronze_AO.png",
+      "N_DX": "T_Palace_Bronze_N_DX.png",
+      "N_GL": "T_Palace_Bronze_N_GL.png"
+    },
+    "stats": {
+      "mean_patina_cover": 0.1721,
+      "mean_soot_cover": 0.1063,
+      "mean_worn_cover": 0.0214,
+      "mean_roughness": 0.4253,
+      "mean_metallic": 0.8149
+    }
+  }
+}

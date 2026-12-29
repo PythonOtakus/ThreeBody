@@ -1,0 +1,1207 @@
+{
+  "generated": "2026-12-21 20:53:16",
+  "scope": "ChaogeUE5/Stage/Wardrobe only; no Source/Config/Content/Cast files written",
+  "target": {
+    "character_asset": "/Game/Chaoge/Cast/MHC_Bo_Candidate (source untouched)",
+    "assembled_assets_read_only": "/Game/Chaoge/Cast/MH_Bo_Optimized",
+    "skeleton": "/Game/Chaoge/Cast/MH_Bo_Optimized/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel",
+    "bo_landmarks_source": "Saved/ResidentReview/mhc_step7_verify_bp_bones.json (read-only, 67 unique bones sampled)",
+    "body_fit_proxy": "m_med_ovw.dna (real MetaHuman fixed-compatibility male overweight body) axially calibrated to Bo's measured landmarks"
+  },
+  "totals": {
+    "files": 58,
+    "bytes": 44542996
+  },
+  "raster": {
+    "atlas": "2048x2048, 4x2 tiles (512x1024)",
+    "maps": [
+      "BC sRGB",
+      "N DirectX (UE)",
+      "N_GL (Blender preview)",
+      "ORM (AO/Roughness/Metallic)"
+    ]
+  },
+  "runtime": {
+    "num_verts": 17986,
+    "num_tris": 31695,
+    "joint_slots": 77,
+    "binary_bytes": 657806,
+    "data_inl_bytes": 912417,
+    "component": "1 x UProceduralMeshComponent, 1 section, 1 material",
+    "ticker_hz_default": 30,
+    "weights_sum_range": [
+      1.0,
+      1.0
+    ],
+    "lbs_bind_err_cm": 7.718801498413086e-06,
+    "lbs_pose_finite": true,
+    "degenerate_tris": 0,
+    "pm_winding_ok_fraction": 0.9999053478466635
+  },
+  "pieces": [
+    {
+      "name": "Robe_Body",
+      "tile": 0,
+      "verts": 2088,
+      "tris": 3994
+    },
+    {
+      "name": "Robe_Fray_0",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_1",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_2",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_3",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_4",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_5",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_6",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_7",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_8",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_9",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_10",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_11",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_12",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_13",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_14",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Fray_15",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Collar_Inner_L",
+      "tile": 4,
+      "verts": 52,
+      "tris": 50
+    },
+    {
+      "name": "Collar_Inner_R",
+      "tile": 4,
+      "verts": 52,
+      "tris": 50
+    },
+    {
+      "name": "Collar_Outer_L",
+      "tile": 0,
+      "verts": 52,
+      "tris": 50
+    },
+    {
+      "name": "Collar_Outer_R",
+      "tile": 0,
+      "verts": 52,
+      "tris": 50
+    },
+    {
+      "name": "Robe_Patch_L",
+      "tile": 4,
+      "verts": 42,
+      "tris": 60
+    },
+    {
+      "name": "Robe_Patch_L_Stitch",
+      "tile": 4,
+      "verts": 44,
+      "tris": 22
+    },
+    {
+      "name": "Robe_Patch_Back",
+      "tile": 0,
+      "verts": 42,
+      "tris": 60
+    },
+    {
+      "name": "Robe_Patch_Back_Stitch",
+      "tile": 0,
+      "verts": 44,
+      "tris": 22
+    },
+    {
+      "name": "Robe_Sleeve_l",
+      "tile": 0,
+      "verts": 400,
+      "tris": 760
+    },
+    {
+      "name": "Robe_SleeveFray_l_0",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_SleeveFray_l_1",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_SleeveFray_l_2",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_SleeveFray_l_3",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_SleeveFray_l_4",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_Sleeve_r",
+      "tile": 0,
+      "verts": 400,
+      "tris": 760
+    },
+    {
+      "name": "Robe_SleeveFray_r_0",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_SleeveFray_r_1",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_SleeveFray_r_2",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_SleeveFray_r_3",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Robe_SleeveFray_r_4",
+      "tile": 0,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Wrap_Forearm_l",
+      "tile": 4,
+      "verts": 328,
+      "tris": 572
+    },
+    {
+      "name": "Wrap_Shin_l",
+      "tile": 4,
+      "verts": 808,
+      "tris": 1539
+    },
+    {
+      "name": "Boot_l",
+      "tile": 3,
+      "verts": 1026,
+      "tris": 2015
+    },
+    {
+      "name": "Boot_Strap_l",
+      "tile": 3,
+      "verts": 56,
+      "tris": 56
+    },
+    {
+      "name": "Boot_Stud_l",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96
+    },
+    {
+      "name": "Wrap_Forearm_r",
+      "tile": 4,
+      "verts": 328,
+      "tris": 572
+    },
+    {
+      "name": "Wrap_Shin_r",
+      "tile": 4,
+      "verts": 807,
+      "tris": 1537
+    },
+    {
+      "name": "Boot_r",
+      "tile": 3,
+      "verts": 1028,
+      "tris": 2019
+    },
+    {
+      "name": "Boot_Strap_r",
+      "tile": 3,
+      "verts": 56,
+      "tris": 56
+    },
+    {
+      "name": "Boot_Stud_r",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96
+    },
+    {
+      "name": "Sash_Fold_0",
+      "tile": 5,
+      "verts": 360,
+      "tris": 576
+    },
+    {
+      "name": "Sash_Fold_1",
+      "tile": 5,
+      "verts": 360,
+      "tris": 576
+    },
+    {
+      "name": "Sash_Fold_2",
+      "tile": 5,
+      "verts": 360,
+      "tris": 576
+    },
+    {
+      "name": "Sash_Knot",
+      "tile": 5,
+      "verts": 198,
+      "tris": 360
+    },
+    {
+      "name": "Sash_Knot_Wrap",
+      "tile": 5,
+      "verts": 198,
+      "tris": 360
+    },
+    {
+      "name": "Sash_Tail_Long",
+      "tile": 5,
+      "verts": 48,
+      "tris": 60
+    },
+    {
+      "name": "Sash_Tail_Long_Fray_0",
+      "tile": 5,
+      "verts": 3,
+      "tris": 1
+    },
+    {
+      "name": "Sash_Tail_Long_Fray_1",
+      "tile": 5,
+      "verts": 3,
+      "tris": 1
+    },
+    {
+      "name": "Sash_Tail_Short",
+      "tile": 5,
+      "verts": 48,
+      "tris": 60
+    },
+    {
+      "name": "Sash_Tail_Short_Fray_0",
+      "tile": 5,
+      "verts": 3,
+      "tris": 1
+    },
+    {
+      "name": "Sash_Tail_Short_Fray_1",
+      "tile": 5,
+      "verts": 3,
+      "tris": 1
+    },
+    {
+      "name": "Belt_Leather",
+      "tile": 3,
+      "verts": 504,
+      "tris": 864
+    },
+    {
+      "name": "Belt_Keeper_0",
+      "tile": 3,
+      "verts": 12,
+      "tris": 12
+    },
+    {
+      "name": "Belt_Keeper_1",
+      "tile": 3,
+      "verts": 12,
+      "tris": 12
+    },
+    {
+      "name": "Belt_Keeper_2",
+      "tile": 3,
+      "verts": 12,
+      "tris": 12
+    },
+    {
+      "name": "Belt_Keeper_3",
+      "tile": 3,
+      "verts": 12,
+      "tris": 12
+    },
+    {
+      "name": "Belt_Keeper_4",
+      "tile": 3,
+      "verts": 12,
+      "tris": 12
+    },
+    {
+      "name": "Belt_Tail",
+      "tile": 3,
+      "verts": 16,
+      "tris": 14
+    },
+    {
+      "name": "Buckle_Frame",
+      "tile": 6,
+      "verts": 360,
+      "tris": 720
+    },
+    {
+      "name": "Buckle_Bar",
+      "tile": 6,
+      "verts": 160,
+      "tris": 320
+    },
+    {
+      "name": "Buckle_Prong",
+      "tile": 6,
+      "verts": 96,
+      "tris": 192
+    },
+    {
+      "name": "Buckle_Boss",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96
+    },
+    {
+      "name": "Cloak_Body",
+      "tile": 1,
+      "verts": 1156,
+      "tris": 2144
+    },
+    {
+      "name": "Cloak_Fray_0",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_1",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_2",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_3",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_4",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_5",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_6",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_7",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_8",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_9",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_10",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Fray_11",
+      "tile": 1,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Cloak_Cowl",
+      "tile": 1,
+      "verts": 640,
+      "tris": 1248
+    },
+    {
+      "name": "Cloak_Clasp_Base",
+      "tile": 6,
+      "verts": 168,
+      "tris": 288
+    },
+    {
+      "name": "Cloak_Clasp_Ring",
+      "tile": 6,
+      "verts": 224,
+      "tris": 448
+    },
+    {
+      "name": "Cloak_Clasp_Boss",
+      "tile": 6,
+      "verts": 84,
+      "tris": 140
+    },
+    {
+      "name": "Hide_Mantle",
+      "tile": 2,
+      "verts": 952,
+      "tris": 1760
+    },
+    {
+      "name": "Hide_Tuft_0",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_1",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_2",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_3",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_4",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_5",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_6",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_7",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_8",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_9",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_10",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_11",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_12",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_13",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_14",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_15",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_16",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_17",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_18",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_19",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_20",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_21",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_22",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_23",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_24",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_25",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Tuft_26",
+      "tile": 2,
+      "verts": 8,
+      "tris": 6
+    },
+    {
+      "name": "Hide_Strap",
+      "tile": 3,
+      "verts": 60,
+      "tris": 58
+    },
+    {
+      "name": "Hide_Strap_Stud_0",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96
+    },
+    {
+      "name": "Hide_Strap_Stud_1",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96
+    },
+    {
+      "name": "Hide_Strap_Stud_2",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96
+    },
+    {
+      "name": "Hide_Strap_Stud_3",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96
+    },
+    {
+      "name": "Pouch_Body",
+      "tile": 3,
+      "verts": 375,
+      "tris": 624
+    },
+    {
+      "name": "Pouch_Flap",
+      "tile": 3,
+      "verts": 72,
+      "tris": 112
+    },
+    {
+      "name": "Pouch_Stud",
+      "tile": 6,
+      "verts": 70,
+      "tris": 112
+    },
+    {
+      "name": "Pouch_Hanger",
+      "tile": 3,
+      "verts": 10,
+      "tris": 8
+    },
+    {
+      "name": "Striker_Hanger",
+      "tile": 3,
+      "verts": 117,
+      "tris": 168
+    },
+    {
+      "name": "Striker_Ring",
+      "tile": 6,
+      "verts": 140,
+      "tris": 280
+    },
+    {
+      "name": "Striker_Iron",
+      "tile": 6,
+      "verts": 210,
+      "tris": 416
+    },
+    {
+      "name": "Striker_Flint",
+      "tile": 7,
+      "verts": 117,
+      "tris": 168
+    },
+    {
+      "name": "Scabbard_Body",
+      "tile": 7,
+      "verts": 482,
+      "tris": 960
+    },
+    {
+      "name": "Scabbard_Throat",
+      "tile": 6,
+      "verts": 101,
+      "tris": 180
+    },
+    {
+      "name": "Scabbard_Band_Mid",
+      "tile": 6,
+      "verts": 80,
+      "tris": 120
+    },
+    {
+      "name": "Scabbard_Chape",
+      "tile": 6,
+      "verts": 161,
+      "tris": 300
+    },
+    {
+      "name": "Scabbard_Tip",
+      "tile": 6,
+      "verts": 135,
+      "tris": 196
+    },
+    {
+      "name": "Scabbard_StrapBand_0",
+      "tile": 3,
+      "verts": 48,
+      "tris": 64
+    },
+    {
+      "name": "Scabbard_Hanger_0",
+      "tile": 3,
+      "verts": 14,
+      "tris": 12
+    },
+    {
+      "name": "Scabbard_StrapBand_1",
+      "tile": 3,
+      "verts": 48,
+      "tris": 64
+    },
+    {
+      "name": "Scabbard_Hanger_1",
+      "tile": 3,
+      "verts": 14,
+      "tris": 12
+    },
+    {
+      "name": "Sword_Guard",
+      "tile": 6,
+      "verts": 344,
+      "tris": 684
+    },
+    {
+      "name": "Sword_Guard_Collar",
+      "tile": 6,
+      "verts": 49,
+      "tris": 80
+    },
+    {
+      "name": "Sword_BladeStub",
+      "tile": 6,
+      "verts": 97,
+      "tris": 176
+    },
+    {
+      "name": "Sword_Grip",
+      "tile": 7,
+      "verts": 194,
+      "tris": 384
+    },
+    {
+      "name": "Sword_Ferrule_0",
+      "tile": 6,
+      "verts": 49,
+      "tris": 80
+    },
+    {
+      "name": "Sword_Ferrule_1",
+      "tile": 6,
+      "verts": 49,
+      "tris": 80
+    },
+    {
+      "name": "Sword_Pommel",
+      "tile": 6,
+      "verts": 181,
+      "tris": 340
+    },
+    {
+      "name": "Sword_Pommel_Boss_F",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96
+    },
+    {
+      "name": "Sword_Pommel_Boss_B",
+      "tile": 6,
+      "verts": 60,
+      "tris": 96
+    }
+  ],
+  "check_errors": [],
+  "check_count": 44,
+  "files_list": [
+    {
+      "path": "Assets/Export/Bo_BronzeSword.glb",
+      "bytes": 2005868,
+      "sha256": "eb5238713e7de7d6e62e1cfd483cd2d365d877b1a5f05d49faa3a25655b12cab"
+    },
+    {
+      "path": "Assets/Export/Bo_Follower_Outfit.glb",
+      "bytes": 2836912,
+      "sha256": "f168cb877f892eb19cf9ad2884784fae97cb404aff9c0baf22e36b2b689489c1"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/brown_leather/brown_leather_arm_1k.jpg",
+      "bytes": 436931,
+      "sha256": "8f40d242830b2c1310470abfaf2df15f52658d01c21d97dd96f0679589677de1"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/brown_leather/brown_leather_diff_1k.jpg",
+      "bytes": 503348,
+      "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/brown_leather/brown_leather_disp_1k.jpg",
+      "bytes": 359644,
+      "sha256": "61851ee80242aecfafba907d7bc0ed954f6a9bd8e5ba9a870afa11490418d0dd"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/brown_leather/brown_leather_nor_gl_1k.jpg",
+      "bytes": 863280,
+      "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/curly_teddy_natural/curly_teddy_natural_arm_1k.jpg",
+      "bytes": 1027248,
+      "sha256": "22dbdda2552ad143d93e34d83b38034fe5d48f7a20df1b2ac35802d61feedbb3"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/curly_teddy_natural/curly_teddy_natural_diff_1k.jpg",
+      "bytes": 673494,
+      "sha256": "3e524df3f6b35bfd87b71ed6a1e2d0c96797e55ec4c1a5b2f7c4332b635a1d79"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/curly_teddy_natural/curly_teddy_natural_disp_1k.jpg",
+      "bytes": 346134,
+      "sha256": "4019693d1f698891b4a1cf9501a1edb05f7c8ae37957e0c3803b93027373b6aa"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/curly_teddy_natural/curly_teddy_natural_nor_gl_1k.jpg",
+      "bytes": 576152,
+      "sha256": "a6cea84bddf31c9d4643a25a09c3ec8fa8884e3c3e2d8ac291623e3f702159b8"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/green_metal_rust/green_metal_rust_arm_1k.jpg",
+      "bytes": 108674,
+      "sha256": "c1a48da0c5bba8f490497bbedadf4cb21d5387de8b3d49988c065e4b16805434"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/green_metal_rust/green_metal_rust_diff_1k.jpg",
+      "bytes": 212088,
+      "sha256": "4509ab0cb1cf6bf9b9f970450a41f83ebd9bff178006deae568ff34b404856fc"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/green_metal_rust/green_metal_rust_disp_1k.jpg",
+      "bytes": 355245,
+      "sha256": "8c75e78199967caeee3ec3e7343e7146d596f143436cbee9f24143d7337c2cf3"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/green_metal_rust/green_metal_rust_nor_gl_1k.jpg",
+      "bytes": 121379,
+      "sha256": "8ecb28b0ea4026b740ce492e3f606f61a76bdce1f78cb2e29287bf9a56c54a80"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/hessian_230/hessian_230_arm_1k.jpg",
+      "bytes": 1139496,
+      "sha256": "963ba03b3583a9dcc3a10181a9042de63aec019ee1a8a89c8be77d33a2f6b691"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/hessian_230/hessian_230_diff_1k.jpg",
+      "bytes": 1062404,
+      "sha256": "ef9ac1a0129b6d0f44b6d5beb68db7be7a0adf11e09fe52fd2cdc9370b27d4ba"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/hessian_230/hessian_230_disp_1k.jpg",
+      "bytes": 720828,
+      "sha256": "11036badefd81c129f111ef49d3b393c0f0a297bd62053f850cbcf3706006a17"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/hessian_230/hessian_230_nor_gl_1k.jpg",
+      "bytes": 1030521,
+      "sha256": "6d5a6d23c880dbaae98477ed33dbd5d7c0eeda910a39319aec2d0014892974aa"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/rough_linen/rough_linen_arm_1k.jpg",
+      "bytes": 1191393,
+      "sha256": "e1ca6b51ed62834063253e08f8f2e23836aa00d72675b960ddd8e608d9f0c7e6"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/rough_linen/rough_linen_diff_1k.jpg",
+      "bytes": 835801,
+      "sha256": "04897d7611d7390ddf5b2c6f7273f448dfc48341fdbd1f4f207fa30b331d7f57"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/rough_linen/rough_linen_disp_1k.jpg",
+      "bytes": 882066,
+      "sha256": "38b1cd43b45e5ef0c09df779787ef18a6bcf3c7665f78c7d698d755f5305ac65"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/rough_linen/rough_linen_nor_gl_1k.jpg",
+      "bytes": 916843,
+      "sha256": "e2402166d1a489f7414814e69e1836ab672aa24e30bec2d41fea356f81687e53"
+    },
+    {
+      "path": "Assets/Source/PolyHaven/sources.json",
+      "bytes": 12091,
+      "sha256": "880516ef36dbd880294b445673bfed93e467e72b06d08bb0c35348e99b778569"
+    },
+    {
+      "path": "Assets/Textures/T_BoWardrobe_BC.png",
+      "bytes": 9237537,
+      "sha256": "009c92496bdc1c840a0cab05d7da9658f1177a20dcba5ce9ee9dfa7756ed7d4b"
+    },
+    {
+      "path": "Assets/Textures/T_BoWardrobe_BC_preview.jpg",
+      "bytes": 351277,
+      "sha256": "adaa7bf6260668d981d4fa378301efb4c878dcc0012c458a06d5fe7cb1c9f6d8"
+    },
+    {
+      "path": "Assets/Textures/T_BoWardrobe_N.png",
+      "bytes": 3789883,
+      "sha256": "6b4e6742cb7fa7f66749cf15c6c16a4d39a55d857bc0b58e96076ebb19049789"
+    },
+    {
+      "path": "Assets/Textures/T_BoWardrobe_N_GL.png",
+      "bytes": 3789956,
+      "sha256": "7d0266eea9931069c37c8a46301cf31a6b79cf9ebfbfb57e4f1ea91c6ea07977"
+    },
+    {
+      "path": "Assets/Textures/T_BoWardrobe_ORM.png",
+      "bytes": 6234933,
+      "sha256": "8f1e04485667897c3c071231d5f486bc2b8c58539f06da5429d8139db7e98eb4"
+    },
+    {
+      "path": "Docs/bo_skeleton_landmarks.json",
+      "bytes": 14785,
+      "sha256": "c59def519a2674944bf744bbb6e25e14bb495ee749dd13622771d2e095e00eda"
+    },
+    {
+      "path": "Docs/check_report.json",
+      "bytes": 4800,
+      "sha256": "7f79c2f42f720cc125a9f533e4b6a3242939ef55ef451548c57094be8635e40c"
+    },
+    {
+      "path": "Docs/INTEGRATION.md",
+      "bytes": 13249,
+      "sha256": "ce6553adfab76d0e8cb1f3ab4446b98f6f96cb758a1961cd86f67ed75965fcc7"
+    },
+    {
+      "path": "Docs/preview/00_contact_sheet.jpg",
+      "bytes": 300625,
+      "sha256": "7f409dddd29fa73af83218afd975cc80d6d5c233b8c8315cf9b75d5decd75c42"
+    },
+    {
+      "path": "Docs/preview/01_front.jpg",
+      "bytes": 191045,
+      "sha256": "1cdc96fb7f6342ce8b8d300634b687871c0cad712f75b3e7bc80788bdb114d19"
+    },
+    {
+      "path": "Docs/preview/02_three_quarter.jpg",
+      "bytes": 206461,
+      "sha256": "02db7e86f35afdca777401d150abdc26596a82b132a92a271b78392764b47a06"
+    },
+    {
+      "path": "Docs/preview/03_back.jpg",
+      "bytes": 181801,
+      "sha256": "fd4876b44362c805b0b26d3b4e64361ca3235ffe1df20629b3cd980f62a9098c"
+    },
+    {
+      "path": "Docs/preview/04_back_three_quarter.jpg",
+      "bytes": 180956,
+      "sha256": "6fad13de82ba4a6667473b9f460acef0336851e7a71596f20dfcb9842f44dd94"
+    },
+    {
+      "path": "Docs/preview/05_upper_closeup.jpg",
+      "bytes": 292912,
+      "sha256": "e6c2df0007c2a7026f33c8fabad6484031c6070960f08d89fc3681b895c55db8"
+    },
+    {
+      "path": "Docs/preview/06_lower_closeup.jpg",
+      "bytes": 329836,
+      "sha256": "812d2cbb01f8c21e387f541576cc3fe905d8b9124d81271aff50b7bb2d1b10c8"
+    },
+    {
+      "path": "Docs/runtime_data_report.json",
+      "bytes": 22238,
+      "sha256": "dac887de1ab3c92f551eb053c6b4cd38ceb781262726a2df45bfab9fde752d9d"
+    },
+    {
+      "path": "Docs/TEST_REPORT.md",
+      "bytes": 14760,
+      "sha256": "0e7c28eba9f2ae00bfa6e6d82c304eddf8e405f02119be43b6c43aa57184294a"
+    },
+    {
+      "path": "Docs/texture_atlas_layout.json",
+      "bytes": 2289,
+      "sha256": "ac01e4d7f8bf9096a92d973123f54ce17ca37fe87c90e25a56f5a9783c1a9332"
+    },
+    {
+      "path": "Docs/TEXTURE_SOURCES.md",
+      "bytes": 6162,
+      "sha256": "68a707bacece2f9bbc115437584361be7507e533ad791dcd737f2fa8af35f28d"
+    },
+    {
+      "path": "Docs/validation_metrics.json",
+      "bytes": 4142,
+      "sha256": "8aba19c25798b4a9c3b362f2480f630570be2d58625b7f903ddb6b9b32072b8c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10310,
+      "sha256": "df7f396479514294b21435fae6b770b4fad25dd214ae78ce72fa980986b1cc4c"
+    },
+    {
+      "path": "Scripts/bo_dna.py",
+      "bytes": 11665,
+      "sha256": "5080e3e92663fc943dedf748caa376175c68f99eeb4d5bae843cb97aa98a17c2"
+    },
+    {
+      "path": "Scripts/bo_export.py",
+      "bytes": 9854,
+      "sha256": "88a3e0e7e986036fd32fed7c67dc24469b519ca6eeb86a562e5f5fca8be6fb03"
+    },
+    {
+      "path": "Scripts/build_bo_wardrobe.py",
+      "bytes": 108204,
+      "sha256": "ee41a6e66bb3a2aeff12e81b6cd6404b82ccf74b09b7f7510991e1167a570ae0"
+    },
+    {
+      "path": "Scripts/check_wardrobe_assets.py",
+      "bytes": 16703,
+      "sha256": "0d8ca1ec75aadb1996291d70d7d47003f2362a68fd70a7dc0ca4554caeeda363"
+    },
+    {
+      "path": "Scripts/dna_v25.py",
+      "bytes": 10606,
+      "sha256": "893771583e6c48bddfad9bc5662899764506cab769a598b7a0a94946c4ce2c1c"
+    },
+    {
+      "path": "Scripts/export_bo_runtime.py",
+      "bytes": 4256,
+      "sha256": "dc4ac9155759eb0bd670c6efcd4770041ee60d90f3757c370847c59c88d880b5"
+    },
+    {
+      "path": "Scripts/fetch_polyhaven_cc0.py",
+      "bytes": 2950,
+      "sha256": "e328c1b198de222e6c574b3f31d1b14d725c3469a11d70bd2aee57f3a5de215b"
+    },
+    {
+      "path": "Scripts/import_bo_wardrobe_ue.py",
+      "bytes": 14480,
+      "sha256": "455335e917bb50dae3e84b2ddf3e524b27267b21bb4fe23674555794068f90a3"
+    },
+    {
+      "path": "Scripts/make_manifest.py",
+      "bytes": 3403,
+      "sha256": "d9e0ab5b95cb9c02fcdfbae6022b6b658fe6a781be497c6ce4a2d6b524de2dd2"
+    },
+    {
+      "path": "Scripts/make_texture_atlas.py",
+      "bytes": 12574,
+      "sha256": "659e8726f214da63cd26fda96193e2a3de9843a59d3d001bb792ccecf13c9725"
+    },
+    {
+      "path": "Scripts/render_bo_wardrobe.py",
+      "bytes": 11300,
+      "sha256": "9a72b6d649246c468abc96d9f9bf8319c7bd644b09e0f595878b0d75631ee16d"
+    },
+    {
+      "path": "Scripts/validate_wardrobe.py",
+      "bytes": 7331,
+      "sha256": "8f9d869ed7da49c9cc7290432cd4685eb72b790615fac12b485011cf5c35b87c"
+    },
+    {
+      "path": "Source/ChaogeBoWardrobe.inl",
+      "bytes": 19456,
+      "sha256": "ff629d9df2e7bd93e4399756a3d2057e886ae92869bbe937aad801e2da42c328"
+    },
+    {
+      "path": "Source/ChaogeBoWardrobeData.inl",
+      "bytes": 912417,
+      "sha256": "95daecf8aece141be2454d61d803ab12989e3c601df084810ff7a99128db7f88"
+    }
+  ]
+}

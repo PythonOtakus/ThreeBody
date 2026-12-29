@@ -1,0 +1,131 @@
+{
+  "atlas": 2048,
+  "columns": 4,
+  "rows": 2,
+  "tile_width": 512,
+  "tile_height": 1024,
+  "uv_origin": "u=0 left, v=0 top (UE convention)",
+  "tiles": [
+    {
+      "id": 0,
+      "name": "Robe",
+      "kind": "cloth",
+      "source_asset": "hessian_230",
+      "repeat": [
+        2,
+        4
+      ],
+      "stops": [
+        "#372F26",
+        "#7D6D58",
+        "#A99980"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Cloak",
+      "kind": "cloth",
+      "source_asset": "rough_linen",
+      "repeat": [
+        2,
+        4
+      ],
+      "stops": [
+        "#2E2837",
+        "#5F5369",
+        "#877B91"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Hide",
+      "kind": "fur",
+      "source_asset": "curly_teddy_natural",
+      "repeat": [
+        1,
+        2
+      ],
+      "stops": [
+        "#19130F",
+        "#3D3126",
+        "#5E4E3C"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Leather",
+      "kind": "leather",
+      "source_asset": "brown_leather",
+      "repeat": [
+        2,
+        4
+      ],
+      "stops": [
+        "#1F140D",
+        "#463120",
+        "#71563C"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Wraps",
+      "kind": "cloth",
+      "source_asset": "rough_linen",
+      "repeat": [
+        2,
+        4
+      ],
+      "stops": [
+        "#5F5343",
+        "#9A8970",
+        "#C7B79C"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Sash",
+      "kind": "cloth",
+      "source_asset": "hessian_230",
+      "repeat": [
+        2,
+        4
+      ],
+      "stops": [
+        "#45261B",
+        "#7B4935",
+        "#A56A50"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Bronze",
+      "kind": "bronze",
+      "source_asset": "green_metal_rust",
+      "repeat": [
+        1,
+        2
+      ],
+      "stops": [
+        "#453925",
+        "#7E6A46",
+        "#B7A067"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Dark",
+      "kind": "leather",
+      "source_asset": "brown_leather",
+      "repeat": [
+        2,
+        4
+      ],
+      "stops": [
+        "#0F0C0A",
+        "#291F19",
+        "#49392C"
+      ]
+    }
+  ],
+  "sources": "../../Assets/Source/PolyHaven/sources.json"
+}

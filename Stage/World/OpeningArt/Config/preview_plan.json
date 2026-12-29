@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "CrateShell",
+      "mesh": "SourceAssets/Meshes/SM_OpeningArt_CrateShell.glb",
+      "d": "T_OpeningArt_Crate_D.png",
+      "n": "T_OpeningArt_Crate_N.png",
+      "fov": 34.0,
+      "views": [
+        {
+          "suffix": "_front",
+          "azim": 0,
+          "elev": 10
+        },
+        {
+          "suffix": "_3q",
+          "azim": 40,
+          "elev": 18
+        },
+        {
+          "suffix": "_side",
+          "azim": 90,
+          "elev": 15
+        }
+      ]
+    },
+    {
+      "id": "Crate",
+      "mesh": "SourceAssets/Meshes/SM_OpeningArt_Crate.glb",
+      "d": "T_OpeningArt_Crate_D.png",
+      "n": "T_OpeningArt_Crate_N.png",
+      "fov": 34.0,
+      "views": [
+        {
+          "suffix": "_yaw000",
+          "azim": 0,
+          "elev": 16
+        },
+        {
+          "suffix": "_yaw090",
+          "azim": 90,
+          "elev": 16
+        },
+        {
+          "suffix": "_yaw180",
+          "azim": 180,
+          "elev": 16
+        },
+        {
+          "suffix": "_yaw270",
+          "azim": 270,
+          "elev": 16
+        }
+      ]
+    },
+    {
+      "id": "CrateLid",
+      "mesh": "SourceAssets/Meshes/SM_OpeningArt_CrateLid.glb",
+      "d": "T_OpeningArt_Crate_D.png",
+      "n": "T_OpeningArt_Crate_N.png",
+      "fov": 34.0,
+      "views": [
+        {
+          "suffix": "_yaw000",
+          "azim": 0,
+          "elev": 35
+        },
+        {
+          "suffix": "_yaw090",
+          "azim": 90,
+          "elev": 35
+        }
+      ]
+    },
+    {
+      "id": "BranchA",
+      "mesh": "SourceAssets/Meshes/SM_OpeningArt_BranchA.glb",
+      "d": "T_OpeningArt_BranchA_D.png",
+      "n": "T_OpeningArt_BranchA_N.png",
+      "r": "T_OpeningArt_BranchA_R.png",
+      "views": [
+        {
+          "suffix": "",
+          "azim": 55,
+          "elev": 24
+        }
+      ]
+    },
+    {
+      "id": "BranchB",
+      "mesh": "SourceAssets/Meshes/SM_OpeningArt_BranchB.glb",
+      "d": "T_OpeningArt_BranchB_D.png",
+      "n": "T_OpeningArt_BranchB_N.png",
+      "r": "T_OpeningArt_BranchB_R.png",
+      "views": [
+        {
+          "suffix": "",
+          "azim": 55,
+          "elev": 24
+        }
+      ]
+    },
+    {
+      "id": "DeadTreeA",
+      "mesh": "SourceAssets/Meshes/SM_OpeningArt_DeadTreeA.glb",
+      "d": "T_OpeningArt_DeadTreeA_D.png",
+      "n": "T_OpeningArt_DeadTreeA_N.png",
+      "fov": 38.0,
+      "center_z_base": true,
+      "views": [
+        {
+          "suffix": "",
+          "azim": 45,
+          "elev": 8
+        }
+      ]
+    },
+    {
+      "id": "DeadTreeB",
+      "mesh": "SourceAssets/Meshes/SM_OpeningArt_DeadTreeB.glb",
+      "d": "T_OpeningArt_DeadTreeB_D.png",
+      "n": "T_OpeningArt_DeadTreeB_N.png",
+      "fov": 38.0,
+      "center_z_base": true,
+      "views": [
+        {
+          "suffix": "",
+          "azim": 45,
+          "elev": 8
+        }
+      ]
+    },
+    {
+      "id": "GrassA",
+      "mesh": "SourceAssets/Meshes/SM_OpeningArt_GrassA.glb",
+      "d": "T_OpeningArt_Grass_D.png",
+      "n": "T_OpeningArt_Grass_N.png",
+      "fov": 32.0,
+      "views": [
+        {
+          "suffix": "",
+          "azim": 35,
+          "elev": 22
+        }
+      ]
+    }
+  ]
+}

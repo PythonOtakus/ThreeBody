@@ -1,0 +1,188 @@
+{
+ "schema": 1,
+ "kind": "msr_tools_offline_verification",
+ "generated_at": "2026-12-22T19:09:20",
+ "note": "Offline dry-run against in-memory mock unreal module using real bundle JSON. NOT real Unreal Editor execution; real UE validation remains pending in the resident editor.",
+ "syntax_check": {
+  "analyze_candidates.py": {
+   "ok": true,
+   "lines": 435
+  },
+  "build_bundles.py": {
+   "ok": true,
+   "lines": 484
+  },
+  "msr_metrics.py": {
+   "ok": true,
+   "lines": 194
+  },
+  "msr_uasset.py": {
+   "ok": true,
+   "lines": 1119
+  },
+  "offline_mock_test.py": {
+   "ok": true,
+   "lines": 217
+  },
+  "offline_mock_unreal.py": {
+   "ok": true,
+   "lines": 524
+  },
+  "ue_rebuild_retarget.py": {
+   "ok": true,
+   "lines": 1335
+  },
+  "verify_against_live.py": {
+   "ok": true,
+   "lines": 366
+  },
+  "verify_bundles.py": {
+   "ok": true,
+   "lines": 217
+  }
+ },
+ "scenarios": [
+  {
+   "scenario": "preflight_full",
+   "ok": true,
+   "errors": [],
+   "plan_count": 16,
+   "report": "E:\\Projects\\ThreeBody\\Stage\\MotionSourceReview\\Reports\\_mock_resident\\resident_preflight_20261222_190906_mock_preflight.json",
+   "stdout": "MSR_PREFLIGHT ok=True clips=16 errors=0 report=E:\\Projects\\ThreeBody\\Stage\\MotionSourceReview\\Reports\\_mock_resident\\resident_preflight_20261222_190906_mock_preflight.json",
+   "api_checks_all_true": true
+  },
+  {
+   "scenario": "preflight_no_assets_created",
+   "registry_count": 5,
+   "baseline_note": "baseline 5 = mock skeleton/source_mesh/target_mesh/target_skeleton/retargeter read-only inputs",
+   "ok": true
+  },
+  {
+   "scenario": "apply_full_16",
+   "ok": true,
+   "counts": {
+    "requested": 16,
+    "verified_outputs": 16,
+    "failed": 0
+   },
+   "failed": [],
+   "remaining_output_assets": 16,
+   "remaining_temp_sources": 0,
+   "batch_calls_sizes": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "stdout_tail": "MSR_APPLY_DONE ok=True verified=16/16 failed=0 report=E:\\Projects\\ThreeBody\\Stage\\MotionSourceReview\\Reports\\_mock_resident\\resident_20261222_190906_mock_full",
+   "report_dir": "E:\\Projects\\ThreeBody\\Stage\\MotionSourceReview\\Reports\\_mock_resident\\resident_20261222_190906_mock_full",
+   "ledger": "E:\\Projects\\ThreeBody\\Stage\\MotionSourceReview\\Reports\\_mock_resident\\_runs\\resident_20261222_190906_mock_full_ledger.json"
+  },
+  {
+   "scenario": "apply_full_policies",
+   "verified": 16,
+   "remaining_output_assets": 16,
+   "remaining_temp_sources": 0,
+   "ledger_entries": {
+    "clean_source": 16,
+    "output": 16
+   },
+   "ok": true
+  },
+  {
+   "scenario": "promote",
+   "ok": true,
+   "errors": [],
+   "promoted": 2,
+   "promoted_paths": [
+    "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+    "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Start_Stand_Lfoot"
+   ]
+  },
+  {
+   "scenario": "cleanup_promote",
+   "ok": true,
+   "errors": [],
+   "results": 2,
+   "remaining_stage_assets": 16
+  },
+  {
+   "scenario": "collision_refusal",
+   "ok": true,
+   "errors": [
+    "target asset collisions; refusing to touch existing assets: {\"source_exists\": [], \"output_exists\": [\"/Game/Guard/MotionSourceReview/Anims/MSR_M_Relaxed_Run_Loop_F\"]}"
+   ],
+   "registry_unchanged": true,
+   "stdout": "MSR_APPLY_ABORT preflight failed: [\"target asset collisions; refusing to touch existing assets: {\\\"source_exists\\\": [], \\\"output_exists\\\": [\\\"/Game/Guard/MotionSourceReview/Anims/MSR_M_Relaxed_Run_Loop_F\\\"]}\"]"
+  },
+  {
+   "scenario": "cleanup_full",
+   "ok": true,
+   "errors": [],
+   "results": 32,
+   "remaining_stage_assets": 0
+  },
+  {
+   "scenario": "apply_full_jumpland_override_keep_sources",
+   "ok": true,
+   "counts": {
+    "requested": 1,
+    "verified_outputs": 1,
+    "failed": 0
+   },
+   "frames": 115,
+   "length": 3.833333,
+   "policy": "remove_root_zero_lock",
+   "remaining_stage_assets": 2
+  },
+  {
+   "scenario": "cleanup_full_jumpland_keeps_removed",
+   "ok": true,
+   "errors": [],
+   "results": 2
+  },
+  {
+   "scenario": "apply_policy_override_preserve_root",
+   "ok": true,
+   "policies": {
+    "Run_Loop_F": "preserve_root",
+    "Jump_Start": "preserve_root"
+   },
+   "counts": {
+    "requested": 2,
+    "verified_outputs": 2,
+    "failed": 0
+   },
+   "failed": []
+  },
+  {
+   "scenario": "cleanup_override",
+   "ok": true,
+   "results": 4
+  },
+  {
+   "scenario": "no_original_dirty_source_loaded",
+   "forbidden_loads": [],
+   "total_loads_recorded": 95,
+   "ok": true
+  },
+  {
+   "scenario": "no_unexpected_mock_asset_paths",
+   "unexpected": [],
+   "ok": true
+  }
+ ],
+ "errors": [],
+ "ok": true,
+ "mock_limitations": [
+  "Mock does not prove AnimSequenceFactory / AssetTools.create_asset behavior in resident UE.",
+  "Mock does not prove AnimationDataController key encoding, curve compression, saving or DDC.",
+  "Mock does not prove IKRetargetBatchOperation results, retarget quality, root-motion transfer or curve remap.",
+  "Mock does not prove AnimPoseExtensions compressed pose values; it returns bundle-derived pose-check positions.",
+  "Mock never writes Content files; real apply writes new .uasset files under Content/Guard/MotionSourceReview and reports under Stage/MotionSourceReview."
+ ]
+}

@@ -1,0 +1,22 @@
+--- a/Source/ThreeBody/ThreeBodyGameModeBox.inl
++++ b/Source/ThreeBody/ThreeBodyGameModeBox.inl
+@@ -23,6 +23,9 @@
+ #include "ThreeBodyCharacter.h"
+ #include "ThreeBodyMath.h"
+ 
++// AdventureNext：仅新增私有玩法规则 inl（无反射类型/无新全局静态析构），状态随下方 FState 一起创建与清理。
++#include "ThreeBodyAdventureNext.inl"
++
+ namespace ThreeBodyBoxObs
+ {
+ 	constexpr int32 NumLayers = 5;
+@@ -108,6 +111,9 @@
+ 		FRotator CamBaseRot = FRotator::ZeroRotator;
+ 		FRotator CamEntryCtrlRot = FRotator::ZeroRotator;
+ 		FVector CamAnchorHeroLoc = FVector::ZeroVector;
++
++		// 朝歌之路 A–H 冒险推进状态（纯值类型/字符串/数组；随本 FState 按 World 创建与销毁，不跨 PIE）。
++		ThreeBodyAdventureNext::FRunState Adv;
+ 	};
+ 
+ 	// 以 World 的 FObjectKey 索引；value 只含 TWeakObjectPtr，不持有任何跨 World 强引用。

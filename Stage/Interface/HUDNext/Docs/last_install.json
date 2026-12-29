@@ -1,0 +1,11 @@
+{
+  "event": "apply",
+  "time": "20261222-053508",
+  "backup_dir": "Stage/HUDNext/Backups/20261222-053508",
+  "forced": false,
+  "post_ok": true,
+  "files": [
+    "Source/ThreeBody/ThreeBodyHUD.cpp",
+    "Source/ThreeBody/ThreeBodyHUDLook.inl"
+  ]
+}

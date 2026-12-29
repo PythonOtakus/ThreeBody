@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "name": "ThreeBody FabScene Visual Overlay",
+  "version": "1.0.0",
+  "description": "面向 [FREE] Mountain Tops for Unreal Engine 5+、Perfect Fire VFX 与项目内真实已落地类似场景素材的 A–B 岩组/营火视觉叠加清单；所有坐标、材质参数与磁盘状态均来自本机真实数据。",
+  "truth_policy": [
+    "不把 Stage/Fab/fab_library_cached_assets.json 的目录缓存条目当作已下载资产。",
+    "目标 Fab 包只有在本机 VaultCache 或工程 Content 中找到真实文件后才视为可用；离线无法判定 uasset 类型时标记为待 UE AssetRegistry probe。",
+    "不凭空填写 Mountain Tops 或 Perfect Fire VFX 的内部资产路径/名称；实际路径只由 UE AssetRegistry 动态发现并写入运行状态。",
+    "所有运行时叠加物仅在 PIE 游戏世界内临时生成（transient），不保存关卡/资产，不改 Source/Config/Content。"
+  ],
+  "runtime_map": {
+    "is_runtime_generated": true,
+    "default_map": "/Engine/Maps/Entry",
+    "editor_startup_map": "/Engine/Maps/Entry",
+    "builder_class": "AThreeBodyWorldDirector",
+    "builder_entry": "AThreeBodyGameMode::StartPlay -> AThreeBodyWorldDirector::BuildWorld()",
+    "content_umap_count": 0,
+    "pie_only_overlay": true,
+    "overlay_target_world": "UnrealEditorSubsystem.get_game_world() 返回的非空 PIE 游戏世界",
+    "why": "默认地图是引擎自带 /Engine/Maps/Entry，项目没有任何自建 .umap；地形、A–B 地表、22 处火源与碰撞均在 PIE 运行时由 C++ 生成。因此视觉叠加只能在 PIE 游戏世界内临时生成，不能编辑/保存关卡原件。"
+  },
+  "target_packages": {
+    "mountain_tops": {
+      "title": "[FREE] Mountain Tops for Unreal Engine 5+",
+      "seller": "Arghanion's Puzzlebox",
+      "fab_listing_uid": "8cdfadfb-5fa6-4b4e-99db-1a02b01295c2",
+      "ue_compat": "5.3 - 5.9",
+      "kind": "rock_mesh_pack",
+      "catalog_metadata_only": {
+        "category": "environments/mountain",
+        "notes_from_stage_fab": "32 Unique Meshes / 17,959 顶点 / 10 张贴图（1024²、4096²）/ 自生成碰撞；公开接口未返回文件大小"
+      },
+      "usage": "A–B 地图 4 个岩组，最多选 2 个轻量 StaticMesh，材质优先改用已落地 PBR MID 以避免新增 4K 贴图驻留。",
+      "discovery": {
+        "asset_class": "StaticMesh",
+        "search_root": "/Game",
+        "path_or_name_tokens_any": ["mountain", "cliff", "outcrop", "boulder", "rock"],
+        "prefer_name_tokens_any": ["mountain", "cliff", "outcrop", "rock"],
+        "max_unique_meshes": 2,
+        "max_triangles_per_rock_mesh": 12000,
+        "require_triangle_count_for_auto": true,
+        "selection_order": "优先匹配 mountain/cliff/outcrop/rock 路径、再按三角数升序与路径字典序；最多 2 个。"
+      },
+      "expected_status_now": "not_installed_prepare_only"
+    },
+    "perfect_fire_vfx": {
+      "title": "Perfect Fire VFX",
+      "seller": "Vefects",
+      "fab_listing_uid": "d2136c01-8d35-403f-a637-146e8173bdb3",
+      "ue_compat": "4.27 - 5.9",
+      "kind": "niagara_fire_vfx",
+      "catalog_metadata_only": {
+        "category": "fire-explosions",
+        "notes_from_stage_fab": "15 Unique Effects / 15 Niagara Systems / 6 Niagara Emitters（CPU）/ 7 张贴图；公开接口未返回文件大小"
+      },
+      "usage": "仅用于 B 营火（fire index 0）的附加 Niagara 叠加层，最多加载 1 个系统；默认 auto 依据真实数据 initiallyLit=false 解析为未点燃（隐藏并暂停）。",
+      "discovery": {
+        "asset_class": "NiagaraSystem",
+        "search_root": "/Game",
+        "path_or_name_tokens_any": ["fire", "flame", "campfire"],
+        "prefer_name_tokens_any": ["camp", "medium", "small", "flame"],
+        "avoid_name_tokens_any": ["big", "huge", "explosion", "floor"],
+        "max_systems": 1,
+        "selection_order": "排除 big/huge/explosion/floor 后，按 camp/medium/small 等偏好得分、路径长度与字典序选择 1 个。"
+      },
+      "expected_status_now": "not_installed_prepare_only"
+    }
+  },
+  "landed_assets": [
+    {
+      "id": "terrain_pbr_material",
+      "kind": "project_asset",
+      "ue_path": "/Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR",
+      "disk_path": "Content/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR.uasset",
+      "role": "已落地 Poly Haven CC0 岩石/砾石 PBR 材质；岩组 MID 复用其已有贴图（RockAmount=1、ZoneTint/TintStrength 等参数来自 Stage/Surface 导入报告与 ThreeBodyLandscape.cpp）"
+    },
+    {
+      "id": "rock_diffuse",
+      "kind": "project_asset",
+      "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_D",
+      "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Rock_D.uasset",
+      "role": "已落地 rock_boulder_dry 2K Diffuse（地形材质已引用）"
+    },
+    {
+      "id": "rock_normal",
+      "kind": "project_asset",
+      "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_N",
+      "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Rock_N.uasset",
+      "role": "已落地 rock_boulder_dry 2K Normal DX（地形材质已引用）"
+    },
+    {
+      "id": "rock_roughness",
+      "kind": "project_asset",
+      "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Rock_R",
+      "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Rock_R.uasset",
+      "role": "已落地 rock_boulder_dry 2K Rough（地形材质已引用）"
+    },
+    {
+      "id": "gravel_diffuse",
+      "kind": "project_asset",
+      "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_D",
+      "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Gravel_D.uasset",
+      "role": "已落地 sandy_gravel_02 2K Diffuse（地形材质已引用，供岩组材质上下文复用）"
+    },
+    {
+      "id": "gravel_normal",
+      "kind": "project_asset",
+      "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_N",
+      "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Gravel_N.uasset",
+      "role": "已落地 sandy_gravel_02 2K Normal DX（地形材质已引用）"
+    },
+    {
+      "id": "gravel_roughness",
+      "kind": "project_asset",
+      "ue_path": "/Game/Chaoge/Surface/Textures/T_Chaoge_Gravel_R",
+      "disk_path": "Content/Chaoge/Surface/Textures/T_Chaoge_Gravel_R.uasset",
+      "role": "已落地 sandy_gravel_02 2K Rough（地形材质已引用）"
+    },
+    {
+      "id": "terrain_blend_material",
+      "kind": "project_asset",
+      "ue_path": "/Game/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_Blend",
+      "disk_path": "Content/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_Blend.uasset",
+      "role": "已落地地表混合材质（运行时可见地表使用；本工具不重建、不覆盖，仅登记真实存在）"
+    },
+    {
+      "id": "flame_material",
+      "kind": "project_asset",
+      "ue_path": "/Game/Chaoge/Fire/M_ChaogeFlame",
+      "disk_path": "Content/Chaoge/Fire/M_ChaogeFlame.uasset",
+      "role": "已落地火焰材质；现有 ThreeBodyWorldDirector 的 B 营火已在用（含 Tint/Intensity/OpacityScale），Perfect Fire VFX 缺失时保持原样、不伪造替代 Niagara"
+    },
+    {
+      "id": "smoke_material",
+      "kind": "project_asset",
+      "ue_path": "/Game/Chaoge/Fire/M_ChaogeSmoke",
+      "disk_path": "Content/Chaoge/Fire/M_ChaogeSmoke.uasset",
+      "role": "已落地烟尘材质；现有运行时火焰烟带已在用，缺失 Perfect Fire VFX 时保持原样"
+    },
+    {
+      "id": "engine_basic_shapes",
+      "kind": "engine_file_group",
+      "ue_paths": [
+        "/Engine/BasicShapes/Cube.Cube",
+        "/Engine/BasicShapes/Sphere.Sphere",
+        "/Engine/BasicShapes/Cylinder.Cylinder",
+        "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"
+      ],
+      "engine_rel_paths": [
+        "Engine/Content/BasicShapes/Cube.uasset",
+        "Engine/Content/BasicShapes/Sphere.uasset",
+        "Engine/Content/BasicShapes/Cylinder.uasset",
+        "Engine/Content/BasicShapes/BasicShapeMaterial.uasset"
+      ],
+      "role": "引擎内置真实网格与材质；当 Mountain Tops 未安装时作为已安装回退几何体（Cube/Sphere 槽位）配合已落地 PBR MID 组成 A–B 岩组"
+    }
+  ],
+  "anchors": {
+    "coordinate_system": "世界米（x 东 / z 南 / y 上）；UE 厘米 = (x*100, z*100, ground*100)",
+    "source": "Content/Data/chaoge-world.json（金线 routes.gold 前 5 点 A→B、fires[0]、spawns、trees、pickups、boulders）与 Content/Data/chaoge-terrain.bin（513×257 Float32-LE，插值同 ThreeBodyMath.h::TerrainHeightM）",
+    "campfire": {
+      "id": "B_campfire_idx0",
+      "region": "B",
+      "fire_index": 0,
+      "x_m": -503.0,
+      "z_m": 86.0,
+      "ground_m": 23.9391,
+      "initially_lit": false,
+      "ignitable": true,
+      "role": "B 营火视觉叠加锚点（不写入玩法状态）"
+    },
+    "rock_groups": [
+      {
+        "id": "AB_rock_group_01",
+        "label": "A–B 岩组 1（起点视廊外侧）",
+        "x_m": -640.65,
+        "z_m": 178.5,
+        "ground_m": 14.9607,
+        "yaw_deg": 25.0,
+        "piece_count": 6,
+        "spread_m": 1.55
+      },
+      {
+        "id": "AB_rock_group_02",
+        "label": "A–B 岩组 2（霜地中段外侧）",
+        "x_m": -628.51,
+        "z_m": 149.7,
+        "ground_m": 15.7726,
+        "yaw_deg": 145.0,
+        "piece_count": 6,
+        "spread_m": 1.55
+      },
+      {
+        "id": "AB_rock_group_03",
+        "label": "A–B 岩组 3（枯草过渡带）",
+        "x_m": -607.66,
+        "z_m": 114.4,
+        "ground_m": 15.8663,
+        "yaw_deg": 260.0,
+        "piece_count": 6,
+        "spread_m": 1.55
+      },
+      {
+        "id": "AB_rock_group_04",
+        "label": "A–B 岩组 4（火场西北视廊）",
+        "x_m": -586.52,
+        "z_m": 118.49,
+        "ground_m": 15.4514,
+        "yaw_deg": 80.0,
+        "piece_count": 6,
+        "spread_m": 1.55
+      }
+    ]
+  },
+  "placement": {
+    "seed": 20261221,
+    "max_rock_groups": 4,
+    "pieces_per_group": 6,
+    "max_total_rock_instances": 24,
+    "spread_m": 1.55,
+    "scale_range": [0.55, 1.25],
+    "sink_m": 0.06,
+    "fallback_aspect_range": [0.85, 1.25, 0.75, 1.1, 0.55, 0.92],
+    "fallback_mesh_slots": [
+      "/Engine/BasicShapes/Cube.Cube",
+      "/Engine/BasicShapes/Sphere.Sphere"
+    ],
+    "vertical_placement": "运行时读取所选网格本地包围盒最低点，使最低点对齐 terrain ground_m - sink_m；不依赖/不修改玩法碰撞",
+    "clearance_m": {
+      "route_gold": 4.0,
+      "burn_pit": 10.0,
+      "spawn": 5.0,
+      "tree": 2.5,
+      "pickup": 3.0,
+      "fire": 8.0,
+      "boulder_surface": 1.2
+    }
+  },
+  "rock_tones": [
+    {
+      "source_index": 0,
+      "hex": "30343A",
+      "tint": [0.029557, 0.03434, 0.042311, 1.0],
+      "tint_strength": 0.66,
+      "rock_amount": 1.0,
+      "normal_strength": 0.7,
+      "roughness_scale": 1.0
+    },
+    {
+      "source_index": 2,
+      "hex": "5C5854",
+      "tint": [0.107023, 0.097587, 0.088656, 1.0],
+      "tint_strength": 0.548,
+      "rock_amount": 1.0,
+      "normal_strength": 0.7,
+      "roughness_scale": 1.0
+    },
+    {
+      "source_index": 5,
+      "hex": "A4ADB2",
+      "tint": [0.371238, 0.417885, 0.445201, 1.0],
+      "tint_strength": 0.38,
+      "rock_amount": 1.0,
+      "normal_strength": 0.7,
+      "roughness_scale": 1.0
+    }
+  ],
+  "campfire_overlay": {
+    "anchor_id": "B_campfire_idx0",
+    "allowed_states": ["auto", "lit", "unlit"],
+    "default_state": "auto",
+    "auto_resolution": "读取 anchors.campfire.initially_lit（false）→ unlit",
+    "overlay_scale_default": 1.0,
+    "sync_note": "不改 Source/Config，无法自动挂钩 GameMode 的 SetFireLit；apply 时可由 campfire_state=lit|unlit 显式控制叠加层显隐，或在后续获授权的源码接入阶段读取 FabSceneCampfire_v1 标签同步状态。"
+  },
+  "budgets": {
+    "gpu_vram_gb": 4,
+    "texture_streaming_pool_mb": 1024,
+    "incremental_vram_budget_mb": 256,
+    "max_new_textures": 0,
+    "max_rock_instances": 24,
+    "max_rock_groups": 4,
+    "max_unique_rock_meshes": 2,
+    "max_triangles_per_rock_mesh": 12000,
+    "max_total_rock_triangles_instanced": 288000,
+    "max_fire_systems": 1,
+    "max_additional_draw_calls": 32,
+    "shadows_for_overlay": false,
+    "collision": "none",
+    "estimate_basis": {
+      "landed_basic_shapes_fallback": "24 个共享内置 Cube/Sphere 实例 + 3 个共享 PBR MID；不新增贴图（复用地形已加载 6 张 2K 贴图），无碰撞无投影。",
+      "target_package_mode": "仅加载最多 2 个 Mountain Tops StaticMesh + 1 个 Perfect Fire VFX Niagara System；优先为网格改用已落地 PBR MID 以避免新增 4K 贴图驻留。",
+      "not_measured": "本清单为预算上限与结构约束，不是 UE 内实测显存数据；实际 GPU 占用需在 PIE 中用引擎统计复核。"
+    }
+  },
+  "safety": {
+    "pie_only": true,
+    "transient_only": true,
+    "never_save_assets": true,
+    "never_save_levels": true,
+    "collision_disabled": true,
+    "no_network": true,
+    "no_credentials": true,
+    "no_compile": true,
+    "managed_tag": "FabSceneManaged_v1",
+    "component_tags": {
+      "rock": "FabSceneRock_v1",
+      "campfire": "FabSceneCampfire_v1"
+    },
+    "state_dir": "Saved/FabScene",
+    "forbidden_write_roots": ["Source", "Config", "Content", "Stage", "Tools", "docs", ".git"]
+  },
+  "references": {
+    "stage_fab_dir": "Stage/Fab",
+    "stage_fab_manifest": "Stage/Fab/FAB_IMPORT_MANIFEST.md",
+    "stage_fab_catalog_cache": "Stage/Fab/fab_library_cached_assets.json",
+    "stage_fab_staging_uproject": "Stage/Fab/FabStaging.uproject",
+    "surface_report": "Stage/Surface/import_report.json",
+    "surface_next_report": "Stage/SurfaceNext/import_report.json",
+    "world_data": "Content/Data/chaoge-world.json",
+    "terrain_data": "Content/Data/chaoge-terrain.bin",
+    "source_rock_strata": "Source/ThreeBody/ThreeBodyLandscape.cpp",
+    "source_fire_materials": "Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+    "source_runtime_build": "Source/ThreeBody/ThreeBodyGameMode.cpp"
+  }
+}

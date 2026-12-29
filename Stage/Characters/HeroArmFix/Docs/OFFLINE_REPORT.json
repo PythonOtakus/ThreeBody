@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "pass": "HERO_ARMFIX_OFFLINE",
+  "mode": "installed",
+  "projectRoot": "E:\\Projects\\ThreeBody",
+  "stageRoot": "E:\\Projects\\ThreeBody\\Stage\\HeroArmFix",
+  "candidateRoot": "E:\\Projects\\ThreeBody",
+  "generatedAt": "2026-12-22T08:11:34",
+  "passed": 144,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "skips": [],
+  "candidateHashes": {
+    "Content/Data/threebody-hero-next.json": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe",
+    "Tools/HeroNext/build_hero_next.py": "d4a692896899d61cff97da7257ce637fc9610f6569b949c3bf07cb708f043ae0",
+    "Tools/HeroNext/verify_hero_next.py": "3c4136d21449c902ef784d401aaf5b047ffda66d7264476152f77749d6524f20",
+    "Tools/HeroNext/review_hero_next.py": "4224f2a2e1c559008663afa1ec12ca894c0bb431743f832722f79155126583f6",
+    "Tools/HeroArmFix/uasset_evidence.py": "bda7b0531c900497e4be671b4e5a62b9086d327eca02d48122b80e939c875f82",
+    "Tools/HeroArmFix/install_hero_armfix.py": "891103bee7b11c9d133d94b433bcca049e9ad86d05d8c35ed79fb33d437e0f26",
+    "Tools/HeroArmFix/verify_hero_armfix.py": "e6a2439ddb6b05cbc4d1a1ec3ae30f5bb3b0821b2171f1e777e5c77282f2b80a"
+  },
+  "baselineHashes": {
+    "Content/Data/threebody-hero-next.json": "d8662c7d866ea4497e100e5bae3a959a210727b2cffdb04c8b85ddf0eb1d5d42",
+    "Tools/HeroNext/build_hero_next.py": "f5808145bf2e71a3aad9d1ce26a90d4c911936a37f1d4c3648aa29a149a581c3",
+    "Tools/HeroNext/verify_hero_next.py": "fd918feca99803ead1a67c945cb625862e19c13af812edf6a1be0650d617a24b",
+    "Tools/HeroNext/review_hero_next.py": "88f16b90b819127d056f3314765a21c06f25fba286199d1a305501eca176032c"
+  },
+  "sourceControlHashes": {
+    "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+    "Source/ThreeBody/ThreeBodyHeroAppearance.cpp": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122",
+    "Source/ThreeBody/ThreeBodyHeroAppearance.h": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c",
+    "Source/ThreeBody/ThreeBodyCharacter.cpp": "d9a0a6463bff4dad45b16052d3f2dca96a310b13758e5d9524dfd0464a947f4d",
+    "Source/ThreeBody/ThreeBodyCharacter.h": "41b0cb43ba270f2edbd55bc5ebe01aed3fa9e27f3c5008e36694a628fb5c4d34"
+  },
+  "assetEvidence": {
+    "sk_guard_slots": [
+      [
+        0,
+        "MI_Guard_Skirt",
+        "M_skirt8"
+      ],
+      [
+        1,
+        "M_Transparent",
+        "M_skirt_004"
+      ],
+      [
+        2,
+        "MI_Guard_Pants",
+        "M_pants10"
+      ],
+      [
+        3,
+        "MI_Guard_Clo",
+        "M_clo10"
+      ],
+      [
+        4,
+        "MI_Guard_Weapon",
+        "M_weapon10"
+      ],
+      [
+        5,
+        "MI_Guard_Misc",
+        "M_misc10"
+      ]
+    ],
+    "sk_guard_lod_material_map": [],
+    "mi_guard_head_textures": {
+      "Basecolor Baked": "T_Guard_Head_B",
+      "SRMF Baked": "T_Guard_Head_SRMF",
+      "Normal Baked": "T_Guard_Head_N",
+      "Scatter Baked": "T_Guard_Head_Scatter",
+      "Basecolor Animated Delta cm1": 0,
+      "Basecolor Animated Delta cm2": 0,
+      "Basecolor Animated Delta cm3": 0,
+      "Normal Animated Delta wm1": 0,
+      "Normal Animated Delta wm2": 0,
+      "Normal Animated Delta wm3": 0,
+      "Micro Skin Details Mask": 0
+    },
+    "mi_guard_head_scalars": {
+      "Roughness Global Multiply Post-Bake": 1.0,
+      "Micro Skin Tiling": 44.0,
+      "Micro Skin Cavity Specular Multiply": 0.6,
+      "Micro Skin Normal Strength": 0.7,
+      "Micro MaskA Strength": 0.0,
+      "Micro MaskC Strength": 0.0
+    },
+    "mi_guard_hair": {
+      "Color": [
+        0.012286,
+        0.006995,
+        0.004025,
+        1.0
+      ],
+      "scalars": {
+        "colorn": 0.01,
+        "RoughnessN": 0.541
+      }
+    },
+    "mi_guard_eyelashes": {
+      "scalars": {
+        "HairMelanin": 0.3,
+        "Roughness": 0.25
+      },
+      "textures": {
+        "Texture": "T_Guard_Eyelash"
+      }
+    },
+    "skin_global_adjustments": {
+      "Basecolor Global Hue Post-Bake": {
+        "class": "MaterialExpressionScalarParameter",
+        "default_value_present": false,
+        "default_value": null
+      },
+      "Basecolor Global Saturation Post-Bake": {
+        "class": "MaterialExpressionScalarParameter",
+        "default_value_present": false,
+        "default_value": null
+      },
+      "Basecolor Global Value Post-Bake": {
+        "class": "MaterialExpressionScalarParameter",
+        "default_value_present": true,
+        "default_value": 1.0
+      },
+      "Use Global Adjustments Post-Bake": {
+        "class": "MaterialExpressionStaticSwitchParameter",
+        "default_value_present": true,
+        "default_value": true
+      }
+    },
+    "old_config_vs_asset": {
+      "head_saturation": 0.95,
+      "hair_color_ratios": [
+        4.07,
+        5.147,
+        6.708
+      ],
+      "hair_roughness_old": 0.38,
+      "hair_roughness_asset": 0.541,
+      "eyelash_melanin_old": 0.9,
+      "eyelash_melanin_asset": 0.3
+    }
+  },
+  "savedReviewEvidence": {
+    "summary": "Saved\\ResidentReview\\hero_next_20261222_061640\\summary.json",
+    "body_materials": [
+      "/Engine/Maps/UEDPIE_0_Entry.Entry:PersistentLevel.ThreeBodyCharacter_0.ThreeBodyHeroAppearance_0.MID_MI_Guard_Skirt_0",
+      "/Game/Guard/Materials/M_Transparent.M_Transparent",
+      "/Engine/Maps/UEDPIE_0_Entry.Entry:PersistentLevel.ThreeBodyCharacter_0.ThreeBodyHeroAppearance_0.MID_MI_Guard_Pants_0",
+      "/Engine/Maps/UEDPIE_0_Entry.Entry:PersistentLevel.ThreeBodyCharacter_0.ThreeBodyHeroAppearance_0.MID_MI_Guard_Clo_0",
+      "/Game/Guard/Materials/MI_Guard_Weapon.MI_Guard_Weapon",
+      "/Engine/Maps/UEDPIE_0_Entry.Entry:PersistentLevel.ThreeBodyCharacter_0.ThreeBodyHeroAppearance_0.MID_MI_Guard_Misc_0"
+    ],
+    "body_classes": [
+      "MaterialInstanceDynamic",
+      "Material",
+      "MaterialInstanceDynamic",
+      "MaterialInstanceDynamic",
+      "MaterialInstanceConstant",
+      "MaterialInstanceDynamic"
+    ],
+    "head_materials": [
+      "/Game/Guard/Materials/MI_Guard_Teeth.MI_Guard_Teeth",
+      "/Game/Guard/Materials/MI_Guard_EyeR_Baked.MI_Guard_EyeR_Baked",
+      "/Game/Guard/Materials/MI_eye_lacrimal_fluid_unified.MI_eye_lacrimal_fluid_unified",
+      "/Game/Guard/Materials/MI_eye_occlusion_unified.MI_eye_occlusion_unified",
+      "/Engine/Maps/UEDPIE_0_Entry.Entry:PersistentLevel.ThreeBodyCharacter_0.ThreeBodyHeroAppearance_0.MID_MI_Guard_Face_Eyelashes_0",
+      "/Engine/Maps/UEDPIE_0_Entry.Entry:PersistentLevel.ThreeBodyCharacter_0.ThreeBodyHeroAppearance_0.MID_MI_Guard_Head_0"
+    ],
+    "groom0_materials": [
+      "/Engine/Maps/UEDPIE_0_Entry.Entry:PersistentLevel.ThreeBodyCharacter_0.ThreeBodyHeroAppearance_0.MID_MI_Guard_Hair_0"
+    ],
+    "result": "FAIL",
+    "passed": 37,
+    "failed": 6,
+    "failed_checks": [
+      "Traveler variant mounted (Head/Hair material overrides + hidden Weapon + fade tint logs)",
+      "Head morph setup resolved=8/8",
+      "Calibration and async load logs present",
+      "Native single-node source animation active",
+      "Jump/fall/land states logged",
+      "Expression blink morph evidence logged"
+    ],
+    "armCheck": {
+      "hands_dist_cm": 62.79,
+      "hand_avg_z_minus_head_z_cm": -74.76,
+      "head_height_above_feet_cm": 160.69
+    }
+  },
+  "simulatedSetup": {
+    "body_mid_overrides": 0,
+    "hidden_slots_showMaterialSection_calls": 0,
+    "head_mid_overrides": 0,
+    "hair_mid_overrides": 0
+  },
+  "runtimeRtBytes": {
+    "baseline": 18350080,
+    "candidate": 1572864,
+    "saved": 16777216
+  },
+  "notExecutedInThisPhase": [
+    "UE editor / Live Coding / PIE / screenshot capture",
+    "UBT/UAT compilation (no C++/header/.uproject change)",
+    "git commit/clean or UE process operations"
+  ]
+}

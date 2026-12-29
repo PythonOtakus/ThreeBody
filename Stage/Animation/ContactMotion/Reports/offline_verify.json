@@ -1,0 +1,737 @@
+{
+ "schema": 1,
+ "kind": "contact_motion_offline_verify",
+ "generated_at": "2026-12-22T20:07:32",
+ "ok": true,
+ "passed": 136,
+ "total": 136,
+ "errors": [],
+ "checks": [
+  {
+   "name": "required_files_exist",
+   "pass": true,
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "name": "py_syntax:RebuildGuard/build_step2_bs_v2_mmidle.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:RebuildGuard/build_step3_abp_v2_mmidle.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:RebuildGuard/make_plan_mmidle.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:Tools/analyze_evidence.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:Tools/apply_patch.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:Tools/extract_official_bundle.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:Tools/make_patches.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:Tools/rollback_drill.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:Tools/ue_contact_motion_assets.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:Tools/verify_contact_motion_pie.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:Tools/verify_no_idle_regression.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "py_syntax:Tools/verify_static.py",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Baseline/control_hashes.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Data/asset_plan.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Data/bundle_index.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Data/bundles/CM_M_Neutral_Crouch_Idle_Loop.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Data/bundles/MSR_M_Neutral_Crouch_Loop_F.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Data/bundles/MSR_M_Relaxed_Transition_Crouch_to_Stand.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Data/bundles/MSR_M_Relaxed_Transition_Stand_to_Crouch.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Patches/expected/runtime_tuning.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Patches/expected/threebody-hero-next.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Patches/rollback_manifest.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:RebuildGuard/asset_plan.MM_Idle.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Reports/bundle_verify.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Reports/idle_regression_check.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Reports/offline_verify.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Reports/patch_dry-run.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Reports/rollback_rehearsal.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Reports/root_cause_evidence.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Reports/selection_metrics.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Work/rollback_rehearsal/backup/Content/Data/threebody-hero-next.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Work/rollback_rehearsal/backup/ledger.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Work/rollback_rehearsal/backup/rollback_report.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Work/rollback_rehearsal/backup/Saved/GaitStudio/runtime_tuning.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Work/rollback_rehearsal/repo/Content/Data/threebody-hero-next.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "json_parse:Work/rollback_rehearsal/repo/Saved/GaitStudio/runtime_tuning.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "bundle_index_ok",
+   "pass": true,
+   "detail": {
+    "n": 4
+   }
+  },
+  {
+   "name": "bundle_sha:Crouch_Loop_F",
+   "pass": true,
+   "detail": "Data/bundles/MSR_M_Neutral_Crouch_Loop_F.json"
+  },
+  {
+   "name": "bundle_output_name:Crouch_Loop_F",
+   "pass": true,
+   "detail": "CM_M_Neutral_Crouch_Loop_F"
+  },
+  {
+   "name": "bundle_root_policy:Crouch_Loop_F",
+   "pass": true,
+   "detail": "remove_root_zero_lock"
+  },
+  {
+   "name": "bundle_sha:Stand_to_Crouch",
+   "pass": true,
+   "detail": "Data/bundles/MSR_M_Relaxed_Transition_Stand_to_Crouch.json"
+  },
+  {
+   "name": "bundle_output_name:Stand_to_Crouch",
+   "pass": true,
+   "detail": "CM_M_Relaxed_Transition_Stand_to_Crouch"
+  },
+  {
+   "name": "bundle_root_policy:Stand_to_Crouch",
+   "pass": true,
+   "detail": "remove_root_zero_lock"
+  },
+  {
+   "name": "bundle_sha:Crouch_to_Stand",
+   "pass": true,
+   "detail": "Data/bundles/MSR_M_Relaxed_Transition_Crouch_to_Stand.json"
+  },
+  {
+   "name": "bundle_output_name:Crouch_to_Stand",
+   "pass": true,
+   "detail": "CM_M_Relaxed_Transition_Crouch_to_Stand"
+  },
+  {
+   "name": "bundle_root_policy:Crouch_to_Stand",
+   "pass": true,
+   "detail": "remove_root_zero_lock"
+  },
+  {
+   "name": "bundle_sha:CM_Crouch_Idle_Loop",
+   "pass": true,
+   "detail": "Data/bundles/CM_M_Neutral_Crouch_Idle_Loop.json"
+  },
+  {
+   "name": "bundle_output_name:CM_Crouch_Idle_Loop",
+   "pass": true,
+   "detail": "CM_M_Neutral_Crouch_Idle_Loop"
+  },
+  {
+   "name": "bundle_root_policy:CM_Crouch_Idle_Loop",
+   "pass": true,
+   "detail": "remove_root_zero_lock"
+  },
+  {
+   "name": "bundle_verify_report_ok",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "plan_pass",
+   "pass": true,
+   "detail": "CONTACT_MOTION"
+  },
+  {
+   "name": "plan_guard_root",
+   "pass": true,
+   "detail": "/Game/Guard/ContactMotion/"
+  },
+  {
+   "name": "plan_guarded:source_root",
+   "pass": true,
+   "detail": "/Game/Guard/ContactMotion/_Src"
+  },
+  {
+   "name": "plan_guarded:output_root",
+   "pass": true,
+   "detail": "/Game/Guard/ContactMotion/Anims"
+  },
+  {
+   "name": "plan_guarded:rig_root",
+   "pass": true,
+   "detail": "/Game/Guard/ContactMotion/Rigs"
+  },
+  {
+   "name": "plan_guarded:abp_root",
+   "pass": true,
+   "detail": "/Game/Guard/ContactMotion/Blueprints"
+  },
+  {
+   "name": "plan_keep_ops",
+   "pass": true,
+   "detail": [
+    "Pelvis Motion",
+    "Retarget FK Chains",
+    "Remap Curves"
+   ]
+  },
+  {
+   "name": "plan_ik_root_pin",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "plan_clip_matches_index:Crouch_Loop_F",
+   "pass": true,
+   "detail": "Data/bundles/MSR_M_Neutral_Crouch_Loop_F.json"
+  },
+  {
+   "name": "plan_clip_matches_index:Stand_to_Crouch",
+   "pass": true,
+   "detail": "Data/bundles/MSR_M_Relaxed_Transition_Stand_to_Crouch.json"
+  },
+  {
+   "name": "plan_clip_matches_index:Crouch_to_Stand",
+   "pass": true,
+   "detail": "Data/bundles/MSR_M_Relaxed_Transition_Crouch_to_Stand.json"
+  },
+  {
+   "name": "plan_clip_matches_index:CM_Crouch_Idle_Loop",
+   "pass": true,
+   "detail": "Data/bundles/CM_M_Neutral_Crouch_Idle_Loop.json"
+  },
+  {
+   "name": "patch_allowed_target:Source/ThreeBody/ThreeBodyHeroGait.inl",
+   "pass": true,
+   "detail": "Source/ThreeBody/ThreeBodyHeroGait.inl"
+  },
+  {
+   "name": "patch_pre_hash:Source/ThreeBody/ThreeBodyHeroGait.inl",
+   "pass": true,
+   "detail": "1051f714fc129e6b12f0203f8b346af52a92a615ef82f34c7960d3a25ba4d1c6"
+  },
+  {
+   "name": "patch_post_hash:Source/ThreeBody/ThreeBodyHeroGait.inl",
+   "pass": true,
+   "detail": "f4df7ee07171c0b78ff09783500b5e7fcca58bdbb29a88b65e2a003c03380a91"
+  },
+  {
+   "name": "patch_file_hash:Source/ThreeBody/ThreeBodyHeroGait.inl",
+   "pass": true,
+   "detail": "Patches/01_threebody_hero_gait_contact_motion.patch"
+  },
+  {
+   "name": "git_apply_check:Patches/01_threebody_hero_gait_contact_motion.patch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "patch_allowed_target:Content/Data/threebody-hero-next.json",
+   "pass": true,
+   "detail": "Content/Data/threebody-hero-next.json"
+  },
+  {
+   "name": "patch_pre_hash:Content/Data/threebody-hero-next.json",
+   "pass": true,
+   "detail": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114"
+  },
+  {
+   "name": "patch_post_hash:Content/Data/threebody-hero-next.json",
+   "pass": true,
+   "detail": "4fe2003911090b29cd0affd896a178a0e30d947625f346ec02e887d3de6076df"
+  },
+  {
+   "name": "patch_file_hash:Content/Data/threebody-hero-next.json",
+   "pass": true,
+   "detail": "Patches/02_threebody_hero_next_abp_contact_motion.patch"
+  },
+  {
+   "name": "git_apply_check:Patches/02_threebody_hero_next_abp_contact_motion.patch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "patch_allowed_target:Saved/GaitStudio/runtime_tuning.json",
+   "pass": true,
+   "detail": "Saved/GaitStudio/runtime_tuning.json"
+  },
+  {
+   "name": "patch_pre_hash:Saved/GaitStudio/runtime_tuning.json",
+   "pass": true,
+   "detail": "bcb6a256b4fde1dee78d89c5ad7fe96d9010ed919ded353e6be13532b4c9ecca"
+  },
+  {
+   "name": "patch_post_hash:Saved/GaitStudio/runtime_tuning.json",
+   "pass": true,
+   "detail": "161df94d3cdff0e3315a2a9baeb50784d36d4310575d35ce8ba1dfd44296fe48"
+  },
+  {
+   "name": "patch_file_hash:Saved/GaitStudio/runtime_tuning.json",
+   "pass": true,
+   "detail": "Patches/03_runtime_tuning_contact_motion.patch"
+  },
+  {
+   "name": "git_apply_check:Patches/03_runtime_tuning_contact_motion.patch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "expected_cfg_abp_class",
+   "pass": true,
+   "detail": "/Game/Guard/ContactMotion/Blueprints/ABP_Guard_ContactMotion.ABP_Guard_ContactMotion_C"
+  },
+  {
+   "name": "expected_cfg_abp_asset",
+   "pass": true,
+   "detail": "/Game/Guard/ContactMotion/Blueprints/ABP_Guard_ContactMotion.ABP_Guard_ContactMotion"
+  },
+  {
+   "name": "expected_cfg_idle_mm_idle",
+   "pass": true,
+   "detail": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle"
+  },
+  {
+   "name": "expected_tune_idle_metadata",
+   "pass": true,
+   "detail": "MM_Idle"
+  },
+  {
+   "name": "expected_tune_crouch_clips",
+   "pass": true,
+   "detail": {
+    "source_abp_asset": "/Game/Guard/GaitStudio/ABP_GuardGaitSource",
+    "source_abp_class": "/Game/Guard/GaitStudio/ABP_GuardGaitSource.ABP_GuardGaitSource_C",
+    "blendspace": "/Game/Guard/GaitStudio/BS_GuardGaitStand",
+    "idle_clip": "MM_Idle",
+    "fall_clip": "M_Relaxed_Jump_Loop_Fall",
+    "crouch_idle_clip": "CM_M_Neutral_Crouch_Idle_Loop",
+    "crouch_idle_fallback_clip": "MT_M_Neutral_Crouch_Idle_Break_v04",
+    "crouch_walk_clip": "CM_M_Neutral_Crouch_Loop_F",
+    "jump_clip": null,
+    "land_clip": null
+   }
+  },
+  {
+   "name": "expected_tune_natural_speed",
+   "pass": true,
+   "detail": 254.25
+  },
+  {
+   "name": "expected_tune_blends",
+   "pass": true,
+   "detail": {
+    "walk_enter_speed_cm_s": 85.0,
+    "walk_exit_speed_cm_s": 55.0,
+    "switch_debounce_sec": 0.06,
+    "walk_natural_speed_cm_s": 254.25,
+    "walk_play_rate_min": 0.65,
+    "walk_play_rate_max": 1.35,
+    "blend_in_sec": 0.34,
+    "blend_out_sec": 0.36,
+    "transition_blend_in_sec": 0.22,
+    "transition_blend_out_sec": 0.22,
+    "natural_speed_source": "pre_root_speed_avg_cm_s * SK_Guard/SK_UEFN pelvis ref ratio (225.0 * 105.23/93.119 = 254.25)"
+   }
+  },
+  {
+   "name": "expected_tune_transition_blends",
+   "pass": true,
+   "detail": 0.22
+  },
+  {
+   "name": "gait_braces_balanced",
+   "pass": true,
+   "detail": {
+    "braces": [
+     112,
+     112
+    ],
+    "parens": [
+     460,
+     460
+    ]
+   }
+  },
+  {
+   "name": "gait_has:GaitContactMotionObjectPath",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_has:CM_M_Neutral_Crouch_Idle_Loop",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_has:CM_M_Neutral_Crouch_Loop_F",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_has:CM_M_Relaxed_Transition_Stand_to_Crouch",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_has:CM_M_Relaxed_Transition_Crouch_to_Stand",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_has:CrouchEntering",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_has:CrouchExiting",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_has:bPrevCrouched",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_has:CrouchSwitchDebounce",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_has:crouch_enter",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_has:crouch_exit",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_no_reflection_or_worldz:UCLASS",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_no_reflection_or_worldz:USTRUCT",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_no_reflection_or_worldz:UPROPERTY",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_no_reflection_or_worldz:UFUNCTION",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_no_reflection_or_worldz:GENERATED_BODY",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_no_reflection_or_worldz:SetActorLocation",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_no_reflection_or_worldz:SetRelativeLocation",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "gait_only_one_include_new_roles",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "hemdynamics_anchor_include_present",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "guardpass_not_in_patch_targets",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "character_not_in_patch_targets",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "open_editor_not_in_patch_targets",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_no_subprocess",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_no_start_pie",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_modes",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_guard_root",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_forbids_original_anim",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_official_apis",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_pin_root_behavior",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_clean_retargeter_ops",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_no_formal_text_patch",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_write_guard",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "ue_tool_no_formal_direct_write",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "pie_uses_resident_mcp",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "pie_uses_apply_input",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "pie_never_starts_stops_pie",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "pie_checks_paths",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "pie_checks_low_door",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "pie_checks_penetration",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "idle_regression_report_ok",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "rollback_rehearsal_ok",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "evidence_crouch_calf_penetration",
+   "pass": true,
+   "detail": {
+    "pelvis": 22.886,
+    "calf_r_min": -7.755
+   }
+  },
+  {
+   "name": "evidence_ik_root_free",
+   "pass": true,
+   "detail": "EPBIKRootBehavior::Free"
+  },
+  {
+   "name": "evidence_ik_manny_free",
+   "pass": true,
+   "detail": "EPBIKRootBehavior::Free"
+  },
+  {
+   "name": "evidence_rtg_runik_enabled",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "selection_4_selected",
+   "pass": true,
+   "detail": 4
+  },
+  {
+   "name": "selection_rejects_preserve_root_stop",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "control_hashes_unchanged",
+   "pass": true,
+   "detail": {
+    "changed": [],
+    "missing": []
+   }
+  }
+ ]
+}

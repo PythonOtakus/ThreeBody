@@ -1,0 +1,193 @@
+{
+ "schema": 1,
+ "kind": "msr_run_direction_audit",
+ "generated_at": "2026-12-22T19:07:15",
+ "method": "Offline decode of official source + existing retarget outputs (both validated against resident UE evidence). Yaw means are over all frames using quaternion->UE Rotator yaw for pelvis and upperarm_l-upperarm_r shoulder-facing vector for torso (unwrapped).",
+ "sources": {
+  "official_FL": {
+   "keys": 88,
+   "travel_yaw_deg": 45.0,
+   "root_yaw_mean_deg": 0.0,
+   "root_yaw_first_last_deg": [
+    0.0,
+    0.0
+   ],
+   "pelvis_local_yaw_mean_deg": 43.333,
+   "pelvis_local_yaw_first_last_deg": [
+    48.383,
+    48.427
+   ],
+   "shoulder_inplace_yaw_mean_deg": 50.595,
+   "shoulder_inplace_yaw_first_last_deg": [
+    35.27,
+    35.256
+   ]
+  },
+  "official_FR": {
+   "keys": 88,
+   "travel_yaw_deg": 135.0,
+   "root_yaw_mean_deg": 0.0,
+   "root_yaw_first_last_deg": [
+    0.0,
+    0.0
+   ],
+   "pelvis_local_yaw_mean_deg": 133.333,
+   "pelvis_local_yaw_first_last_deg": [
+    138.383,
+    138.427
+   ],
+   "shoulder_inplace_yaw_mean_deg": 130.937,
+   "shoulder_inplace_yaw_first_last_deg": [
+    115.361,
+    115.347
+   ]
+  },
+  "official_F": {
+   "keys": 88,
+   "travel_yaw_deg": 90.0,
+   "root_yaw_mean_deg": 0.0,
+   "root_yaw_first_last_deg": [
+    0.0,
+    0.0
+   ],
+   "pelvis_local_yaw_mean_deg": 88.333,
+   "pelvis_local_yaw_first_last_deg": [
+    93.383,
+    93.427
+   ],
+   "shoulder_inplace_yaw_mean_deg": 85.937,
+   "shoulder_inplace_yaw_first_last_deg": [
+    70.361,
+    70.347
+   ]
+  },
+  "official_Neutral_F": {
+   "keys": 76,
+   "travel_yaw_deg": 90.0,
+   "root_yaw_mean_deg": 0.0,
+   "root_yaw_first_last_deg": [
+    0.0,
+    0.0
+   ],
+   "pelvis_local_yaw_mean_deg": 96.204,
+   "pelvis_local_yaw_first_last_deg": [
+    96.948,
+    96.948
+   ],
+   "shoulder_inplace_yaw_mean_deg": 89.803,
+   "shoulder_inplace_yaw_first_last_deg": [
+    70.967,
+    70.967
+   ]
+  }
+ },
+ "existing_outputs": {
+  "MT_FL": {
+   "keys": 88,
+   "travel_yaw_deg": null,
+   "root_yaw_mean_deg": 0.0,
+   "root_yaw_first_last_deg": [
+    0.0,
+    0.0
+   ],
+   "pelvis_local_yaw_mean_deg": 43.282,
+   "pelvis_local_yaw_first_last_deg": [
+    57.782,
+    52.989
+   ],
+   "shoulder_inplace_yaw_mean_deg": 50.549,
+   "shoulder_inplace_yaw_first_last_deg": [
+    35.196,
+    34.965
+   ]
+  },
+  "MT_FR": {
+   "keys": 88,
+   "travel_yaw_deg": null,
+   "root_yaw_mean_deg": 0.0,
+   "root_yaw_first_last_deg": [
+    0.0,
+    0.0
+   ],
+   "pelvis_local_yaw_mean_deg": 133.997,
+   "pelvis_local_yaw_first_last_deg": [
+    148.131,
+    143.306
+   ],
+   "shoulder_inplace_yaw_mean_deg": 130.794,
+   "shoulder_inplace_yaw_first_last_deg": [
+    114.961,
+    115.103
+   ]
+  },
+  "MT_F_derived_from_FL": {
+   "keys": 88,
+   "travel_yaw_deg": null,
+   "root_yaw_mean_deg": 0.0,
+   "root_yaw_first_last_deg": [
+    0.0,
+    0.0
+   ],
+   "pelvis_local_yaw_mean_deg": 43.831,
+   "pelvis_local_yaw_first_last_deg": [
+    57.883,
+    51.901
+   ],
+   "shoulder_inplace_yaw_mean_deg": 50.51,
+   "shoulder_inplace_yaw_first_last_deg": [
+    34.975,
+    35.036
+   ]
+  },
+  "MT_F_Alt_derived_from_FR": {
+   "keys": 88,
+   "travel_yaw_deg": null,
+   "root_yaw_mean_deg": 0.0,
+   "root_yaw_first_last_deg": [
+    0.0,
+    0.0
+   ],
+   "pelvis_local_yaw_mean_deg": 133.831,
+   "pelvis_local_yaw_first_last_deg": [
+    147.89,
+    141.894
+   ],
+   "shoulder_inplace_yaw_mean_deg": 130.92,
+   "shoulder_inplace_yaw_first_last_deg": [
+    115.198,
+    115.217
+   ]
+  }
+ },
+ "retarget_yaw_calibration_deg": {
+  "pelvis_FL": -0.051,
+  "pelvis_FR": 0.664,
+  "pelvis_mean": 0.307,
+  "shoulder_FL": -0.046,
+  "shoulder_FR": -0.143,
+  "shoulder_mean": -0.095
+ },
+ "expected_official_F_on_Manny_estimate": {
+  "pelvis_local_yaw_mean_deg": 88.639,
+  "shoulder_inplace_yaw_mean_deg": 85.843,
+  "note": "Estimate = official F source yaw + mean retarget yaw offset measured on loaded FL/FR pairs; not yet UE-validated because official F has not been retargeted in UE."
+ },
+ "bias_after_root_removed": {
+  "MT_F_vs_expected_official_F": {
+   "pelvis_yaw_bias_deg": -44.808,
+   "shoulder_facing_bias_deg": -35.333,
+   "matches_which_existing_output": "MT_FL (pose identical within 0.6 deg yaw; derived F after root removal keeps FL local body orientation)"
+  },
+  "MT_F_Alt_vs_expected_official_F": {
+   "pelvis_yaw_bias_deg": 45.191,
+   "shoulder_facing_bias_deg": 45.077,
+   "matches_which_existing_output": "MT_FR (derived F_Alt after root removal keeps FR local body orientation with opposite bias)"
+  },
+  "official_F_vs_FL_orientation_gain_source": {
+   "pelvis_local_yaw_mean_gain_deg": 45.0,
+   "shoulder_yaw_mean_gain_deg": 35.342,
+   "note": "Official F is not a rigid rotation of FL: torso/arms/head alignment differs slightly, in addition to +45 deg pelvis yaw."
+  }
+ },
+ "conclusion": "YES - the temporary derived MT_M_Relaxed_Run_Loop_F / _Alt have a real facing-vs-travel bias after root removal: each retains its FL/FR in-place local body orientation (~-44.5 deg / +45.6 deg pelvis yaw bias relative to true forward +Y). Root-only rotation cannot fix the in-place orientation. Rebuild official M_Relaxed_Run_Loop_F through DataController + existing RTG_UEFN_to_Manny; its source in-place shoulder yaw mean is 85.94 deg vs +Y travel yaw 90 deg (-4.06 deg natural torso counter-rotation) and pelvis local yaw mean 88.33 deg (-1.67 deg)."
+}

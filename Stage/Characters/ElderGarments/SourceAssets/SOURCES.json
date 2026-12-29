@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "note": "All inputs copied read-only from local disk; no external upload/download performed. CC0 sources are public-domain; project-owned base assets are used only inside the project deliverable.",
+  "sources": [
+    {
+      "id": "ambientCG Fabric028",
+      "category": "PBR fabric",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Fabric028",
+      "author": "ambientCG",
+      "files": [
+        {
+          "name": "Fabric028_1K-JPG_Color.jpg",
+          "source_path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-fabric028\\Fabric028_1K-JPG_Color.jpg",
+          "stage_path": "SourceAssets\\PBR\\Fabric028\\Fabric028_1K-JPG_Color.jpg",
+          "bytes": 1224169,
+          "sha256": "b7723690bba689eaa69a7b45032ecf154a5ff604b65f6e6c65346859646adca6"
+        },
+        {
+          "name": "Fabric028_1K-JPG_NormalGL.jpg",
+          "source_path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-fabric028\\Fabric028_1K-JPG_NormalGL.jpg",
+          "stage_path": "SourceAssets\\PBR\\Fabric028\\Fabric028_1K-JPG_NormalGL.jpg",
+          "bytes": 2075289,
+          "sha256": "171820bb341b0acb47dd5367ee263683e2ace380f0b72482e62808b2dfc83999"
+        },
+        {
+          "name": "Fabric028_1K-JPG_NormalDX.jpg",
+          "source_path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-fabric028\\Fabric028_1K-JPG_NormalDX.jpg",
+          "stage_path": "SourceAssets\\PBR\\Fabric028\\Fabric028_1K-JPG_NormalDX.jpg",
+          "bytes": 2030550,
+          "sha256": "e41f8fe0314dbe1b24a3228ca6f28802c353ab9e0b31d36cd761b66f740c6e68"
+        },
+        {
+          "name": "Fabric028_1K-JPG_Roughness.jpg",
+          "source_path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-fabric028\\Fabric028_1K-JPG_Roughness.jpg",
+          "stage_path": "SourceAssets\\PBR\\Fabric028\\Fabric028_1K-JPG_Roughness.jpg",
+          "bytes": 675761,
+          "sha256": "5f5e69352e2b4218df38bf317b7394a1f672e081da7a8a1aab17697412a2dde6"
+        },
+        {
+          "name": "Fabric028_1K-JPG_Displacement.jpg",
+          "source_path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-fabric028\\Fabric028_1K-JPG_Displacement.jpg",
+          "stage_path": "SourceAssets\\PBR\\Fabric028\\Fabric028_1K-JPG_Displacement.jpg",
+          "bytes": 783026,
+          "sha256": "ce393fd60dd12cc9c7dc92462858062350ed592d361d5b6dcefa9b7383c3c6d1"
+        }
+      ]
+    },
+    {
+      "id": "ambientCG Wood051",
+      "category": "PBR wood",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Wood051",
+      "author": "ambientCG",
+      "files": [
+        {
+          "name": "Wood051_1K-JPG_Color.jpg",
+          "source_path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-wood051\\Wood051_1K-JPG_Color.jpg",
+          "stage_path": "SourceAssets\\PBR\\Wood051\\Wood051_1K-JPG_Color.jpg",
+          "bytes": 871537,
+          "sha256": "f3c6c5456457e8d05c1fee4d2f186f41d0aea2b8a06859b69ce2934e11aa8798"
+        },
+        {
+          "name": "Wood051_1K-JPG_NormalGL.jpg",
+          "source_path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-wood051\\Wood051_1K-JPG_NormalGL.jpg",
+          "stage_path": "SourceAssets\\PBR\\Wood051\\Wood051_1K-JPG_NormalGL.jpg",
+          "bytes": 1583401,
+          "sha256": "9078dc50c43b55831ae322460fc96b62df68c7a148400bd7755ab2788fec1708"
+        },
+        {
+          "name": "Wood051_1K-JPG_NormalDX.jpg",
+          "source_path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-wood051\\Wood051_1K-JPG_NormalDX.jpg",
+          "stage_path": "SourceAssets\\PBR\\Wood051\\Wood051_1K-JPG_NormalDX.jpg",
+          "bytes": 1586919,
+          "sha256": "d7150fef4d516fecfb2e48eb956aa2c8e52dd40802910fb78c40674d8cd29f0e"
+        },
+        {
+          "name": "Wood051_1K-JPG_Roughness.jpg",
+          "source_path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-wood051\\Wood051_1K-JPG_Roughness.jpg",
+          "stage_path": "SourceAssets\\PBR\\Wood051\\Wood051_1K-JPG_Roughness.jpg",
+          "bytes": 680793,
+          "sha256": "b5736b940d721b49922cb14eebd52fd34f134b7ef99331ecf28565ce40358098"
+        },
+        {
+          "name": "Wood051_1K-JPG_Displacement.jpg",
+          "source_path": "E:\\Projects\\ASSETMCP\\assets\\realistic-materials-wood051\\Wood051_1K-JPG_Displacement.jpg",
+          "stage_path": "SourceAssets\\PBR\\Wood051\\Wood051_1K-JPG_Displacement.jpg",
+          "bytes": 604880,
+          "sha256": "a852d76befbdb66cf17f1b4a18663f4b1fb2c0de03929a4c74752a688e23ff10"
+        }
+      ]
+    },
+    {
+      "id": "Poly Haven hessian_230",
+      "category": "PBR fabric",
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/hessian_230",
+      "author": "colormass (Photography), Rico Cilliers (Processing)",
+      "files": [
+        {
+          "name": "hessian_230_diff_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\hessian_230\\hessian_230_diff_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\hessian_230\\hessian_230_diff_1k.jpg",
+          "bytes": 1062404,
+          "sha256": "ef9ac1a0129b6d0f44b6d5beb68db7be7a0adf11e09fe52fd2cdc9370b27d4ba"
+        },
+        {
+          "name": "hessian_230_nor_gl_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\hessian_230\\hessian_230_nor_gl_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\hessian_230\\hessian_230_nor_gl_1k.jpg",
+          "bytes": 1030521,
+          "sha256": "6d5a6d23c880dbaae98477ed33dbd5d7c0eeda910a39319aec2d0014892974aa"
+        },
+        {
+          "name": "hessian_230_arm_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\hessian_230\\hessian_230_arm_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\hessian_230\\hessian_230_arm_1k.jpg",
+          "bytes": 1139496,
+          "sha256": "963ba03b3583a9dcc3a10181a9042de63aec019ee1a8a89c8be77d33a2f6b691"
+        },
+        {
+          "name": "hessian_230_disp_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\hessian_230\\hessian_230_disp_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\hessian_230\\hessian_230_disp_1k.jpg",
+          "bytes": 720828,
+          "sha256": "11036badefd81c129f111ef49d3b393c0f0a297bd62053f850cbcf3706006a17"
+        }
+      ]
+    },
+    {
+      "id": "Poly Haven rough_linen",
+      "category": "PBR fabric",
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/rough_linen",
+      "author": "colormass (Photography), Rico Cilliers (Processing)",
+      "files": [
+        {
+          "name": "rough_linen_diff_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\rough_linen\\rough_linen_diff_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\rough_linen\\rough_linen_diff_1k.jpg",
+          "bytes": 835801,
+          "sha256": "04897d7611d7390ddf5b2c6f7273f448dfc48341fdbd1f4f207fa30b331d7f57"
+        },
+        {
+          "name": "rough_linen_nor_gl_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\rough_linen\\rough_linen_nor_gl_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\rough_linen\\rough_linen_nor_gl_1k.jpg",
+          "bytes": 916843,
+          "sha256": "e2402166d1a489f7414814e69e1836ab672aa24e30bec2d41fea356f81687e53"
+        },
+        {
+          "name": "rough_linen_arm_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\rough_linen\\rough_linen_arm_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\rough_linen\\rough_linen_arm_1k.jpg",
+          "bytes": 1191393,
+          "sha256": "e1ca6b51ed62834063253e08f8f2e23836aa00d72675b960ddd8e608d9f0c7e6"
+        },
+        {
+          "name": "rough_linen_disp_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\rough_linen\\rough_linen_disp_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\rough_linen\\rough_linen_disp_1k.jpg",
+          "bytes": 882066,
+          "sha256": "38b1cd43b45e5ef0c09df779787ef18a6bcf3c7665f78c7d698d755f5305ac65"
+        }
+      ]
+    },
+    {
+      "id": "Poly Haven brown_leather",
+      "category": "PBR leather",
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/brown_leather",
+      "author": "Rob Tuytel",
+      "files": [
+        {
+          "name": "brown_leather_diff_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\brown_leather\\brown_leather_diff_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\brown_leather\\brown_leather_diff_1k.jpg",
+          "bytes": 503348,
+          "sha256": "7e9e1d6566d1fd91d4ceb4966c4820361e85d53a7a828b6bab3b2a093a876cd1"
+        },
+        {
+          "name": "brown_leather_nor_gl_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\brown_leather\\brown_leather_nor_gl_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\brown_leather\\brown_leather_nor_gl_1k.jpg",
+          "bytes": 863280,
+          "sha256": "506a0b7650c2dea285e247f26ed2d0d6ec38fc10dd584359f0d203e9c082236d"
+        },
+        {
+          "name": "brown_leather_arm_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\brown_leather\\brown_leather_arm_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\brown_leather\\brown_leather_arm_1k.jpg",
+          "bytes": 436931,
+          "sha256": "8f40d242830b2c1310470abfaf2df15f52658d01c21d97dd96f0679589677de1"
+        },
+        {
+          "name": "brown_leather_disp_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\brown_leather\\brown_leather_disp_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\brown_leather\\brown_leather_disp_1k.jpg",
+          "bytes": 359644,
+          "sha256": "61851ee80242aecfafba907d7bc0ed954f6a9bd8e5ba9a870afa11490418d0dd"
+        }
+      ]
+    },
+    {
+      "id": "Poly Haven curly_teddy_natural",
+      "category": "PBR fur/wool",
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/curly_teddy_natural",
+      "author": "colormass (Photography), Rico Cilliers (Processing)",
+      "files": [
+        {
+          "name": "curly_teddy_natural_diff_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\curly_teddy_natural\\curly_teddy_natural_diff_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\curly_teddy_natural\\curly_teddy_natural_diff_1k.jpg",
+          "bytes": 673494,
+          "sha256": "3e524df3f6b35bfd87b71ed6a1e2d0c96797e55ec4c1a5b2f7c4332b635a1d79"
+        },
+        {
+          "name": "curly_teddy_natural_nor_gl_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\curly_teddy_natural\\curly_teddy_natural_nor_gl_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\curly_teddy_natural\\curly_teddy_natural_nor_gl_1k.jpg",
+          "bytes": 576152,
+          "sha256": "a6cea84bddf31c9d4643a25a09c3ec8fa8884e3c3e2d8ac291623e3f702159b8"
+        },
+        {
+          "name": "curly_teddy_natural_arm_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\curly_teddy_natural\\curly_teddy_natural_arm_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\curly_teddy_natural\\curly_teddy_natural_arm_1k.jpg",
+          "bytes": 1027248,
+          "sha256": "22dbdda2552ad143d93e34d83b38034fe5d48f7a20df1b2ac35802d61feedbb3"
+        },
+        {
+          "name": "curly_teddy_natural_disp_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\curly_teddy_natural\\curly_teddy_natural_disp_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\curly_teddy_natural\\curly_teddy_natural_disp_1k.jpg",
+          "bytes": 346134,
+          "sha256": "4019693d1f698891b4a1cf9501a1edb05f7c8ae37957e0c3803b93027373b6aa"
+        }
+      ]
+    },
+    {
+      "id": "Poly Haven green_metal_rust",
+      "category": "PBR patinated metal",
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/green_metal_rust",
+      "author": "Rob Tuytel",
+      "files": [
+        {
+          "name": "green_metal_rust_diff_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\green_metal_rust\\green_metal_rust_diff_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\green_metal_rust\\green_metal_rust_diff_1k.jpg",
+          "bytes": 212088,
+          "sha256": "4509ab0cb1cf6bf9b9f970450a41f83ebd9bff178006deae568ff34b404856fc"
+        },
+        {
+          "name": "green_metal_rust_nor_gl_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\green_metal_rust\\green_metal_rust_nor_gl_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\green_metal_rust\\green_metal_rust_nor_gl_1k.jpg",
+          "bytes": 121379,
+          "sha256": "8ecb28b0ea4026b740ce492e3f606f61a76bdce1f78cb2e29287bf9a56c54a80"
+        },
+        {
+          "name": "green_metal_rust_arm_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\green_metal_rust\\green_metal_rust_arm_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\green_metal_rust\\green_metal_rust_arm_1k.jpg",
+          "bytes": 108674,
+          "sha256": "c1a48da0c5bba8f490497bbedadf4cb21d5387de8b3d49988c065e4b16805434"
+        },
+        {
+          "name": "green_metal_rust_disp_1k.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Source\\PolyHaven\\green_metal_rust\\green_metal_rust_disp_1k.jpg",
+          "stage_path": "SourceAssets\\PBR\\green_metal_rust\\green_metal_rust_disp_1k.jpg",
+          "bytes": 355245,
+          "sha256": "8c75e78199967caeee3ec3e7343e7146d596f143436cbee9f24143d7337c2cf3"
+        }
+      ]
+    },
+    {
+      "id": "ambientCG Rope001",
+      "category": "PBR rope",
+      "license": "CC0 1.0",
+      "source_page": "https://ambientcg.com/a/Rope001",
+      "author": "ambientCG",
+      "files": [
+        {
+          "name": "Rope001_2K-JPG_Color.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\PendulumArt\\SourceAssets\\ambientCG\\Rope001\\Rope001_2K-JPG_Color.jpg",
+          "stage_path": "SourceAssets\\PBR\\Rope001\\Rope001_2K-JPG_Color.jpg",
+          "bytes": 2109415,
+          "sha256": "b3c6341dd0dbda13747fa4c652eb53a3774900368899b89bb1286475a13a4808"
+        },
+        {
+          "name": "Rope001_2K-JPG_NormalGL.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\PendulumArt\\SourceAssets\\ambientCG\\Rope001\\Rope001_2K-JPG_NormalGL.jpg",
+          "stage_path": "SourceAssets\\PBR\\Rope001\\Rope001_2K-JPG_NormalGL.jpg",
+          "bytes": 3494870,
+          "sha256": "af23f9a1753b2eba9720df538378b6817e7c32f213872043c1c7f1c629f75827"
+        },
+        {
+          "name": "Rope001_2K-JPG_NormalDX.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\PendulumArt\\SourceAssets\\ambientCG\\Rope001\\Rope001_2K-JPG_NormalDX.jpg",
+          "stage_path": "SourceAssets\\PBR\\Rope001\\Rope001_2K-JPG_NormalDX.jpg",
+          "bytes": 3540507,
+          "sha256": "a9c4ceef4ef13321ab2033f6716637cff7cc3e47b111a95cd6d792ba6af4fc3b"
+        },
+        {
+          "name": "Rope001_2K-JPG_Roughness.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\PendulumArt\\SourceAssets\\ambientCG\\Rope001\\Rope001_2K-JPG_Roughness.jpg",
+          "stage_path": "SourceAssets\\PBR\\Rope001\\Rope001_2K-JPG_Roughness.jpg",
+          "bytes": 901933,
+          "sha256": "73bfe960cf7210623b9c11fd8da1a090115dfa075d946d4bb3177de2cfb52cfb"
+        },
+        {
+          "name": "Rope001_2K-JPG_Displacement.jpg",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\PendulumArt\\SourceAssets\\ambientCG\\Rope001\\Rope001_2K-JPG_Displacement.jpg",
+          "stage_path": "SourceAssets\\PBR\\Rope001\\Rope001_2K-JPG_Displacement.jpg",
+          "bytes": 627327,
+          "sha256": "14243258e34bbb32e1db03bc798785543e1bc0f9d1c0f7ff37e7f45a728bd5b8"
+        }
+      ]
+    },
+    {
+      "id": "Chinese Ancient Guard (owned Fab asset)",
+      "category": "base clothing meshes + skeleton reference",
+      "license": "Project-owned Fab personal licence asset in /Game/Guard; used internally as base, not redistributed standalone",
+      "source_page": "https://www.fab.com/listings/5afb5897-282e-4e4f-97fc-bba3f14c2392",
+      "author": "ankagamestudio",
+      "files": [
+        {
+          "name": "SK_Guard.uasset",
+          "source_path": "E:\\Projects\\ThreeBody\\Content\\Guard\\Characters\\Guard\\SK_Guard.uasset",
+          "stage_path": "SourceAssets\\Base\\Guard\\SK_Guard.uasset",
+          "bytes": 24373274,
+          "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3"
+        },
+        {
+          "name": "SKEL_Guard.uasset",
+          "source_path": "E:\\Projects\\ThreeBody\\Content\\Guard\\Characters\\Guard\\SKEL_Guard.uasset",
+          "stage_path": "SourceAssets\\Base\\Guard\\SKEL_Guard.uasset",
+          "bytes": 53951,
+          "sha256": "d773b7d4b1347b3e70395e8c8b7d0d77261b9e6e567b0b06f43d1ac93e99762b"
+        }
+      ]
+    },
+    {
+      "id": "Stage/Wardrobe Bo_BronzeSword.glb (owned project asset)",
+      "category": "base short bronze sword mesh (heavily reworked/re-materialed)",
+      "license": "Owned project asset (Stage/Wardrobe); no external download",
+      "source_page": "local:Stage/Wardrobe/Assets/Export/Bo_BronzeSword.glb",
+      "author": "Project Stage/Wardrobe",
+      "files": [
+        {
+          "name": "Bo_BronzeSword.glb",
+          "source_path": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe\\Assets\\Export\\Bo_BronzeSword.glb",
+          "stage_path": "SourceAssets\\Base\\Wardrobe\\Bo_BronzeSword.glb",
+          "bytes": 2005868,
+          "sha256": "eb5238713e7de7d6e62e1cfd483cd2d365d877b1a5f05d49faa3a25655b12cab"
+        }
+      ]
+    },
+    {
+      "id": "Epic official MetaHuman DNA m_tal_nrw (proxy)",
+      "category": "official 342-bone male MetaHuman skeleton + body proxy",
+      "license": "Engine-installed Epic content; used internally for offline proxy/preview",
+      "source_page": "local:Engine/Plugins/MetaHuman/MetaHumanCharacter/Content/Optional/Body/FixedCompatibility/m_tal_nrw.dna",
+      "author": "Epic Games",
+      "files": [
+        {
+          "name": "m_tal_nrw.dna",
+          "source_path": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Body\\FixedCompatibility\\m_tal_nrw.dna",
+          "stage_path": "SourceAssets\\Base\\MetaHuman\\m_tal_nrw.dna",
+          "bytes": 6712277,
+          "sha256": "c1f11540e0bea3dce7048d41756b056c92d3461b8290b2a6a0e5f412bdf6e7dd"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,982 @@
+{
+  "schema": "palaceart_build_report_v1",
+  "coordinate_frame": {
+    "origin_runtime_m": [
+      661.5,
+      -151.9,
+      37.6
+    ],
+    "inward": [
+      0.2502433657646179,
+      -0.9681829810142517,
+      0.0
+    ],
+    "lateral": [
+      0.9681829810142517,
+      0.2502433657646179,
+      0.0
+    ],
+    "up": [
+      0,
+      0,
+      1
+    ],
+    "yaw_deg": -75.5080864183599,
+    "blender_numeric_equals_ue_local_numeric": true
+  },
+  "assets": {
+    "SM_Palace_BlackPyramid_LOD0": {
+      "lod": 0,
+      "tris": 135794,
+      "blocks": 8225,
+      "verts": 87660,
+      "materials": [
+        "Core",
+        "Basalt",
+        "Aged"
+      ],
+      "bounds_local_m": [
+        [
+          -0.8030067682266235,
+          -58.95805358886719,
+          -0.3560621738433838
+        ],
+        [
+          116.9300308227539,
+          58.97777557373047,
+          104.0
+        ]
+      ]
+    },
+    "SM_Palace_BlackPyramid_LOD1": {
+      "lod": 1,
+      "tris": 36718,
+      "blocks": 4776,
+      "verts": 29968,
+      "materials": [
+        "Core",
+        "Basalt",
+        "Aged"
+      ],
+      "bounds_local_m": [
+        [
+          -0.8030067682266235,
+          -58.9979133605957,
+          -0.3500000238418579
+        ],
+        [
+          116.94151306152344,
+          58.9979133605957,
+          104.0
+        ]
+      ]
+    },
+    "SM_Palace_BlackPyramid_LOD2": {
+      "lod": 2,
+      "tris": 17974,
+      "blocks": 2764,
+      "verts": 16032,
+      "materials": [
+        "Core",
+        "Basalt",
+        "Aged"
+      ],
+      "bounds_local_m": [
+        [
+          -0.9430067539215088,
+          -58.9979133605957,
+          -0.3500000238418579
+        ],
+        [
+          116.94151306152344,
+          58.9979133605957,
+          104.0
+        ]
+      ]
+    },
+    "SM_Palace_BlackPyramid_LOD3": {
+      "lod": 3,
+      "tris": 2026,
+      "blocks": 1013,
+      "verts": 4052,
+      "materials": [
+        "Core"
+      ],
+      "bounds_local_m": [
+        [
+          -0.9430067539215088,
+          -58.886600494384766,
+          -0.3499999940395355
+        ],
+        [
+          116.83019256591797,
+          58.886600494384766,
+          104.0
+        ]
+      ]
+    },
+    "SM_Palace_GateTunnel_LOD0": {
+      "lod": 0,
+      "tris": 50844,
+      "blocks": 511,
+      "verts": 26510,
+      "materials": [
+        "Floor",
+        "Aged",
+        "Basalt",
+        "Core",
+        "Tunnel",
+        "Bronze"
+      ],
+      "bounds_local_m": [
+        [
+          -6.447422027587891,
+          -6.950637340545654,
+          -0.3606421947479248
+        ],
+        [
+          46.3,
+          6.953948020935059,
+          6.851626396179199
+        ]
+      ]
+    },
+    "SM_Palace_GateTunnel_LOD1": {
+      "lod": 1,
+      "tris": 12316,
+      "blocks": 221,
+      "verts": 6600,
+      "materials": [
+        "Floor",
+        "Aged",
+        "Basalt",
+        "Core",
+        "Tunnel",
+        "Bronze"
+      ],
+      "bounds_local_m": [
+        [
+          -6.449974060058594,
+          -6.956236839294434,
+          -0.4033472537994385
+        ],
+        [
+          46.3,
+          6.954521179199219,
+          6.856550693511963
+        ]
+      ]
+    },
+    "SM_Palace_GateTunnel_LOD2": {
+      "lod": 2,
+      "tris": 336,
+      "blocks": 28,
+      "verts": 224,
+      "materials": [
+        "Floor",
+        "Basalt",
+        "Aged",
+        "Core",
+        "Tunnel"
+      ],
+      "bounds_local_m": [
+        [
+          -6.45,
+          -6.95,
+          -0.35
+        ],
+        [
+          46.3,
+          6.95,
+          6.84
+        ]
+      ]
+    },
+    "SM_Palace_GateFlanks_LOD0": {
+      "lod": 0,
+      "tris": 111353,
+      "materials": [
+        "M_Scan_namaqualand_cliff_01",
+        "M_Scan_rock_face_01",
+        "M_Scan_rock_face_02",
+        "M_Scan_namaqualand_boulder_04",
+        "M_Scan_rock_09",
+        "M_Scan_rock_07"
+      ],
+      "bounds_local_m": [
+        [
+          -5.827227592468262,
+          -17.83481788635254,
+          -0.7479314804077148
+        ],
+        [
+          8.72549819946289,
+          20.091720581054688,
+          5.502827167510986
+        ]
+      ],
+      "placements": [
+        {
+          "asset": "namaqualand_cliff_01",
+          "pos": [
+            5.2,
+            14.6,
+            -0.55
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            -112.0
+          ],
+          "scale": [
+            1.22,
+            1.18,
+            1.22
+          ]
+        },
+        {
+          "asset": "rock_face_01",
+          "pos": [
+            4.6,
+            -13.6,
+            -0.5
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            118.0
+          ],
+          "scale": [
+            1.58,
+            1.55,
+            1.58
+          ]
+        },
+        {
+          "asset": "rock_face_02",
+          "pos": [
+            1.1,
+            10.6,
+            -0.45
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            -60.0
+          ],
+          "scale": [
+            1.28,
+            1.2,
+            1.28
+          ]
+        },
+        {
+          "asset": "namaqualand_boulder_04",
+          "pos": [
+            -1.8,
+            -8.6,
+            -0.48
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            132.0
+          ],
+          "scale": [
+            1.28,
+            1.28,
+            1.2
+          ]
+        },
+        {
+          "asset": "rock_face_02",
+          "pos": [
+            -0.9,
+            -10.2,
+            -0.48
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            64.0
+          ],
+          "scale": [
+            1.2,
+            1.12,
+            1.2
+          ]
+        },
+        {
+          "asset": "rock_face_02",
+          "pos": [
+            0.9,
+            7.3,
+            -0.58
+          ],
+          "rot_deg": [
+            0.0,
+            8.0,
+            -78.0
+          ],
+          "scale": [
+            1.32,
+            1.15,
+            1.32
+          ]
+        },
+        {
+          "asset": "namaqualand_boulder_04",
+          "pos": [
+            1.0,
+            -7.25,
+            -0.6
+          ],
+          "rot_deg": [
+            0.0,
+            -6.0,
+            88.0
+          ],
+          "scale": [
+            1.36,
+            1.3,
+            1.22
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            -3.6,
+            5.1,
+            -0.07
+          ],
+          "rot_deg": [
+            0,
+            0,
+            35.0
+          ],
+          "scale": [
+            2.7,
+            2.7,
+            2.7
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            -4.8,
+            -4.7,
+            -0.06
+          ],
+          "rot_deg": [
+            0,
+            0,
+            140.0
+          ],
+          "scale": [
+            2.3,
+            2.3,
+            2.3
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            -1.9,
+            6.0,
+            -0.09
+          ],
+          "rot_deg": [
+            0,
+            0,
+            250.0
+          ],
+          "scale": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            -5.7,
+            3.0,
+            -0.05
+          ],
+          "rot_deg": [
+            0,
+            0,
+            80.0
+          ],
+          "scale": [
+            1.8,
+            1.8,
+            1.8
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            0.8,
+            -5.5,
+            -0.08
+          ],
+          "rot_deg": [
+            0,
+            0,
+            300.0
+          ],
+          "scale": [
+            2.5,
+            2.5,
+            2.5
+          ]
+        },
+        {
+          "asset": "rock_07",
+          "pos": [
+            -3.9,
+            -5.8,
+            -0.11
+          ],
+          "rot_deg": [
+            0,
+            0,
+            190.0
+          ],
+          "scale": [
+            1.55,
+            1.55,
+            1.55
+          ]
+        },
+        {
+          "asset": "rock_07",
+          "pos": [
+            -0.7,
+            5.8,
+            -0.09
+          ],
+          "rot_deg": [
+            0,
+            0,
+            25.0
+          ],
+          "scale": [
+            1.35,
+            1.35,
+            1.35
+          ]
+        },
+        {
+          "asset": "rock_07",
+          "pos": [
+            -5.2,
+            -3.9,
+            -0.07
+          ],
+          "rot_deg": [
+            0,
+            0,
+            110.0
+          ],
+          "scale": [
+            1.25,
+            1.25,
+            1.25
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            1.25,
+            4.78,
+            -0.05
+          ],
+          "rot_deg": [
+            0,
+            0,
+            15.0
+          ],
+          "scale": [
+            2.1,
+            2.1,
+            2.1
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            0.45,
+            -4.86,
+            -0.06
+          ],
+          "rot_deg": [
+            0,
+            0,
+            205.0
+          ],
+          "scale": [
+            1.9,
+            1.9,
+            1.9
+          ]
+        },
+        {
+          "asset": "rock_07",
+          "pos": [
+            2.35,
+            5.35,
+            -0.19
+          ],
+          "rot_deg": [
+            0,
+            8,
+            330.0
+          ],
+          "scale": [
+            1.45,
+            1.45,
+            1.45
+          ]
+        },
+        {
+          "asset": "rock_07",
+          "pos": [
+            2.65,
+            -5.55,
+            -0.2
+          ],
+          "rot_deg": [
+            0,
+            -8,
+            70.0
+          ],
+          "scale": [
+            1.35,
+            1.35,
+            1.35
+          ]
+        }
+      ]
+    },
+    "SM_Palace_GateFlanks_LOD1": {
+      "lod": 1,
+      "tris": 41791,
+      "materials": [
+        "M_Scan_namaqualand_cliff_01",
+        "M_Scan_rock_face_01",
+        "M_Scan_rock_face_02",
+        "M_Scan_namaqualand_boulder_04",
+        "M_Scan_rock_09"
+      ],
+      "bounds_local_m": [
+        [
+          -5.8268938064575195,
+          -17.83481788635254,
+          -0.7479314804077148
+        ],
+        [
+          8.732434272766113,
+          20.091812133789062,
+          5.507694721221924
+        ]
+      ],
+      "placements": [
+        {
+          "asset": "namaqualand_cliff_01",
+          "pos": [
+            5.2,
+            14.6,
+            -0.55
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            -112.0
+          ],
+          "scale": [
+            1.22,
+            1.18,
+            1.22
+          ]
+        },
+        {
+          "asset": "rock_face_01",
+          "pos": [
+            4.6,
+            -13.6,
+            -0.5
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            118.0
+          ],
+          "scale": [
+            1.58,
+            1.55,
+            1.58
+          ]
+        },
+        {
+          "asset": "rock_face_02",
+          "pos": [
+            1.1,
+            10.6,
+            -0.45
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            -60.0
+          ],
+          "scale": [
+            1.28,
+            1.2,
+            1.28
+          ]
+        },
+        {
+          "asset": "namaqualand_boulder_04",
+          "pos": [
+            -1.8,
+            -8.6,
+            -0.48
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            132.0
+          ],
+          "scale": [
+            1.28,
+            1.28,
+            1.2
+          ]
+        },
+        {
+          "asset": "rock_face_02",
+          "pos": [
+            -0.9,
+            -10.2,
+            -0.48
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            64.0
+          ],
+          "scale": [
+            1.2,
+            1.12,
+            1.2
+          ]
+        },
+        {
+          "asset": "rock_face_02",
+          "pos": [
+            0.9,
+            7.3,
+            -0.58
+          ],
+          "rot_deg": [
+            0.0,
+            8.0,
+            -78.0
+          ],
+          "scale": [
+            1.32,
+            1.15,
+            1.32
+          ]
+        },
+        {
+          "asset": "namaqualand_boulder_04",
+          "pos": [
+            1.0,
+            -7.25,
+            -0.6
+          ],
+          "rot_deg": [
+            0.0,
+            -6.0,
+            88.0
+          ],
+          "scale": [
+            1.36,
+            1.3,
+            1.22
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            -3.6,
+            5.1,
+            -0.07
+          ],
+          "rot_deg": [
+            0,
+            0,
+            35.0
+          ],
+          "scale": [
+            2.7,
+            2.7,
+            2.7
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            -4.8,
+            -4.7,
+            -0.06
+          ],
+          "rot_deg": [
+            0,
+            0,
+            140.0
+          ],
+          "scale": [
+            2.3,
+            2.3,
+            2.3
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            -1.9,
+            6.0,
+            -0.09
+          ],
+          "rot_deg": [
+            0,
+            0,
+            250.0
+          ],
+          "scale": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "asset": "rock_09",
+          "pos": [
+            -5.7,
+            3.0,
+            -0.05
+          ],
+          "rot_deg": [
+            0,
+            0,
+            80.0
+          ],
+          "scale": [
+            1.8,
+            1.8,
+            1.8
+          ]
+        }
+      ]
+    },
+    "SM_Palace_GateFlanks_LOD2": {
+      "lod": 2,
+      "tris": 8443,
+      "materials": [
+        "M_Scan_namaqualand_cliff_01",
+        "M_Scan_rock_face_01",
+        "M_Scan_rock_face_02",
+        "M_Scan_namaqualand_boulder_04"
+      ],
+      "bounds_local_m": [
+        [
+          -3.191647529602051,
+          -17.840543746948242,
+          -0.5602648258209229
+        ],
+        [
+          8.732434272766113,
+          20.088380813598633,
+          5.481349945068359
+        ]
+      ],
+      "placements": [
+        {
+          "asset": "namaqualand_cliff_01",
+          "pos": [
+            5.2,
+            14.6,
+            -0.55
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            -112.0
+          ],
+          "scale": [
+            1.22,
+            1.18,
+            1.22
+          ]
+        },
+        {
+          "asset": "rock_face_01",
+          "pos": [
+            4.6,
+            -13.6,
+            -0.5
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            118.0
+          ],
+          "scale": [
+            1.58,
+            1.55,
+            1.58
+          ]
+        },
+        {
+          "asset": "rock_face_02",
+          "pos": [
+            1.1,
+            10.6,
+            -0.45
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            -60.0
+          ],
+          "scale": [
+            1.28,
+            1.2,
+            1.28
+          ]
+        },
+        {
+          "asset": "namaqualand_boulder_04",
+          "pos": [
+            -1.8,
+            -8.6,
+            -0.48
+          ],
+          "rot_deg": [
+            0.0,
+            0.0,
+            132.0
+          ],
+          "scale": [
+            1.28,
+            1.28,
+            1.2
+          ]
+        }
+      ]
+    }
+  },
+  "collision": {
+    "SM_Palace_GateTunnel_Col": {
+      "boxes": 17,
+      "tris": 204
+    },
+    "SM_Palace_BlackPyramid_Col": {
+      "tris": 228
+    }
+  },
+  "clearance_check": {
+    "pass": true,
+    "violations": [],
+    "violation_count": 0,
+    "boxes": {
+      "portal_clear_zone": [
+        0.02,
+        1.28,
+        -1.5,
+        1.5,
+        0.305,
+        1.975
+      ],
+      "tunnel_low_zone": [
+        1.4,
+        45.85,
+        -1.48,
+        1.48,
+        0.305,
+        2.08
+      ],
+      "tunnel_high_zone": [
+        1.4,
+        45.85,
+        -1.28,
+        1.28,
+        2.08,
+        2.6
+      ],
+      "end_junction_zone": [
+        45.9,
+        46.2,
+        -1.5,
+        1.5,
+        0.305,
+        2.62
+      ]
+    },
+    "definition": "AABBs of placed tunnel/gate blocks vs conservative walkable boxes; floor top z=0.300, portal clear 3.05 m x 1.68 m, tunnel inner clear >= 2.96 m wide to z=2.08 and 2.56 m wide above"
+  },
+  "exports": {
+    "SM_Palace_BlackPyramid_LOD0": {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD0.fbx",
+      "bytes": 3993804
+    },
+    "SM_Palace_GateTunnel_LOD0": {
+      "path": "Exports/SM_Palace_GateTunnel_LOD0.fbx",
+      "bytes": 1217276
+    },
+    "SM_Palace_GateFlanks_LOD0": {
+      "path": "Exports/SM_Palace_GateFlanks_LOD0.fbx",
+      "bytes": 3951548
+    },
+    "SM_Palace_BlackPyramid_LOD1": {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD1.fbx",
+      "bytes": 996300
+    },
+    "SM_Palace_GateTunnel_LOD1": {
+      "path": "Exports/SM_Palace_GateTunnel_LOD1.fbx",
+      "bytes": 356460
+    },
+    "SM_Palace_GateFlanks_LOD1": {
+      "path": "Exports/SM_Palace_GateFlanks_LOD1.fbx",
+      "bytes": 1558908
+    },
+    "SM_Palace_BlackPyramid_LOD2": {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD2.fbx",
+      "bytes": 492972
+    },
+    "SM_Palace_GateTunnel_LOD2": {
+      "path": "Exports/SM_Palace_GateTunnel_LOD2.fbx",
+      "bytes": 42236
+    },
+    "SM_Palace_GateFlanks_LOD2": {
+      "path": "Exports/SM_Palace_GateFlanks_LOD2.fbx",
+      "bytes": 381228
+    },
+    "SM_Palace_BlackPyramid_LOD3": {
+      "path": "Exports/SM_Palace_BlackPyramid_LOD3.fbx",
+      "bytes": 66876
+    },
+    "SM_Palace_GateTunnel_Col": {
+      "path": "Exports/Collision/SM_Palace_GateTunnel_Col.fbx",
+      "bytes": 28188
+    },
+    "SM_Palace_BlackPyramid_Col": {
+      "path": "Exports/Collision/SM_Palace_BlackPyramid_Col.fbx",
+      "bytes": 22748
+    }
+  }
+}

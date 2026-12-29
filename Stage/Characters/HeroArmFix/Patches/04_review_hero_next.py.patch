@@ -1,0 +1,89 @@
+diff --git a/Tools/HeroNext/review_hero_next.py b/Tools/HeroNext/review_hero_next.py
+index 80f34e0..b4f8a89 100644
+--- a/Tools/HeroNext/review_hero_next.py
++++ b/Tools/HeroNext/review_hero_next.py
+@@ -10,6 +10,10 @@ opens standalone windows, never edits Source/Config/Assets.
+ It automatically inspects player components/materials/grooms/pose and captures
+ front/back near/far + idle/walk/jog/jump/fall/land/crouch/pickup/interaction
+ plus G guard-preview switch screenshots, writing summary.json/frame_timings.json.
++
++HeroArmFix (2026-12-22): material checks updated to finished-Guard-material mode (Body/Head/Groom keep
++default /Game/Guard MIs, no hidden material section, no body/head/hair MID overrides); adds two sunlit
++front captures (05b/05c) next to existing screenshots.
+ """
+ from __future__ import annotations
+ 
+@@ -41,7 +45,8 @@ CFG_PATH = next((p for p in CFG_CANDIDATES if p.exists()), CFG_CANDIDATES[0])
+ CONFIG = json.loads(CFG_PATH.read_text(encoding="utf-8")) if CFG_PATH.exists() else {}
+ SHOT_NAMES = [
+     "01_idle_front_far", "02_idle_front_near", "03_idle_back_far", "04_idle_back_near",
+-    "05_idle_threequarter", "06_crouch", "07_jump_air", "07b_fall_air", "08_land", "09_walk", "10_jog_run",
++    "05_idle_threequarter", "05b_idle_front_near_lit", "05c_idle_threequarter_lit",
++    "06_crouch", "07_jump_air", "07b_fall_air", "08_land", "09_walk", "10_jog_run",
+     "11_pickup_wood", "12_interact_bow", "13_head_cover", "14_carry_scroll",
+     "15_guard_preview_G", "16_after_G_exit_hero",
+ ]
+@@ -119,6 +124,10 @@ def comp_info(comp, prefix):
+             "materials": [path_of(comp.get_material(i)) for i in range(comp.get_num_materials())],
+             "material_classes": [comp.get_material(i).get_class().get_name() if comp.get_material(i) else None for i in range(comp.get_num_materials())],
+         })
++        try:
++            out["shown_slots"] = [bool(comp.is_material_section_shown(i, 0)) for i in range(comp.get_num_materials())]
++        except Exception as exc:
++            out["shown_slots_err"] = str(exc)
+         try:
+             out["morph_weights"] = {n: round(float(comp.get_morph_target(n)), 4) for n in __MORPHS__}
+         except Exception as exc:
+@@ -569,13 +578,32 @@ class Probe:
+         self.check("Two Grooms visible, real assets+bindings attached to Head",
+                    all(g and g.get("visible") and g.get("groom_asset") and g.get("binding_asset") and g.get("parent") == self.prefix + "_Head" for g in (g0, g1)),
+                    [{"asset": g.get("groom_asset"), "binding": g.get("binding_asset"), "parent": g.get("parent"), "vis": g.get("visible")} for g in (g0, g1)])
+-        mid_count = sum(1 for c in (body.get("material_classes") or []) if c == "MaterialInstanceDynamic")
+-        self.check("Body garment slots use MaterialInstanceDynamic derived from real MI_Guard_*",
+-                   mid_count >= 4, {"midSlots": mid_count, "classes": body.get("material_classes")})
+-        self.check("Traveler variant mounted (Head/Hair material overrides + hidden Weapon + fade tint logs)",
+-                   "HERO_MAT target=Body slot=Guard_Clo" in logs and "HERO_HIDDEN_SLOT target=Body label=Weapon" in logs
+-                   and "HERO_MAT target=Head slot=Guard_Head" in logs and "HERO_MAT target=Hair" in logs,
+-                   {"tint": "HERO_TINT" in logs, "mat_lines": len([l for l in logs.splitlines() if "HERO_MAT" in l])})
++        body_mats = [str(m or "") for m in (body.get("materials") or [])]
++        head_mats = [str(m or "") for m in (head.get("materials") or [])]
++        expected_body = ("MI_Guard_Skirt", "M_Transparent", "MI_Guard_Pants", "MI_Guard_Clo", "MI_Guard_Weapon", "MI_Guard_Misc")
++        body_defaults = all(any(k in m for m in body_mats) for k in expected_body) \
++            and "MaterialInstanceDynamic" not in (body.get("material_classes") or [])
++        body_shown = body.get("shown_slots")
++        self.check("Body keeps all 6 finished Guard materials (no MID, no hidden slots; forearms/bracers visible)",
++                   body_defaults and bool(body_shown) and all(body_shown),
++                   {"materials": body_mats, "classes": body.get("material_classes"), "shownSlots": body_shown})
++        expected_head = ("MI_Guard_Head", "MI_Guard_Face_Eyelashes", "MI_Guard_Teeth", "MI_Guard_EyeR_Baked",
++                         "MI_eye_lacrimal_fluid_unified", "MI_eye_occlusion_unified")
++        self.check("Head keeps 6 finished Guard materials (no MID overrides; natural skin/eyelashes)",
++                   all(any(k in m for m in head_mats) for k in expected_head)
++                   and "MaterialInstanceDynamic" not in (head.get("material_classes") or []),
++                   {"materials": head_mats, "classes": head.get("material_classes")})
++        check_grooms = []
++        for g in (g0, g1):
++            gm = [str(m or "") for m in (g.get("materials") or [])]
++            check_grooms.append(bool(gm) and all("MI_Guard_Hair" in m for m in gm)
++                                and "MaterialInstanceDynamic" not in (g.get("material_classes") or []))
++        self.check("Grooms use finished MI_Guard_Hair (no MID hair color override)", all(check_grooms),
++                   [{"materials": g.get("materials"), "classes": g.get("material_classes")} for g in (g0, g1)])
++        legacy_material_logs = [ln for ln in logs.splitlines() if any(k in ln for k in
++                               ("HERO_HIDDEN_SLOT", "HERO_MAT target=Body", "HERO_MAT target=Head", "HERO_MAT target=Hair"))]
++        self.check("Finished-material mode active (no hidden slot / body / head / hair override logs)",
++                   not legacy_material_logs, legacy_material_logs[-3:])
+         self.check("Head-cover and carry accessories created (Cowl/Scroll)",
+                    bool(hub.get("Cowl")) and bool(hub.get("Scroll")) and hub.get("Cowl", {}).get("visible") is False and hub.get("Scroll", {}).get("visible") is False,
+                    {"cowl": bool(hub.get("Cowl")), "scroll": bool(hub.get("Scroll"))})
+@@ -638,6 +666,12 @@ class Probe:
+         # three-quarter
+         self.set_cam(yaw, yaw + 135.0, -6.0, mid, 52.0, 58.0, 0.5)
+         self.capture("05_idle_threequarter.png")
++        # HeroArmFix: sunlit front captures (same spot, hero faces -X toward sunlight) to verify
++        # skin/hair color + complete forearm/bracer geometry without backlight silhouette ambiguity.
++        self.set_cam(yaw + 180.0, yaw, -4.0, near, 42.0, 74.0, 0.5)
++        self.capture("05b_idle_front_near_lit.png")
++        self.set_cam(yaw + 180.0, yaw + 28.0, -4.0, 190.0, 40.0, 74.0, 0.5)
++        self.capture("05c_idle_threequarter_lit.png")
+ 
+         # ---------------- crouch ----------------
+         self.set_cam(yaw, yaw + 155.0, -5.0, mid, 55.0, 50.0, 0.4)

@@ -1,0 +1,186 @@
+{
+  "ok": true,
+  "utc": "2026-12-22T06:06:26Z",
+  "manifest_sha256": "027ae0916baef67faaee5c257c98ca609cd80017efa05e5c2720e42e51ac6da7",
+  "checks_total": 32,
+  "checks_passed": 32,
+  "errors": [],
+  "checks": [
+    {
+      "name": "manifest_exists",
+      "ok": true,
+      "detail": "E:\\Projects\\ThreeBody\\Stage\\MotionTransfer\\Selection\\manifest.json"
+    },
+    {
+      "name": "manifest_sha256_file_matches",
+      "ok": true,
+      "detail": "027ae0916baef67faaee5c257c98ca609cd80017efa05e5c2720e42e51ac6da7 vs 027ae0916baef67faaee5c257c98ca609cd80017efa05e5c2720e42e51ac6da7"
+    },
+    {
+      "name": "plan_clip_count_matches",
+      "ok": true,
+      "detail": "plan=42 manifest=42"
+    },
+    {
+      "name": "manifest_rels_match_plan",
+      "ok": true,
+      "detail": "source_rel set mismatch"
+    },
+    {
+      "name": "pilot_count_matches_plan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clips_source_staged_hashes_and_tiers",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "support_closure_complete",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "support_has_no_poseseach",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "staged_file_set_exact",
+      "ok": true,
+      "detail": "staged=57 expected=57"
+    },
+    {
+      "name": "no_forbidden_assets_staged",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "staged_total_bytes_matches",
+      "ok": true,
+      "detail": 82149021
+    },
+    {
+      "name": "project_target_assets_unchanged",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "mainline_baseline_files_unchanged",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "uproject_plugins_unchanged_no_new_plugin_required",
+      "ok": true,
+      "detail": [
+        "ProceduralMeshComponent",
+        "MetaHumanCharacter",
+        "UnrealSharp"
+      ]
+    },
+    {
+      "name": "install_dry_run_clean",
+      "ok": true,
+      "detail": {
+        "already_installed_files": 0,
+        "pilot_missing": 22,
+        "problems": []
+      }
+    },
+    {
+      "name": "ue_script_syntax_ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ue_script_no_process_or_editor_control",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "ue_script_default_mode_probe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ue_probe_is_read_only",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "ue_script_required_official_api_markers",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "ue_script_small_batch_fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ue_script_cleanup_and_rollback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "config_patch_tool_ok",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "config_patch_live_config_untouched",
+      "ok": true,
+      "detail": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe -> dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe"
+    },
+    {
+      "name": "config_patch_files_exist",
+      "ok": true,
+      "detail": "E:\\Projects\\ThreeBody\\Stage\\MotionTransfer\\Patches\\01_threebody-hero-next.motiontransfer.patch"
+    },
+    {
+      "name": "config_patch_six_slots_remapped",
+      "ok": true,
+      "detail": {
+        "idle": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Stand_Idle_Loop.MT_M_Relaxed_Stand_Idle_Loop",
+        "walk": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_F.MT_M_Relaxed_Walk_Loop_F",
+        "jog": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F.MT_M_Relaxed_Run_Loop_F",
+        "jump": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Start_Stand_Lfoot.MT_M_Relaxed_Jump_F_Start_Stand_Lfoot",
+        "fall": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall.MT_M_Relaxed_Jump_Loop_Fall",
+        "land": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot.MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot"
+      }
+    },
+    {
+      "name": "config_patch_git_apply_check",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "doc_present_README.md",
+      "ok": true,
+      "detail": "README.md"
+    },
+    {
+      "name": "doc_present_Docs/ANALYSIS.md",
+      "ok": true,
+      "detail": "Docs/ANALYSIS.md"
+    },
+    {
+      "name": "doc_present_Docs/RETARGET_PIPELINE.md",
+      "ok": true,
+      "detail": "Docs/RETARGET_PIPELINE.md"
+    },
+    {
+      "name": "doc_present_Docs/MERGE_RUNBOOK.md",
+      "ok": true,
+      "detail": "Docs/MERGE_RUNBOOK.md"
+    },
+    {
+      "name": "all_stage_json_valid",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "limits": "Offline only: no UE editor/MCP/PIE was started or touched; UE-side load, retarget quality, root lock and foot metrics remain unverified until the resident editor run."
+}

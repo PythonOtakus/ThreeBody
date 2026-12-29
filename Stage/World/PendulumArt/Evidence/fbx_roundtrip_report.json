@@ -1,0 +1,297 @@
+{
+  "note": "Re-import of exported FBX into a clean factory-startup Blender scene; bounds/tris/UV/materials.",
+  "assets": {
+    "SM_Pendulum_TowerA": {
+      "name": "SM_Pendulum_TowerA",
+      "verts": 15652,
+      "polys": 18228,
+      "tris": 30288,
+      "bounds_min": [
+        -1.8414,
+        -1.7851,
+        -0.0739
+      ],
+      "bounds_max": [
+        1.8061,
+        1.6388,
+        20.8903
+      ],
+      "size": [
+        3.6475,
+        3.4239,
+        20.9643
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumStone",
+        "M_PendulumIron"
+      ],
+      "material_slots_used": [
+        0,
+        1
+      ]
+    },
+    "SM_Pendulum_TowerB": {
+      "name": "SM_Pendulum_TowerB",
+      "verts": 15652,
+      "polys": 18228,
+      "tris": 30288,
+      "bounds_min": [
+        -1.7107,
+        -1.7503,
+        -0.0739
+      ],
+      "bounds_max": [
+        1.7636,
+        1.6058,
+        20.8949
+      ],
+      "size": [
+        3.4743,
+        3.3561,
+        20.9688
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumStone",
+        "M_PendulumIron"
+      ],
+      "material_slots_used": [
+        0,
+        1
+      ]
+    },
+    "SM_Pendulum_Lintel": {
+      "name": "SM_Pendulum_Lintel",
+      "verts": 10136,
+      "polys": 8660,
+      "tris": 18392,
+      "bounds_min": [
+        -7.1465,
+        -1.145,
+        -0.165
+      ],
+      "bounds_max": [
+        7.1707,
+        1.145,
+        1.8879
+      ],
+      "size": [
+        14.3172,
+        2.29,
+        2.0529
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumStone",
+        "M_PendulumRope",
+        "M_PendulumIron",
+        "M_PendulumWood"
+      ],
+      "material_slots_used": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "SM_Pendulum_SwingRig": {
+      "name": "SM_Pendulum_SwingRig",
+      "verts": 33520,
+      "polys": 29840,
+      "tris": 59488,
+      "bounds_min": [
+        -1.472,
+        -1.4857,
+        -19.9491
+      ],
+      "bounds_max": [
+        1.4381,
+        1.4992,
+        0.2211
+      ],
+      "size": [
+        2.91,
+        2.9849,
+        20.1702
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumRope",
+        "M_PendulumStoneWear"
+      ],
+      "material_slots_used": [
+        0,
+        1
+      ]
+    },
+    "SM_Pendulum_Bob": {
+      "name": "SM_Pendulum_Bob",
+      "verts": 15002,
+      "polys": 30000,
+      "tris": 30000,
+      "bounds_min": [
+        -0.8842,
+        -0.8842,
+        -0.8841
+      ],
+      "bounds_max": [
+        0.8842,
+        0.8842,
+        0.8841
+      ],
+      "size": [
+        1.7684,
+        1.7684,
+        1.7682
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumBob"
+      ],
+      "material_slots_used": [
+        0
+      ]
+    },
+    "SM_Pendulum_PulleyStand": {
+      "name": "SM_Pendulum_PulleyStand",
+      "verts": 13839,
+      "polys": 23922,
+      "tris": 27320,
+      "bounds_min": [
+        -0.8283,
+        -0.425,
+        -0.2774
+      ],
+      "bounds_max": [
+        0.6011,
+        0.4471,
+        1.5852
+      ],
+      "size": [
+        1.4293,
+        0.8722,
+        1.8625
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumWood",
+        "M_PendulumIron",
+        "M_PendulumRope",
+        "M_PendulumRopeCoil"
+      ],
+      "material_slots_used": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "SM_Pendulum_RopeAnchor": {
+      "name": "SM_Pendulum_RopeAnchor",
+      "verts": 3074,
+      "polys": 4900,
+      "tris": 5980,
+      "bounds_min": [
+        -0.0881,
+        -0.1286,
+        -0.1302
+      ],
+      "bounds_max": [
+        0.2938,
+        0.1028,
+        1.2063
+      ],
+      "size": [
+        0.3818,
+        0.2314,
+        1.3365
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumWood",
+        "M_PendulumIron",
+        "M_PendulumRope"
+      ],
+      "material_slots_used": [
+        0,
+        1,
+        2
+      ]
+    },
+    "SM_PullRope_Short": {
+      "name": "SM_PullRope_Short",
+      "verts": 650,
+      "polys": 576,
+      "tris": 1136,
+      "bounds_min": [
+        -0.0509,
+        -0.0499,
+        -0.0112
+      ],
+      "bounds_max": [
+        0.0509,
+        0.05,
+        2.0312
+      ],
+      "size": [
+        0.1018,
+        0.0999,
+        2.0424
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumRope"
+      ],
+      "material_slots_used": [
+        0
+      ]
+    },
+    "SM_PullRope_Long": {
+      "name": "SM_PullRope_Long",
+      "verts": 794,
+      "polys": 704,
+      "tris": 1392,
+      "bounds_min": [
+        -0.0509,
+        -0.0499,
+        -0.0112
+      ],
+      "bounds_max": [
+        0.0509,
+        0.05,
+        2.7212
+      ],
+      "size": [
+        0.1018,
+        0.0999,
+        2.7324
+      ],
+      "uv_layers": [
+        "UVMap"
+      ],
+      "materials": [
+        "M_PendulumRope"
+      ],
+      "material_slots_used": [
+        0
+      ]
+    }
+  }
+}

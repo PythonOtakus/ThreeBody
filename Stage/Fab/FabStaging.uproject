@@ -1,0 +1,7 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "",
+	"Description": "Fab staging project (content only, no code). Used to receive official Fab 'Add to Project' / Vault downloads.",
+	"Plugins": []
+}

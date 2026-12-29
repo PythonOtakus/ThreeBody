@@ -1,0 +1,27 @@
+{
+  "captured_utc": "2026-12-22",
+  "baseline_inl": {
+    "rel": "Baseline/Source/ThreeBody/ThreeBodyHeroGuardPass.inl",
+    "bytes": 80875,
+    "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237"
+  },
+  "protected_hashes": {
+    "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+    "Source/ThreeBody/ThreeBodyHeroAppearance.cpp": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122",
+    "Source/ThreeBody/ThreeBodyHeroAppearance.h": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c",
+    "Content/Data/threebody-hero-next.json": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114",
+    "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.uasset": "6d51767e60a01a94c5df3efebbb93dea986789c6016a9b5ddd27f6fd680ab10f",
+    "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run.uasset": "fe232a445602fa17cbc1b974f66078076abbc7b803cae404d3433873a7c85376",
+    "Content/Guard/Blueprints/ABP_Guard.uasset": "dab03dc540f9b256db8a325554d6feffe8014b62f5aff1da0cc196dd1e14f8b9",
+    "Content/Guard/Characters/Guard/SK_Guard.uasset": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+    "Content/Guard/Characters/Guard/RTG_Guard.uasset": "68edae5ad063d2e5a3c101dfe75bd8cd6f4de9c56b4aba4999122be49e095f83",
+    "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.uasset": "7644ddbc21ff91caf4623b30d3e7ad88a2dedc6d042141f4761d9867f6fa68a4",
+    "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Quinn_Simple.uasset": "29826fd25cb92436282dd8a0142ae0fd5efeaa77f0844bd9d06dd1560ab31821",
+    "Tools/LocomotionQA/locomotion_qa.py": "ec3632b00b427cf44a2208e667942ccac974661b31af36612dfab4d9b64e903b",
+    "Tools/LocomotionQA/qa_analysis.py": "019fdb4916e388bce28501bc0806e4a89038475b9bdbec460374c46eebdf236e",
+    "Tools/LocomotionQA/qa_common.py": "48fed0a7170b311ab22dec1c36d948268c94f5f10e1392934c90ba0ddf6faded",
+    "Stage/SkirtAudit/Patches/01_threebody-hero-next.json.patch": "d6a705198b11c3fe00f40227d0be3017f3c8a3354d008cfd7b996ee5c742bf1d",
+    "Stage/PortraitLight/Patches/01_ThreeBodyWorldDirector.cpp.patch": "b1705d1c384a49aeeea3d2c89600bdc81368a825f8a68f99402c865ab2b051bc"
+  },
+  "note": "Read-only hashes captured while preparing Stage/GaitStudio. Live Source/Content/Config/Tools remain untouched by this stage."
+}

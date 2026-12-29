@@ -1,0 +1,11 @@
+diff --git a/Source/ThreeBody/ThreeBodyHeroGuardPass.inl b/Source/ThreeBody/ThreeBodyHeroGuardPass.inl
+--- a/Source/ThreeBody/ThreeBodyHeroGuardPass.inl
++++ b/Source/ThreeBody/ThreeBodyHeroGuardPass.inl
+@@ -1942,6 +1942,7 @@
+ 
+ 			// 表情 Morph（原生 MorphTarget）
+ 			UpdateExpression(TimeSeconds);
++			ThreeBodyHemDynamics::Sample(Body, Dt, TimeSeconds);
+ 		}
+ 
+ 		void UpdateExpression(float TimeSeconds)

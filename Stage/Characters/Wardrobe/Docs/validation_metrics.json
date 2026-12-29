@@ -1,0 +1,210 @@
+{
+  "num_verts": 17986,
+  "num_tris": 31695,
+  "joint_slots": 77,
+  "lbs_bind_max_pos_err_cm": 7.718801498413086e-06,
+  "lbs_bind_max_normal_err": 0.005101576500670557,
+  "lbs_pose_finite": true,
+  "lbs_pose_mean_displacement_cm": 2.560276466859871,
+  "weights_sum_min": 1.0,
+  "weights_sum_max": 1.0,
+  "uv_range": [
+    0.001007095445181964,
+    0.9924925612268254
+  ],
+  "vertex_color_multiplier_range": [
+    0.24705882352941178,
+    1.0
+  ],
+  "fit_signed_distance_cm": {
+    "Robe_Body": {
+      "min_cm": -3.81,
+      "p01_cm": -2.23,
+      "p05_cm": 0.72,
+      "median_cm": 2.27,
+      "inside_gt_5mm_pct": 3.3
+    },
+    "Cloak_Body": {
+      "min_cm": -5.39,
+      "p01_cm": -3.3,
+      "p05_cm": -1.53,
+      "median_cm": 2.61,
+      "inside_gt_5mm_pct": 7.53
+    },
+    "Cloak_Cowl": {
+      "min_cm": -1.36,
+      "p01_cm": -1.14,
+      "p05_cm": -0.89,
+      "median_cm": 2.44,
+      "inside_gt_5mm_pct": 10.94
+    },
+    "Hide_Mantle": {
+      "min_cm": -4.99,
+      "p01_cm": -3.45,
+      "p05_cm": -1.15,
+      "median_cm": 4.79,
+      "inside_gt_5mm_pct": 7.46
+    },
+    "Wrap_Forearm_l": {
+      "min_cm": 0.66,
+      "p01_cm": 0.67,
+      "p05_cm": 0.68,
+      "median_cm": 0.84,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Wrap_Forearm_r": {
+      "min_cm": 0.67,
+      "p01_cm": 0.67,
+      "p05_cm": 0.67,
+      "median_cm": 0.81,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Wrap_Shin_l": {
+      "min_cm": 0.73,
+      "p01_cm": 0.76,
+      "p05_cm": 0.77,
+      "median_cm": 0.89,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Wrap_Shin_r": {
+      "min_cm": 0.74,
+      "p01_cm": 0.76,
+      "p05_cm": 0.77,
+      "median_cm": 0.9,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Boot_l": {
+      "min_cm": -0.6,
+      "p01_cm": -0.6,
+      "p05_cm": -0.51,
+      "median_cm": 1.34,
+      "inside_gt_5mm_pct": 5.46
+    },
+    "Boot_r": {
+      "min_cm": -0.6,
+      "p01_cm": -0.6,
+      "p05_cm": -0.51,
+      "median_cm": 1.33,
+      "inside_gt_5mm_pct": 5.45
+    },
+    "Belt_Leather": {
+      "min_cm": 4.35,
+      "p01_cm": 4.43,
+      "p05_cm": 4.63,
+      "median_cm": 5.49,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Sash_Fold_0": {
+      "min_cm": 1.57,
+      "p01_cm": 1.71,
+      "p05_cm": 1.88,
+      "median_cm": 2.46,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Sash_Fold_2": {
+      "min_cm": 2.45,
+      "p01_cm": 2.5,
+      "p05_cm": 2.6,
+      "median_cm": 3.23,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Pouch_Body": {
+      "min_cm": 4.68,
+      "p01_cm": 4.91,
+      "p05_cm": 5.61,
+      "median_cm": 9.1,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Scabbard_Body": {
+      "min_cm": 8.61,
+      "p01_cm": 8.73,
+      "p05_cm": 9.22,
+      "median_cm": 12.79,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Sword_Guard": {
+      "min_cm": 7.11,
+      "p01_cm": 7.4,
+      "p05_cm": 7.92,
+      "median_cm": 9.44,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Sword_Grip": {
+      "min_cm": 8.25,
+      "p01_cm": 8.27,
+      "p05_cm": 8.41,
+      "median_cm": 9.58,
+      "inside_gt_5mm_pct": 0.0
+    },
+    "Hide_Strap": {
+      "min_cm": 1.32,
+      "p01_cm": 2.06,
+      "p05_cm": 3.12,
+      "median_cm": 5.22,
+      "inside_gt_5mm_pct": 0.0
+    }
+  },
+  "all_fit_worst": [
+    [
+      "Hide_Tuft_20",
+      37.5,
+      -3.07
+    ],
+    [
+      "Robe_SleeveFray_l_1",
+      25.0,
+      -1.28
+    ],
+    [
+      "Cloak_Fray_5",
+      25.0,
+      -1.08
+    ],
+    [
+      "Robe_Sleeve_r",
+      18.25,
+      -6.16
+    ],
+    [
+      "Robe_Sleeve_l",
+      18.0,
+      -6.12
+    ],
+    [
+      "Hide_Tuft_21",
+      12.5,
+      -0.77
+    ],
+    [
+      "Cloak_Cowl",
+      10.94,
+      -1.36
+    ],
+    [
+      "Cloak_Body",
+      7.53,
+      -5.39
+    ],
+    [
+      "Hide_Mantle",
+      7.46,
+      -4.99
+    ],
+    [
+      "Boot_l",
+      5.46,
+      -0.6
+    ],
+    [
+      "Boot_r",
+      5.45,
+      -0.6
+    ],
+    [
+      "Robe_Body",
+      3.3,
+      -3.81
+    ]
+  ],
+  "check_seconds": 8.41
+}

@@ -1,0 +1,1594 @@
+{
+  "action": "portrait_light_budget_simulation",
+  "calibration": {
+    "source": "E:\\Projects\\ThreeBody\\Stage\\PortraitLight\\Docs\\evidence\\reference_metrics.json",
+    "e_ref": 5.4846,
+    "controls": {
+      "hero_head_p50": 131.17,
+      "hero_clothes_p50": 64.02,
+      "hair_lit_ref": 45.0
+    },
+    "coeffs": {
+      "skin": 0.04149872096114719,
+      "cloth": 0.009353602910016716,
+      "hair": 0.004784506122998364
+    }
+  },
+  "source_sky_table": "Source/ThreeBody/Generated/ThreeBodyWorldData.cpp",
+  "source_world_formulas": "Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+  "config": "Content/Data/threebody-portrait-light.json",
+  "skies": {
+    "dusk": {
+      "sky": "dusk",
+      "label": "乱纪元·暮 / A 灰白曙光",
+      "profile": {
+        "label": "乱纪元·暮 / A 灰白曙光",
+        "ambient_sky": 0.62,
+        "ambient_bounce": 0.26,
+        "local_intensity": 1400.0,
+        "sky_color": [
+          0.8,
+          0.87,
+          1.0
+        ],
+        "bounce_color": [
+          0.92,
+          0.9,
+          0.86
+        ],
+        "local_color": [
+          0.88,
+          0.92,
+          1.0
+        ]
+      },
+      "backlit_camera": {
+        "sun_intensity": 6.452,
+        "fill_intensity": 1.036,
+        "sky_intensity": 0.311,
+        "reflector_distance_cm": 147.39,
+        "reflector_effective_E": 1.0256,
+        "sky_to_light": [
+          0.493,
+          0.3266,
+          0.8064
+        ],
+        "bounce_to_light": [
+          0.5279,
+          0.3497,
+          -0.774
+        ],
+        "surface_normals_evaluated": {
+          "front": {
+            "base_E": 0.0683,
+            "added_E": 1.3589,
+            "total_E": 1.4272,
+            "added_over_base": 19.904,
+            "added_over_sun": 0.2106,
+            "added_tint_norm": [
+              0.3139,
+              0.3287,
+              0.3574
+            ],
+            "added_r_over_g": 0.955,
+            "added_r_over_b": 0.8783,
+            "base_est_srgb": {
+              "skin_srgb": 9.3,
+              "cloth_srgb": 2.1,
+              "hair_srgb": 1.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 68.8,
+              "cloth_srgb": 30.5,
+              "hair_srgb": 19.7
+            }
+          },
+          "front_up": {
+            "base_E": 0.1875,
+            "added_E": 1.3928,
+            "total_E": 1.5804,
+            "added_over_base": 7.427,
+            "added_over_sun": 0.2159,
+            "added_tint_norm": [
+              0.3097,
+              0.3278,
+              0.3625
+            ],
+            "added_r_over_g": 0.945,
+            "added_r_over_b": 0.8544,
+            "base_est_srgb": {
+              "skin_srgb": 21.5,
+              "cloth_srgb": 5.8,
+              "hair_srgb": 3.0
+            },
+            "total_est_srgb": {
+              "skin_srgb": 72.4,
+              "cloth_srgb": 32.4,
+              "hair_srgb": 21.1
+            }
+          },
+          "side": {
+            "base_E": 0.0683,
+            "added_E": 0.2234,
+            "total_E": 0.2917,
+            "added_over_base": 3.272,
+            "added_over_sun": 0.0346,
+            "added_tint_norm": [
+              0.3143,
+              0.3286,
+              0.3571
+            ],
+            "added_r_over_g": 0.9565,
+            "added_r_over_b": 0.88,
+            "base_est_srgb": {
+              "skin_srgb": 9.3,
+              "cloth_srgb": 2.1,
+              "hair_srgb": 1.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 28.7,
+              "cloth_srgb": 9.0,
+              "hair_srgb": 4.6
+            }
+          },
+          "top": {
+            "base_E": 2.879,
+            "added_E": 0.6237,
+            "total_E": 3.5027,
+            "added_over_base": 0.217,
+            "added_over_sun": 0.0967,
+            "added_tint_norm": [
+              0.3041,
+              0.3267,
+              0.3692
+            ],
+            "added_r_over_g": 0.9309,
+            "added_r_over_b": 0.8236,
+            "base_est_srgb": {
+              "skin_srgb": 97.0,
+              "cloth_srgb": 45.6,
+              "hair_srgb": 31.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 106.4,
+              "cloth_srgb": 50.7,
+              "hair_srgb": 34.9
+            }
+          },
+          "back": {
+            "base_E": 4.7934,
+            "added_E": 0.0,
+            "total_E": 4.7934,
+            "added_over_base": 0.0,
+            "added_over_sun": 0.0,
+            "added_tint_norm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "added_r_over_g": 0.0,
+            "added_r_over_b": 0.0,
+            "base_est_srgb": {
+              "skin_srgb": 123.2,
+              "cloth_srgb": 59.8,
+              "hair_srgb": 41.8
+            },
+            "total_est_srgb": {
+              "skin_srgb": 123.2,
+              "cloth_srgb": 59.8,
+              "hair_srgb": 41.8
+            }
+          }
+        }
+      },
+      "sunlit_camera": {
+        "sun_intensity": 6.452,
+        "fill_intensity": 1.036,
+        "sky_intensity": 0.311,
+        "reflector_distance_cm": 147.39,
+        "reflector_effective_E": 1.0256,
+        "sky_to_light": [
+          -0.493,
+          -0.3266,
+          0.8064
+        ],
+        "bounce_to_light": [
+          -0.5279,
+          -0.3497,
+          -0.774
+        ],
+        "surface_normals_evaluated": {
+          "front": {
+            "base_E": 4.7934,
+            "added_E": 1.3589,
+            "total_E": 6.1523,
+            "added_over_base": 0.283,
+            "added_over_sun": 0.2106,
+            "added_tint_norm": [
+              0.3139,
+              0.3287,
+              0.3574
+            ],
+            "added_r_over_g": 0.955,
+            "added_r_over_b": 0.8783,
+            "base_est_srgb": {
+              "skin_srgb": 123.2,
+              "cloth_srgb": 59.8,
+              "hair_srgb": 41.8
+            },
+            "total_est_srgb": {
+              "skin_srgb": 138.3,
+              "cloth_srgb": 67.8,
+              "hair_srgb": 47.9
+            }
+          },
+          "front_up": {
+            "base_E": 5.5662,
+            "added_E": 1.3928,
+            "total_E": 6.959,
+            "added_over_base": 0.25,
+            "added_over_sun": 0.2159,
+            "added_tint_norm": [
+              0.3097,
+              0.3278,
+              0.3625
+            ],
+            "added_r_over_g": 0.945,
+            "added_r_over_b": 0.8544,
+            "base_est_srgb": {
+              "skin_srgb": 132.1,
+              "cloth_srgb": 64.5,
+              "hair_srgb": 45.4
+            },
+            "total_est_srgb": {
+              "skin_srgb": 146.3,
+              "cloth_srgb": 72.2,
+              "hair_srgb": 51.2
+            }
+          },
+          "side": {
+            "base_E": 0.0683,
+            "added_E": 0.2234,
+            "total_E": 0.2917,
+            "added_over_base": 3.272,
+            "added_over_sun": 0.0346,
+            "added_tint_norm": [
+              0.3143,
+              0.3286,
+              0.3571
+            ],
+            "added_r_over_g": 0.9565,
+            "added_r_over_b": 0.88,
+            "base_est_srgb": {
+              "skin_srgb": 9.3,
+              "cloth_srgb": 2.1,
+              "hair_srgb": 1.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 28.7,
+              "cloth_srgb": 9.0,
+              "hair_srgb": 4.6
+            }
+          },
+          "top": {
+            "base_E": 2.879,
+            "added_E": 0.6237,
+            "total_E": 3.5027,
+            "added_over_base": 0.217,
+            "added_over_sun": 0.0967,
+            "added_tint_norm": [
+              0.3041,
+              0.3267,
+              0.3692
+            ],
+            "added_r_over_g": 0.9309,
+            "added_r_over_b": 0.8236,
+            "base_est_srgb": {
+              "skin_srgb": 97.0,
+              "cloth_srgb": 45.6,
+              "hair_srgb": 31.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 106.4,
+              "cloth_srgb": 50.7,
+              "hair_srgb": 34.9
+            }
+          },
+          "back": {
+            "base_E": 0.0683,
+            "added_E": 0.0,
+            "total_E": 0.0683,
+            "added_over_base": 0.0,
+            "added_over_sun": 0.0,
+            "added_tint_norm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "added_r_over_g": 0.0,
+            "added_r_over_b": 0.0,
+            "base_est_srgb": {
+              "skin_srgb": 9.3,
+              "cloth_srgb": 2.1,
+              "hair_srgb": 1.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 9.3,
+              "cloth_srgb": 2.1,
+              "hair_srgb": 1.1
+            }
+          }
+        }
+      },
+      "ambient_only_backlit": {
+        "base_E": 0.0683,
+        "added_E": 0.4654,
+        "total_E": 0.5336,
+        "skin_srgb": 41.0,
+        "cloth_srgb": 15.5,
+        "hair_srgb": 8.4
+      }
+    },
+    "night": {
+      "sky": "night",
+      "label": "寒夜",
+      "profile": {
+        "label": "寒夜",
+        "ambient_sky": 0.58,
+        "ambient_bounce": 0.24,
+        "local_intensity": 720.0,
+        "sky_color": [
+          0.46,
+          0.6,
+          0.96
+        ],
+        "bounce_color": [
+          0.5,
+          0.58,
+          0.8
+        ],
+        "local_color": [
+          0.58,
+          0.72,
+          1.0
+        ]
+      },
+      "backlit_camera": {
+        "sun_intensity": 1.44,
+        "fill_intensity": 0.7,
+        "sky_intensity": 0.21,
+        "reflector_distance_cm": 147.39,
+        "reflector_effective_E": 0.5274,
+        "sky_to_light": [
+          0.2329,
+          0.5435,
+          0.8064
+        ],
+        "bounce_to_light": [
+          0.2494,
+          0.582,
+          -0.774
+        ],
+        "surface_normals_evaluated": {
+          "front": {
+            "base_E": 0.021,
+            "added_E": 0.6484,
+            "total_E": 0.6694,
+            "added_over_base": 30.86,
+            "added_over_sun": 0.4503,
+            "added_tint_norm": [
+              0.2461,
+              0.3072,
+              0.4467
+            ],
+            "added_r_over_g": 0.8009,
+            "added_r_over_b": 0.5509,
+            "base_est_srgb": {
+              "skin_srgb": 2.9,
+              "cloth_srgb": 0.6,
+              "hair_srgb": 0.3
+            },
+            "total_est_srgb": {
+              "skin_srgb": 46.4,
+              "cloth_srgb": 18.5,
+              "hair_srgb": 10.5
+            }
+          },
+          "front_up": {
+            "base_E": 0.0628,
+            "added_E": 0.6834,
+            "total_E": 0.7462,
+            "added_over_base": 10.875,
+            "added_over_sun": 0.4746,
+            "added_tint_norm": [
+              0.2409,
+              0.3053,
+              0.4539
+            ],
+            "added_r_over_g": 0.7891,
+            "added_r_over_b": 0.5308,
+            "base_est_srgb": {
+              "skin_srgb": 8.6,
+              "cloth_srgb": 1.9,
+              "hair_srgb": 1.0
+            },
+            "total_est_srgb": {
+              "skin_srgb": 49.2,
+              "cloth_srgb": 20.0,
+              "hair_srgb": 11.7
+            }
+          },
+          "side": {
+            "base_E": 0.021,
+            "added_E": 0.089,
+            "total_E": 0.11,
+            "added_over_base": 4.235,
+            "added_over_sun": 0.0618,
+            "added_tint_norm": [
+              0.2522,
+              0.313,
+              0.4348
+            ],
+            "added_r_over_g": 0.8056,
+            "added_r_over_b": 0.58,
+            "base_est_srgb": {
+              "skin_srgb": 2.9,
+              "cloth_srgb": 0.6,
+              "hair_srgb": 0.3
+            },
+            "total_est_srgb": {
+              "skin_srgb": 14.5,
+              "cloth_srgb": 3.4,
+              "hair_srgb": 1.7
+            }
+          },
+          "top": {
+            "base_E": 0.548,
+            "added_E": 0.3551,
+            "total_E": 0.9032,
+            "added_over_base": 0.648,
+            "added_over_sun": 0.2466,
+            "added_tint_norm": [
+              0.2328,
+              0.3003,
+              0.4669
+            ],
+            "added_r_over_g": 0.7751,
+            "added_r_over_b": 0.4986,
+            "base_est_srgb": {
+              "skin_srgb": 41.6,
+              "cloth_srgb": 15.9,
+              "hair_srgb": 8.6
+            },
+            "total_est_srgb": {
+              "skin_srgb": 54.5,
+              "cloth_srgb": 22.8,
+              "hair_srgb": 13.8
+            }
+          },
+          "back": {
+            "base_E": 0.5408,
+            "added_E": 0.0,
+            "total_E": 0.5408,
+            "added_over_base": 0.0,
+            "added_over_sun": 0.0,
+            "added_tint_norm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "added_r_over_g": 0.0,
+            "added_r_over_b": 0.0,
+            "base_est_srgb": {
+              "skin_srgb": 41.3,
+              "cloth_srgb": 15.7,
+              "hair_srgb": 8.5
+            },
+            "total_est_srgb": {
+              "skin_srgb": 41.3,
+              "cloth_srgb": 15.7,
+              "hair_srgb": 8.5
+            }
+          }
+        }
+      },
+      "sunlit_camera": {
+        "sun_intensity": 1.44,
+        "fill_intensity": 0.7,
+        "sky_intensity": 0.21,
+        "reflector_distance_cm": 147.39,
+        "reflector_effective_E": 0.5274,
+        "sky_to_light": [
+          -0.2329,
+          -0.5435,
+          0.8064
+        ],
+        "bounce_to_light": [
+          -0.2494,
+          -0.582,
+          -0.774
+        ],
+        "surface_normals_evaluated": {
+          "front": {
+            "base_E": 0.5408,
+            "added_E": 0.6484,
+            "total_E": 1.1892,
+            "added_over_base": 1.199,
+            "added_over_sun": 0.4503,
+            "added_tint_norm": [
+              0.2461,
+              0.3072,
+              0.4467
+            ],
+            "added_r_over_g": 0.8009,
+            "added_r_over_b": 0.5509,
+            "base_est_srgb": {
+              "skin_srgb": 41.3,
+              "cloth_srgb": 15.7,
+              "hair_srgb": 8.5
+            },
+            "total_est_srgb": {
+              "skin_srgb": 62.8,
+              "cloth_srgb": 27.3,
+              "hair_srgb": 17.2
+            }
+          },
+          "front_up": {
+            "base_E": 0.7378,
+            "added_E": 0.6834,
+            "total_E": 1.4212,
+            "added_over_base": 0.926,
+            "added_over_sun": 0.4746,
+            "added_tint_norm": [
+              0.2409,
+              0.3053,
+              0.4539
+            ],
+            "added_r_over_g": 0.7891,
+            "added_r_over_b": 0.5308,
+            "base_est_srgb": {
+              "skin_srgb": 48.9,
+              "cloth_srgb": 19.8,
+              "hair_srgb": 11.6
+            },
+            "total_est_srgb": {
+              "skin_srgb": 68.7,
+              "cloth_srgb": 30.4,
+              "hair_srgb": 19.6
+            }
+          },
+          "side": {
+            "base_E": 0.021,
+            "added_E": 0.089,
+            "total_E": 0.11,
+            "added_over_base": 4.235,
+            "added_over_sun": 0.0618,
+            "added_tint_norm": [
+              0.2522,
+              0.313,
+              0.4348
+            ],
+            "added_r_over_g": 0.8056,
+            "added_r_over_b": 0.58,
+            "base_est_srgb": {
+              "skin_srgb": 2.9,
+              "cloth_srgb": 0.6,
+              "hair_srgb": 0.3
+            },
+            "total_est_srgb": {
+              "skin_srgb": 14.5,
+              "cloth_srgb": 3.4,
+              "hair_srgb": 1.7
+            }
+          },
+          "top": {
+            "base_E": 0.548,
+            "added_E": 0.3551,
+            "total_E": 0.9032,
+            "added_over_base": 0.648,
+            "added_over_sun": 0.2466,
+            "added_tint_norm": [
+              0.2328,
+              0.3003,
+              0.4669
+            ],
+            "added_r_over_g": 0.7751,
+            "added_r_over_b": 0.4986,
+            "base_est_srgb": {
+              "skin_srgb": 41.6,
+              "cloth_srgb": 15.9,
+              "hair_srgb": 8.6
+            },
+            "total_est_srgb": {
+              "skin_srgb": 54.5,
+              "cloth_srgb": 22.8,
+              "hair_srgb": 13.8
+            }
+          },
+          "back": {
+            "base_E": 0.021,
+            "added_E": 0.0,
+            "total_E": 0.021,
+            "added_over_base": 0.0,
+            "added_over_sun": 0.0,
+            "added_tint_norm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "added_r_over_g": 0.0,
+            "added_r_over_b": 0.0,
+            "base_est_srgb": {
+              "skin_srgb": 2.9,
+              "cloth_srgb": 0.6,
+              "hair_srgb": 0.3
+            },
+            "total_est_srgb": {
+              "skin_srgb": 2.9,
+              "cloth_srgb": 0.6,
+              "hair_srgb": 0.3
+            }
+          }
+        }
+      },
+      "ambient_only_backlit": {
+        "base_E": 0.021,
+        "added_E": 0.2925,
+        "total_E": 0.3135,
+        "skin_srgb": 30.0,
+        "cloth_srgb": 9.7,
+        "hair_srgb": 4.9
+      }
+    },
+    "heat": {
+      "sky": "heat",
+      "label": "大太阳·酷热",
+      "profile": {
+        "label": "大太阳·酷热",
+        "ambient_sky": 0.5,
+        "ambient_bounce": 0.21,
+        "local_intensity": 1300.0,
+        "sky_color": [
+          0.84,
+          0.91,
+          1.0
+        ],
+        "bounce_color": [
+          0.89,
+          0.88,
+          0.83
+        ],
+        "local_color": [
+          0.86,
+          0.91,
+          1.0
+        ]
+      },
+      "backlit_camera": {
+        "sun_intensity": 5.94,
+        "fill_intensity": 1.4,
+        "sky_intensity": 0.42,
+        "reflector_distance_cm": 147.39,
+        "reflector_effective_E": 0.9523,
+        "sky_to_light": [
+          0.3606,
+          0.4687,
+          0.8064
+        ],
+        "bounce_to_light": [
+          0.3861,
+          0.5019,
+          -0.774
+        ],
+        "surface_normals_evaluated": {
+          "front": {
+            "base_E": 0.1302,
+            "added_E": 1.2028,
+            "total_E": 1.3331,
+            "added_over_base": 9.235,
+            "added_over_sun": 0.2025,
+            "added_tint_norm": [
+              0.3124,
+              0.33,
+              0.3577
+            ],
+            "added_r_over_g": 0.9466,
+            "added_r_over_b": 0.8734,
+            "base_est_srgb": {
+              "skin_srgb": 16.5,
+              "cloth_srgb": 4.0,
+              "hair_srgb": 2.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 66.5,
+              "cloth_srgb": 29.3,
+              "hair_srgb": 18.7
+            }
+          },
+          "front_up": {
+            "base_E": 1.0958,
+            "added_E": 1.2353,
+            "total_E": 2.3312,
+            "added_over_base": 1.127,
+            "added_over_sun": 0.208,
+            "added_tint_norm": [
+              0.3095,
+              0.3295,
+              0.361
+            ],
+            "added_r_over_g": 0.9391,
+            "added_r_over_b": 0.8572,
+            "base_est_srgb": {
+              "skin_srgb": 60.2,
+              "cloth_srgb": 25.9,
+              "hair_srgb": 16.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 87.6,
+              "cloth_srgb": 40.6,
+              "hair_srgb": 27.3
+            }
+          },
+          "side": {
+            "base_E": 0.1302,
+            "added_E": 0.2049,
+            "total_E": 0.3351,
+            "added_over_base": 1.573,
+            "added_over_sun": 0.0345,
+            "added_tint_norm": [
+              0.3105,
+              0.3285,
+              0.361
+            ],
+            "added_r_over_g": 0.9451,
+            "added_r_over_b": 0.86,
+            "base_est_srgb": {
+              "skin_srgb": 16.5,
+              "cloth_srgb": 4.0,
+              "hair_srgb": 2.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 31.3,
+              "cloth_srgb": 10.3,
+              "hair_srgb": 5.3
+            }
+          },
+          "top": {
+            "base_E": 3.6817,
+            "added_E": 0.5391,
+            "total_E": 4.2209,
+            "added_over_base": 0.146,
+            "added_over_sun": 0.0908,
+            "added_tint_norm": [
+              0.3071,
+              0.3301,
+              0.3628
+            ],
+            "added_r_over_g": 0.9302,
+            "added_r_over_b": 0.8465,
+            "base_est_srgb": {
+              "skin_srgb": 109.0,
+              "cloth_srgb": 52.1,
+              "hair_srgb": 36.0
+            },
+            "total_est_srgb": {
+              "skin_srgb": 116.2,
+              "cloth_srgb": 56.0,
+              "hair_srgb": 38.9
+            }
+          },
+          "back": {
+            "base_E": 1.1351,
+            "added_E": 0.0,
+            "total_E": 1.1351,
+            "added_over_base": 0.0,
+            "added_over_sun": 0.0,
+            "added_tint_norm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "added_r_over_g": 0.0,
+            "added_r_over_b": 0.0,
+            "base_est_srgb": {
+              "skin_srgb": 61.3,
+              "cloth_srgb": 26.5,
+              "hair_srgb": 16.6
+            },
+            "total_est_srgb": {
+              "skin_srgb": 61.3,
+              "cloth_srgb": 26.5,
+              "hair_srgb": 16.6
+            }
+          }
+        }
+      },
+      "sunlit_camera": {
+        "sun_intensity": 5.94,
+        "fill_intensity": 1.4,
+        "sky_intensity": 0.42,
+        "reflector_distance_cm": 147.39,
+        "reflector_effective_E": 0.9523,
+        "sky_to_light": [
+          -0.3606,
+          -0.4687,
+          0.8064
+        ],
+        "bounce_to_light": [
+          -0.3861,
+          -0.5019,
+          -0.774
+        ],
+        "surface_normals_evaluated": {
+          "front": {
+            "base_E": 1.1351,
+            "added_E": 1.2028,
+            "total_E": 2.3379,
+            "added_over_base": 1.06,
+            "added_over_sun": 0.2025,
+            "added_tint_norm": [
+              0.3124,
+              0.33,
+              0.3577
+            ],
+            "added_r_over_g": 0.9466,
+            "added_r_over_b": 0.8734,
+            "base_est_srgb": {
+              "skin_srgb": 61.3,
+              "cloth_srgb": 26.5,
+              "hair_srgb": 16.6
+            },
+            "total_est_srgb": {
+              "skin_srgb": 87.8,
+              "cloth_srgb": 40.7,
+              "hair_srgb": 27.3
+            }
+          },
+          "front_up": {
+            "base_E": 2.8191,
+            "added_E": 1.2353,
+            "total_E": 4.0544,
+            "added_over_base": 0.438,
+            "added_over_sun": 0.208,
+            "added_tint_norm": [
+              0.3095,
+              0.3295,
+              0.361
+            ],
+            "added_r_over_g": 0.9391,
+            "added_r_over_b": 0.8572,
+            "base_est_srgb": {
+              "skin_srgb": 96.0,
+              "cloth_srgb": 45.1,
+              "hair_srgb": 30.7
+            },
+            "total_est_srgb": {
+              "skin_srgb": 114.0,
+              "cloth_srgb": 54.8,
+              "hair_srgb": 38.0
+            }
+          },
+          "side": {
+            "base_E": 0.1302,
+            "added_E": 0.2049,
+            "total_E": 0.3351,
+            "added_over_base": 1.573,
+            "added_over_sun": 0.0345,
+            "added_tint_norm": [
+              0.3105,
+              0.3285,
+              0.361
+            ],
+            "added_r_over_g": 0.9451,
+            "added_r_over_b": 0.86,
+            "base_est_srgb": {
+              "skin_srgb": 16.5,
+              "cloth_srgb": 4.0,
+              "hair_srgb": 2.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 31.3,
+              "cloth_srgb": 10.3,
+              "hair_srgb": 5.3
+            }
+          },
+          "top": {
+            "base_E": 3.6817,
+            "added_E": 0.5391,
+            "total_E": 4.2209,
+            "added_over_base": 0.146,
+            "added_over_sun": 0.0908,
+            "added_tint_norm": [
+              0.3071,
+              0.3301,
+              0.3628
+            ],
+            "added_r_over_g": 0.9302,
+            "added_r_over_b": 0.8465,
+            "base_est_srgb": {
+              "skin_srgb": 109.0,
+              "cloth_srgb": 52.1,
+              "hair_srgb": 36.0
+            },
+            "total_est_srgb": {
+              "skin_srgb": 116.2,
+              "cloth_srgb": 56.0,
+              "hair_srgb": 38.9
+            }
+          },
+          "back": {
+            "base_E": 0.1302,
+            "added_E": 0.0,
+            "total_E": 0.1302,
+            "added_over_base": 0.0,
+            "added_over_sun": 0.0,
+            "added_tint_norm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "added_r_over_g": 0.0,
+            "added_r_over_b": 0.0,
+            "base_est_srgb": {
+              "skin_srgb": 16.5,
+              "cloth_srgb": 4.0,
+              "hair_srgb": 2.1
+            },
+            "total_est_srgb": {
+              "skin_srgb": 16.5,
+              "cloth_srgb": 4.0,
+              "hair_srgb": 2.1
+            }
+          }
+        }
+      },
+      "ambient_only_backlit": {
+        "base_E": 0.1302,
+        "added_E": 0.3834,
+        "total_E": 0.5137,
+        "skin_srgb": 40.1,
+        "cloth_srgb": 15.1,
+        "hair_srgb": 8.1
+      }
+    },
+    "blue": {
+      "sky": "blue",
+      "label": "恒纪元·蓝日",
+      "profile": {
+        "label": "恒纪元·蓝日",
+        "ambient_sky": 0.5,
+        "ambient_bounce": 0.22,
+        "local_intensity": 850.0,
+        "sky_color": [
+          0.64,
+          0.82,
+          1.0
+        ],
+        "bounce_color": [
+          0.68,
+          0.78,
+          0.94
+        ],
+        "local_color": [
+          0.7,
+          0.86,
+          1.0
+        ]
+      },
+      "backlit_camera": {
+        "sun_intensity": 3.525,
+        "fill_intensity": 1.26,
+        "sky_intensity": 0.378,
+        "reflector_distance_cm": 147.39,
+        "reflector_effective_E": 0.6227,
+        "sky_to_light": [
+          -0.2353,
+          0.5425,
+          0.8064
+        ],
+        "bounce_to_light": [
+          -0.252,
+          0.5809,
+          -0.774
+        ],
+        "surface_normals_evaluated": {
+          "front": {
+            "base_E": 0.092,
+            "added_E": 0.8368,
+            "total_E": 0.9288,
+            "added_over_base": 9.094,
+            "added_over_sun": 0.2374,
+            "added_tint_norm": [
+              0.271,
+              0.3338,
+              0.3952
+            ],
+            "added_r_over_g": 0.8118,
+            "added_r_over_b": 0.6856,
+            "base_est_srgb": {
+              "skin_srgb": 12.4,
+              "cloth_srgb": 2.8,
+              "hair_srgb": 1.5
+            },
+            "total_est_srgb": {
+              "skin_srgb": 55.3,
+              "cloth_srgb": 23.2,
+              "hair_srgb": 14.1
+            }
+          },
+          "front_up": {
+            "base_E": 0.2494,
+            "added_E": 0.8694,
+            "total_E": 1.1189,
+            "added_over_base": 3.486,
+            "added_over_sun": 0.2467,
+            "added_tint_norm": [
+              0.2681,
+              0.3345,
+              0.3974
+            ],
+            "added_r_over_g": 0.8014,
+            "added_r_over_b": 0.6746,
+            "base_est_srgb": {
+              "skin_srgb": 26.0,
+              "cloth_srgb": 7.7,
+              "hair_srgb": 3.9
+            },
+            "total_est_srgb": {
+              "skin_srgb": 60.8,
+              "cloth_srgb": 26.2,
+              "hair_srgb": 16.4
+            }
+          },
+          "side": {
+            "base_E": 0.092,
+            "added_E": 0.1236,
+            "total_E": 0.2156,
+            "added_over_base": 1.343,
+            "added_over_sun": 0.0351,
+            "added_tint_norm": [
+              0.2734,
+              0.3359,
+              0.3906
+            ],
+            "added_r_over_g": 0.814,
+            "added_r_over_b": 0.7,
+            "base_est_srgb": {
+              "skin_srgb": 12.4,
+              "cloth_srgb": 2.8,
+              "hair_srgb": 1.5
+            },
+            "total_est_srgb": {
+              "skin_srgb": 23.7,
+              "cloth_srgb": 6.6,
+              "hair_srgb": 3.4
+            }
+          },
+          "top": {
+            "base_E": 1.5577,
+            "added_E": 0.4264,
+            "total_E": 1.9841,
+            "added_over_base": 0.274,
+            "added_over_sun": 0.121,
+            "added_tint_norm": [
+              0.2634,
+              0.334,
+              0.4026
+            ],
+            "added_r_over_g": 0.7888,
+            "added_r_over_b": 0.6543,
+            "base_est_srgb": {
+              "skin_srgb": 71.9,
+              "cloth_srgb": 32.2,
+              "hair_srgb": 20.9
+            },
+            "total_est_srgb": {
+              "skin_srgb": 81.0,
+              "cloth_srgb": 37.1,
+              "hair_srgb": 24.6
+            }
+          },
+          "back": {
+            "base_E": 2.0561,
+            "added_E": 0.0,
+            "total_E": 2.0561,
+            "added_over_base": 0.0,
+            "added_over_sun": 0.0,
+            "added_tint_norm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "added_r_over_g": 0.0,
+            "added_r_over_b": 0.0,
+            "base_est_srgb": {
+              "skin_srgb": 82.4,
+              "cloth_srgb": 37.8,
+              "hair_srgb": 25.2
+            },
+            "total_est_srgb": {
+              "skin_srgb": 82.4,
+              "cloth_srgb": 37.8,
+              "hair_srgb": 25.2
+            }
+          }
+        }
+      },
+      "sunlit_camera": {
+        "sun_intensity": 3.525,
+        "fill_intensity": 1.26,
+        "sky_intensity": 0.378,
+        "reflector_distance_cm": 147.39,
+        "reflector_effective_E": 0.6227,
+        "sky_to_light": [
+          0.2353,
+          -0.5425,
+          0.8064
+        ],
+        "bounce_to_light": [
+          0.252,
+          -0.5809,
+          -0.774
+        ],
+        "surface_normals_evaluated": {
+          "front": {
+            "base_E": 2.0561,
+            "added_E": 0.8368,
+            "total_E": 2.8929,
+            "added_over_base": 0.407,
+            "added_over_sun": 0.2374,
+            "added_tint_norm": [
+              0.271,
+              0.3338,
+              0.3952
+            ],
+            "added_r_over_g": 0.8118,
+            "added_r_over_b": 0.6856,
+            "base_est_srgb": {
+              "skin_srgb": 82.4,
+              "cloth_srgb": 37.8,
+              "hair_srgb": 25.2
+            },
+            "total_est_srgb": {
+              "skin_srgb": 97.2,
+              "cloth_srgb": 45.8,
+              "hair_srgb": 31.2
+            }
+          },
+          "front_up": {
+            "base_E": 2.5303,
+            "added_E": 0.8694,
+            "total_E": 3.3997,
+            "added_over_base": 0.344,
+            "added_over_sun": 0.2467,
+            "added_tint_norm": [
+              0.2681,
+              0.3345,
+              0.3974
+            ],
+            "added_r_over_g": 0.8014,
+            "added_r_over_b": 0.6746,
+            "base_est_srgb": {
+              "skin_srgb": 91.2,
+              "cloth_srgb": 42.5,
+              "hair_srgb": 28.7
+            },
+            "total_est_srgb": {
+              "skin_srgb": 104.9,
+              "cloth_srgb": 49.9,
+              "hair_srgb": 34.3
+            }
+          },
+          "side": {
+            "base_E": 0.092,
+            "added_E": 0.1236,
+            "total_E": 0.2156,
+            "added_over_base": 1.343,
+            "added_over_sun": 0.0351,
+            "added_tint_norm": [
+              0.2734,
+              0.3359,
+              0.3906
+            ],
+            "added_r_over_g": 0.814,
+            "added_r_over_b": 0.7,
+            "base_est_srgb": {
+              "skin_srgb": 12.4,
+              "cloth_srgb": 2.8,
+              "hair_srgb": 1.5
+            },
+            "total_est_srgb": {
+              "skin_srgb": 23.7,
+              "cloth_srgb": 6.6,
+              "hair_srgb": 3.4
+            }
+          },
+          "top": {
+            "base_E": 1.5577,
+            "added_E": 0.4264,
+            "total_E": 1.9841,
+            "added_over_base": 0.274,
+            "added_over_sun": 0.121,
+            "added_tint_norm": [
+              0.2634,
+              0.334,
+              0.4026
+            ],
+            "added_r_over_g": 0.7888,
+            "added_r_over_b": 0.6543,
+            "base_est_srgb": {
+              "skin_srgb": 71.9,
+              "cloth_srgb": 32.2,
+              "hair_srgb": 20.9
+            },
+            "total_est_srgb": {
+              "skin_srgb": 81.0,
+              "cloth_srgb": 37.1,
+              "hair_srgb": 24.6
+            }
+          },
+          "back": {
+            "base_E": 0.092,
+            "added_E": 0.0,
+            "total_E": 0.092,
+            "added_over_base": 0.0,
+            "added_over_sun": 0.0,
+            "added_tint_norm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "added_r_over_g": 0.0,
+            "added_r_over_b": 0.0,
+            "base_est_srgb": {
+              "skin_srgb": 12.4,
+              "cloth_srgb": 2.8,
+              "hair_srgb": 1.5
+            },
+            "total_est_srgb": {
+              "skin_srgb": 12.4,
+              "cloth_srgb": 2.8,
+              "hair_srgb": 1.5
+            }
+          }
+        }
+      },
+      "ambient_only_backlit": {
+        "base_E": 0.092,
+        "added_E": 0.3423,
+        "total_E": 0.4343,
+        "skin_srgb": 36.4,
+        "cloth_srgb": 13.1,
+        "hair_srgb": 6.8
+      }
+    }
+  },
+  "night_campfire": {
+    "existing_campfire_intensity_unitless": 1101.6,
+    "distance_cm": 200.0,
+    "existing_fire_effective_E": 0.4405,
+    "fill_added_E": 0.6484,
+    "base_E_without_fill": 0.021,
+    "total_E_with_fill_and_fire": 0.8958,
+    "total_est_srgb": {
+      "skin_srgb": 54.2,
+      "cloth_srgb": 22.7,
+      "hair_srgb": 13.7
+    },
+    "note": "Existing fire stays the warm key; PortraitLight adds the same neutral/cool backlit fill as open night (no red-dominant fill)."
+  },
+  "checks": [
+    {
+      "name": "source formula tokens present in current WorldDirector.cpp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dusk: backlit predicted skin readable (>= floor)",
+      "pass": true,
+      "detail": {
+        "skin_srgb": 68.8,
+        "cloth_srgb": 30.5,
+        "hair_srgb": 19.7
+      }
+    },
+    {
+      "name": "dusk: backlit predicted dark cloth/hair not pure black",
+      "pass": true,
+      "detail": {
+        "skin_srgb": 68.8,
+        "cloth_srgb": 30.5,
+        "hair_srgb": 19.7
+      }
+    },
+    {
+      "name": "dusk: fill proportional (not brighter than main day/night light)",
+      "pass": true,
+      "detail": {
+        "added_over_sun": 0.2106,
+        "added_E": 1.3589,
+        "sun_intensity": 6.452
+      }
+    },
+    {
+      "name": "dusk: fill tint neutral/cool (not red-dominant)",
+      "pass": true,
+      "detail": {
+        "r/g": 0.955,
+        "r/b": 0.8783,
+        "tint": [
+          0.3139,
+          0.3287,
+          0.3574
+        ]
+      }
+    },
+    {
+      "name": "dusk: sunlit face lift bounded and far from clipping",
+      "pass": true,
+      "detail": {
+        "base": 123.2,
+        "total": 138.3,
+        "added_over_base": 0.283
+      }
+    },
+    {
+      "name": "dusk: ambient-only (non-focus guards/companions) readable",
+      "pass": true,
+      "detail": {
+        "base_E": 0.0683,
+        "added_E": 0.4654,
+        "total_E": 0.5336,
+        "skin_srgb": 41.0,
+        "cloth_srgb": 15.5,
+        "hair_srgb": 8.4
+      }
+    },
+    {
+      "name": "dusk: world/ground added irradiance = 0 (channel 1 only)",
+      "pass": true,
+      "detail": {
+        "world_receives_fill": 0.0,
+        "channel_isolation": "characters channel0+1, fill lights channel1 only, world channel0 only"
+      }
+    },
+    {
+      "name": "night: backlit predicted skin readable (>= floor)",
+      "pass": true,
+      "detail": {
+        "skin_srgb": 46.4,
+        "cloth_srgb": 18.5,
+        "hair_srgb": 10.5
+      }
+    },
+    {
+      "name": "night: backlit predicted dark cloth/hair not pure black",
+      "pass": true,
+      "detail": {
+        "skin_srgb": 46.4,
+        "cloth_srgb": 18.5,
+        "hair_srgb": 10.5
+      }
+    },
+    {
+      "name": "night: fill proportional (not brighter than main day/night light)",
+      "pass": true,
+      "detail": {
+        "added_over_sun": 0.4503,
+        "added_E": 0.6484,
+        "sun_intensity": 1.44
+      }
+    },
+    {
+      "name": "night: fill tint neutral/cool (not red-dominant)",
+      "pass": true,
+      "detail": {
+        "r/g": 0.8009,
+        "r/b": 0.5509,
+        "tint": [
+          0.2461,
+          0.3072,
+          0.4467
+        ]
+      }
+    },
+    {
+      "name": "night: sunlit face lift bounded and far from clipping",
+      "pass": true,
+      "detail": {
+        "base": 41.3,
+        "total": 62.8,
+        "added_over_base": 1.199
+      }
+    },
+    {
+      "name": "night: ambient-only (non-focus guards/companions) readable",
+      "pass": true,
+      "detail": {
+        "base_E": 0.021,
+        "added_E": 0.2925,
+        "total_E": 0.3135,
+        "skin_srgb": 30.0,
+        "cloth_srgb": 9.7,
+        "hair_srgb": 4.9
+      }
+    },
+    {
+      "name": "night: world/ground added irradiance = 0 (channel 1 only)",
+      "pass": true,
+      "detail": {
+        "world_receives_fill": 0.0,
+        "channel_isolation": "characters channel0+1, fill lights channel1 only, world channel0 only"
+      }
+    },
+    {
+      "name": "heat: backlit predicted skin readable (>= floor)",
+      "pass": true,
+      "detail": {
+        "skin_srgb": 66.5,
+        "cloth_srgb": 29.3,
+        "hair_srgb": 18.7
+      }
+    },
+    {
+      "name": "heat: backlit predicted dark cloth/hair not pure black",
+      "pass": true,
+      "detail": {
+        "skin_srgb": 66.5,
+        "cloth_srgb": 29.3,
+        "hair_srgb": 18.7
+      }
+    },
+    {
+      "name": "heat: fill proportional (not brighter than main day/night light)",
+      "pass": true,
+      "detail": {
+        "added_over_sun": 0.2025,
+        "added_E": 1.2028,
+        "sun_intensity": 5.94
+      }
+    },
+    {
+      "name": "heat: fill tint neutral/cool (not red-dominant)",
+      "pass": true,
+      "detail": {
+        "r/g": 0.9466,
+        "r/b": 0.8734,
+        "tint": [
+          0.3124,
+          0.33,
+          0.3577
+        ]
+      }
+    },
+    {
+      "name": "heat: sunlit face lift bounded and far from clipping",
+      "pass": true,
+      "detail": {
+        "base": 61.3,
+        "total": 87.8,
+        "added_over_base": 1.06
+      }
+    },
+    {
+      "name": "heat: ambient-only (non-focus guards/companions) readable",
+      "pass": true,
+      "detail": {
+        "base_E": 0.1302,
+        "added_E": 0.3834,
+        "total_E": 0.5137,
+        "skin_srgb": 40.1,
+        "cloth_srgb": 15.1,
+        "hair_srgb": 8.1
+      }
+    },
+    {
+      "name": "heat: world/ground added irradiance = 0 (channel 1 only)",
+      "pass": true,
+      "detail": {
+        "world_receives_fill": 0.0,
+        "channel_isolation": "characters channel0+1, fill lights channel1 only, world channel0 only"
+      }
+    },
+    {
+      "name": "blue: backlit predicted skin readable (>= floor)",
+      "pass": true,
+      "detail": {
+        "skin_srgb": 55.3,
+        "cloth_srgb": 23.2,
+        "hair_srgb": 14.1
+      }
+    },
+    {
+      "name": "blue: backlit predicted dark cloth/hair not pure black",
+      "pass": true,
+      "detail": {
+        "skin_srgb": 55.3,
+        "cloth_srgb": 23.2,
+        "hair_srgb": 14.1
+      }
+    },
+    {
+      "name": "blue: fill proportional (not brighter than main day/night light)",
+      "pass": true,
+      "detail": {
+        "added_over_sun": 0.2374,
+        "added_E": 0.8368,
+        "sun_intensity": 3.525
+      }
+    },
+    {
+      "name": "blue: fill tint neutral/cool (not red-dominant)",
+      "pass": true,
+      "detail": {
+        "r/g": 0.8118,
+        "r/b": 0.6856,
+        "tint": [
+          0.271,
+          0.3338,
+          0.3952
+        ]
+      }
+    },
+    {
+      "name": "blue: sunlit face lift bounded and far from clipping",
+      "pass": true,
+      "detail": {
+        "base": 82.4,
+        "total": 97.2,
+        "added_over_base": 0.407
+      }
+    },
+    {
+      "name": "blue: ambient-only (non-focus guards/companions) readable",
+      "pass": true,
+      "detail": {
+        "base_E": 0.092,
+        "added_E": 0.3423,
+        "total_E": 0.4343,
+        "skin_srgb": 36.4,
+        "cloth_srgb": 13.1,
+        "hair_srgb": 6.8
+      }
+    },
+    {
+      "name": "blue: world/ground added irradiance = 0 (channel 1 only)",
+      "pass": true,
+      "detail": {
+        "world_receives_fill": 0.0,
+        "channel_isolation": "characters channel0+1, fill lights channel1 only, world channel0 only"
+      }
+    },
+    {
+      "name": "local reflector bounded/no shadows/low specular",
+      "pass": true,
+      "detail": {
+        "radius_cm": 650.0,
+        "local_spec": 0.05,
+        "sky_spec": 0.02,
+        "bounce_spec": 0.015
+      }
+    },
+    {
+      "name": "night mood: dusk->night lighting drops for both baseline and patched fill",
+      "pass": true,
+      "detail": {
+        "dusk_skin": 68.8,
+        "night_skin": 46.4
+      }
+    },
+    {
+      "name": "campfire night: existing fire key + patch fill predictive readability",
+      "pass": true,
+      "detail": {
+        "skin_srgb": 54.2,
+        "cloth_srgb": 22.7,
+        "hair_srgb": 13.7
+      }
+    }
+  ],
+  "passed": 32,
+  "failed": 0,
+  "ok": true,
+  "disclaimer": "Calibrated offline estimate only; actual hidden clipping, tonemapping and specular must be confirmed by PIE A/B screenshots via review_portrait_light.py."
+}

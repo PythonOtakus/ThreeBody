@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "config": "Content/Data/threebody-hero-next.json",
+  "config_sha256_before": "dfb585cc10594286447a43a1d1f0bda018d4fe0bb324d45b27c5556bb887aafe",
+  "candidate_json": "E:\\Projects\\ThreeBody\\Stage\\MotionTransfer\\Selection\\threebody-hero-next.motiontransfer.json",
+  "patch": "E:\\Projects\\ThreeBody\\Stage\\MotionTransfer\\Patches\\01_threebody-hero-next.motiontransfer.patch",
+  "motion_report": "none",
+  "motion_report_used": false,
+  "chosen": {
+    "idle": {
+      "clip_id": "M_Relaxed_Stand_Idle_Loop",
+      "preferences": [
+        "M_Relaxed_Stand_Idle_Loop",
+        "LookAtPOI_test_relaxed_idle_loop"
+      ],
+      "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Stand_Idle_Loop.MT_M_Relaxed_Stand_Idle_Loop",
+      "loop": true,
+      "natural_speed_cm_s": 0.0,
+      "speed_measured": null
+    },
+    "walk": {
+      "clip_id": "M_Relaxed_Walk_Loop_F",
+      "preferences": [
+        "M_Relaxed_Walk_Loop_F",
+        "LookAtPOI_test_walk_loop"
+      ],
+      "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Walk_Loop_F.MT_M_Relaxed_Walk_Loop_F",
+      "loop": true,
+      "natural_speed_cm_s": 170.0,
+      "speed_measured": null
+    },
+    "jog": {
+      "clip_id": "M_Relaxed_Run_Loop_F",
+      "preferences": [
+        "M_Relaxed_Run_Loop_F",
+        "M_Relaxed_Run_Loop_FL",
+        "LookAtPOI_test_sprint_loop"
+      ],
+      "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_F.MT_M_Relaxed_Run_Loop_F",
+      "loop": true,
+      "natural_speed_cm_s": 450.0,
+      "speed_measured": null
+    },
+    "jump": {
+      "clip_id": "M_Relaxed_Jump_F_Start_Stand_Lfoot",
+      "preferences": [
+        "M_Relaxed_Jump_F_Start_Stand_Lfoot"
+      ],
+      "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Start_Stand_Lfoot.MT_M_Relaxed_Jump_F_Start_Stand_Lfoot",
+      "loop": false,
+      "natural_speed_cm_s": 0.0,
+      "speed_measured": null
+    },
+    "fall": {
+      "clip_id": "M_Relaxed_Jump_Loop_Fall",
+      "preferences": [
+        "M_Relaxed_Jump_Loop_Fall"
+      ],
+      "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall.MT_M_Relaxed_Jump_Loop_Fall",
+      "loop": true,
+      "natural_speed_cm_s": 0.0,
+      "speed_measured": null
+    },
+    "land": {
+      "clip_id": "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+      "preferences": [
+        "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot"
+      ],
+      "path": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot.MT_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+      "loop": false,
+      "natural_speed_cm_s": 0.0,
+      "speed_measured": null
+    }
+  },
+  "problems": [],
+  "note": "Data-only patch. Apply later only after resident-editor retarget + PIE review; this tool does not modify the live config."
+}

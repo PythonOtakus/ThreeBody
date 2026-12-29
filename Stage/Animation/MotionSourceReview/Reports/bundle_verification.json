@@ -1,0 +1,362 @@
+{
+ "schema": 1,
+ "kind": "msr_bundle_verification",
+ "generated_at": "2026-12-22T19:08:53",
+ "clips_checked": 16,
+ "expected_clips": 16,
+ "max_bundle_vs_direct_pose_pos_err_cm": 1e-06,
+ "max_bundle_vs_direct_pose_rot_err_deg": 1e-06,
+ "max_expected_metric_err": 0.0,
+ "max_curve_frame_value_err": 1.8e-07,
+ "failures": [],
+ "clips": [
+  {
+   "clip_id": "Stand_Idle_Relaxed",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Stand_Idle_Loop.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "remove_root_zero_lock",
+   "output_keys": 301,
+   "output_frames": 300,
+   "curves": [
+    "contact_l",
+    "contact_r"
+   ]
+  },
+  {
+   "clip_id": "Walk_Loop_F",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Walk_Loop_F.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "remove_root_zero_lock",
+   "output_keys": 124,
+   "output_frames": 123,
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "enable_warping",
+    "phase"
+   ]
+  },
+  {
+   "clip_id": "Walk_Start_F_Lfoot",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Walk_Start_F_Lfoot.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "preserve_root",
+   "output_keys": 106,
+   "output_frames": 105,
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "enable_warping",
+    "phase"
+   ]
+  },
+  {
+   "clip_id": "Walk_Stop_F_Lfoot",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Walk_Stop_F_Lfoot.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "preserve_root",
+   "output_keys": 112,
+   "output_frames": 111,
+   "curves": [
+    "enable_turninplacesteering",
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "phase",
+    "steeringtargettime"
+   ]
+  },
+  {
+   "clip_id": "Run_Loop_F",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Run_Loop_F.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "remove_root_zero_lock",
+   "output_keys": 88,
+   "output_frames": 87,
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "enable_warping",
+    "phase"
+   ]
+  },
+  {
+   "clip_id": "Run_Start_F_Lfoot",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Run_Start_F_Lfoot.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "preserve_root",
+   "output_keys": 91,
+   "output_frames": 90,
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "enable_warping",
+    "phase"
+   ]
+  },
+  {
+   "clip_id": "Run_Stop_F_Lfoot",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Run_Stop_F_Lfoot.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "preserve_root",
+   "output_keys": 116,
+   "output_frames": 115,
+   "curves": [
+    "enable_turninplacesteering",
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "steeringtargettime"
+   ]
+  },
+  {
+   "clip_id": "Run_Turn_L_090_Lfoot",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Run_Turn_L_090_Lfoot.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "preserve_root",
+   "output_keys": 119,
+   "output_frames": 118,
+   "curves": [
+    "disable_additiveleans",
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "enable_warping",
+    "phase",
+    "steeringtargettime"
+   ]
+  },
+  {
+   "clip_id": "Run_Pivot_F_B_Lfoot",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Run_Pivot_F_B_Lfoot.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "preserve_root",
+   "output_keys": 118,
+   "output_frames": 117,
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "enable_warping",
+    "phase"
+   ]
+  },
+  {
+   "clip_id": "Stand_Turn_090_L",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Stand_Turn_090_L.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "preserve_root",
+   "output_keys": 61,
+   "output_frames": 60,
+   "curves": [
+    "enable_turninplacesteering",
+    "contact_l",
+    "contact_r",
+    "steeringtargettime"
+   ]
+  },
+  {
+   "clip_id": "Jump_Start",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Jump_F_Start_Stand_Lfoot.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "remove_root_zero_lock",
+   "output_keys": 86,
+   "output_frames": 85,
+   "curves": []
+  },
+  {
+   "clip_id": "Jump_Land_Core",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Jump_F_Land_Stand_Light_Lfoot.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "remove_root_zero_lock",
+   "output_keys": 101,
+   "output_frames": 100,
+   "curves": []
+  },
+  {
+   "clip_id": "Stand_to_Crouch",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Transition_Stand_to_Crouch.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "remove_root_zero_lock",
+   "output_keys": 76,
+   "output_frames": 75,
+   "curves": [
+    "contact_l",
+    "contact_r"
+   ]
+  },
+  {
+   "clip_id": "Crouch_to_Stand",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Transition_Crouch_to_Stand.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "remove_root_zero_lock",
+   "output_keys": 76,
+   "output_frames": 75,
+   "curves": [
+    "contact_l",
+    "contact_r"
+   ]
+  },
+  {
+   "clip_id": "Crouch_Stop_F_Lfoot",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Neutral_Crouch_Stop_F_Lfoot.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "preserve_root",
+   "output_keys": 151,
+   "output_frames": 150,
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed"
+   ]
+  },
+  {
+   "clip_id": "Crouch_Loop_F",
+   "bundle": "Stage/MotionSourceReview/Data/bundles/MSR_M_Neutral_Crouch_Loop_F.json",
+   "bundle_vs_direct_pose": {
+    "max_pos_err_cm": 1e-06,
+    "max_rot_err_deg": 1e-06
+   },
+   "metrics_vs_expected": {
+    "max_abs_metric_err": 0.0,
+    "nonzero": {}
+   },
+   "ok": true,
+   "policy": "remove_root_zero_lock",
+   "output_keys": 112,
+   "output_frames": 111,
+   "curves": [
+    "contact_l",
+    "contact_r",
+    "movedata_speed",
+    "enable_warping",
+    "phase"
+   ]
+  }
+ ],
+ "ok": true
+}

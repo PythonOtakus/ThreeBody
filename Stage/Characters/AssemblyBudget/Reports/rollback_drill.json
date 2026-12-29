@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-22 20:31:07",
+  "sandbox": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\assembly_budget_drill_6cjqfstn\\fake_project",
+  "steps": [
+    {
+      "step": "dry_run",
+      "rc": 0,
+      "report": {
+        "at": "2026-12-22 20:31:07",
+        "root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\assembly_budget_drill_6cjqfstn\\fake_project",
+        "mode": "dry_run",
+        "baseline_used": true,
+        "selected_targets": [
+          "pipeline",
+          "build"
+        ],
+        "actions": [
+          {
+            "path": "Content/Chaoge/Cast/AssemblyBudget",
+            "action": "would_delete_tree",
+            "files": 3,
+            "bytes": 41
+          },
+          {
+            "path": "Content/Chaoge/Cast/MH_Wenwang_Optimized",
+            "action": "would_delete_tree",
+            "files": 2,
+            "bytes": 14
+          }
+        ],
+        "refused": [],
+        "ok": true
+      }
+    },
+    {
+      "step": "execute",
+      "rc": 0,
+      "report": {
+        "at": "2026-12-22 20:31:07",
+        "root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\assembly_budget_drill_6cjqfstn\\fake_project",
+        "mode": "execute",
+        "baseline_used": true,
+        "selected_targets": [
+          "pipeline",
+          "build"
+        ],
+        "actions": [
+          {
+            "path": "Content/Chaoge/Cast/AssemblyBudget",
+            "action": "delete_tree",
+            "files": 3,
+            "bytes": 41
+          },
+          {
+            "path": "Content/Chaoge/Cast/MH_Wenwang_Optimized",
+            "action": "delete_tree",
+            "files": 2,
+            "bytes": 14
+          }
+        ],
+        "refused": [],
+        "ok": true
+      }
+    }
+  ],
+  "dry_run_deleted_nothing": true,
+  "new_outputs_deleted": true,
+  "protected_preserved": true,
+  "source_scripts_present": true,
+  "success": true
+}

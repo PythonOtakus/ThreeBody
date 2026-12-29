@@ -1,0 +1,122 @@
+diff --git a/ChaogeUE5/Source/ChaogeUE5/ChaogeLandscape.cpp b/ChaogeUE5/Source/ChaogeUE5/ChaogeLandscape.cpp
+--- a/ChaogeUE5/Source/ChaogeUE5/ChaogeLandscape.cpp
++++ b/ChaogeUE5/Source/ChaogeUE5/ChaogeLandscape.cpp
+@@ -9,6 +9,7 @@
+ #include "Components/StaticMeshComponent.h"
+ #include "Components/SceneComponent.h"
+ #include "Materials/MaterialInstanceDynamic.h"
++#include "Materials/MaterialInterface.h"
+ #include "Engine/StaticMesh.h"
+ #include "UObject/UObjectGlobals.h"
+ 
+@@ -343,6 +344,48 @@
+ 	}
+ }
+ 
++namespace
++{
++	/** M_ChaogeTerrain_PBR 每分区的实例参数：同一张 PBR 母材质，仅调整调色/岩砾权重/粗糙度。 */
++	struct FTerrainPBRPreset
++	{
++		float TintStrength;
++		float RockAmount;
++		float NormalStrength;
++		float RoughnessScale;
++	};
++
++	FTerrainPBRPreset TerrainPBRPreset(int32 Pal)
++	{
++		static const FTerrainPBRPreset Presets[P_Count] =
++		{
++			{ 0.58f, 0.00f, 0.72f, 1.00f }, // P_Sand：暖砂砾保留较多照片本色
++			{ 0.60f, 0.00f, 0.74f, 1.00f }, // P_Ochre
++			{ 0.64f, 0.00f, 0.76f, 1.00f }, // P_Rust
++			{ 0.64f, 0.00f, 0.76f, 1.00f }, // P_Sienna
++			{ 0.68f, 0.00f, 0.78f, 1.00f }, // P_Umber
++			{ 0.72f, 0.00f, 0.78f, 1.02f }, // P_DarkEarth
++			{ 0.68f, 0.00f, 0.74f, 1.00f }, // P_WarmGrey
++			{ 0.74f, 0.00f, 0.78f, 1.00f }, // P_WarmSlate
++			{ 0.82f, 0.00f, 0.82f, 1.00f }, // P_CoolGravel：砂砾去饱和为冷灰
++			{ 0.84f, 0.00f, 0.82f, 1.00f }, // P_Slate
++			{ 0.86f, 0.00f, 0.80f, 1.00f }, // P_ColdMud：冷灰冻土/砾石
++			{ 0.88f, 0.00f, 0.74f, 1.00f }, // P_FrostBlue
++			{ 0.90f, 0.00f, 0.72f, 1.02f }, // P_Frost
++			{ 0.92f, 0.00f, 0.68f, 1.04f }, // P_Snow
++			{ 0.28f, 1.00f, 0.84f, 1.00f }, // P_RockLight：风化岩照片本色为主
++			{ 0.42f, 1.00f, 0.88f, 1.00f }, // P_RockMid
++			{ 0.66f, 1.00f, 0.88f, 1.00f }, // P_RockDark
++			{ 0.78f, 1.00f, 0.86f, 1.00f }, // P_Basalt
++			{ 0.84f, 0.15f, 0.80f, 1.02f }, // P_Scorch
++			{ 0.88f, 0.20f, 0.82f, 1.04f }, // P_Char
++			{ 0.80f, 0.10f, 0.74f, 1.06f }, // P_Ash
++			{ 0.72f, 0.00f, 0.76f, 1.02f }  // P_DryOlive
++		};
++		return Presets[FMath::Clamp(Pal, 0, static_cast<int32>(P_Count) - 1)];
++	}
++}
++
+ float ChaogeLand::DistanceToTrail(float X, float Z)
+ {
+ 	float S = 0.0f;
+@@ -371,12 +414,24 @@
+ 
+ // ============================================================================
+ // 1. 可见地表：粗网格 2 块（3 m）+ A–B 焦点精修覆盖层 1 块（2 m）
+-//    每块按调色板拆成多个 PMC Section，每个 Section 使用独立 BasicShapeMaterial 颜色。
++//    每块按调色板拆成多个 PMC Section：优先使用 M_ChaogeTerrain_PBR 动态实例（世界 XY 双尺度 PBR +
++//    分区调色）；uasset 缺失时无损回退 BasicShapeMaterial 纯色。
+ //    不创建碰撞；原 72 块碰撞地形仍由 BuildTerrain() 提供。
+ // ============================================================================
+ 
+ void AChaogeWorldDirector::BuildVisualTerrain()
+ {
++	UMaterialInterface* TerrainPBR = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR.M_ChaogeTerrain_PBR"));
++	if (TerrainPBR)
++	{
++		UE_LOG(LogChaoge, Log, TEXT("Land PBR 地表已启用：M_ChaogeTerrain_PBR（绝对世界 XY 双尺度 + 22 分区实例调色）。"));
++	}
++	else
++	{
++		UE_LOG(LogChaoge, Warning, TEXT("Land 未找到 /Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR，地表回退 BasicShapeMaterial 纯色。"));
++	}
++	TMap<int32, UMaterialInstanceDynamic*> TerrainMIDs;
++
+ 	struct FTileSpec
+ 	{
+ 		float X0;
+@@ -497,7 +552,34 @@
+ 				LTris.Add(L);
+ 			}
+ 			PMC->CreateMeshSection_LinearColor(Section, LVerts, LTris, LNormals, LUVs, LColors, LTangents, false, false);
+-			if (UMaterialInstanceDynamic* Mat = GetMaterialHex(PaletteHex(Pal)))
++			UMaterialInstanceDynamic* Mat = nullptr;
++			if (TerrainPBR)
++			{
++				if (UMaterialInstanceDynamic** Cached = TerrainMIDs.Find(Pal))
++				{
++					Mat = *Cached;
++				}
++				else
++				{
++					Mat = UMaterialInstanceDynamic::Create(TerrainPBR, this);
++					if (Mat)
++					{
++						const FTerrainPBRPreset Preset = TerrainPBRPreset(Pal);
++						Mat->SetVectorParameterValue(FName(TEXT("ZoneTint")), Chaoge::FromHex(PaletteHex(Pal)));
++						Mat->SetScalarParameterValue(FName(TEXT("TintStrength")), Preset.TintStrength);
++						Mat->SetScalarParameterValue(FName(TEXT("RockAmount")), Preset.RockAmount);
++						Mat->SetScalarParameterValue(FName(TEXT("NormalStrength")), Preset.NormalStrength);
++						Mat->SetScalarParameterValue(FName(TEXT("RoughnessScale")), Preset.RoughnessScale);
++						MaterialRoots.Add(Mat);
++						TerrainMIDs.Add(Pal, Mat);
++					}
++				}
++			}
++			if (!Mat)
++			{
++				Mat = GetMaterialHex(PaletteHex(Pal));
++			}
++			if (Mat)
+ 			{
+ 				PMC->SetMaterial(Section, Mat);
+ 			}

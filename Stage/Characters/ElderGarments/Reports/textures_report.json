@@ -1,0 +1,222 @@
+{
+  "tileable": true,
+  "uv_convention": "Blender UV; BC sRGB; N_GL OpenGL, N DirectX (UE); ORM R=AO G=Rough B=Metal",
+  "textures": [
+    {
+      "file": "T_WenwangElder_Bronze_BC.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 1273145
+    },
+    {
+      "file": "T_WenwangElder_Bronze_N.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 921630
+    },
+    {
+      "file": "T_WenwangElder_Bronze_N_GL.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 921736
+    },
+    {
+      "file": "T_WenwangElder_Bronze_ORM.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 1003927
+    },
+    {
+      "file": "T_WenwangElder_Fur_BC.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 4112508
+    },
+    {
+      "file": "T_WenwangElder_Fur_N.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 5661610
+    },
+    {
+      "file": "T_WenwangElder_Fur_N_GL.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 5661751
+    },
+    {
+      "file": "T_WenwangElder_Fur_ORM.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 2700724
+    },
+    {
+      "file": "T_WenwangElder_Hemp_BC.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 5548772
+    },
+    {
+      "file": "T_WenwangElder_Hemp_N.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 6288260
+    },
+    {
+      "file": "T_WenwangElder_Hemp_N_GL.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 6287492
+    },
+    {
+      "file": "T_WenwangElder_Hemp_ORM.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 2982675
+    },
+    {
+      "file": "T_WenwangElder_Leather_BC.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 4274470
+    },
+    {
+      "file": "T_WenwangElder_Leather_N.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 6122211
+    },
+    {
+      "file": "T_WenwangElder_Leather_N_GL.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 6122675
+    },
+    {
+      "file": "T_WenwangElder_Leather_ORM.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "bytes": 3658246
+    },
+    {
+      "file": "T_WenwangElder_Rope_BC.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 1735305
+    },
+    {
+      "file": "T_WenwangElder_Rope_N.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 2113171
+    },
+    {
+      "file": "T_WenwangElder_Rope_N_GL.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 2113011
+    },
+    {
+      "file": "T_WenwangElder_Rope_ORM.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 548276
+    },
+    {
+      "file": "T_WenwangElder_Wood_BC.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 1238917
+    },
+    {
+      "file": "T_WenwangElder_Wood_N.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 1508046
+    },
+    {
+      "file": "T_WenwangElder_Wood_N_GL.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 1508133
+    },
+    {
+      "file": "T_WenwangElder_Wood_ORM.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "bytes": 828257
+    }
+  ]
+}

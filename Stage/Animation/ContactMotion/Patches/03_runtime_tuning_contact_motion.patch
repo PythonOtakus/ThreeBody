@@ -1,0 +1,45 @@
+--- a/Saved/GaitStudio/runtime_tuning.json
++++ b/Saved/GaitStudio/runtime_tuning.json
+@@ -9,9 +9,9 @@
+     "blendspace": "/Game/Guard/GaitStudio/BS_GuardGaitStand",
+     "idle_clip": "MM_Idle",
+     "fall_clip": "M_Relaxed_Jump_Loop_Fall",
+-    "crouch_idle_clip": "M_Neutral_Crouch_Idle_Break_v01",
+-    "crouch_idle_fallback_clip": "M_Neutral_Crouch_Idle_Break_v04",
+-    "crouch_walk_clip": "LookAtPOI_test_crouch_loop",
++    "crouch_idle_clip": "CM_M_Neutral_Crouch_Idle_Loop",
++    "crouch_idle_fallback_clip": "MT_M_Neutral_Crouch_Idle_Break_v04",
++    "crouch_walk_clip": "CM_M_Neutral_Crouch_Loop_F",
+     "jump_clip": null,
+     "land_clip": null
+   },
+@@ -19,12 +19,14 @@
+     "walk_enter_speed_cm_s": 85.0,
+     "walk_exit_speed_cm_s": 55.0,
+     "switch_debounce_sec": 0.06,
+-    "walk_natural_speed_cm_s": 232.44,
++    "walk_natural_speed_cm_s": 254.25,
+     "walk_play_rate_min": 0.65,
+     "walk_play_rate_max": 1.35,
+-    "blend_in_sec": 0.28,
+-    "blend_out_sec": 0.30,
+-    "natural_speed_source": "pre_root_speed_avg_cm_s"
++    "blend_in_sec": 0.34,
++    "blend_out_sec": 0.36,
++    "transition_blend_in_sec": 0.22,
++    "transition_blend_out_sec": 0.22,
++    "natural_speed_source": "pre_root_speed_avg_cm_s * SK_Guard/SK_UEFN pelvis ref ratio (225.0 * 105.23/93.119 = 254.25)"
+   },
+   "jump_overlay": {
+     "enabled": false,
+@@ -56,8 +58,8 @@
+     "sprint_natural_cm_s": 723.14,
+     "sprint_rate_scale": 1.1201,
+     "crouch_walk_anchor_cm_s": 230.0,
+-    "crouch_walk_natural_cm_s": 232.44,
+-    "crouch_walk_rate_scale": 0.9895,
++    "crouch_walk_natural_cm_s": 254.25,
++    "crouch_walk_rate_scale": 0.9046,
+     "sync_markers": "7 SP copies under /Game/Guard/GaitStudio/Anims, 8 alternating L_Foot/R_Foot markers per clip, BlendSpace sample_index_with_markers=9"
+   }
+ }

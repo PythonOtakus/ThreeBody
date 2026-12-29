@@ -1,0 +1,83 @@
+--- a/Source/ThreeBody/ThreeBodyWorldDirector.cpp
++++ b/Source/ThreeBody/ThreeBodyWorldDirector.cpp
+@@ -41,6 +41,7 @@
+ #include "ThreeBodyGuardPass01.inl"
+ #include "ThreeBodyDarkRuinsPass01.inl"
+ #include "ThreeBodyPortraitLight.inl"
++#include "ThreeBodyOpeningArt.inl"
+ 
+ namespace
+ {
+@@ -124,6 +125,7 @@
+ 	ThreeBodyDirectorPrivate::ResetExtras(this);
+ 	ThreeBodyFollower::ResetFollower(this);
+ 	ThreeBodyPortraitLight::ResetDirector(this);
++	ThreeBodyOpeningArt::Reset(this);
+ 	SetActorLocation(FVector::ZeroVector);
+ 	EnsureEngineAssets();
+ 	if (!SceneRoot || !CubeMesh || !SphereMesh || !CylinderMesh || !ConeMesh)
+@@ -148,6 +150,7 @@
+ 	ThreeBodyGuardPass01::Build(this);
+ 	ThreeBodyDarkRuinsPass01::Build(this);
+ 	ThreeBodyPortraitLight::Build(this);
++	ThreeBodyOpeningArt::Build(this);
+ 	ApplySky(EThreeBodySky::Dusk);
+ 	bWorldBuilt = true;
+ 
+@@ -795,7 +798,8 @@
+ 		ThreeBodyDirectorPrivate::CommitBuilder(this, SceneRoot, CairnMesh, FVector::ZeroVector, FVector::ZeroVector, FRotator::ZeroRotator, true, GetCairnMat, RegisterCairnMesh);
+ 	}
+ 
+-	// ---- 6.2 B 枯树火场：弯曲分叉枯枝堆（沿地表贴地半埋，不再使用直圆柱“原木”）----
++	// ---- 6.2 B 枯树火场：扫描枯枝簇（资产缺失时回退原程序化弯曲枯枝堆）----
++	if (!ThreeBodyOpeningArt::BuildDryBranchCluster(this))
+ 	{
+ 		ThreeBodyDirectorPrivate::FBuilder BranchMesh;
+ 		ThreeBodyDirectorPrivate::BuildDryBranchCluster(BranchMesh, -491.0f, 82.0f, 2.35f, 1.0f, 0x0B2F1E);
+@@ -991,9 +995,8 @@
+ 		}
+ 	}
+ 
+-	// ---- 6.8 枯树（B 10.5 m 主树及荒原零星）：弯干、根盘与多级分叉合并为一个程序网格 ----
+-	{
+-		ThreeBodyDirectorPrivate::FBuilder TreeMesh;
++	// ---- 6.8 枯树：扫描枯树替换可见树形；原隐藏主干碰撞体（位置/半径/高度/通道）完全不变 ----
++	{
+ 		for (int32 I = 0; I < NumTrees; ++I)
+ 		{
+ 			const FTreeDef& T = Trees[I];
+@@ -1004,11 +1007,20 @@
+ 				TrunkCollision->SetVisibility(false);
+ 				TrunkCollision->SetCastShadow(false);
+ 			}
+-			ThreeBodyDirectorPrivate::BuildDeadTree(TreeMesh, I, FVector(T.X, T.Z, T.Ground), T.H, R, T.X * 0.013f + T.Z * 0.017f);
+-		}
+-		auto GetTreeMat = [this](uint32 Hex) -> UMaterialInstanceDynamic* { return GetMaterialHex(Hex); };
+-		auto RegisterTreeMesh = [this](UProceduralMeshComponent* P) { if (P) MeshRoots.Add(P); };
+-		ThreeBodyDirectorPrivate::CommitBuilder(this, SceneRoot, TreeMesh, FVector::ZeroVector, FVector::ZeroVector, FRotator::ZeroRotator, true, GetTreeMat, RegisterTreeMesh);
++		}
++		if (!ThreeBodyOpeningArt::BuildDeadTrees(this))
++		{
++			ThreeBodyDirectorPrivate::FBuilder TreeMesh;
++			for (int32 I = 0; I < NumTrees; ++I)
++			{
++				const FTreeDef& T = Trees[I];
++				const float R = T.TrunkRadius;
++				ThreeBodyDirectorPrivate::BuildDeadTree(TreeMesh, I, FVector(T.X, T.Z, T.Ground), T.H, R, T.X * 0.013f + T.Z * 0.017f);
++			}
++			auto GetTreeMat = [this](uint32 Hex) -> UMaterialInstanceDynamic* { return GetMaterialHex(Hex); };
++			auto RegisterTreeMesh = [this](UProceduralMeshComponent* P) { if (P) MeshRoots.Add(P); };
++			ThreeBodyDirectorPrivate::CommitBuilder(this, SceneRoot, TreeMesh, FVector::ZeroVector, FVector::ZeroVector, FRotator::ZeroRotator, true, GetTreeMat, RegisterTreeMesh);
++		}
+ 	}
+ 
+ 	// ---- 6.9 确定性散布风化石与裂谷岩块（装饰棱面岩，贴地深埋并带碎石裙；无碰撞）----
+@@ -1269,7 +1281,7 @@
+ 		AddCylinderM(Root, FVector(-0.47f * S, 0.0f, CenterZ), 0.218f * S, 0.085f * S, 0x36251A, false, FRotator(90.0f, 0.0f, 0.0f), true);
+ 		AddCylinderM(Root, FVector(0.47f * S, 0.0f, CenterZ), 0.218f * S, 0.085f * S, 0x36251A, false, FRotator(90.0f, 0.0f, 0.0f), true);
+ 	}
+-	else
++	else if (!ThreeBodyOpeningArt::AttachWoodPickup(this, Root, ExtraLiftM, Scale))
+ 	{
+ 		const float S = FMath::Max(0.6f, Scale);
+ 		AddCylinderM(Root, FVector(0.0f, -0.11f, ExtraLiftM + 0.13f), 0.10f * S, 1.05f * S, 0x6F5137, false, FRotator(90.0f, 0.0f, 0.0f), true);

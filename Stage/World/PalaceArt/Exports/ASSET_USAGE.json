@@ -1,0 +1,319 @@
+{
+  "schema": "palaceart_asset_usage_v1",
+  "generated_local": "2026-12-22T20:21:48+08:00",
+  "license_summary": {
+    "ambientCG": "CC0 1.0 (no attribution required)",
+    "Poly Haven": "CC0 1.0 (no attribution required)",
+    "bronze_textures": "original procedural work created for this task",
+    "Fab_DarkRuinsSample": "acquired Fab/Quixel Personal license; reference only, no bytes copied",
+    "Fab_candidates_4": "not acquired; public page inspected only; no license selected"
+  },
+  "runtime_texture_sets": [
+    {
+      "material": "M_Palace_Basalt",
+      "source": "ambientCG Rock031 (CC0)",
+      "source_page": "https://ambientcg.com/a/Rock031",
+      "source_files": "Source/ambientCG/Rock031/*",
+      "delivered_textures": {
+        "BC": "Exports/Textures/Stone/T_Palace_Basalt_BC.png",
+        "N_DX": "Exports/Textures/Stone/T_Palace_Basalt_N_DX.png",
+        "N_GL": "Exports/Textures/Stone/T_Palace_Basalt_N_GL.png",
+        "R": "Exports/Textures/Stone/T_Palace_Basalt_R.png",
+        "AO": "Exports/Textures/Stone/T_Palace_Basalt_AO.png",
+        "H": "Exports/Textures/Stone/T_Palace_Basalt_H.png"
+      },
+      "world_tile_m": 4.0,
+      "used_by": [
+        "SM_Palace_BlackPyramid",
+        "SM_Palace_GateTunnel (walls/foundation pieces)",
+        "LODs",
+        "collision non-render"
+      ]
+    },
+    {
+      "material": "M_Palace_Tunnel",
+      "source": "ambientCG Rock035 (CC0)",
+      "source_page": "https://ambientcg.com/a/Rock035",
+      "source_files": "Source/ambientCG/Rock035/*",
+      "delivered_textures": {
+        "BC": "Exports/Textures/Stone/T_Palace_Tunnel_BC.png",
+        "N_DX": "Exports/Textures/Stone/T_Palace_Tunnel_N_DX.png",
+        "N_GL": "Exports/Textures/Stone/T_Palace_Tunnel_N_GL.png",
+        "R": "Exports/Textures/Stone/T_Palace_Tunnel_R.png",
+        "AO": "Exports/Textures/Stone/T_Palace_Tunnel_AO.png",
+        "H": "Exports/Textures/Stone/T_Palace_Tunnel_H.png"
+      },
+      "world_tile_m": 3.2,
+      "used_by": [
+        "SM_Palace_GateTunnel inner walls/corbels/ceiling"
+      ]
+    },
+    {
+      "material": "M_Palace_Aged",
+      "source": "ambientCG Rock062 (CC0)",
+      "source_page": "https://ambientcg.com/a/Rock062",
+      "source_files": "Source/ambientCG/Rock062/*",
+      "delivered_textures": {
+        "BC": "Exports/Textures/Stone/T_Palace_Outcrop_BC.png",
+        "N_DX": "Exports/Textures/Stone/T_Palace_Outcrop_N_DX.png",
+        "N_GL": "Exports/Textures/Stone/T_Palace_Outcrop_N_GL.png",
+        "R": "Exports/Textures/Stone/T_Palace_Outcrop_R.png",
+        "AO": "Exports/Textures/Stone/T_Palace_Outcrop_AO.png",
+        "H": "Exports/Textures/Stone/T_Palace_Outcrop_H.jpg"
+      },
+      "world_tile_m": 3.4,
+      "used_by": [
+        "SM_Palace_BlackPyramid ledge copings/risers/plinth",
+        "SM_Palace_GateTunnel selected aged blocks",
+        "preview ground only (Blender)"
+      ]
+    },
+    {
+      "material": "M_Palace_Floor",
+      "source": "ambientCG PavingStones127 (CC0)",
+      "source_page": "https://ambientcg.com/a/PavingStones127",
+      "source_files": "Source/ambientCG/PavingStones127/*",
+      "delivered_textures": {
+        "BC": "Exports/Textures/Stone/T_Palace_Floor_BC.png",
+        "N_DX": "Exports/Textures/Stone/T_Palace_Floor_N_DX.png",
+        "N_GL": "Exports/Textures/Stone/T_Palace_Floor_N_GL.png",
+        "R": "Exports/Textures/Stone/T_Palace_Floor_R.png",
+        "AO": "Exports/Textures/Stone/T_Palace_Floor_AO.png",
+        "H": "Exports/Textures/Stone/T_Palace_Floor_H.png"
+      },
+      "world_tile_m": 3.4,
+      "used_by": [
+        "SM_Palace_GateTunnel landing/steps/forecourt/threshold/tunnel floor"
+      ]
+    },
+    {
+      "material": "M_Palace_Core",
+      "source": "derived from ambientCG Rock031 BC (CC0)",
+      "delivered_textures": {
+        "BC": "Exports/Textures/Stone/T_Palace_Core_BC.png",
+        "reuse": [
+          "T_Palace_Basalt_N_GL.png",
+          "T_Palace_Basalt_N_DX.png",
+          "T_Palace_Basalt_R.png",
+          "T_Palace_Basalt_AO.png"
+        ]
+      },
+      "world_tile_m": 4.0,
+      "used_by": [
+        "joint backing shells in pyramid and gatehouse (dark, no see-through)",
+        "collision meshes non-render"
+      ]
+    },
+    {
+      "material": "M_Palace_Bronze",
+      "source": "original procedural oxidized bronze (this task, CC0-compatible)",
+      "generation_record": "Source/metadata/bronze_generation.json",
+      "delivered_textures": {
+        "BC": "Exports/Textures/Bronze/T_Palace_Bronze_BC.png",
+        "R": "Exports/Textures/Bronze/T_Palace_Bronze_R.png",
+        "M": "Exports/Textures/Bronze/T_Palace_Bronze_M.png",
+        "AO": "Exports/Textures/Bronze/T_Palace_Bronze_AO.png",
+        "N_DX": "Exports/Textures/Bronze/T_Palace_Bronze_N_DX.png",
+        "N_GL": "Exports/Textures/Bronze/T_Palace_Bronze_N_GL.png"
+      },
+      "world_tile_m": 1.2,
+      "used_by": [
+        "SM_Palace_GateTunnel LOD0/LOD1: bearing shoes/corbel noses, lintel crack dog-staples, pier dovetail cramps, jamb wear guards"
+      ]
+    }
+  ],
+  "scanned_assets": [
+    {
+      "id": "namaqualand_cliff_01",
+      "name": "Namaqualand Cliff 01",
+      "authors": [
+        "Jenelle van Heerden",
+        "Rico Cilliers"
+      ],
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/namaqualand_cliff_01",
+      "source_dir": "Source/PolyHaven/namaqualand_cliff_01",
+      "material": "M_Scan_namaqualand_cliff_01",
+      "used_in": "SM_Palace_GateFlanks LOD0/LOD1/LOD2",
+      "usage": "outer flank cliff wall (decimated 0.18/0.075/0.028)"
+    },
+    {
+      "id": "rock_face_01",
+      "name": "Rock Face 01",
+      "authors": [
+        "Dario Barresi"
+      ],
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/rock_face_01",
+      "source_dir": "Source/PolyHaven/rock_face_01",
+      "material": "M_Scan_rock_face_01",
+      "used_in": "SM_Palace_GateFlanks LOD0/LOD1/LOD2",
+      "usage": "right(-Y) flank cliff wall (decimated 0.50/0.22/0.09)"
+    },
+    {
+      "id": "rock_face_02",
+      "name": "Rock Face 02",
+      "authors": [
+        "Dario Barresi",
+        "Rico Cilliers"
+      ],
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/rock_face_02",
+      "source_dir": "Source/PolyHaven/rock_face_02",
+      "material": "M_Scan_rock_face_02",
+      "used_in": "SM_Palace_GateFlanks LOD0/LOD1/LOD2",
+      "usage": "inner cliff block on both flanks + left(+Y) gate-hugging embankment boulder (decimated 0.38/0.16/0.065)"
+    },
+    {
+      "id": "namaqualand_boulder_04",
+      "name": "Namaqualand Boulder 04",
+      "authors": [
+        "Jenelle van Heerden"
+      ],
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/namaqualand_boulder_04",
+      "source_dir": "Source/PolyHaven/namaqualand_boulder_04",
+      "material": "M_Scan_namaqualand_boulder_04",
+      "used_in": "SM_Palace_GateFlanks LOD0/LOD1/LOD2",
+      "usage": "outer right-side hero boulder + right(-Y) gate-hugging embankment boulder (decimated 0.21/0.09/0.035)"
+    },
+    {
+      "id": "rock_09",
+      "name": "Rock 09",
+      "authors": [
+        "Jenelle van Heerden"
+      ],
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/rock_09",
+      "source_dir": "Source/PolyHaven/rock_09",
+      "material": "M_Scan_rock_09",
+      "used_in": "SM_Palace_GateFlanks LOD0/LOD1 (rubble)",
+      "usage": "7 half-buried scanned rubble pieces at flank feet + gatehouse corners (decimated 0.16/0.11)"
+    },
+    {
+      "id": "rock_07",
+      "name": "Rock 07",
+      "authors": [
+        "Jenelle van Heerden"
+      ],
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/rock_07",
+      "source_dir": "Source/PolyHaven/rock_07",
+      "material": "M_Scan_rock_07",
+      "used_in": "SM_Palace_GateFlanks LOD0 (rubble)",
+      "usage": "5 half-buried scanned debris/angular stones at flank feet + gatehouse corners (decimated 0.16)"
+    },
+    {
+      "id": "namaqualand_boulder_03",
+      "name": "Namaqualand Boulder 03",
+      "authors": [
+        "Dario Barresi",
+        "Jenelle van Heerden"
+      ],
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/namaqualand_boulder_03",
+      "source_dir": "Source/PolyHaven/namaqualand_boulder_03",
+      "material": "not used in final",
+      "used_in": "none",
+      "usage": "evaluated; replaced by rock_face_02 for left gate-hugging embankment"
+    },
+    {
+      "id": "boulder_01",
+      "name": "Boulder 01",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/boulder_01",
+      "source_dir": "Source/PolyHaven/boulder_01",
+      "material": "not used in final",
+      "used_in": "none",
+      "usage": "downloaded for evaluation only"
+    }
+  ],
+  "evaluated_not_used": [
+    {
+      "id": "Rock063",
+      "provider": "ambientCG",
+      "license": "CC0 1.0",
+      "source_dir": "Source/ambientCG/Rock063",
+      "reason": "green moss/lichen tone incompatible with dark basalt palace; not used in final textures/FBX"
+    },
+    {
+      "id": "fab_candidates_13360263_1cf828e7_b807fafd_121ee153",
+      "provider": "Fab public pages",
+      "status": "not acquired / license selection & pricing required",
+      "reason": "Egyptian/Giza pyramid assets, paid or license selection, incompatible style/budget",
+      "doc": "fab_candidates.md"
+    },
+    {
+      "id": "Dark Ruins Megascans Sample (Quixel, Fab listing 836ed2f8-e2d6-49be-98d3-59d104bd351e)",
+      "provider": "Fab/Quixel",
+      "status": "acquired locally at Stage/Fab/DarkRuinsSample (25.46 GB); reference only, 0 bytes copied",
+      "reason": "no ready-made black pyramid/low portal/tunnel; huge UE Nanite/VT uasset pack, cannot be loaded without UE",
+      "doc": "docs/UE5/DARK_RUINS_RETRY.md, docs/UE5/DARK_RUINS_PASS01.md, Saved/ResidentReview/fab_user_picks.md"
+    }
+  ],
+  "deliverable_entities": [
+    {
+      "name": "SM_Palace_BlackPyramid",
+      "fbx_lods": [
+        "SM_Palace_BlackPyramid_LOD0.fbx",
+        "SM_Palace_BlackPyramid_LOD1.fbx",
+        "SM_Palace_BlackPyramid_LOD2.fbx",
+        "SM_Palace_BlackPyramid_LOD3.fbx"
+      ],
+      "collision": "Collision/SM_Palace_BlackPyramid_Col.fbx",
+      "dependencies": [
+        "M_Palace_Basalt",
+        "M_Palace_Aged",
+        "M_Palace_Core"
+      ],
+      "use": "runtime black stepped pyramid shell replacing procedural BuildPyramidAndGate pyramid mesh; aligns 4 corners/center/apex/terrace heights"
+    },
+    {
+      "name": "SM_Palace_GateTunnel",
+      "fbx_lods": [
+        "SM_Palace_GateTunnel_LOD0.fbx",
+        "SM_Palace_GateTunnel_LOD1.fbx",
+        "SM_Palace_GateTunnel_LOD2.fbx"
+      ],
+      "collision": "Collision/SM_Palace_GateTunnel_Col.fbx",
+      "dependencies": [
+        "M_Palace_Floor",
+        "M_Palace_Aged",
+        "M_Palace_Basalt",
+        "M_Palace_Core",
+        "M_Palace_Tunnel",
+        "M_Palace_Bronze"
+      ],
+      "use": "low doorway (3.05x1.68 m) + masonry gatehouse + wing buttresses + walkable 46 m tunnel exterior segment with end frame; real passage/clearance verified offline"
+    },
+    {
+      "name": "SM_Palace_GateFlanks",
+      "fbx_lods": [
+        "SM_Palace_GateFlanks_LOD0.fbx",
+        "SM_Palace_GateFlanks_LOD1.fbx",
+        "SM_Palace_GateFlanks_LOD2.fbx"
+      ],
+      "collision": "none (visual only, placed outside play corridor)",
+      "dependencies": [
+        "M_Scan_namaqualand_cliff_01",
+        "M_Scan_rock_face_01",
+        "M_Scan_rock_face_02",
+        "M_Scan_namaqualand_boulder_04",
+        "M_Scan_rock_09",
+        "M_Scan_rock_07"
+      ],
+      "use": "real scanned rock embankment slopes/rubble flanking gate and pyramid foot; hides gatehouse-pyramid transition, no floating"
+    }
+  ],
+  "blender_scene": "Blender/Chaoge_PalaceArt.blend",
+  "not_in_fbx": [
+    "Preview_Ground",
+    "Preview_TunnelEnd_Black",
+    "CAM_*",
+    "LIGHT_*",
+    "Preview terrain/star sky"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "tool": "Stage/IdleRescue/Work/scope_check.py",
+  "offline_only": true,
+  "at": "2026-12-22T19:05:12",
+  "manifest": "E:\\Projects\\ThreeBody\\Stage\\IdleRescue\\Work\\backups\\pre_apply_20261222_1905\\backup_manifest.json",
+  "allow_changed": [
+    "Content/Guard/GaitStudio/ABP_GuardGaitSource.uasset",
+    "Content/Guard/GaitStudio/BS_GuardGaitStand.uasset",
+    "Saved/GaitStudio/runtime_tuning.json"
+  ],
+  "ok": true,
+  "unchanged_count": 10,
+  "changes": [
+    {
+      "rel": "Content/Guard/GaitStudio/ABP_GuardGaitSource.uasset",
+      "allowed": true,
+      "before": {
+        "bytes": 396031,
+        "sha256": "6c451164dce506440e6dad72869c06e2ac57fdd781430cbc0e8cff22c57c9c89"
+      },
+      "after": {
+        "bytes": 395951,
+        "sha256": "4419dfef854f7fe16c76ac6ea23e73eb76ecb8fb93c8cc7a73091edbd8e0a646"
+      }
+    },
+    {
+      "rel": "Content/Guard/GaitStudio/BS_GuardGaitStand.uasset",
+      "allowed": true,
+      "before": {
+        "bytes": 46350,
+        "sha256": "9760f3177b8e13efb93b9ae356916436fbd16862e464ca5e92785c3659778e9e"
+      },
+      "after": {
+        "bytes": 46370,
+        "sha256": "adcc4bb5293a56b0f6479be369f0a7cc024d9e12cf6373091395b55ee71ad1ce"
+      }
+    },
+    {
+      "rel": "Saved/GaitStudio/runtime_tuning.json",
+      "allowed": true,
+      "before": {
+        "bytes": 2107,
+        "sha256": "bc4ab3349cf82864223c88882e678c70fe7c5525f7506486ec9d1bd7bb2c5fc5"
+      },
+      "after": {
+        "bytes": 2082,
+        "sha256": "bcb6a256b4fde1dee78d89c5ad7fe96d9010ed919ded353e6be13532b4c9ecca"
+      }
+    }
+  ],
+  "unexpected_changes": [],
+  "missing": []
+}

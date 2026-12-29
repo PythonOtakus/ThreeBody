@@ -1,0 +1,3835 @@
+diff --git a/Tools/SkirtAudit/install_skirtaudit.py b/Tools/SkirtAudit/install_skirtaudit.py
+new file mode 100644
+index 0000000..b7b5949
+--- /dev/null
++++ b/Tools/SkirtAudit/install_skirtaudit.py
+@@ -0,0 +1,300 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""Incremental, reversible installer for Stage/SkirtAudit -> ThreeBody project.
++
++SkirtAudit is a DATA-ONLY cloth-switch fix (no Source/Content asset/Config/.uproject changes):
++  * Content/Data/threebody-hero-next.json  (performance.disable_cloth: false + truth note)
++  * Tools/HeroNext/{build,verify,review}_hero_next.py (kept consistent with cloth enabled)
++  * Tools/SkirtAudit/{uasset_cloth,gait_probe,install_skirtaudit,verify_skirtaudit}.py (new tools)
++
++Source/ThreeBody/ThreeBodyHeroGuardPass.inl already maps performance.disable_cloth to
++Body->bAllowClothActors / Body->bDisableClothSimulation before RegisterComponent; it stays
++byte-identical (control invariant, no compilation / no Live Coding / no editor restart needed).
++
++Safety:
++  * No Unreal Editor / MCP / compilation / git / network used.
++  * Verifies target files still match the pre-fix Baseline hashes (or are already installed);
++    refuses to overwrite divergent content unless --force is explicitly passed (still backs up).
++  * Backs up every overwritten file with sha256 into <backup-root>/<timestamp>/, writes
++    install_manifest.json; --restore-backup validates hashes and restores byte-exactly.
++  * Never touches Source/, Content/Guard, Config/, ThreeBody.uproject, Tools/OpenEditor.ps1,
++    Stage/HeroNext, or unrelated files. No UE process operations.
++"""
++from __future__ import annotations
++
++import argparse
++import datetime
++import hashlib
++import json
++import pathlib
++import shutil
++import sys
++from typing import Any, Dict, List
++
++SCRIPT = pathlib.Path(__file__).resolve()
++
++OVERLAY_FILES: List[str] = [
++    "Content/Data/threebody-hero-next.json",
++    "Tools/HeroNext/build_hero_next.py",
++    "Tools/HeroNext/verify_hero_next.py",
++    "Tools/HeroNext/review_hero_next.py",
++]
++NEW_TOOL_FILES: List[str] = [
++    "Tools/SkirtAudit/uasset_cloth.py",
++    "Tools/SkirtAudit/gait_probe.py",
++    "Tools/SkirtAudit/install_skirtaudit.py",
++    "Tools/SkirtAudit/verify_skirtaudit.py",
++]
++DOC_SRC = "Docs/SKIRTAUDIT.md"
++DOC_DST = "docs/UE5/SKIRTAUDIT.md"
++STAGE_TAG = "SkirtAudit"
++
++
++def sha256_bytes(data: bytes) -> str:
++    return hashlib.sha256(data).hexdigest()
++
++
++def sha256_file(path: pathlib.Path) -> str:
++    return sha256_bytes(path.read_bytes())
++
++
++def detect_project() -> pathlib.Path:
++    for p in SCRIPT.parents:
++        if (p / "ThreeBody.uproject").exists():
++            return p
++    raise SystemExit("cannot locate ThreeBody.uproject from script path")
++
++
++def detect_stage(project: pathlib.Path) -> pathlib.Path:
++    # Staged location: <project>/Stage/SkirtAudit/Tools/SkirtAudit/install_skirtaudit.py
++    if len(SCRIPT.parents) > 4 and SCRIPT.parents[1].name == "Tools" and SCRIPT.parents[2].name == STAGE_TAG \
++            and SCRIPT.parents[3].name == "Stage":
++        return SCRIPT.parents[2]
++    # Installed location: <project>/Tools/SkirtAudit/install_skirtaudit.py
++    cand = project / "Stage" / STAGE_TAG
++    if cand.exists():
++        return cand
++    return SCRIPT.parents[2] if len(SCRIPT.parents) > 2 else project
++
++
++def baseline_hashes(stage: pathlib.Path) -> Dict[str, str]:
++    p = stage / "Baseline" / "baseline_hashes.json"
++    if p.exists():
++        data = json.loads(p.read_text(encoding="utf-8"))
++        raw = data.get("files", {})
++        return {k: (v.get("sha256", "") if isinstance(v, dict) else v) for k, v in raw.items()}
++    return {}
++
++
++def build_plan(stage: pathlib.Path, project: pathlib.Path, with_docs: bool) -> List[Dict[str, Any]]:
++    base = baseline_hashes(stage)
++    entries: List[tuple[str, str, str]] = [(rel, "modified", rel) for rel in OVERLAY_FILES]
++    entries += [(rel, "new", "") for rel in NEW_TOOL_FILES]
++    if with_docs:
++        entries.append((DOC_DST, "new", ""))
++    plan: List[Dict[str, Any]] = []
++    for rel, kind, base_rel in entries:
++        if rel == DOC_DST:
++            src = stage / DOC_SRC
++        else:
++            src = stage / rel
++        dst = project / rel
++        entry: Dict[str, Any] = {
++            "path": rel, "kind": kind, "staged": str(src), "target": str(dst),
++            "stagedExists": src.exists(), "targetExists": dst.exists(),
++        }
++        if src.exists():
++            entry["stagedHash"] = sha256_file(src)
++        if dst.exists():
++            entry["targetHash"] = sha256_file(dst)
++        if kind == "modified":
++            b = base.get(base_rel, "")
++            entry["baselineHash"] = b
++            if not b:
++                entry["baselineHash"] = sha256_file(stage / "Baseline" / base_rel) if (stage / "Baseline" / base_rel).exists() else ""
++        # action
++        if not entry["stagedExists"]:
++            entry["action"] = "skip-missing-staged"
++        elif not entry["targetExists"]:
++            entry["action"] = "create"
++        elif entry["targetHash"] == entry["stagedHash"]:
++            entry["action"] = "already-installed"
++        elif entry.get("baselineHash") and entry["targetHash"] == entry["baselineHash"]:
++            entry["action"] = "replace-baseline"
++        else:
++            entry["action"] = "conflict"
++        plan.append(entry)
++    return plan
++
++
++def restore_backup(backup_dir: pathlib.Path, project: pathlib.Path) -> int:
++    manifest_path = backup_dir / "install_manifest.json"
++    if not manifest_path.exists():
++        print(f"[ERROR] backup manifest missing: {manifest_path}", file=sys.stderr)
++        return 2
++    try:
++        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
++    except Exception as exc:
++        print(f"[ERROR] invalid manifest: {exc}", file=sys.stderr)
++        return 2
++    actions = manifest.get("actions", [])
++    # pre-validate all backup files first (atomic-ish: refuse to start if any backup is damaged)
++    for item in actions:
++        bf = item.get("backupFile")
++        if bf:
++            src = backup_dir / bf
++            if not src.exists():
++                print(f"[ERROR] backup file missing: {src}", file=sys.stderr)
++                return 2
++            want = item.get("beforeSha256")
++            if want and sha256_file(src) != want:
++                print(f"[ERROR] backup file hash mismatch: {src}", file=sys.stderr)
++                return 2
++    restored = 0
++    removed = 0
++    for item in actions:
++        rel = item["path"]
++        dst = project / rel
++        bf = item.get("backupFile")
++        if bf:
++            src = backup_dir / bf
++            dst.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copyfile(src, dst)
++            if item.get("beforeSha256") and sha256_file(dst) != item["beforeSha256"]:
++                print(f"[ERROR] restored hash mismatch for {rel}", file=sys.stderr)
++                return 2
++            restored += 1
++        elif item.get("createdNew"):
++            if dst.exists():
++                dst.unlink()
++                removed += 1
++            parent = dst.parent
++            stop = project
++            while parent != stop and parent.is_dir():
++                try:
++                    next(parent.iterdir())
++                    break  # non-empty
++                except StopIteration:
++                    parent.rmdir()
++                    parent = parent.parent
++                except Exception:
++                    break
++    print(f"[OK] restore complete: restored_files={restored} removed_new_files={removed} from {backup_dir}")
++    return 0
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser(description="Incremental installer for ThreeBody SkirtAudit")
++    ap.add_argument("--project-root", default="", help="override target project root (sandbox testing)")
++    ap.add_argument("--stage-root", default="", help="override stage root (sandbox testing)")
++    ap.add_argument("--backup-dir", default="", help="override backup root directory")
++    ap.add_argument("--dry-run", action="store_true", help="plan only; write nothing")
++    ap.add_argument("--apply", action="store_true", help="copy staged files into project")
++    ap.add_argument("--force", action="store_true", help="allow overwriting conflicting existing files (still backs up)")
++    ap.add_argument("--with-docs", action="store_true", help="also install docs/UE5/SKIRTAUDIT.md")
++    ap.add_argument("--restore-backup", default="", help="restore a previous install_manifest backup dir")
++    args = ap.parse_args()
++
++    project = pathlib.Path(args.project_root).resolve() if args.project_root else detect_project()
++    stage = pathlib.Path(args.stage_root).resolve() if args.stage_root else detect_stage(project)
++    if args.restore_backup:
++        return restore_backup(pathlib.Path(args.restore_backup).resolve(), project)
++    if not (project / "ThreeBody.uproject").exists():
++        print(f"[ERROR] invalid project root (no ThreeBody.uproject): {project}", file=sys.stderr)
++        return 2
++    if not (stage / "Content/Data/threebody-hero-next.json").exists():
++        print(f"[ERROR] invalid stage root (missing staged config): {stage}", file=sys.stderr)
++        return 2
++
++    plan = build_plan(stage, project, args.with_docs)
++    conflicts = [p for p in plan if p["action"] == "conflict"]
++    missing = [p for p in plan if p["action"] == "skip-missing-staged"]
++    planned = [p for p in plan if p["action"] in ("create", "replace-baseline") or (p["action"] == "conflict" and args.force)]
++
++    print(f"project={project}")
++    print(f"stage={stage}")
++    for p in plan:
++        extra = ""
++        if p["action"] == "conflict":
++            extra = f" target={p.get('targetHash','')[:12]} baseline={p.get('baselineHash','?')[:12]} staged={p.get('stagedHash','')[:12]}"
++        print(f"  [{p['action']}] {p['path']}{extra}")
++    if missing:
++        print("[REFUSED] some staged files are missing", file=sys.stderr)
++        for p in missing:
++            print(f"  missing {p['staged']}", file=sys.stderr)
++        return 4
++    if conflicts and not args.force:
++        print("[REFUSED] conflicting target files differ from baseline and staged content; use --force to back up and overwrite", file=sys.stderr)
++        return 3
++    if args.dry_run or not args.apply:
++        print(f"[DRY-RUN] would write {len(planned)} file(s); use --apply to install (backup root: {args.backup_dir or (stage / 'Backups')})")
++        return 0
++    if not planned:
++        print("[OK] already installed; nothing to do")
++        return 0
++
++    backup_root = pathlib.Path(args.backup_dir).resolve() if args.backup_dir else (stage / "Backups")
++    stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
++    backup_dir = backup_root / stamp
++    counter = 1
++    while backup_dir.exists():
++        counter += 1
++        backup_dir = backup_root / f"{stamp}_{counter}"
++    backup_dir.mkdir(parents=True, exist_ok=True)
++    actions: List[Dict[str, Any]] = []
++    for p in plan:
++        if p["action"] == "already-installed":
++            actions.append({"path": p["path"], "action": "already-installed", "installedHash": p.get("targetHash")})
++            continue
++        if p["action"] == "conflict" and not args.force:
++            continue
++        dst = project / p["path"]
++        src = pathlib.Path(p["staged"])
++        if not src.exists():
++            continue
++        backup_rel = ""
++        before_hash = ""
++        created_new = not dst.exists()
++        if dst.exists():
++            before_hash = sha256_file(dst)
++            backup_rel_path = pathlib.Path("files") / p["path"]
++            bp = backup_dir / backup_rel_path
++            bp.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copyfile(dst, bp)
++            if sha256_file(bp) != before_hash:
++                print(f"[ERROR] backup verification failed for {p['path']}", file=sys.stderr)
++                return 2
++            backup_rel = backup_rel_path.as_posix()
++        dst.parent.mkdir(parents=True, exist_ok=True)
++        shutil.copyfile(src, dst)
++        after_hash = sha256_file(dst)
++        if after_hash != p["stagedHash"]:
++            print(f"[ERROR] installed hash mismatch for {p['path']}", file=sys.stderr)
++            return 2
++        actions.append({
++            "path": p["path"],
++            "action": p["action"] if p["action"] != "conflict" else "forced-overwrite",
++            "backupFile": backup_rel,
++            "beforeSha256": before_hash,
++            "createdNew": created_new,
++            "installedHash": after_hash,
++        })
++        print(f"[WROTE] {p['path']}")
++    manifest = {
++        "timestamp": stamp,
++        "tool": "SkirtAudit install_skirtaudit.py",
++        "stage": str(stage),
++        "project": str(project),
++        "actions": actions,
++        "restoreCommand": f'python "{project / "Tools/SkirtAudit/install_skirtaudit.py"}" --restore-backup "{backup_dir}"',
++        "note": "Restore also works from Stage/SkirtAudit/Tools/SkirtAudit/install_skirtaudit.py --restore-backup <this dir>",
++    }
++    (backup_dir / "install_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    written = sum(1 for a in actions if a["action"] != "already-installed")
++    print(f"[OK] installed {written} file(s); backup manifest: {backup_dir / 'install_manifest.json'}")
++    print(f"[OK] rollback: {manifest['restoreCommand']}")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/Tools/SkirtAudit/uasset_cloth.py b/Tools/SkirtAudit/uasset_cloth.py
+new file mode 100644
+index 0000000..8a3f5be
+--- /dev/null
++++ b/Tools/SkirtAudit/uasset_cloth.py
+@@ -0,0 +1,1339 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""Read-only UE5.9 asset evidence extractor for SkirtAudit (traveler = SK_Guard).
++
++Pure Python (stdlib only), no Unreal Editor / MCP / compilation / writes to the project.
++Parses only the real Guard assets needed to diagnose the traveler outer-skirt / leg
++penetration and to validate the cloth-enabled configuration fix:
++
++  * SK_Guard.uasset:
++      - material slot order (MI_Guard_Skirt first)
++      - reference skeleton (152 bones) + rest component-space transforms (FK)
++      - editor LOD model (6 sections, soft vertices, 12-influence skin weights,
++        section 0 cloth mapping binding to Wuxia_Clothing GUID / LOD 0)
++      - embedded Wuxia_Clothing (ClothingAssetCommon):
++          physics asset ref, cloth config refs, LodMap, UsedBones, reference bone,
++          physical mesh (2352 verts / 4400 tris), weight maps (MaxDistance 0..100),
++          per-vertex bone weights, LOD flags, tethers
++      - embedded ChaosClothConfig / ChaosClothSharedSimConfig overrides + effective values
++  * PHYS_Guard.uasset:
++      - 22 SkeletalBodySetup bodies / 23 collision shapes (capsules, boxes)
++      - rest component-space capsule endpoints for leg/pelvis colliders
++  * rest-pose clearance & skin-weight statistics used by the offline evidence report.
++
++The asset was saved by UE 5.9 (package file version UE5=1017) with the project's custom
++version set: section wireframe fields and LOD wireframe index buffer are not serialized;
++soft vertices are 136 bytes each; FName bone variants use the canonical "_N" suffix
++(e.g. skirt_54, front_l_2).
++"""
++from __future__ import annotations
++
++import hashlib
++import json
++import math
++import pathlib
++import struct
++import sys
++from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
++
++PACKAGE_FILE_TAG = 0x9E2A83C1
++
++# EWeightMapTargetCommon (ClothingSystemRuntimeCommon/Public/PointWeightMap.h)
++WEIGHT_MAP_TARGETS = {
++    0: "None",
++    1: "MaxDistance",
++    2: "BackstopDistance",
++    3: "BackstopRadius",
++    4: "AnimDriveStiffness",
++    5: "AnimDriveDamping_DEPRECATED",
++    202: "TetherEndsMask",
++}
++
++CLOTH_CONFIG_DEFAULTS: Dict[str, Any] = {
++    "MassMode": "Density",
++    "UniformMass": 0.00015,
++    "TotalMass": 0.5,
++    "Density": 0.35,
++    "MinPerParticleMass": 0.0001,
++    "EdgeStiffnessWeighted": {"Low": 1.0, "High": 1.0},
++    "BendingStiffnessWeighted": {"Low": 1.0, "High": 1.0},
++    "bUseBendingElements": False,
++    "BucklingRatio": 0.0,
++    "BucklingStiffnessWeighted": {"Low": 1.0, "High": 1.0},
++    "FlatnessRatio": {"Low": 0.0, "High": 1.0},
++    "AreaStiffnessWeighted": {"Low": 1.0, "High": 1.0},
++    "VolumeStiffness": 0.0,
++    "TetherStiffness": {"Low": 1.0, "High": 1.0},
++    "TetherScale": {"Low": 1.0, "High": 1.0},
++    "bUseGeodesicDistance": True,
++    "ShapeTargetStiffness": 0.0,
++    "CollisionThickness": 1.0,
++    "FrictionCoefficient": 0.8,
++    "bUseCCD": False,
++    "bUseSelfCollisions": False,
++    "SelfCollisionThickness": 2.0,
++    "SelfCollisionFriction": 0.0,
++    "bUseSelfIntersections": False,
++    "bUseSelfCollisionSpheres": False,
++    "SelfCollisionSphereRadius": 0.5,
++    "SelfCollisionSphereStiffness": 1.0,
++    "SelfCollisionSphereRadiusCullMultiplier": 1.0,
++    "bUseLegacyBackstop": False,
++    "DampingCoefficient": 0.01,
++    "LocalDampingCoefficient": 0.0,
++    "bUsePointBasedWindModel": False,
++    "Drag": {"Low": 0.035, "High": 1.0},
++    "bEnableOuterDrag": False,
++    "OuterDrag": {"Low": 0.035, "High": 1.0},
++    "Lift": {"Low": 0.035, "High": 1.0},
++    "bEnableOuterLift": False,
++    "bUseGravityOverride": False,
++    "GravityScale": 1.0,
++    "Pressure": {"Low": 0.0, "High": 1.0},
++    "AnimDriveStiffness": {"Low": 0.0, "High": 1.0},
++    "AnimDriveDamping": {"Low": 0.0, "High": 1.0},
++    "VelocityScaleSpace": "ReferenceBoneSpace",
++    "LinearVelocityScale": [0.75, 0.75, 0.75],
++    "AngularVelocityScale": 0.75,
++    "FictitiousAngularScale": 1.0,
++    "bUseTetrahedralConstraints": False,
++    "bUseThinShellVolumeConstraints": False,
++    "bUseContinuousCollisionDetection": False,
++}
++
++SHARED_CONFIG_DEFAULTS: Dict[str, Any] = {
++    "IterationCount": 1,
++    "MaxIterationCount": 10,
++    "SubdivisionCount": 1,
++    "bUseLocalSpaceSimulation": True,
++    "bUseXPBDConstraints": False,
++}
++
++
++# --------------------------------------------------------------------------- primitives
++class Reader:
++    def __init__(self, data: bytes, pos: int = 0) -> None:
++        self.d = data
++        self.p = pos
++
++    def i32(self) -> int:
++        v = struct.unpack_from("<i", self.d, self.p)[0]
++        self.p += 4
++        return v
++
++    def u32(self) -> int:
++        v = struct.unpack_from("<I", self.d, self.p)[0]
++        self.p += 4
++        return v
++
++    def i64(self) -> int:
++        v = struct.unpack_from("<q", self.d, self.p)[0]
++        self.p += 8
++        return v
++
++    def u8(self) -> int:
++        v = self.d[self.p]
++        self.p += 1
++        return v
++
++    def raw(self, n: int) -> bytes:
++        v = self.d[self.p:self.p + n]
++        self.p += n
++        return v
++
++    def fstr(self) -> str:
++        n = self.i32()
++        if n == 0:
++            return ""
++        if n > 0:
++            if self.p + n > len(self.d):
++                raise ValueError("fstr out of range")
++            s = self.d[self.p:self.p + n - 1].decode("latin1")
++            self.p += n
++            return s
++        n = -n
++        s = self.d[self.p:self.p + 2 * (n - 1)].decode("utf-16le", errors="replace")
++        self.p += 2 * n
++        return s
++
++
++def sha256_file(path: pathlib.Path) -> str:
++    h = hashlib.sha256()
++    with open(path, "rb") as fh:
++        for chunk in iter(lambda: fh.read(1 << 20), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def fname_at(data: bytes, pos: int, names: Sequence[str]) -> Tuple[str, int, int]:
++    idx, num = struct.unpack_from("<ii", data, pos)
++    base = names[idx] if 0 <= idx < len(names) else f"<bad:{idx}>"
++    name = base if num == 0 else f"{base}_{num}"
++    return name, idx, num
++
++
++def fname_str(names: Sequence[str], idx: int, num: int = 0) -> str:
++    base = names[idx] if 0 <= idx < len(names) else f"<bad:{idx}>"
++    return base if num == 0 else f"{base}_{num}"
++
++
++def parse_package(data: bytes) -> Dict[str, Any]:
++    r = Reader(data, 0)
++    tag = r.u32()
++    if tag != PACKAGE_FILE_TAG:
++        raise ValueError(f"not a UE package (tag={tag:#x})")
++    legacy = r.i32()
++    if legacy >= 0:
++        raise ValueError(f"unsupported legacy version {legacy}")
++    if legacy != -4:
++        r.i32()  # LegacyUE3Version
++    ue4 = r.i32()
++    ue5 = r.i32()
++    r.i32()  # FileVersionLicenseeUE
++    if ue5 < 1012:
++        raise ValueError(f"property tag format too old (UE5={ue5})")
++    if ue5 >= 1016:
++        r.raw(20)  # SavedHash (FIoHash)
++    else:
++        r.raw(16)
++    r.i32()  # TotalHeaderSize
++    cv_count = r.i32()
++    r.raw(cv_count * 20)  # FGuid + int32 custom versions
++    pkg_name = r.fstr()
++    r.u32()  # PackageFlags
++    name_count = r.i32()
++    name_off = r.i32()
++    if ue5 >= 1008:
++        r.i32()
++        r.i32()
++    r.fstr()  # LocalizationId
++    r.i32()
++    r.i32()
++    exp_count = r.i32()
++    exp_off = r.i32()
++    imp_count = r.i32()
++    imp_off = r.i32()
++    if ue5 >= 1015:
++        r.i32(); r.i32(); r.i32(); r.i32()
++
++    nr = Reader(data, name_off)
++    names: List[str] = []
++    for _ in range(name_count):
++        names.append(nr.fstr())
++        nr.raw(4)  # hashes
++
++    imports: List[Dict[str, Any]] = []
++    ir = Reader(data, imp_off)
++    for _ in range(imp_count):
++        cp, _, _ = fname_at(data, ir.p, names); ir.p += 8
++        cn, _, _ = fname_at(data, ir.p, names); ir.p += 8
++        outer = ir.i32()
++        on, _, _ = fname_at(data, ir.p, names); ir.p += 8
++        pn, _, _ = fname_at(data, ir.p, names); ir.p += 8
++        opt = ir.i32() if ue5 >= 1003 else 0
++        imports.append({"class_package": cp, "class_name": cn, "outer": outer,
++                        "name": on, "package": pn, "optional": opt})
++
++    exports: List[Dict[str, Any]] = []
++    er = Reader(data, exp_off)
++    for _ in range(exp_count):
++        rec = er.p
++        ci = er.i32(); si = er.i32(); ti = er.i32(); oi = er.i32()
++        on, _, _ = fname_at(data, er.p, names); er.p += 8
++        flags = er.u32()
++        ssize = er.i64(); soff = er.i64()
++        er.p = rec + 112
++        exports.append({"class": ci, "super": si, "template": ti, "outer": oi,
++                        "name": on, "flags": flags, "size": ssize, "offset": soff})
++    return {"pkg": pkg_name, "ue4": ue4, "ue5": ue5, "names": names,
++            "imports": imports, "exports": exports, "data": data}
++
++
++def export_class(pkg: Dict[str, Any], exp: Dict[str, Any]) -> str:
++    ci = exp["class"]
++    if ci < 0:
++        return pkg["imports"][-ci - 1]["name"]
++    return f"<export:{ci}>"
++
++
++def ref_name(pkg: Dict[str, Any], pkgidx: int) -> str:
++    if pkgidx < 0:
++        im = pkg["imports"][-pkgidx - 1]
++        return str(im["name"])
++    if pkgidx > 0 and pkgidx - 1 < len(pkg["exports"]):
++        return str(pkg["exports"][pkgidx - 1]["name"])
++    return f"<none:{pkgidx}>"
++
++
++def read_props_full(data: bytes, names: Sequence[str], pos: int, end: int) -> Tuple[List[Dict[str, Any]], int]:
++    """Read tagged properties, keeping ArrayIndex and the bool value flag (0x10)."""
++    r = Reader(data, pos)
++    props: List[Dict[str, Any]] = []
++    while r.p + 8 <= end:
++        start = r.p
++        nm = fname_str(names, *struct.unpack_from("<ii", data, r.p))
++        if nm == "None" or nm.startswith("None_"):
++            r.p += 8
++            return props, r.p
++        r.p += 8
++        nodes: List[Tuple[str, int]] = []
++        remaining = 1
++        while remaining > 0:
++            tn = fname_str(names, *struct.unpack_from("<ii", data, r.p))
++            r.p += 8
++            ic = r.i32()
++            nodes.append((tn, ic))
++            remaining += ic - 1
++            if len(nodes) > 32:
++                raise ValueError(f"bad property type chain at {start}")
++        size = r.i32()
++        flags = r.u8()
++        array_index = 0
++        if flags & 0x01:
++            array_index = r.i32()
++        if flags & 0x02:
++            r.raw(16)
++        if flags & 0x04:
++            ext = r.u8()
++            if ext & 0x02:
++                r.raw(2)
++            if ext & 0x04:
++                r.raw(1)
++        if size < 0 or r.p + size > end:
++            raise ValueError(f"property {nm} size {size} out of range at {r.p}")
++        vs = r.p
++        val = r.raw(size)
++        props.append({"name": nm, "types": [n[0] for n in nodes],
++                      "struct_type": nodes[1][0] if len(nodes) > 1 else "",
++                      "size": size, "flags": flags, "array_index": array_index,
++                      "vstart": vs, "value": val, "bool": bool(flags & 0x10)})
++    return props, r.p
++
++
++def props_of(pkg: Dict[str, Any], exp: Dict[str, Any], start_delta: int = 1) -> Tuple[List[Dict[str, Any]], int]:
++    return read_props_full(pkg["data"], pkg["names"], exp["offset"] + start_delta,
++                           exp["offset"] + exp["size"])
++
++
++def find_prop(props: Sequence[Dict[str, Any]], name: str) -> Optional[Dict[str, Any]]:
++    for p in props:
++        if p["name"] == name:
++            return p
++    return None
++
++
++# --------------------------------------------------------------------------- math
++def qnorm(q: Sequence[float]) -> Tuple[float, float, float, float]:
++    n = math.sqrt(sum(float(x) * float(x) for x in q))
++    if n <= 0.0:
++        return (0.0, 0.0, 0.0, 1.0)
++    return (float(q[0]) / n, float(q[1]) / n, float(q[2]) / n, float(q[3]) / n)
++
++
++def qmul(a: Sequence[float], b: Sequence[float]) -> Tuple[float, float, float, float]:
++    ax, ay, az, aw = a
++    bx, by, bz, bw = b
++    return (aw * bx + ax * bw + ay * bz - az * by,
++            aw * by - ax * bz + ay * bw + az * bx,
++            aw * bz + ax * by - ay * bx + az * bw,
++            aw * bw - ax * bx - ay * by - az * bz)
++
++
++def qrot(q: Sequence[float], v: Sequence[float]) -> Tuple[float, float, float]:
++    x, y, z, w = q
++    vx, vy, vz = v
++    tx = 2.0 * (y * vz - z * vy)
++    ty = 2.0 * (z * vx - x * vz)
++    tz = 2.0 * (x * vy - y * vx)
++    return (vx + w * tx + (y * tz - z * ty),
++            vy + w * ty + (z * tx - x * tz),
++            vz + w * tz + (x * ty - y * tx))
++
++
++def qconj(q: Sequence[float]) -> Tuple[float, float, float, float]:
++    return (-q[0], -q[1], -q[2], q[3])
++
++
++def rotator_quat(pitch: float, yaw: float, roll: float) -> Tuple[float, float, float, float]:
++    """UE FRotator(Pitch, Yaw, Roll) -> FQuat: Rz(yaw) * Ry(pitch) * Rx(roll)."""
++    p = math.radians(pitch) * 0.5
++    y = math.radians(yaw) * 0.5
++    r = math.radians(roll) * 0.5
++    qx = (math.sin(r), 0.0, 0.0, math.cos(r))
++    qy = (0.0, math.sin(p), 0.0, math.cos(p))
++    qz = (0.0, 0.0, math.sin(y), math.cos(y))
++    return qnorm(qmul(qz, qmul(qy, qx)))
++
++
++def transform_point(q: Sequence[float], t: Sequence[float], p: Sequence[float]) -> Tuple[float, float, float]:
++    r = qrot(q, p)
++    return (t[0] + r[0], t[1] + r[1], t[2] + r[2])
++
++
++def segment_point_distance(p: Sequence[float], a: Sequence[float], b: Sequence[float]) -> float:
++    ax, ay, az = a
++    bx, by, bz = b
++    px, py, pz = p
++    dx, dy, dz = bx - ax, by - ay, bz - az
++    l2 = dx * dx + dy * dy + dz * dz
++    if l2 <= 1e-12:
++        return math.sqrt((px - ax) ** 2 + (py - ay) ** 2 + (pz - az) ** 2)
++    t = ((px - ax) * dx + (py - ay) * dy + (pz - az) * dz) / l2
++    if t < 0.0:
++        t = 0.0
++    elif t > 1.0:
++        t = 1.0
++    qx, qy, qz = ax + dx * t, ay + dy * t, az + dz * t
++    return math.sqrt((px - qx) ** 2 + (py - qy) ** 2 + (pz - qz) ** 2)
++
++
++def capsule_signed_distance(p: Sequence[float], capsule: Dict[str, Any]) -> float:
++    """Signed distance to capsule surface: negative = inside, positive = outside."""
++    d = segment_point_distance(p, capsule["a"], capsule["b"])
++    return d - float(capsule["radius"])
++
++
++def min_leg_signed_distance(p: Sequence[float], leg_capsules: Sequence[Dict[str, Any]]) -> float:
++    return min(capsule_signed_distance(p, c) for c in leg_capsules)
++
++
++def bone_group(bone_name: str) -> str:
++    n = bone_name
++    for prefix in ("skirt", "front", "thigh", "calf", "foot", "ball", "pelvis", "spine", "weapon"):
++        if n.startswith(prefix):
++            return "foot" if prefix in ("foot", "ball") else prefix
++    return "other"
++
++
++# --------------------------------------------------------------------------- SK_Guard parsing
++def parse_skeleton(data: bytes, names: Sequence[str], pos: int) -> Tuple[List[Dict[str, Any]], int]:
++    n = struct.unpack_from("<i", data, pos)[0]
++    pos += 4
++    raw_bones: List[Tuple[str, int]] = []
++    for _ in range(n):
++        name, _, _ = fname_at(data, pos, names)
++        pos += 8
++        parent = struct.unpack_from("<i", data, pos)[0]
++        pos += 4
++        slen = struct.unpack_from("<i", data, pos)[0]
++        pos += 4
++        if slen > 0:
++            pos += slen
++        elif slen < 0:
++            pos += 2 * (-slen)
++        raw_bones.append((name, parent))
++    pose_count = struct.unpack_from("<i", data, pos)[0]
++    pos += 4
++    if pose_count != n:
++        raise ValueError(f"ref skeleton pose count {pose_count} != bone count {n}")
++    poses: List[Dict[str, Any]] = []
++    for _ in range(n):
++        vals = struct.unpack_from("<10d", data, pos)
++        pos += 80
++        poses.append({"q": list(vals[0:4]), "t": list(vals[4:7]), "s": list(vals[7:10])})
++    map_count = struct.unpack_from("<i", data, pos)[0]
++    pos += 4
++    if map_count != n:
++        raise ValueError(f"ref skeleton name map count {map_count} != bone count {n}")
++    pos += map_count * 12
++
++    bones: List[Dict[str, Any]] = []
++    comp: List[Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]] = []
++    for i, (name, parent) in enumerate(raw_bones):
++        q = qnorm(poses[i]["q"])
++        t = tuple(float(x) for x in poses[i]["t"])
++        if parent < 0:
++            cq, ct = q, t
++        else:
++            pq, pt = comp[parent]
++            rt = qrot(pq, t)
++            cq = qnorm(qmul(pq, q))
++            ct = (pt[0] + rt[0], pt[1] + rt[1], pt[2] + rt[2])
++        comp.append((cq, ct))
++        bones.append({
++            "index": i,
++            "name": name,
++            "parent": parent,
++            "parent_name": raw_bones[parent][0] if parent >= 0 else None,
++            "rest_local": poses[i],
++            "rest_component": {"q": list(cq), "t": list(ct)},
++        })
++    return bones, pos
++
++
++def parse_materials(data: bytes, names: Sequence[str], pkg: Dict[str, Any],
++                    tagged_end: int) -> Tuple[List[Dict[str, Any]], int]:
++    skirt_imp = None
++    for i, im in enumerate(pkg["imports"]):
++        if im["name"] == "MI_Guard_Skirt":
++            skirt_imp = i
++            break
++    if skirt_imp is None:
++        raise ValueError("MI_Guard_Skirt import not found")
++    want = (6, -(skirt_imp + 1))
++    mpos = -1
++    for off in range(tagged_end, min(len(data) - 8, tagged_end + 1024), 2):
++        if struct.unpack_from("<ii", data, off) == want:
++            mpos = off
++            break
++    if mpos < 0:
++        raise ValueError("SK_Guard materials array (count=6, MI_Guard_Skirt) not found")
++    mats: List[Dict[str, Any]] = []
++    p = mpos + 4
++    for i in range(6):
++        mi = struct.unpack_from("<i", data, p)[0]
++        slot, _, _ = fname_at(data, p + 4, names)
++        mat_name = ref_name(pkg, mi)
++        mats.append({"index": i, "material": mat_name, "slot_name": slot})
++        p += 52
++    return mats, p
++
++
++def parse_sk_guard(path: pathlib.Path, geometry_sections: Sequence[int] = (0, 1, 2)) -> Dict[str, Any]:
++    data = path.read_bytes()
++    pkg = parse_package(data)
++    names = pkg["names"]
++    if pkg["ue5"] != 1017:
++        # parser targets the project's UE 5.9 packages; still attempt parse with warning field
++        pass
++    sk_exp = next((e for e in pkg["exports"] if e["name"] == "SK_Guard" and export_class(pkg, e) == "SkeletalMesh"), None)
++    if sk_exp is None:
++        raise ValueError("SK_Guard SkeletalMesh export not found")
++    sk_props, tagged_end = props_of(pkg, sk_exp)
++    materials, mat_end = parse_materials(data, names, pkg, tagged_end)
++
++    # Local bounds start at tagged_end+6 (2-byte model strip + 4-byte native prefix), 56 bytes
++    # (TBoxSphereBounds<double,double>), then materials array.  RefSkeleton follows materials.
++    pos = mat_end
++    bones, pos = parse_skeleton(data, names, pos)
++
++    # FSkeletalMeshModel: strip flags (2) + LODModels count + LOD strip flags (2) + Sections count
++    pos += 2
++    lod_count = struct.unpack_from("<i", data, pos)[0]
++    pos += 4
++    if lod_count != 1:
++        raise ValueError(f"expected 1 LOD model, got {lod_count}")
++    pos += 2  # LODModel strip flags
++    section_count = struct.unpack_from("<i", data, pos)[0]
++    pos += 4
++    sections: List[Dict[str, Any]] = []
++    for si in range(section_count):
++        pos += 2  # FSkelMeshSection FStripDataFlags
++        mat_idx = struct.unpack_from("<H", data, pos)[0]
++        pos += 2
++        base_index, num_tris = struct.unpack_from("<II", data, pos)
++        pos += 8
++        b_recompute_tangent = struct.unpack_from("<i", data, pos)[0] != 0
++        pos += 4
++        vertex_mask = data[pos]
++        pos += 1
++        b_cast_shadow = struct.unpack_from("<i", data, pos)[0] != 0
++        pos += 4
++        b_visible_raytracing = struct.unpack_from("<i", data, pos)[0] != 0
++        pos += 4
++        base_vertex = struct.unpack_from("<I", data, pos)[0]
++        pos += 4
++        num_vertices = struct.unpack_from("<i", data, pos)[0]
++        pos += 4
++        if not (0 <= num_vertices < 500000):
++            raise ValueError(f"section {si}: invalid vertex count {num_vertices}")
++        soft_vertices_offset = pos
++        pos += num_vertices * 136
++        b_use16 = struct.unpack_from("<i", data, pos)[0] != 0
++        pos += 4
++        nb = struct.unpack_from("<i", data, pos)[0]
++        pos += 4
++        if not (0 <= nb < 1000):
++            raise ValueError(f"section {si}: invalid bone map length {nb}")
++        bone_map = list(struct.unpack_from("<" + "H" * nb, data, pos)) if nb else []
++        pos += nb * 2
++        num_vertices_dup, max_bone_influences = struct.unpack_from("<ii", data, pos)
++        pos += 8
++        if num_vertices_dup != num_vertices:
++            raise ValueError(f"section {si}: NumVertices mismatch {num_vertices_dup} != {num_vertices}")
++        n_lod_maps = struct.unpack_from("<i", data, pos)[0]
++        pos += 4
++        mapping_counts: List[int] = []
++        for _ in range(n_lod_maps):
++            nm = struct.unpack_from("<i", data, pos)[0]
++            pos += 4
++            if not (0 <= nm < 10_000_000):
++                raise ValueError(f"section {si}: invalid cloth mapping count {nm}")
++            mapping_counts.append(nm)
++            pos += nm * 64  # FMeshToMeshVertData
++        corr_cloth_asset_index = struct.unpack_from("<h", data, pos)[0]
++        pos += 2
++        asset_guid = data[pos:pos + 16].hex()
++        pos += 16
++        asset_lod_index = struct.unpack_from("<i", data, pos)[0]
++        pos += 4
++        n_overlap = struct.unpack_from("<i", data, pos)[0]
++        pos += 4
++        overlap_pairs = 0
++        for _ in range(n_overlap):
++            _k, narr = struct.unpack_from("<ii", data, pos)
++            pos += 8 + narr * 4
++            overlap_pairs += narr
++        b_disabled = struct.unpack_from("<i", data, pos)[0] != 0
++        pos += 4
++        generate_upto, orig_sec, chunk_parent = struct.unpack_from("<iii", data, pos)
++        pos += 12
++        mat = materials[mat_idx] if mat_idx < len(materials) else {"material": "?", "slot_name": "?"}
++        bone_map_names = [bones[b]["name"] if 0 <= b < len(bones) else f"<bad:{b}>" for b in bone_map]
++        sections.append({
++            "index": si,
++            "material_index": mat_idx,
++            "material": mat["material"],
++            "slot_name": mat["slot_name"],
++            "base_index": base_index,
++            "num_triangles": num_tris,
++            "base_vertex_index": base_vertex,
++            "num_vertices": num_vertices,
++            "soft_vertices_offset": soft_vertices_offset,
++            "use_16bit_bone_index": b_use16,
++            "bone_map_length": nb,
++            "bone_map": bone_map,
++            "bone_map_names": bone_map_names,
++            "max_bone_influences": max_bone_influences,
++            "cloth_mapping_lods": mapping_counts,
++            "correspond_cloth_asset_index": corr_cloth_asset_index,
++            "clothing_asset_guid": asset_guid,
++            "clothing_asset_lod_index": asset_lod_index,
++            "overlapping_map_entries": n_overlap,
++            "overlapping_vertex_links": overlap_pairs,
++            "disabled": b_disabled,
++            "generate_up_to_lod_index": generate_upto,
++            "original_data_section_index": orig_sec,
++            "chunked_parent_section_index": chunk_parent,
++            "recompute_tangent": b_recompute_tangent,
++            "recompute_tangent_mask": vertex_mask,
++            "cast_shadow": b_cast_shadow,
++            "visible_in_ray_tracing": b_visible_raytracing,
++        })
++
++    # UserSectionsData TMap<int32, FSkelMeshSourceSectionUserData> (2-byte strip flags each)
++    user_count = struct.unpack_from("<i", data, pos)[0]
++    pos += 4
++    for _ in range(user_count):
++        pos += 4  # key
++        pos += 2 + 4 + 1 + 4 + 4 + 4 + 4 + 2 + 20
++    index_buffer_count = struct.unpack_from("<i", data, pos)[0]
++    pos += 4
++    if index_buffer_count != sum(s["num_triangles"] for s in sections) * 3:
++        raise ValueError(f"index buffer count {index_buffer_count} != sum(tris)*3")
++    indices = struct.unpack_from("<" + "I" * index_buffer_count, data, pos) if index_buffer_count else ()
++    pos += index_buffer_count * 4
++    active_bone_count = struct.unpack_from("<i", data, pos)[0]
++    pos += 4
++    active_bones = list(struct.unpack_from("<" + "H" * active_bone_count, data, pos)) if active_bone_count else []
++    total_vertices = sum(s["num_vertices"] for s in sections)
++    if indices and max(indices) >= total_vertices:
++        raise ValueError("index buffer references vertex beyond total section vertices")
++
++    geometry: Dict[int, Dict[str, Any]] = {}
++    for target_si in geometry_sections:
++        if not (0 <= target_si < len(sections)):
++            continue
++        s = sections[target_si]
++        verts: List[Tuple[float, float, float]] = []
++        weights: List[List[Tuple[int, float]]] = []
++        base = s["soft_vertices_offset"]
++        bone_map = s["bone_map"]
++        for vi in range(s["num_vertices"]):
++            p = base + vi * 136
++            x, y, z = struct.unpack_from("<3f", data, p)
++            verts.append((x, y, z))
++            local_bones = struct.unpack_from("<12H", data, p + 88)
++            raw_weights = struct.unpack_from("<12H", data, p + 112)
++            infl: List[Tuple[int, float]] = []
++            for lb, rw in zip(local_bones, raw_weights):
++                if rw == 0 or lb >= len(bone_map):
++                    continue
++                infl.append((int(bone_map[lb]), rw / 65535.0))
++            weights.append(infl)
++        geometry[target_si] = {"vertices": verts, "weights": weights}
++
++    # ---- embedded Wuxia_Clothing (ClothingAssetCommon) ----
++    cloth_exp = next((e for e in pkg["exports"] if export_class(pkg, e) == "ClothingAssetCommon"), None)
++    if cloth_exp is None:
++        raise ValueError("embedded ClothingAssetCommon export not found")
++    cprops, _ = props_of(pkg, cloth_exp)
++    phys_prop = find_prop(cprops, "PhysicsAsset")
++    cfg_prop = find_prop(cprops, "ClothConfigs")
++    lod_map_prop = find_prop(cprops, "LodMap")
++    used_names_prop = find_prop(cprops, "UsedBoneNames")
++    used_idx_prop = find_prop(cprops, "UsedBoneIndices")
++    ref_bone_prop = find_prop(cprops, "ReferenceBoneIndex")
++    guid_prop = find_prop(cprops, "AssetGuid")
++    lod_prop = find_prop(cprops, "LodData")
++    if not all((phys_prop, cfg_prop, lod_prop, guid_prop)):
++        raise ValueError("Wuxia_Clothing missing expected tagged properties")
++    physics_asset = ref_name(pkg, struct.unpack("<i", phys_prop["value"])[0])
++    cloth_configs: Dict[str, str] = {}
++    v = cfg_prop["value"]
++    _removed, cfg_count = struct.unpack_from("<ii", v, 0)
++    cp = 8
++    for _ in range(cfg_count):
++        key, _, _ = fname_at(v, cp, names)
++        cp += 8
++        oi = struct.unpack_from("<i", v, cp)[0]
++        cp += 4
++        cloth_configs[key] = ref_name(pkg, oi)
++    lod_map: List[int] = []
++    if lod_map_prop is not None:
++        n = struct.unpack_from("<i", lod_map_prop["value"], 0)[0]
++        lod_map = list(struct.unpack_from("<" + "i" * n, lod_map_prop["value"], 4))
++    used_bone_names: List[str] = []
++    if used_names_prop is not None:
++        n = struct.unpack_from("<i", used_names_prop["value"], 0)[0]
++        for i in range(n):
++            idx, num = struct.unpack_from("<ii", used_names_prop["value"], 4 + i * 8)
++            used_bone_names.append(fname_str(names, idx, num))
++    used_bone_indices: List[int] = []
++    if used_idx_prop is not None:
++        n = struct.unpack_from("<i", used_idx_prop["value"], 0)[0]
++        used_bone_indices = list(struct.unpack_from("<" + "i" * n, used_idx_prop["value"], 4))
++    reference_bone_index = struct.unpack("<i", ref_bone_prop["value"])[0] if ref_bone_prop else -1
++    asset_guid = guid_prop["value"].hex()
++
++    # LodData: Array count + first ClothLODDataCommon tagged props (then native transition arrays)
++    lod_data = lod_prop["value"]
++    lod_data_count = struct.unpack_from("<i", lod_data, 0)[0]
++    lod_props, _ = read_props_full(lod_data, names, 4, len(lod_data))
++    pm_prop = find_prop(lod_props, "PhysicalMeshData")
++    if pm_prop is None:
++        raise ValueError("ClothLODDataCommon.PhysicalMeshData not found")
++    pm_props, _ = read_props_full(pm_prop["value"], names, 0, len(pm_prop["value"]))
++    pm: Dict[str, Dict[str, Any]] = {p["name"]: p for p in pm_props}
++
++    def arr_f32(prop: Dict[str, Any]) -> List[float]:
++        n = struct.unpack_from("<i", prop["value"], 0)[0]
++        return list(struct.unpack_from("<" + "f" * n, prop["value"], 4)) if n else []
++
++    def arr_u32(prop: Dict[str, Any]) -> List[int]:
++        n = struct.unpack_from("<i", prop["value"], 0)[0]
++        return list(struct.unpack_from("<" + "I" * n, prop["value"], 4)) if n else []
++
++    def arr_vec3f(prop: Dict[str, Any]) -> List[Tuple[float, float, float]]:
++        n = struct.unpack_from("<i", prop["value"], 0)[0]
++        if not n:
++            return []
++        return list(struct.iter_unpack("<3f", prop["value"][4:4 + n * 12]))
++
++    def parse_point_weight_map_props(pprops: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
++        d: Dict[str, Any] = {}
++        for q in pprops:
++            if q["name"] == "Values":
++                d["values"] = arr_f32(q)
++            elif q["name"] == "Name":
++                idx, num = struct.unpack("<ii", q["value"])
++                d["name"] = fname_str(names, idx, num)
++            elif q["name"] == "CurrentTarget":
++                d["current_target_byte"] = q["value"][0] if q["value"] else 0
++            elif q["name"] == "bEnabled":
++                d["enabled"] = bool(q["flags"] & 0x10)
++        return d
++
++    # WeightMaps (map keyed by EWeightMapTargetCommon: 1=MaxDistance, 2=BackstopDistance, 3=BackstopRadius, 4=AnimDriveStiffness)
++    wm_prop = pm.get("WeightMaps")
++    weight_maps: Dict[int, Dict[str, Any]] = {}
++    if wm_prop is not None:
++        wmv = wm_prop["value"]
++        _rm, wm_count = struct.unpack_from("<ii", wmv, 0)
++        wp = 8
++        for _ in range(wm_count):
++            key = struct.unpack_from("<I", wmv, wp)[0]
++            wp += 4
++            qprops, wp = read_props_full(wmv, names, wp, len(wmv))
++            d = parse_point_weight_map_props(qprops)
++            vals = d.get("values", [])
++            weight_maps[int(key)] = {
++                "target": WEIGHT_MAP_TARGETS.get(int(key), str(key)),
++                "num_values": len(vals),
++                "sum": round(sum(vals), 4) if vals else 0.0,
++                "min": round(min(vals), 4) if vals else None,
++                "max": round(max(vals), 4) if vals else None,
++                "mean": round(sum(vals) / len(vals), 4) if vals else None,
++                "zeros": sum(1 for x in vals if x == 0.0),
++                "positive": sum(1 for x in vals if x > 0.0),
++                "_values": vals,
++            }
++
++    # PointWeightMaps (editor arrays; CurrentTarget 1 = MaxDistance, bEnabled)
++    point_weight_maps: List[Dict[str, Any]] = []
++    pwm_prop = find_prop(lod_props, "PointWeightMaps")
++    if pwm_prop is not None:
++        pv = pwm_prop["value"]
++        pcount = struct.unpack_from("<i", pv, 0)[0]
++        pp = 4
++        for _ in range(pcount):
++            qprops, pp = read_props_full(pv, names, pp, len(pv))
++            d = parse_point_weight_map_props(qprops)
++            vals = d.get("values", [])
++            point_weight_maps.append({
++                "current_target_byte": d.get("current_target_byte", 0),
++                "target": WEIGHT_MAP_TARGETS.get(int(d.get("current_target_byte", 0)), str(d.get("current_target_byte", 0))),
++                "enabled": bool(d.get("enabled", False)),
++                "name": d.get("name", "None"),
++                "num_values": len(vals),
++                "min": round(min(vals), 4) if vals else None,
++                "max": round(max(vals), 4) if vals else None,
++                "mean": round(sum(vals) / len(vals), 4) if vals else None,
++                "zeros": sum(1 for x in vals if x == 0.0),
++                "_values": vals,
++            })
++
++    phys_vertices = arr_vec3f(pm["Vertices"]) if "Vertices" in pm else []
++    phys_normals_count = len(arr_vec3f(pm["Normals"])) if "Normals" in pm else 0
++    phys_indices = arr_u32(pm["Indices"]) if "Indices" in pm else []
++    inverse_masses = arr_f32(pm["InverseMasses"]) if "InverseMasses" in pm else []
++    max_bone_weights = struct.unpack("<i", pm["MaxBoneWeights"]["value"])[0] if "MaxBoneWeights" in pm else 0
++    num_fixed_verts = struct.unpack("<i", pm["NumFixedVerts"]["value"])[0] if "NumFixedVerts" in pm else 0
++    vertex_colors_count = 0
++    if "VertexColors" in pm:
++        vertex_colors_count = struct.unpack_from("<i", pm["VertexColors"]["value"], 0)[0]
++
++    # BoneData: array of ClothVertBoneData serialized as tagged properties per element
++    cloth_bone_data: List[Dict[str, Any]] = []
++    if "BoneData" in pm:
++        bdv = pm["BoneData"]["value"]
++        nb = struct.unpack_from("<i", bdv, 0)[0]
++        bp = 4
++        for _ in range(nb):
++            qprops, bp = read_props_full(bdv, names, bp, len(bdv))
++            rec = {"num_influences": 0, "bone_indices": [0] * 12, "bone_weights": [0.0] * 12}
++            for q in qprops:
++                if q["name"] == "NumInfluences":
++                    rec["num_influences"] = struct.unpack("<i", q["value"])[0]
++                elif q["name"] == "BoneIndices":
++                    rec["bone_indices"][q["array_index"]] = struct.unpack("<H", q["value"])[0]
++                elif q["name"] == "BoneWeights":
++                    rec["bone_weights"][q["array_index"]] = struct.unpack("<f", q["value"])[0]
++            cloth_bone_data.append(rec)
++
++    # render Section0 geometry (default loaded) + cloth weight statistics
++    def section_weight_stats(si: int) -> Dict[str, Any]:
++        geo = geometry.get(si)
++        if geo is None:
++            return {}
++        wsum: Dict[str, float] = {}
++        dom: Dict[str, int] = {}
++        leg_weight_gt_0_3 = 0
++        max_influences = 0
++        sum_errors = 0
++        for infl in geo["weights"]:
++            gsum: Dict[str, float] = {}
++            total = 0.0
++            max_influences = max(max_influences, len(infl))
++            for bi, w in infl:
++                g = bone_group(bones[bi]["name"])
++                gsum[g] = gsum.get(g, 0.0) + w
++                total += w
++            if not infl or abs(total - 1.0) > 0.02:
++                sum_errors += 1
++            for g, w in gsum.items():
++                wsum[g] = wsum.get(g, 0.0) + w
++            if gsum:
++                d = max(gsum, key=gsum.get)
++                dom[d] = dom.get(d, 0) + 1
++            leg_w = gsum.get("thigh", 0.0) + gsum.get("calf", 0.0)
++            if leg_w > 0.3:
++                leg_weight_gt_0_3 += 1
++        return {
++            "vertices": len(geo["vertices"]),
++            "weight_sums_by_group": {k: round(v, 2) for k, v in sorted(wsum.items(), key=lambda kv: -kv[1])},
++            "dominant_by_group": {k: v for k, v in sorted(dom.items(), key=lambda kv: -kv[1])},
++            "leg_weight_gt_0_3_vertices": leg_weight_gt_0_3,
++            "max_nonzero_influences": max_influences,
++            "weight_sum_error_vertices": sum_errors,
++        }
++
++    # cloth physical mesh weight stats (bone indices index into UsedBoneIndices -> skeleton raw index)
++    cloth_wsum: Dict[str, float] = {}
++    cloth_dom: Dict[str, int] = {}
++    cloth_weight_errors = 0
++    cloth_influence_dist: Dict[int, int] = {}
++    cloth_max_influences = 0
++    max_dist_prop = weight_maps.get(1, {}).get("_values", [])
++    cloth_z_groups = []
++    if max_dist_prop and len(max_dist_prop) == len(phys_vertices):
++        for zlo, zhi in ((100, 200), (85, 100), (55, 85), (35, 55), (0, 35)):
++            vals = [max_dist_prop[i] for i, v in enumerate(phys_vertices) if zlo <= v[2] < zhi]
++            if vals:
++                cloth_z_groups.append({
++                    "z_min": zlo, "z_max": zhi, "points": len(vals),
++                    "mean": round(sum(vals) / len(vals), 2),
++                    "min": round(min(vals), 2), "max": round(max(vals), 2),
++                    "zeros": sum(1 for x in vals if x == 0.0),
++                })
++    for rec in cloth_bone_data:
++        n = rec["num_influences"]
++        cloth_influence_dist[n] = cloth_influence_dist.get(n, 0) + 1
++        gsum: Dict[str, float] = {}
++        total = 0.0
++        used = 0
++        for k in range(12):
++            w = rec["bone_weights"][k]
++            bi = rec["bone_indices"][k]
++            if w == 0.0:
++                continue
++            used += 1
++            if bi < len(used_bone_indices):
++                raw = used_bone_indices[bi]
++                nm = bones[raw]["name"] if 0 <= raw < len(bones) else f"<bad:{raw}>"
++            else:
++                nm = f"<bad-cloth:{bi}>"
++            g = bone_group(nm)
++            gsum[g] = gsum.get(g, 0.0) + w
++            total += w
++        cloth_max_influences = max(cloth_max_influences, used)
++        if abs(total - 1.0) > 0.02 or used != n:
++            cloth_weight_errors += 1
++        for g, w in gsum.items():
++            cloth_wsum[g] = cloth_wsum.get(g, 0.0) + w
++        if gsum:
++            d = max(gsum, key=gsum.get)
++            cloth_dom[d] = cloth_dom.get(d, 0) + 1
++
++    # editable flag values on LOD data
++    def bool_prop(name: str) -> Optional[bool]:
++        p = find_prop(lod_props, name)
++        return bool(p["flags"] & 0x10) if p is not None else None
++
++    def float_prop(name: str) -> Optional[float]:
++        p = find_prop(lod_props, name)
++        return round(struct.unpack("<f", p["value"])[0], 6) if p is not None else None
++
++    # Tethers: first 8 bytes are empty tagged-props None FName, then TArray<TArray<TTuple<int32,int32,float>>>
++    def tether_summary(name: str) -> Dict[str, Any]:
++        p = pm.get(name)
++        if p is None:
++            return {"present": False}
++        v = p["value"]
++        batches = struct.unpack_from("<i", v, 8)[0]
++        total = 0
++        tp = 12
++        for _ in range(batches):
++            n = struct.unpack_from("<i", v, tp)[0]
++            tp += 4 + n * 12
++            total += n
++        return {"present": True, "bytes": len(v), "batches": batches, "tethers": total}
++
++    # ---- ChaosClothConfig / SharedSimConfig overrides ----
++    def decode_config_value(prop: Dict[str, Any]) -> Any:
++        t = prop["types"][0]
++        if t == "BoolProperty":
++            return bool(prop["flags"] & 0x10)
++        if t == "FloatProperty":
++            return round(struct.unpack("<f", prop["value"])[0], 6)
++        if t == "IntProperty":
++            return struct.unpack("<i", prop["value"])[0]
++        if t == "ByteProperty":
++            return prop["value"][0] if len(prop["value"]) == 1 else list(prop["value"])
++        if t == "StructProperty" and prop.get("struct_type") == "ChaosClothWeightedValue":
++            d: Dict[str, float] = {}
++            sub, _ = read_props_full(prop["value"], names, 0, len(prop["value"]))
++            for q in sub:
++                if q["name"] in ("Low", "High"):
++                    d[q["name"]] = round(struct.unpack("<f", q["value"])[0], 6)
++            return d
++        if t == "EnumProperty":
++            return prop["value"].hex()
++        return prop["value"].hex()
++
++    cfg_defs: Dict[str, Dict[str, Any]] = {}
++    for exp in pkg["exports"]:
++        cls = export_class(pkg, exp)
++        if cls not in ("ChaosClothConfig", "ChaosClothSharedSimConfig"):
++            continue
++        pprops, _ = props_of(pkg, exp)
++        overrides = {p["name"]: decode_config_value(p) for p in pprops}
++        defaults = CLOTH_CONFIG_DEFAULTS if cls == "ChaosClothConfig" else SHARED_CONFIG_DEFAULTS
++        effective = dict(defaults)
++        for k, val in overrides.items():
++            if isinstance(val, dict) and isinstance(effective.get(k), dict):
++                merged = dict(effective[k])
++                merged.update(val)
++                effective[k] = merged
++            else:
++                effective[k] = val
++        cfg_defs[cls] = {"export_name": exp["name"], "overrides": overrides, "effective": effective}
++
++    # strip big private value arrays from public map summaries
++    weight_maps_public = {}
++    for k, d in weight_maps.items():
++        weight_maps_public[str(k)] = {kk: vv for kk, vv in d.items() if not kk.startswith("_")}
++    point_weight_maps_match = False
++    if point_weight_maps and 1 in weight_maps:
++        pv = point_weight_maps[0].get("_values", [])
++        dv = weight_maps[1].get("_values", [])
++        point_weight_maps_match = len(pv) == len(dv) and all(abs(a - b) < 1e-6 for a, b in zip(pv, dv))
++    point_weight_maps_public = []
++    for d in point_weight_maps:
++        pub = {k: v for k, v in d.items() if not k.startswith("_")}
++        pub["values_equal_weightmap_1"] = (
++            bool(d.get("_values")) and bool(weight_maps.get(1, {}).get("_values"))
++            and len(d["_values"]) == len(weight_maps[1]["_values"])
++            and all(abs(a - b) < 1e-6 for a, b in zip(d["_values"], weight_maps[1]["_values"])))
++        point_weight_maps_public.append(pub)
++
++    # material slots expectation: locate MI_Guard_Skirt index = 0 already verified by parse_materials scan
++    sk = {
++        "package": pkg["pkg"],
++        "package_ue_version": {"ue4": pkg["ue4"], "ue5": pkg["ue5"]},
++        "export_count": len(pkg["exports"]),
++        "material_slots": materials,
++        "skeleton": {
++            "bone_count": len(bones),
++            "skirt_chain_roots": [b["name"] for b in bones if b["name"] in ("skirt_main", "skirt_2", "skirt_6", "skirt_10", "skirt_14", "skirt_18", "skirt_22", "skirt_26", "skirt_30", "skirt_34", "skirt_38", "skirt_42", "skirt_46", "skirt_50", "skirt_54", "front_l_2", "front_r_2")],
++            "skirt_family_bones": sum(1 for b in bones if b["name"].startswith(("skirt", "front_"))),
++            "key_rest_positions": {n: [round(x, 2) for x in next(b for b in bones if b["name"] == n)["rest_component"]["t"]]
++                                   for n in ("pelvis", "thigh_l", "calf_l", "foot_l", "thigh_r", "calf_r", "foot_r", "spine_03", "head")},
++        },
++        "sections": [{k: v for k, v in s.items() if k not in ("bone_map",)} for s in sections],
++        "totals": {
++            "lod_count": lod_count,
++            "section_count": section_count,
++            "vertices": total_vertices,
++            "triangles": sum(s["num_triangles"] for s in sections),
++            "index_buffer_count": index_buffer_count,
++            "active_bone_indices_count": active_bone_count,
++            "active_bone_indices_sorted": active_bones == sorted(active_bones),
++            "user_sections_data_count": user_count,
++        },
++        "render_weight_stats": {str(si): section_weight_stats(si) for si in (0, 1, 2)},
++        "cloth_asset": {
++            "export_name": cloth_exp["name"],
++            "asset_guid": asset_guid,
++            "physics_asset": physics_asset,
++            "cloth_configs_map": cloth_configs,
++            "lod_map": lod_map,
++            "lod_data_count": lod_data_count,
++            "reference_bone_index": reference_bone_index,
++            "reference_bone_name": bones[reference_bone_index]["name"] if 0 <= reference_bone_index < len(bones) else None,
++            "used_bone_count": len(used_bone_names),
++            "used_bone_names": used_bone_names,
++            "used_bone_indices": used_bone_indices,
++            "used_bone_indices_match_skeleton_names": all(
++                bones[idx]["name"] == nm for idx, nm in zip(used_bone_indices, used_bone_names) if 0 <= idx < len(bones)),
++            "physical_mesh": {
++                "vertices": len(phys_vertices),
++                "normals": phys_normals_count,
++                "vertex_colors": vertex_colors_count,
++                "indices": len(phys_indices),
++                "triangles": len(phys_indices) // 3,
++                "max_vertex_index": max(phys_indices) if phys_indices else None,
++                "bounds": {
++                    "x": [round(min(v[0] for v in phys_vertices), 3), round(max(v[0] for v in phys_vertices), 3)],
++                    "y": [round(min(v[1] for v in phys_vertices), 3), round(max(v[1] for v in phys_vertices), 3)],
++                    "z": [round(min(v[2] for v in phys_vertices), 3), round(max(v[2] for v in phys_vertices), 3)],
++                } if phys_vertices else {},
++                "inverse_masses_nonzero": sum(1 for x in inverse_masses if x != 0.0),
++                "max_bone_weights": max_bone_weights,
++                "num_fixed_verts": num_fixed_verts,
++                "bone_data_vertices": len(cloth_bone_data),
++                "bone_data_max_nonzero_influences": cloth_max_influences,
++                "bone_data_influence_distribution": {str(k): v for k, v in sorted(cloth_influence_dist.items())},
++                "bone_data_weight_errors": cloth_weight_errors,
++                "cloth_weight_sums_by_group": {k: round(v, 2) for k, v in sorted(cloth_wsum.items(), key=lambda kv: -kv[1])},
++                "cloth_dominant_by_group": {k: v for k, v in sorted(cloth_dom.items(), key=lambda kv: -kv[1])},
++                "weight_maps": weight_maps_public,
++                "max_distance_by_z_band": cloth_z_groups,
++                "point_weight_maps": point_weight_maps_public,
++                "point_weight_maps_equal_weightmap_1": point_weight_maps_match,
++                "lod_flags": {
++                    "bUseMultipleInfluences": bool_prop("bUseMultipleInfluences"),
++                    "SkinningKernelRadius": float_prop("SkinningKernelRadius"),
++                    "bSmoothTransition": bool_prop("bSmoothTransition"),
++                },
++                "tethers": {
++                    "EuclideanTethers": tether_summary("EuclideanTethers"),
++                    "GeodesicTethers": tether_summary("GeodesicTethers"),
++                },
++            },
++            "_physical_vertices": phys_vertices,
++            "_physical_indices": phys_indices,
++            "_max_distances": max_dist_prop,
++        },
++        "_bones": bones,
++        "_geometry": geometry,
++        "_physics_asset_name": physics_asset,
++    }
++    # configs as referenced by ClothConfigs map; map keys must resolve to expected classes
++    cloth_cfg = cfg_defs.get("ChaosClothConfig")
++    shared_cfg = cfg_defs.get("ChaosClothSharedSimConfig")
++    sk["cloth_configs"] = {
++        "refs": cloth_configs,
++        "ChaosClothConfig": cloth_cfg,
++        "ChaosClothSharedSimConfig": shared_cfg,
++    }
++    return sk
++
++
++# --------------------------------------------------------------------------- PHYS_Guard parsing
++def parse_phys_guard(path: pathlib.Path, bones: Sequence[Dict[str, Any]],
++                     geometry_sections: Optional[Dict[int, Dict[str, Any]]] = None) -> Dict[str, Any]:
++    data = path.read_bytes()
++    pkg = parse_package(data)
++    names = pkg["names"]
++    bone_by_name = {b["name"]: b for b in bones}
++    body_exp = next((e for e in pkg["exports"] if e["name"] == "PHYS_Guard" and export_class(pkg, e) == "PhysicsAsset"), None)
++    if body_exp is None:
++        raise ValueError("PHYS_Guard PhysicsAsset export not found")
++    bprops, _ = props_of(pkg, body_exp)
++    refs_prop = find_prop(bprops, "SkeletalBodySetups")
++    bounds_prop = find_prop(bprops, "BoundsBodies")
++    body_refs: List[int] = []
++    if refs_prop is not None:
++        n = struct.unpack_from("<i", refs_prop["value"], 0)[0]
++        body_refs = list(struct.unpack_from("<" + "i" * n, refs_prop["value"], 4))
++    bounds_bodies: List[int] = []
++    if bounds_prop is not None:
++        n = struct.unpack_from("<i", bounds_prop["value"], 0)[0]
++        bounds_bodies = list(struct.unpack_from("<" + "i" * n, bounds_prop["value"], 4))
++
++    def fname_from_value(v: bytes) -> str:
++        idx, num = struct.unpack("<ii", v)
++        return fname_str(names, idx, num)
++
++    def decode_shape(shape_type: str, props: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
++        d: Dict[str, Any] = {"type": shape_type}
++        for q in props:
++            t = q["types"][0]
++            nm = q["name"]
++            v = q["value"]
++            if t == "StructProperty" and q["struct_type"] == "Vector":
++                d[nm] = list(struct.unpack("<3d", v))
++            elif t == "StructProperty" and q["struct_type"] == "Rotator":
++                d[nm] = list(struct.unpack("<3d", v))
++            elif t == "FloatProperty":
++                d[nm] = round(struct.unpack("<f", v)[0], 6)
++            elif t == "BoolProperty":
++                d[nm] = bool(q["flags"] & 0x10)
++            elif t == "NameProperty":
++                d[nm] = fname_from_value(v)
++            elif t == "ByteProperty":
++                d[nm] = fname_from_value(v) if len(v) == 8 else (v[0] if v else None)
++            elif t == "IntProperty":
++                d[nm] = struct.unpack("<i", v)[0]
++        return d
++
++    bodies: List[Dict[str, Any]] = []
++    total_shapes = 0
++    for bi, ref in enumerate(body_refs):
++        if ref <= 0 or ref - 1 >= len(pkg["exports"]):
++            raise ValueError(f"bad body setup ref {ref}")
++        exp = pkg["exports"][ref - 1]
++        if export_class(pkg, exp) != "SkeletalBodySetup":
++            raise ValueError(f"ref {ref} is not SkeletalBodySetup")
++        props, _ = props_of(pkg, exp)
++        bone_name = fname_from_value(find_prop(props, "BoneName")["value"])
++        ag_prop = find_prop(props, "AggGeom")
++        ag_props, _ = read_props_full(ag_prop["value"], names, 0, len(ag_prop["value"]))
++        shapes: List[Dict[str, Any]] = []
++        for sp in ag_props:
++            if sp["types"][0] != "ArrayProperty":
++                continue
++            # ArrayProperty types: [ArrayProperty, StructProperty, KSphylElem, /Script/Engine]
++            shape_type = sp["types"][2] if len(sp["types"]) > 2 else sp["struct_type"]
++            val = sp["value"]
++            count = struct.unpack_from("<i", val, 0)[0]
++            p = 4
++            for _ in range(count):
++                spp, p = read_props_full(val, names, p, len(val))
++                shape = decode_shape(shape_type, spp)
++                # rest component-space transform = bone rest component * shape local (UE ElemTM *= BoneTM)
++                bone = bone_by_name.get(bone_name)
++                if bone is not None and "Center" in shape and "Rotation" in shape:
++                    bq = bone["rest_component"]["q"]
++                    bt = bone["rest_component"]["t"]
++                    pitch, yaw, roll = shape["Rotation"]
++                    lq = rotator_quat(pitch, yaw, roll)
++                    lc = shape["Center"]
++                    center_w = transform_point(bq, bt, lc)
++                    wq = qmul(bq, lq)
++                    shape["rest_center"] = [round(x, 4) for x in center_w]
++                    shape["rest_rotation_quat"] = [round(x, 6) for x in wq]
++                    if shape_type == "KSphylElem":
++                        axis = qrot(wq, (0.0, 0.0, 1.0))
++                        half = shape["Length"] * 0.5
++                        shape["a"] = [center_w[i] + axis[i] * half for i in range(3)]
++                        shape["b"] = [center_w[i] - axis[i] * half for i in range(3)]
++                shapes.append(shape)
++        total_shapes += len(shapes)
++        bodies.append({
++            "index": bi,
++            "export_name": exp["name"],
++            "bone": bone_name,
++            "shapes": shapes,
++            "shape_types": [s["type"] for s in shapes],
++        })
++
++    def capsule_entry(bone_name: str, shape_index: int = 0) -> Optional[Dict[str, Any]]:
++        for b in bodies:
++            if b["bone"] == bone_name:
++                caps = [s for s in b["shapes"] if s["type"] == "KSphylElem"]
++                if shape_index < len(caps):
++                    s = caps[shape_index]
++                    return {"bone": bone_name, "a": s["a"], "b": s["b"], "radius": s["Radius"],
++                            "length": s["Length"], "radius_cm": round(s["Radius"], 4)}
++        return None
++
++    leg_capsules = [c for c in (capsule_entry("thigh_l"), capsule_entry("calf_l"),
++                                capsule_entry("thigh_r"), capsule_entry("calf_r")) if c]
++    pelvis_capsules = []
++    for b in bodies:
++        if b["bone"] == "pelvis":
++            for s in b["shapes"]:
++                if s["type"] == "KSphylElem":
++                    pelvis_capsules.append({"bone": "pelvis", "a": s["a"], "b": s["b"], "radius": s["Radius"],
++                                            "length": s["Length"], "radius_cm": round(s["Radius"], 4)})
++
++    pelvis_checked = all(p.get("name") in ("ECollisionEnabled::QueryAndPhysics", "ECollisionEnabled::PathCollision", "ECB_QueryAndPhysics", "ECB_PathCollision")
++                         for b in bodies for s in b["shapes"] for p in [s] if "CollisionEnabled" in s) if False else None
++
++    bones_with_shapes = sorted({b["bone"] for b in bodies if b["shapes"]})
++    out: Dict[str, Any] = {
++        "package": pkg["pkg"],
++        "export_count": len(pkg["exports"]),
++        "body_count": len(bodies),
++        "shape_count": total_shapes,
++        "bounds_bodies": bounds_bodies,
++        "bones_with_shapes": bones_with_shapes,
++        "bones_without_requested_colliders": [n for n in ("pelvis", "thigh_l", "calf_l", "thigh_r", "calf_r") if n not in bones_with_shapes],
++        "leg_capsules": leg_capsules,
++        "pelvis_capsules": pelvis_capsules,
++        "bodies": bodies,
++        "_leg_capsules_clean": [{"a": c["a"], "b": c["b"], "radius": c["radius"]} for c in leg_capsules],
++    }
++    return out
++
++
++# --------------------------------------------------------------------------- stats / evidence
++def percentile(sorted_vals: Sequence[float], p: float) -> float:
++    if not sorted_vals:
++        return float("nan")
++    idx = max(0, min(len(sorted_vals) - 1, int(math.ceil(p * len(sorted_vals))) - 1))
++    return sorted_vals[idx]
++
++
++def clearance_stats(points: Sequence[Sequence[float]], capsules: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
++    if not points or not capsules:
++        return {"points": 0}
++    signed = [min_leg_signed_distance(p, capsules) for p in points]
++    s = sorted(signed)
++    return {
++        "points": len(points),
++        "min_cm": round(s[0], 3),
++        "median_cm": round(s[len(s) // 2], 3),
++        "p95_cm": round(percentile(s, 0.95), 3),
++        "max_cm": round(s[-1], 3),
++        "penetrating_gt_0cm": sum(1 for x in s if x < 0.0),
++        "near_within_3cm": sum(1 for x in s if x < 3.0),
++        "near_within_2cm": sum(1 for x in s if x < 2.0),
++    }
++
++
++def collect_evidence(project_root: pathlib.Path) -> Dict[str, Any]:
++    guard = project_root / "Content/Guard/Characters/Guard"
++    sk_path = guard / "SK_Guard.uasset"
++    phys_path = guard / "PHYS_Guard.uasset"
++    sk = parse_sk_guard(sk_path, geometry_sections=(0, 1, 2))
++    phys = parse_phys_guard(phys_path, sk["_bones"], geometry_sections=sk["_geometry"])
++    leg_caps = phys["_leg_capsules_clean"]
++
++    def geo_clearance(si: int) -> Dict[str, Any]:
++        geo = sk["_geometry"].get(si)
++        return clearance_stats(geo["vertices"], leg_caps) if geo else {"points": 0}
++
++    cloth_phys = sk["cloth_asset"]["_physical_vertices"]
++    cloth_clear = clearance_stats(cloth_phys, leg_caps)
++
++    # pants (section 2): vertices dominated by leg groups, and also leg weight sum > 0.5
++    sec2 = sk["_geometry"][2]
++    pants_leg_dom: List[Sequence[float]] = []
++    pants_leg_weight_gt_0_5: List[Sequence[float]] = []
++    for v, infl in zip(sec2["vertices"], sec2["weights"]):
++        gsum: Dict[str, float] = {}
++        for bi, w in infl:
++            g = bone_group(sk["_bones"][bi]["name"])
++            gsum[g] = gsum.get(g, 0.0) + w
++        if not gsum:
++            continue
++        if max(gsum, key=gsum.get) in ("thigh", "calf"):
++            pants_leg_dom.append(v)
++        if gsum.get("thigh", 0.0) + gsum.get("calf", 0.0) > 0.5:
++            pants_leg_weight_gt_0_5.append(v)
++
++    # section 0 vertices with leg weight > 0.3
++    sec0 = sk["_geometry"][0]
++    sec0_leg03: List[Sequence[float]] = []
++    for v, infl in zip(sec0["vertices"], sec0["weights"]):
++        lw = sum(w for bi, w in infl if bone_group(sk["_bones"][bi]["name"]) in ("thigh", "calf"))
++        if lw > 0.3:
++            sec0_leg03.append(v)
++
++    # section 2 stats using dominance threshold >0.5? Report both definitions clearly.
++    cloth_pub = {k: v for k, v in sk["cloth_asset"].items() if not k.startswith("_")}
++    # skeleton public: keep only key rest positions + counts (already in sk["skeleton"]); do not dump all bones
++    sk_pub = {k: v for k, v in sk.items() if not k.startswith("_")}
++    sk_pub["cloth_asset"] = cloth_pub
++    phys_pub = {k: v for k, v in phys.items() if not k.startswith("_")}
++
++    evidence = {
++        "schema": 1,
++        "pass": "SKIRT_AUDIT",
++        "generated_by": "Tools/SkirtAudit/uasset_cloth.py",
++        "assets": {
++            "SK_Guard": {"path": str(sk_path.relative_to(project_root)).replace("\\", "/"),
++                         "bytes": sk_path.stat().st_size, "sha256": sha256_file(sk_path)},
++            "PHYS_Guard": {"path": str(phys_path.relative_to(project_root)).replace("\\", "/"),
++                           "bytes": phys_path.stat().st_size, "sha256": sha256_file(phys_path)},
++        },
++        "sk_guard": sk_pub,
++        "phys_guard": phys_pub,
++        "rest_clearance": {
++            "definition": "Signed distance from rest component-space vertex to nearest of PHYS_Guard leg capsules (thigh_l, calf_l, thigh_r, calf_r); negative = inside capsule surface; collision thickness is 3.0 cm.",
++            "leg_capsules": leg_caps,
++            "cloth_physical_mesh": cloth_clear,
++            "render_section0_MI_Guard_Skirt": geo_clearance(0),
++            "render_section1_M_Transparent": geo_clearance(1),
++            "render_section2_MI_Guard_Pants_leg_dominated": clearance_stats(pants_leg_dom, leg_caps),
++            "render_section2_MI_Guard_Pants_leg_weight_gt_0_5": clearance_stats(pants_leg_weight_gt_0_5, leg_caps),
++            "render_section0_leg_weight_gt_0_3": clearance_stats(sec0_leg03, leg_caps),
++        },
++    }
++    return evidence
++
++
++def main(argv: Optional[Sequence[str]] = None) -> int:
++    argv = list(sys.argv[1:] if argv is None else argv)
++    root = None
++    out = None
++    args = list(argv)
++    while args:
++        a = args.pop(0)
++        if a == "--out" and args:
++            out = pathlib.Path(args.pop(0))
++        elif a == "--project-root" and args:
++            root = pathlib.Path(args.pop(0))
++        else:
++            root = pathlib.Path(a)
++    if root is None:
++        root = next((p for p in pathlib.Path(__file__).resolve().parents if (p / "ThreeBody.uproject").exists()), None)
++    if root is None:
++        print("cannot locate ThreeBody.uproject; pass --project-root", file=sys.stderr)
++        return 2
++    ev = collect_evidence(root)
++    text = json.dumps(ev, ensure_ascii=False, indent=2) + "\n"
++    if out is not None:
++        out.parent.mkdir(parents=True, exist_ok=True)
++        out.write_text(text, encoding="utf-8")
++        print(f"[OK] wrote evidence: {out}")
++    else:
++        print(text)
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/Tools/SkirtAudit/gait_probe.py b/Tools/SkirtAudit/gait_probe.py
+new file mode 100644
+index 0000000..fbf96e7
+--- /dev/null
++++ b/Tools/SkirtAudit/gait_probe.py
+@@ -0,0 +1,1592 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""Continuous gait penetration probe for ThreeBody traveler (HeroNext / SK_Guard).
++
++Two modes:
++  1. Live PIE capture (official resident editor MCP only):
++       python Tools/SkirtAudit/gait_probe.py --expected-pid <PID> --out-dir <dir>
++     * refuses unless the official MCP server reports the expected resident editor PID + project;
++     * never starts/stops PIE, never closes/restarts/kills processes, never opens standalone windows,
++       never edits Source/Config/Assets, never compiles;
++     * registers a Python Slate post-tick callback in the already-running editor for the duration of
++       each phase and captures every rendered tick while MCP InputToolset holds W / Shift+W;
++     * samples hero velocity, body cloth runtime flags + UClothingSimulationInteractor telemetry
++       (num_cloths / dynamic / kinematic particles / iterations / simulation time ms), and world-space
++       bone transforms of the 78 bones used by SK_Guard section 0 (MI_Guard_Skirt) + leg collider bone;
++     * drives idle / walk / jog across multiple stride cycles, repeating each phase once if needed.
++     * Offline analysis then CPU-skins section 0 (rest mesh + real soft-vertex weights from
++       SK_Guard.uasset) with the captured bone transforms to measure the **cloth-disabled baseline**
++       penetration against the real PHYS_Guard thigh/calf capsules (negative = inside capsule surface).
++     * Because UE Python does not expose simulated cloth particle positions, this skinned baseline is
++       not the simulated cloth result: live cloth health is verified via the interactor telemetry and
++       actual cloth-particle clearance is computed only when optional cloth_positions_world data
++       (see Docs/CLOTH_DIAG_DRAFT.md) is present in frames. No claim of PIE validation is made here.
++  2. Offline analysis / self-test (no UE required):
++       python Tools/SkirtAudit/gait_probe.py --analyze-frames <raw_or_report.json> --out-dir <dir>
++       python Tools/SkirtAudit/gait_probe.py --self-test
++
++Metrics per frame and per continuous gait window / estimated stride cycle:
++  penetrating_vertices, max_depth_cm, min_clearance_cm, near_within_3cm, penetrating frame ratio,
++  longest penetrating run (frames/s), estimated stride cycles, per-cycle stats.
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import math
++import pathlib
++import sys
++import time
++from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
++
++SCRIPT = pathlib.Path(__file__).resolve()
++PROJECT_ROOT = next((p for p in SCRIPT.parents if (p / "ThreeBody.uproject").exists()), None)
++if PROJECT_ROOT is None:
++    # stage overlay path: <project>/Stage/SkirtAudit/Tools/SkirtAudit/gait_probe.py
++    cand = next((p for p in SCRIPT.parents if p.name == "Stage"), None)
++    PROJECT_ROOT = cand.parent if cand is not None else SCRIPT.parents[-1]
++sys.path.insert(0, str(SCRIPT.parent))
++import uasset_cloth as uc  # noqa: E402
++
++try:
++    import numpy as np  # type: ignore
++except Exception:  # pragma: no cover
++    np = None
++
++TS_CAPTURE = "SceneCaptureToolset.SceneCaptureToolset"
++TS_PY = "editor_toolset.toolsets.python_scripting.PythonScriptingTools"
++CLOTH_ASSET_NAME = "Wuxia_Clothing"
++SKIRT_SECTION_INDEX = 0
++LEG_BONES = ("thigh_l", "calf_l", "thigh_r", "calf_r")
++
++
++# --------------------------------------------------------------------------- math helpers
++def rotator_to_quat(pitch: float, yaw: float, roll: float) -> Tuple[float, float, float, float]:
++    return uc.rotator_quat(pitch, yaw, roll)
++
++
++rotator_quat = rotator_to_quat
++
++
++def tf_quat_trans_point(q: Sequence[float], t: Sequence[float], p: Sequence[float]) -> Tuple[float, float, float]:
++    r = uc.qrot(q, p)
++    return (t[0] + r[0], t[1] + r[1], t[2] + r[2])
++
++
++def invert_rigid(q: Sequence[float], t: Sequence[float]) -> Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]:
++    qi = uc.qconj(q)
++    rt = uc.qrot(qi, t)
++    return (qi, (-rt[0], -rt[1], -rt[2]))
++
++
++def compose_rigid(qa: Sequence[float], ta: Sequence[float], qb: Sequence[float], tb: Sequence[float]) -> Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]:
++    q = uc.qmul(qa, qb)
++    rt = uc.qrot(qa, tb)
++    return (q, (ta[0] + rt[0], ta[1] + rt[1], ta[2] + rt[2]))
++
++
++def quat_to_matrix3(q: Sequence[float]) -> List[List[float]]:
++    x, y, z, w = uc.qnorm(q)
++    xx, yy, zz = x * x, y * y, z * z
++    xy, xz, yz = x * y, x * z, y * z
++    wx, wy, wz = w * x, w * y, w * z
++    return [
++        [1.0 - 2.0 * (yy + zz), 2.0 * (xy - wz), 2.0 * (xz + wy)],
++        [2.0 * (xy + wz), 1.0 - 2.0 * (xx + zz), 2.0 * (yz - wx)],
++        [2.0 * (xz - wy), 2.0 * (yz + wx), 1.0 - 2.0 * (xx + yy)],
++    ]
++
++
++def mat3_mul_vec(m: Sequence[Sequence[float]], v: Sequence[float]) -> Tuple[float, float, float]:
++    return (m[0][0] * v[0] + m[0][1] * v[1] + m[0][2] * v[2],
++            m[1][0] * v[0] + m[1][1] * v[1] + m[1][2] * v[2],
++            m[2][0] * v[0] + m[2][1] * v[1] + m[2][2] * v[2])
++
++
++# --------------------------------------------------------------------------- rig / asset cache
++def load_rig(project_root: pathlib.Path) -> Dict[str, Any]:
++    guard = project_root / "Content/Guard/Characters/Guard"
++    sk_path = guard / "SK_Guard.uasset"
++    phys_path = guard / "PHYS_Guard.uasset"
++    sk = uc.parse_sk_guard(sk_path, geometry_sections=(SKIRT_SECTION_INDEX,))
++    phys = uc.parse_phys_guard(phys_path, sk["_bones"], geometry_sections=sk["_geometry"])
++    bones = sk["_bones"]
++    bone_names = [b["name"] for b in bones]
++    geo = sk["_geometry"][SKIRT_SECTION_INDEX]
++    sec0 = sk["sections"][SKIRT_SECTION_INDEX]
++
++    # leg capsule local definitions from PHYS_Guard
++    leg_shapes: List[Dict[str, Any]] = []
++    for bname in LEG_BONES:
++        body = next((b for b in phys["bodies"] if b["bone"] == bname), None)
++        if body is None:
++            raise ValueError(f"PHYS_Guard body for {bname} missing")
++        cap = next((s for s in body["shapes"] if s["type"] == "KSphylElem"), None)
++        if cap is None:
++            raise ValueError(f"PHYS_Guard capsule for {bname} missing")
++        pitch, yaw, roll = cap["Rotation"]
++        leg_shapes.append({
++            "bone": bname,
++            "center_local": [float(x) for x in cap["Center"]],
++            "q_local": rotator_quat(pitch, yaw, roll),
++            "length": float(cap["Length"]),
++            "radius": float(cap["Radius"]),
++        })
++
++    capture_bones = sorted(set(sec0["bone_map_names"]) | set(LEG_BONES) | {"pelvis", "foot_l", "foot_r"})
++    rest_local_comp = {b["name"]: (tuple(b["rest_component"]["q"]), tuple(b["rest_component"]["t"])) for b in bones}
++    rest_inv: Dict[str, Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]] = {}
++    for name, (q, t) in rest_local_comp.items():
++        rest_inv[name] = invert_rigid(q, t)
++
++    # flattened influences for section 0 (only skeleton bone indices already in weights)
++    vertices = geo["vertices"]
++    weights = geo["weights"]
++    needed_bones = sorted({bone_names[bi] for infl in weights for bi, _ in infl})
++    missing_capture = [n for n in needed_bones if n not in capture_bones]
++    if missing_capture:
++        capture_bones = sorted(set(capture_bones) | set(needed_bones))
++    bone_to_index = {n: i for i, n in enumerate(capture_bones)}
++    flat_vi: List[int] = []
++    flat_bi: List[int] = []
++    flat_w: List[float] = []
++    for vi, infl in enumerate(weights):
++        for bi, w in infl:
++            flat_vi.append(vi)
++            flat_bi.append(bone_to_index[bone_names[bi]])
++            flat_w.append(float(w))
++    return {
++        "project_root": project_root,
++        "sk_path": sk_path,
++        "phys_path": phys_path,
++        "sk_guard": sk,
++        "phys_guard": phys,
++        "bones": bones,
++        "bone_names": bone_names,
++        "bone_by_name": {b["name"]: b for b in bones},
++        "rest_local_comp": rest_local_comp,
++        "rest_inv": rest_inv,
++        "vertices": vertices,
++        "weights": weights,
++        "capture_bones": capture_bones,
++        "bone_to_index": bone_to_index,
++        "flat_vi": flat_vi,
++        "flat_bi": flat_bi,
++        "flat_w": flat_w,
++        "leg_shapes": leg_shapes,
++        "section0": sec0,
++    }
++
++
++_RIG_CACHE: Dict[str, Dict[str, Any]] = {}
++
++
++def get_rig(project_root: pathlib.Path) -> Dict[str, Any]:
++    key = str(project_root.resolve())
++    if key not in _RIG_CACHE:
++        _RIG_CACHE[key] = load_rig(project_root)
++    return _RIG_CACHE[key]
++
++
++# --------------------------------------------------------------------------- frame transform extraction
++def _bone_world_tf(frame: Dict[str, Any], bone_name: str) -> Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]:
++    bones = frame.get("bones")
++    if not isinstance(bones, dict) or bone_name not in bones:
++        raise KeyError(f"missing bone transform: {bone_name}")
++    v = bones[bone_name]
++    if isinstance(v, dict):
++        t = v.get("t") or v.get("translation")
++        q = v.get("q") or v.get("rotation")
++    else:
++        t = v[0:3]
++        q = v[3:7]
++    return uc.qnorm(q), (float(t[0]), float(t[1]), float(t[2]))
++
++
++def _body_world_tf(frame: Dict[str, Any]) -> Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]:
++    bw = frame.get("body_world")
++    if isinstance(bw, dict):
++        if "q" in bw and "t" in bw:
++            return uc.qnorm(bw["q"]), tuple(float(x) for x in bw["t"])  # type: ignore
++        if "rotator" in bw and "t" in bw:
++            p, y, r = bw["rotator"]
++            return rotator_to_quat(float(p), float(y), float(r)), tuple(float(x) for x in bw["t"])  # type: ignore
++    if "body_world_loc" in frame:
++        t = tuple(float(x) for x in frame["body_world_loc"])
++        rot = frame.get("body_world_rotator") or [0.0, 0.0, 0.0]
++        return rotator_to_quat(float(rot[0]), float(rot[1]), float(rot[2])), t  # type: ignore
++    # fallback: hero actor transform (Body is attached under Source yaw offset only in some paths; not preferred)
++    raise KeyError("frame missing body_world transform")
++
++
++def _frame_bones_component(frame: Dict[str, Any], rig: Dict[str, Any],
++                           needed: Iterable[str]) -> Dict[str, Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]]:
++    bw_q, bw_t = _body_world_tf(frame)
++    inv_q, inv_t = invert_rigid(bw_q, bw_t)
++    out: Dict[str, Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]] = {}
++    for name in needed:
++        bq, bt = _bone_world_tf(frame, name)
++        cq, ct = compose_rigid(inv_q, inv_t, bq, bt)
++        out[name] = (cq, ct)
++    return out
++
++
++def capsules_from_bones(comp_bones: Dict[str, Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]],
++                        leg_shapes: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
++    caps: List[Dict[str, Any]] = []
++    for shape in leg_shapes:
++        bq, bt = comp_bones[shape["bone"]]
++        c = tf_quat_trans_point(bq, bt, shape["center_local"])
++        wq = uc.qnorm(uc.qmul(bq, shape["q_local"]))
++        axis = uc.qrot(wq, (0.0, 0.0, 1.0))
++        half = shape["length"] * 0.5
++        caps.append({
++            "bone": shape["bone"],
++            "a": [c[i] + axis[i] * half for i in range(3)],
++            "b": [c[i] - axis[i] * half for i in range(3)],
++            "radius": shape["radius"],
++        })
++    return caps
++
++
++# --------------------------------------------------------------------------- numpy / fallback penetration
++def _signed_distances_points_np(points: Any, caps: Sequence[Dict[str, Any]]) -> Any:
++    pts = np.asarray(points, dtype=np.float64)
++    out = np.full((pts.shape[0],), np.inf, dtype=np.float64)
++    for cap in caps:
++        a = np.asarray(cap["a"], dtype=np.float64)
++        b = np.asarray(cap["b"], dtype=np.float64)
++        ab = b - a
++        l2 = float(np.dot(ab, ab))
++        if l2 <= 1e-12:
++            t = np.zeros((pts.shape[0],), dtype=np.float64)
++        else:
++            t = ((pts - a) @ ab) / l2
++            np.clip(t, 0.0, 1.0, out=t)
++        closest = a + t[:, None] * ab[None, :]
++        d = np.sqrt(np.sum((pts - closest) ** 2, axis=1)) - float(cap["radius"])
++        np.minimum(out, d, out=out)
++    return out
++
++
++def _signed_distances_points_py(points: Sequence[Sequence[float]], caps: Sequence[Dict[str, Any]]) -> List[float]:
++    return [min(uc.capsule_signed_distance(p, c) for c in caps) for p in points]
++
++
++def _metrics_from_signed_np(signed: Any) -> Dict[str, Any]:
++    pen = signed < 0.0
++    depth = np.maximum(-signed, 0.0)
++    npen = int(np.count_nonzero(pen))
++    return {
++        "penetrating_vertices": npen,
++        "near_within_3cm": int(np.count_nonzero(signed < 3.0)),
++        "min_clearance_cm": round(float(signed.min()), 3),
++        "max_depth_cm": round(float(depth.max()), 3),
++        "p95_depth_penetrating_cm": round(float(np.percentile(depth[pen], 95)), 3) if npen else 0.0,
++    }
++
++
++def _metrics_from_signed_py(signed: Sequence[float]) -> Dict[str, Any]:
++    s = sorted(signed)
++    depth = sorted(max(-x, 0.0) for x in signed)
++    npen = sum(1 for x in signed if x < 0.0)
++    p95 = 0.0
++    if npen:
++        pen_depths = sorted(-x for x in signed if x < 0.0)
++        p95 = pen_depths[max(0, min(len(pen_depths) - 1, int(math.ceil(0.95 * len(pen_depths))) - 1))]
++    return {
++        "penetrating_vertices": npen,
++        "near_within_3cm": sum(1 for x in signed if x < 3.0),
++        "min_clearance_cm": round(s[0], 3) if s else None,
++        "max_depth_cm": round(depth[-1], 3) if depth else 0.0,
++        "p95_depth_penetrating_cm": round(p95, 3),
++    }
++
++
++def _skin_frame_np(rig: Dict[str, Any], comp_bones: Dict[str, Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]]) -> Any:
++    capture = rig["capture_bones"]
++    rest_inv = rig["rest_inv"]
++    n_bones = len(capture)
++    R = np.empty((n_bones, 3, 3), dtype=np.float64)
++    T = np.empty((n_bones, 3), dtype=np.float64)
++    for i, name in enumerate(capture):
++        rq, rt = comp_bones[name]
++        iq, it = rest_inv[name]
++        dq = uc.qnorm(uc.qmul(rq, iq))
++        dtr = uc.qrot(rq, it)
++        R[i] = np.asarray(quat_to_matrix3(dq), dtype=np.float64)
++        T[i] = np.asarray((rt[0] + dtr[0], rt[1] + dtr[1], rt[2] + dtr[2]), dtype=np.float64)
++    vi = np.asarray(rig["flat_vi"], dtype=np.int64)
++    bi = np.asarray(rig["flat_bi"], dtype=np.int64)
++    wi = np.asarray(rig["flat_w"], dtype=np.float64)
++    rest_v = np.asarray(rig["vertices"], dtype=np.float64)
++    p = np.einsum("mij,mj->mi", R[bi], rest_v[vi]) + T[bi]
++    out = np.zeros((rest_v.shape[0], 3), dtype=np.float64)
++    np.add.at(out, vi, p * wi[:, None])
++    return out
++
++
++def _skin_frame_py(rig: Dict[str, Any], comp_bones: Dict[str, Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]]) -> List[Tuple[float, float, float]]:
++    capture = rig["capture_bones"]
++    rest_inv = rig["rest_inv"]
++    R: Dict[str, List[List[float]]] = {}
++    T: Dict[str, Tuple[float, float, float]] = {}
++    for name in capture:
++        rq, rt = comp_bones[name]
++        iq, it = rest_inv[name]
++        dq = uc.qnorm(uc.qmul(rq, iq))
++        dtr = uc.qrot(rq, it)
++        R[name] = quat_to_matrix3(dq)
++        T[name] = (rt[0] + dtr[0], rt[1] + dtr[1], rt[2] + dtr[2])
++    bone_names = rig["bone_names"]
++    out: List[Tuple[float, float, float]] = []
++    rots = [R[n] for n in capture]
++    trans = [T[n] for n in capture]
++    for vi, infl in enumerate(rig["weights"]):
++        v = rig["vertices"][vi]
++        ax = ay = az = 0.0
++        for bi, w in infl:
++            bname = bone_names[bi]
++            if bname not in R:
++                # influence bone not in capture list (should not happen)
++                continue
++            m = rots[rig["bone_to_index"][bname]]
++            t = trans[rig["bone_to_index"][bname]]
++            p = mat3_mul_vec(m, v)
++            ax += w * (p[0] + t[0])
++            ay += w * (p[1] + t[1])
++            az += w * (p[2] + t[2])
++        out.append((ax, ay, az))
++    return out
++
++
++def analyze_skinned_frame(rig: Dict[str, Any], frame: Dict[str, Any]) -> Dict[str, Any]:
++    comp_bones = _frame_bones_component(frame, rig, rig["capture_bones"])
++    caps = capsules_from_bones(comp_bones, rig["leg_shapes"])
++    if np is not None:
++        skinned = _skin_frame_np(rig, comp_bones)
++        signed = _signed_distances_points_np(skinned, caps)
++        m = _metrics_from_signed_np(signed)
++    else:
++        skinned = _skin_frame_py(rig, comp_bones)
++        signed = _signed_distances_points_py(skinned, caps)
++        m = _metrics_from_signed_py(signed)
++    # per-leg penetration counts / max depth (cheap additional diagnostics)
++    if np is not None and isinstance(skinned, np.ndarray):
++        per_leg = {}
++        for cap in caps:
++            sd = _signed_distances_points_np(skinned, [cap])
++            per_leg[cap["bone"]] = {
++                "penetrating_vertices": int(np.count_nonzero(sd < 0.0)),
++                "max_depth_cm": round(float(np.maximum(-sd, 0.0).max()), 3),
++            }
++        m["per_leg"] = per_leg
++    return m
++
++
++def analyze_cloth_particles_frame(rig: Dict[str, Any], frame: Dict[str, Any]) -> Optional[Dict[str, Any]]:
++    pos = frame.get("cloth_positions_world")
++    if pos is None and isinstance(frame.get("cloth"), dict):
++        pos = frame["cloth"].get("cloth_positions_world")
++    if not pos:
++        return None
++    if len(pos) != 2352:
++        # allow any particle count but note the expected count
++        pass
++    # compute capsules in world space from world bone transforms
++    needed = sorted({s["bone"] for s in rig["leg_shapes"]})
++    bw_q, bw_t = _body_world_tf(frame)
++    world_bones: Dict[str, Tuple[Tuple[float, float, float, float], Tuple[float, float, float]]] = {}
++    for name in needed:
++        bq, bt = _bone_world_tf(frame, name)
++        world_bones[name] = (bq, bt)
++    caps = capsules_from_bones(world_bones, rig["leg_shapes"])
++    if np is not None:
++        signed = _signed_distances_points_np(pos, caps)
++        m = _metrics_from_signed_np(signed)
++    else:
++        signed = _signed_distances_points_py(pos, caps)
++        m = _metrics_from_signed_py(signed)
++    m["particles"] = len(pos)
++    m["max_depth_cm"] = round(float(m["max_depth_cm"]), 3)
++    return m
++
++
++# --------------------------------------------------------------------------- analysis / metrics
++def _percentile(vals: Sequence[float], p: float) -> Optional[float]:
++    if not vals:
++        return None
++    s = sorted(vals)
++    idx = max(0, min(len(s) - 1, int(math.ceil(p * len(s))) - 1))
++    return round(float(s[idx]), 3)
++
++
++def _stats(vals: Sequence[float]) -> Dict[str, Any]:
++    if not vals:
++        return {"n": 0}
++    return {
++        "n": len(vals),
++        "mean": round(sum(vals) / len(vals), 3),
++        "min": round(min(vals), 3),
++        "max": round(max(vals), 3),
++        "p50": _percentile(vals, 0.50),
++        "p95": _percentile(vals, 0.95),
++    }
++
++
++def _contiguous_runs(flags: Sequence[bool], times: Sequence[float]) -> List[Dict[str, Any]]:
++    runs: List[Dict[str, Any]] = []
++    start = None
++    for i, f in enumerate(flags):
++        if f and start is None:
++            start = i
++        if (not f) and start is not None:
++            runs.append({"start_index": start, "end_index": i - 1, "frames": i - start,
++                         "duration_s": round(times[i - 1] - times[start], 3) if i - 1 < len(times) else 0.0})
++            start = None
++    if start is not None:
++        runs.append({"start_index": start, "end_index": len(flags) - 1, "frames": len(flags) - start,
++                     "duration_s": round(times[-1] - times[start], 3) if times else 0.0})
++    return runs
++
++
++def _estimate_cycles(rig: Dict[str, Any], frames: Sequence[Dict[str, Any]], window_indices: Sequence[int],
++                     per_frame: Sequence[Dict[str, Any]], times: Sequence[float]) -> List[Dict[str, Any]]:
++    """Estimate stride cycles from left/right foot forward oscillation in component space."""
++    if len(window_indices) < 6:
++        return []
++    # component-space forward (y) difference foot_l - foot_r
++    signal: List[float] = []
++    for idx in window_indices:
++        fr = frames[idx]
++        try:
++            comp = _frame_bones_component(fr, rig, ("foot_l", "foot_r"))
++            yl = comp["foot_l"][1][1]
++            yr = comp["foot_r"][1][1]
++            signal.append(float(yl - yr))
++        except Exception:
++            return []
++    # center + moving average smooth
++    n = len(signal)
++    if n < 4:
++        return []
++    mean = sum(signal) / n
++    centered = [x - mean for x in signal]
++    smooth = []
++    for i in range(n):
++        a = centered[max(0, i - 1)]
++        b = centered[i]
++        c = centered[min(n - 1, i + 1)]
++        smooth.append((a + 2.0 * b + c) / 4.0)
++    # local maxima separated by >= max(6 frames, 0.35*gait cycle heuristic)
++    t0 = times[window_indices[0]]
++    t1 = times[window_indices[-1]]
++    dur = max(1e-6, t1 - t0)
++    min_sep_s = max(0.25, min(0.8, dur / 6.0))
++    peaks: List[int] = []
++    for i in range(1, n - 1):
++        if smooth[i] >= smooth[i - 1] and smooth[i] > smooth[i + 1]:
++            if peaks:
++                dt = times[window_indices[i]] - times[window_indices[peaks[-1]]]
++                if dt < min_sep_s:
++                    if abs(smooth[i]) >= abs(smooth[peaks[-1]]):
++                        peaks[-1] = i
++                    continue
++            if abs(smooth[i]) > 0.1:
++                peaks.append(i)
++    if len(peaks) < 2:
++        # fallback: split window into two halves if long enough, else single cycle
++        if dur >= 0.7:
++            mid = len(window_indices) // 2
++            local_bounds = [0, mid, n]
++        else:
++            local_bounds = [0, n]
++    else:
++        # one stride cycle per pair of consecutive same-direction foot peaks; leading/trailing
++        # partial swings remain in the continuous gait window but are not counted as full cycles.
++        local_bounds = peaks
++    cycles: List[Dict[str, Any]] = []
++    for ci in range(len(local_bounds) - 1):
++        a = local_bounds[ci]
++        b = local_bounds[ci + 1]
++        if b <= a:
++            continue
++        sub_indices = window_indices[a:b]
++        if len(sub_indices) < 2:
++            continue
++        frames_metrics = [per_frame[i] for i in sub_indices]
++        pen_flags = [(m.get("penetrating_vertices", 0) or 0) > 0 for m in frames_metrics]
++        runs = _contiguous_runs(pen_flags, [times[i] for i in sub_indices])
++        longest = max((r["frames"] for r in runs), default=0)
++        cycles.append({
++            "cycle_index": ci,
++            "start_index": int(sub_indices[0]),
++            "end_index": int(sub_indices[-1]),
++            "start_time_s": round(times[sub_indices[0]], 3),
++            "end_time_s": round(times[sub_indices[-1]], 3),
++            "duration_s": round(times[sub_indices[-1]] - times[sub_indices[0]], 3),
++            "frames": len(sub_indices),
++            "penetrating_frames": sum(1 for x in pen_flags if x),
++            "penetration_frame_ratio": round(sum(1 for x in pen_flags if x) / len(pen_flags), 4),
++            "penetrating_vertices_max": max((m.get("penetrating_vertices", 0) for m in frames_metrics), default=0),
++            "penetrating_vertices_mean": round(sum((m.get("penetrating_vertices", 0) for m in frames_metrics), 0.0) / len(frames_metrics), 2),
++            "max_depth_cm": round(max((m.get("max_depth_cm", 0.0) for m in frames_metrics), default=0.0), 3),
++            "longest_penetrating_run_frames": longest,
++        })
++    return cycles
++
++
++def analyze_phase(rig: Dict[str, Any], phase_name: str, frames: Sequence[Dict[str, Any]],
++                  min_speed: float = 40.0) -> Dict[str, Any]:
++    frames_sorted = list(frames)
++    # derive times from world_time when present else cumulative dt
++    times: List[float] = []
++    dts: List[float] = []
++    t_acc = 0.0
++    last_wt = None
++    for fr in frames_sorted:
++        dt = fr.get("dt")
++        try:
++            dt_f = float(dt) if dt is not None else None
++        except Exception:
++            dt_f = None
++        wt = fr.get("world_time")
++        if wt is not None:
++            wt_f = float(wt)
++            if last_wt is not None and wt_f >= last_wt:
++                t_acc += (wt_f - last_wt)
++            last_wt = wt_f
++        else:
++            if dt_f is not None:
++                t_acc += dt_f
++        times.append(t_acc)
++        if dt_f is not None:
++            dts.append(dt_f)
++    if not times:
++        return {"phase": phase_name, "frames": 0, "error": "no frames captured"}
++
++    per_frame: List[Dict[str, Any]] = []
++    cloth_particle_frames: List[Optional[Dict[str, Any]]] = []
++    sim_ms: List[float] = []
++    dynamic_vals: List[float] = []
++    kinematic_vals: List[float] = []
++    num_cloths_vals: List[float] = []
++    for idx, fr in enumerate(frames_sorted):
++        try:
++            skinned_m = analyze_skinned_frame(rig, fr)
++        except Exception as exc:
++            skinned_m = {"error": str(exc)}
++        cloth_p = None
++        try:
++            cloth_p = analyze_cloth_particles_frame(rig, fr)
++        except Exception as exc:
++            cloth_p = {"error": str(exc)}
++        cloth_particle_frames.append(cloth_p)
++        speed = fr.get("hero_speed")
++        if speed is None:
++            vel = fr.get("hero_vel") or [0.0, 0.0, 0.0]
++            speed = math.hypot(float(vel[0]), float(vel[1]))
++        row: Dict[str, Any] = {
++            "index": idx,
++            "time_s": round(times[idx], 4),
++            "world_time": fr.get("world_time"),
++            "speed_cm_s": round(float(speed), 2),
++            "penetrating_vertices": skinned_m.get("penetrating_vertices", 0),
++            "near_within_3cm": skinned_m.get("near_within_3cm", 0),
++            "min_clearance_cm": skinned_m.get("min_clearance_cm"),
++            "max_depth_cm": skinned_m.get("max_depth_cm", 0.0),
++            "p95_depth_penetrating_cm": skinned_m.get("p95_depth_penetrating_cm", 0.0),
++        }
++        if "error" in skinned_m:
++            row["skinned_error"] = skinned_m["error"]
++        if "per_leg" in skinned_m:
++            row["per_leg"] = skinned_m["per_leg"]
++        if cloth_p is not None:
++            row["cloth_particles"] = cloth_p
++        cl = fr.get("cloth") or {}
++        itr = cl.get("interactor") if isinstance(cl, dict) else None
++        if isinstance(itr, dict):
++            row["cloth_runtime"] = {
++                "num_cloths": itr.get("num_cloths"),
++                "dynamic_particles": itr.get("dynamic_particles"),
++                "kinematic_particles": itr.get("kinematic_particles"),
++                "simulation_time_ms": itr.get("simulation_time_ms"),
++            }
++            for key, lst in (("simulation_time_ms", sim_ms), ("dynamic_particles", dynamic_vals),
++                             ("kinematic_particles", kinematic_vals), ("num_cloths", num_cloths_vals)):
++                val = itr.get(key)
++                if isinstance(val, (int, float)):
++                    lst.append(float(val))
++        per_frame.append(row)
++
++    speeds = [r["speed_cm_s"] for r in per_frame]
++    pen_counts = [int(r["penetrating_vertices"] or 0) for r in per_frame]
++    depths = [float(r["max_depth_cm"] or 0.0) for r in per_frame]
++    clearances = [r["min_clearance_cm"] for r in per_frame if isinstance(r.get("min_clearance_cm"), (int, float))]
++    pen_flags = [x > 0 for x in pen_counts]
++    total_runs = _contiguous_runs(pen_flags, times)
++    for r in total_runs:
++        r["max_vertices"] = max(pen_counts[r["start_index"]:r["end_index"] + 1])
++        r["max_depth_cm"] = round(max(depths[r["start_index"]:r["end_index"] + 1]), 3)
++    longest_total_run = max((r["frames"] for r in total_runs), default=0)
++
++    gait_window_indices = [i for i, sp in enumerate(speeds) if sp >= float(min_speed)]
++    gait_window = {
++        "min_speed_cm_s": float(min_speed),
++        "frames": len(gait_window_indices),
++        "duration_s": round(times[gait_window_indices[-1]] - times[gait_window_indices[0]], 3) if len(gait_window_indices) >= 2 else 0.0,
++        "ratio_of_phase_frames": round(len(gait_window_indices) / len(per_frame), 4),
++    }
++    cycles: List[Dict[str, Any]] = []
++    if gait_window_indices:
++        w_flags = [pen_flags[i] for i in gait_window_indices]
++        w_times = [times[i] for i in gait_window_indices]
++        w_runs = _contiguous_runs(w_flags, w_times)
++        for r in w_runs:
++            gi0 = gait_window_indices[r["start_index"]]
++            gi1 = gait_window_indices[r["end_index"]]
++            r["max_vertices"] = max(pen_counts[gi0:gi1 + 1])
++            r["max_depth_cm"] = round(max(depths[gi0:gi1 + 1]), 3)
++        cycles = _estimate_cycles(rig, frames_sorted, gait_window_indices, per_frame, times)
++        gait_window.update({
++            "penetrating_frames": sum(1 for f in w_flags if f),
++            "penetration_frame_ratio": round(sum(1 for f in w_flags if f) / len(w_flags), 4),
++            "penetrating_vertices_mean": round(sum(pen_counts[i] for i in gait_window_indices) / len(gait_window_indices), 2),
++            "penetrating_vertices_max": max(pen_counts[i] for i in gait_window_indices),
++            "max_depth_cm": round(max(depths[i] for i in gait_window_indices), 3),
++            "min_clearance_cm": round(min(r["min_clearance_cm"] for r in per_frame if isinstance(r.get("min_clearance_cm"), (int, float))), 3) if clearances else None,
++            "longest_penetrating_run_frames": max((r["frames"] for r in w_runs), default=0),
++            "runs": w_runs,
++            "stride_cycles_estimated": len(cycles),
++        })
++    else:
++        gait_window.update({
++            "penetrating_frames": 0, "penetration_frame_ratio": 0.0,
++            "penetrating_vertices_mean": 0.0, "penetrating_vertices_max": 0,
++            "max_depth_cm": 0.0, "longest_penetrating_run_frames": 0, "runs": [],
++            "stride_cycles_estimated": 0,
++        })
++
++    summary: Dict[str, Any] = {
++        "method": "skinned_baseline_without_cloth",
++        "note": "CPU linear-blend-skins SK_Guard section 0 (MI_Guard_Skirt) with captured bone transforms; models the cloth-disabled outer skirt, not the ChaosCloth-simulated skirt.",
++        "vertices": len(rig["vertices"]),
++        "frames": len(per_frame),
++        "duration_s": round(times[-1] - times[0], 3) if len(times) > 1 else 0.0,
++        "fps_from_callback_dt": _stats([1.0 / d for d in dts if d > 0]),
++        "speed_cm_s": _stats(speeds),
++        "penetrating_vertices_per_frame": _stats(pen_counts),
++        "max_depth_cm_per_frame": _stats(depths),
++        "min_clearance_cm_per_frame": _stats(clearances),
++        "penetrating_frames": sum(1 for f in pen_flags if f),
++        "penetration_frame_ratio": round(sum(1 for f in pen_flags if f) / len(pen_flags), 4),
++        "longest_penetrating_run_frames": longest_total_run,
++        "longest_penetrating_run_s": round(max((r["duration_s"] for r in total_runs), default=0.0), 3),
++        "runs": total_runs,
++        "continuous_gait_window": gait_window,
++        "cycles": cycles,
++        "per_frame": per_frame,
++    }
++    if sim_ms:
++        summary["cloth_runtime"] = {
++            "samples": len(sim_ms),
++            "num_cloths": sorted(set(int(x) for x in num_cloths_vals)),
++            "dynamic_particles": sorted(set(int(x) for x in dynamic_vals)),
++            "kinematic_particles": sorted(set(int(x) for x in kinematic_vals)),
++            "simulation_time_ms": _stats(sim_ms),
++        }
++    # cloth particle stats when present (true simulated particles ingested from optional diagnostic)
++    valid_cp = [m for m in cloth_particle_frames if isinstance(m, dict) and "penetrating_vertices" in m]
++    if valid_cp:
++        cp_counts = [int(m["penetrating_vertices"]) for m in valid_cp]
++        cp_depths = [float(m["max_depth_cm"]) for m in valid_cp]
++        cp_clear = [float(m["min_clearance_cm"]) for m in valid_cp if m.get("min_clearance_cm") is not None]
++        cp_flags = [x > 0 for x in cp_counts]
++        cp_runs = _contiguous_runs(cp_flags, times[:len(valid_cp)])
++        # per-cycle cloth particle stats reuse cycle boundaries if available
++        cp_summary: Dict[str, Any] = {
++            "method": "simulated_cloth_particles_vs_PHYS_Guard_leg_capsules",
++            "particles": max((int(m.get("particles", 0)) for m in valid_cp), default=0),
++            "frames": len(valid_cp),
++            "penetrating_particles_per_frame": _stats(cp_counts),
++            "max_depth_cm_per_frame": _stats(cp_depths),
++            "min_clearance_cm_per_frame": _stats(cp_clear),
++            "penetrating_frames": sum(1 for f in cp_flags if f),
++            "penetration_frame_ratio": round(sum(1 for f in cp_flags if f) / len(cp_flags), 4),
++            "longest_penetrating_run_frames": max((r["frames"] for r in cp_runs), default=0),
++            "runs": cp_runs,
++        }
++        if gait_window_indices and len(valid_cp) == len(frames_sorted):
++            w_cp = [cp_counts[i] for i in gait_window_indices]
++            w_cp_depths = [cp_depths[i] for i in gait_window_indices]
++            cp_summary["continuous_gait_window"] = {
++                "frames": len(w_cp),
++                "penetrating_frames": sum(1 for x in w_cp if x > 0),
++                "penetration_frame_ratio": round(sum(1 for x in w_cp if x > 0) / len(w_cp), 4),
++                "penetrating_particles_mean": round(sum(w_cp) / len(w_cp), 2),
++                "penetrating_particles_max": max(w_cp),
++                "max_depth_cm": round(max(w_cp_depths), 3),
++            }
++        summary["cloth_particles"] = cp_summary
++    return {"phase": phase_name, "summary": summary}
++
++
++# --------------------------------------------------------------------------- live PIE scripts
++_START_CAPTURE = r'''
++import unreal, builtins, json, math, time
++prefix = __PREFIX__
++BONES = __BONES__
++MAX_FRAMES = __MAX_FRAMES__
++w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
++if w is None:
++    w = unreal.EditorLevelLibrary.get_game_world()
++if w is None:
++    raise RuntimeError("no active PIE world")
++hero = unreal.GameplayStatics.get_player_character(w, 0)
++if hero is None:
++    raise RuntimeError("no PIE player character")
++comps = {c.get_name(): c for c in hero.get_components_by_class(unreal.SceneComponent)}
++body = comps.get(prefix + "_Body")
++if body is None:
++    raise RuntimeError("hero Body component missing: " + str(prefix + "_Body"))
++
++def _vec(v):
++    return [float(v.x), float(v.y), float(v.z)]
++
++def _rot_to_quat(r):
++    p = math.radians(float(r.pitch)) * 0.5
++    y = math.radians(float(r.yaw)) * 0.5
++    ro = math.radians(float(r.roll)) * 0.5
++    # Rz(yaw) * Ry(pitch) * Rx(roll)
++    sr, cr = math.sin(ro), math.cos(ro)
++    sp, cp = math.sin(p), math.cos(p)
++    sy, cy = math.sin(y), math.cos(y)
++    qx = (sr, 0.0, 0.0, cr)
++    qy = (0.0, sp, 0.0, cp)
++    qz = (0.0, 0.0, sy, cy)
++    def qm(a, b):
++        ax, ay, az, aw = a; bx, by, bz, bw = b
++        return (aw*bx+ax*bw+ay*bz-az*by, aw*by-ax*bz+ay*bw+az*bx, aw*bz+ax*by-ay*bx+az*bw, aw*bw-ax*bx-ay*by-az*bz)
++    q = qm(qz, qm(qy, qx))
++    n = math.sqrt(sum(v*v for v in q)) or 1.0
++    return [q[0]/n, q[1]/n, q[2]/n, q[3]/n]
++
++def _tx_to_tq(v):
++    tr = getattr(v, "translation", None)
++    if tr is None:
++        tr = v
++    rot = getattr(v, "rotation", None)
++    q = None
++    if rot is not None:
++        if hasattr(rot, "x") and hasattr(rot, "w"):
++            q = [float(rot.x), float(rot.y), float(rot.z), float(rot.w)]
++        elif hasattr(rot, "quaternion"):
++            qq = rot.quaternion()
++            q = [float(qq.x), float(qq.y), float(qq.z), float(qq.w)]
++        elif hasattr(rot, "pitch"):
++            q = _rot_to_quat(rot)
++    if q is None:
++        q = [0.0, 0.0, 0.0, 1.0]
++    return [float(tr.x), float(tr.y), float(tr.z), q[0], q[1], q[2], q[3]]
++
++def _cloth_info(comp):
++    d = {}
++    for pn in ("allow_cloth_actors", "disable_cloth_simulation", "cloth_blend_weight", "cloth_max_distance_scale"):
++        try:
++            d[pn] = comp.get_editor_property(pn)
++        except Exception:
++            pass
++    try:
++        d["suspended"] = bool(comp.is_clothing_simulation_suspended())
++    except Exception:
++        pass
++    itr = None
++    try:
++        itr = comp.get_clothing_simulation_interactor()
++    except Exception as exc:
++        d["interactor_error"] = str(exc)
++    if itr is not None:
++        ii = {}
++        try:
++            ii["class"] = itr.get_class().get_name()
++        except Exception:
++            ii["class"] = "UClothingSimulationInteractor"
++        for key, meth in (("num_cloths", "get_num_cloths"),
++                          ("kinematic_particles", "get_num_kinematic_particles"),
++                          ("dynamic_particles", "get_num_dynamic_particles"),
++                          ("num_iterations", "get_num_iterations"),
++                          ("num_substeps", "get_num_substeps"),
++                          ("simulation_time_ms", "get_simulation_time")):
++            fn = getattr(itr, meth, None)
++            if fn is not None:
++                try:
++                    val = fn()
++                    ii[key] = float(val) if key == "simulation_time_ms" else int(val)
++                except Exception as exc:
++                    ii[key + "_err"] = str(exc)
++        try:
++            name_obj = unreal.Name("Wuxia_Clothing") if hasattr(unreal, "Name") else "Wuxia_Clothing"
++            ci = itr.get_clothing_interactor(name_obj)
++            if ci is not None:
++                ii["cloth_interactor_class"] = ci.get_class().get_name()
++        except Exception as exc:
++            ii["cloth_interactor_err"] = str(exc)
++        d["interactor"] = ii
++    return d
++
++def _tick(dt):
++    st = getattr(builtins, "_skirtaudit_probe", None)
++    if st is None or not st.get("active"):
++        return
++    if len(st["samples"]) >= st["max_frames"]:
++        st["active"] = False
++        return
++    try:
++        ww = st["world"]
++        hh = st["hero"]
++        bb = st["body"]
++        wt = float(unreal.GameplayStatics.get_time_seconds(ww))
++        hl = hh.get_actor_location()
++        hr = hh.get_actor_rotation()
++        vel = None
++        try:
++            vel = hh.get_velocity()
++        except Exception:
++            vel = None
++        vv = _vec(vel) if vel is not None else [0.0, 0.0, 0.0]
++        bw_loc = bb.get_world_location()
++        bw_rot = bb.get_world_rotation()
++        bones = {}
++        tr_space = unreal.RelativeTransformSpace.RTS_WORLD
++        for bn in st["bones"]:
++            try:
++                bones[bn] = _tx_to_tq(bb.get_socket_transform(bn, tr_space))
++            except Exception:
++                bones[bn] = None
++        sample = {
++            "dt": float(dt),
++            "wall": time.time(),
++            "world_time": wt,
++            "hero_loc": _vec(hl),
++            "hero_yaw": float(hr.yaw),
++            "hero_vel": vv,
++            "hero_speed": math.hypot(vv[0], vv[1]),
++            "body_world": {"t": _vec(bw_loc), "rotator": [float(bw_rot.pitch), float(bw_rot.yaw), float(bw_rot.roll)]},
++            "bones": bones,
++            "cloth": _cloth_info(bb),
++        }
++        st["samples"].append(sample)
++    except Exception as exc:
++        st["errors"].append(str(exc))
++        if len(st["errors"]) >= 5:
++            st["active"] = False
++
++state = {"active": True, "samples": [], "errors": [], "world": w, "hero": hero, "body": body,
++         "bones": BONES, "max_frames": int(MAX_FRAMES), "handle": None}
++state["handle"] = unreal.register_slate_post_tick_callback(_tick)
++builtins._skirtaudit_probe = state
++json.dumps({"ok": True, "bones": len(BONES), "max_frames": int(MAX_FRAMES)})
++'''
++
++_STOP_CAPTURE = r'''
++import unreal, builtins, json, os
++st = getattr(builtins, "_skirtaudit_probe", None)
++out_path = __OUT_PATH__
++result = {"ok": False}
++if st is None:
++    result["error"] = "no active capture state"
++else:
++    st["active"] = False
++    try:
++        unreal.unregister_slate_post_tick_callback(st["handle"])
++    except Exception as exc:
++        result["unregister_error"] = str(exc)
++    samples = st.get("samples", [])
++    errors = st.get("errors", [])
++    try:
++        os.makedirs(os.path.dirname(out_path), exist_ok=True)
++        with open(out_path, "w", encoding="utf-8") as fh:
++            json.dump({"schema": 1, "samples": samples, "errors": errors}, fh, ensure_ascii=True)
++        result.update({"ok": True, "file": out_path, "frames": len(samples), "errors": errors[:8]})
++    except Exception as exc:
++        result["error"] = "write failed: " + str(exc)
++    for k in ("world", "hero", "body"):
++        st[k] = None
++    st["samples"] = []
++    try:
++        delattr(builtins, "_skirtaudit_probe")
++    except Exception:
++        builtins._skirtaudit_probe = None
++    result["buffer_frames"] = len(samples)
++json.dumps(result)
++'''
++
++_INSPECT_HERO = r'''
++import unreal, json
++prefix = __PREFIX__
++w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
++if w is None:
++    w = unreal.EditorLevelLibrary.get_game_world()
++if w is None:
++    raise RuntimeError("no active PIE world")
++hero = unreal.GameplayStatics.get_player_character(w, 0)
++if hero is None:
++    raise RuntimeError("no PIE player character")
++comps = {c.get_name(): c for c in hero.get_components_by_class(unreal.SceneComponent)}
++
++def _info(comp):
++    if comp is None:
++        return None
++    d = {"name": comp.get_name(), "class": comp.get_class().get_name()}
++    for pn in ("allow_cloth_actors", "disable_cloth_simulation", "cloth_blend_weight", "cloth_max_distance_scale",
++               "forced_lod_model", "skeletal_mesh_asset", "anim_class", "leader_pose_component"):
++        try:
++            v = comp.get_editor_property(pn)
++            if hasattr(v, "get_path_name"):
++                v = v.get_path_name()
++            d[pn] = v
++        except Exception:
++            pass
++    try:
++        d["visible"] = bool(comp.is_visible())
++    except Exception:
++        pass
++    try:
++        d["tick_enabled"] = bool(comp.is_component_tick_enabled())
++    except Exception:
++        pass
++    try:
++        d["num_lods"] = int(comp.get_num_lods())
++    except Exception:
++        pass
++    try:
++        d["animation_mode"] = str(comp.get_editor_property("animation_mode"))
++    except Exception:
++        pass
++    itr = None
++    try:
++        itr = comp.get_clothing_simulation_interactor()
++    except Exception as exc:
++        d["interactor_error"] = str(exc)
++    if itr is not None:
++        ii = {"class": itr.get_class().get_name() if hasattr(itr, "get_class") else "?"}
++        for key, meth in (("num_cloths", "get_num_cloths"),
++                          ("kinematic_particles", "get_num_kinematic_particles"),
++                          ("dynamic_particles", "get_num_dynamic_particles"),
++                          ("num_iterations", "get_num_iterations"),
++                          ("num_substeps", "get_num_substeps"),
++                          ("simulation_time_ms", "get_simulation_time")):
++            fn = getattr(itr, meth, None)
++            if fn is not None:
++                try:
++                    val = fn()
++                    ii[key] = float(val) if key == "simulation_time_ms" else int(val)
++                except Exception as exc:
++                    ii[key + "_err"] = str(exc)
++        try:
++            name_obj = unreal.Name("Wuxia_Clothing") if hasattr(unreal, "Name") else "Wuxia_Clothing"
++            ci = itr.get_clothing_interactor(name_obj)
++            if ci is not None:
++                ii["cloth_interactor_class"] = ci.get_class().get_name()
++        except Exception as exc:
++            ii["cloth_interactor_err"] = str(exc)
++        d["interactor"] = ii
++    return d
++
++out = {
++    "worldTimeSeconds": float(unreal.GameplayStatics.get_time_seconds(w)),
++    "heroName": hero.get_name(),
++    "components": {
++        "Body": _info(comps.get(prefix + "_Body")),
++        "Head": _info(comps.get(prefix + "_Head")),
++        "Groom0": _info(comps.get(prefix + "_Groom0")),
++        "Groom1": _info(comps.get(prefix + "_Groom1")),
++        "Source": _info(comps.get(prefix + "_Source")),
++    },
++}
++json.dumps(out)
++'''
++
++_TELEPORT = r'''
++import unreal, json
++w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
++if w is None:
++    w = unreal.EditorLevelLibrary.get_game_world()
++pc = unreal.GameplayStatics.get_player_controller(w, 0)
++hero = unreal.GameplayStatics.get_player_character(w, 0)
++tx, ty, actor_yaw, ctrl_yaw, pitch, arm, fov, target_z, fallback = __ARGS__
++def hit_ground_z():
++    start = unreal.Vector(x=float(tx), y=float(ty), z=60000.0)
++    end = unreal.Vector(x=float(tx), y=float(ty), z=-5000.0)
++    hit = unreal.SystemLibrary.line_trace_single(
++        w, start, end, unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, True, [],
++        unreal.DrawDebugTrace.NONE, True)
++    if hit is None:
++        return None
++    try:
++        d = hit.to_dict()
++        for key in ("location", "impact_point", "trace_end"):
++            v = d.get(key) if isinstance(d, dict) else None
++            if isinstance(v, dict) and "z" in v:
++                return float(v["z"])
++    except Exception:
++        pass
++    for attr in ("location", "impact_point"):
++        try:
++            v = getattr(hit, attr, None)
++            if v is not None:
++                return float(v.z)
++        except Exception:
++            pass
++    return None
++gz = hit_ground_z()
++if gz is None:
++    gz = float(fallback)
++cap = hero.get_component_by_class(unreal.CapsuleComponent)
++half = 88.0
++if cap is not None:
++    try:
++        half = float(cap.get_unscaled_capsule_half_height())
++    except Exception:
++        try:
++            half = float(cap.get_editor_property("capsule_half_height"))
++        except Exception:
++            half = 88.0
++hero.set_actor_location(unreal.Vector(x=float(tx), y=float(ty), z=float(gz) + half + 4.0), False, True)
++hero.set_actor_rotation(unreal.Rotator(pitch=0.0, yaw=float(actor_yaw), roll=0.0), True)
++pc.set_control_rotation(unreal.Rotator(pitch=float(pitch), yaw=float(ctrl_yaw), roll=0.0))
++sa = hero.get_component_by_class(unreal.SpringArmComponent)
++if sa is not None:
++    for name, value in (("target_arm_length", float(arm)), ("do_collision_test", False), ("enable_camera_lag", False),
++                        ("socket_offset", unreal.Vector(x=0.0, y=0.0, z=0.0)),
++                        ("target_offset", unreal.Vector(x=0.0, y=0.0, z=float(target_z))),
++                        ("use_pawn_control_rotation", True)):
++        try:
++            sa.set_editor_property(name, value)
++        except Exception:
++            pass
++cam = hero.get_component_by_class(unreal.CameraComponent)
++if cam is not None:
++    try:
++        cam.set_editor_property("field_of_view", float(fov))
++    except Exception:
++        pass
++json.dumps({"ok": True, "groundZ": float(gz), "heroLoc": [float(tx), float(ty), float(gz) + half + 4.0]})
++'''
++
++
++def py_from_result(value: Any) -> Any:
++    if isinstance(value, dict) and set(value.keys()) == {"returnValue"}:
++        value = value["returnValue"]
++    if isinstance(value, str):
++        try:
++            return json.loads(value)
++        except Exception:
++            return value
++    return value
++
++
++class LiveProbe:
++    def __init__(self, args: argparse.Namespace, project_root: pathlib.Path, rig: Dict[str, Any], out_dir: pathlib.Path) -> None:
++        self.args = args
++        self.project_root = project_root
++        self.rig = rig
++        self.out_dir = out_dir
++        self.raw_dir = out_dir / "raw"
++        self.raw_dir.mkdir(parents=True, exist_ok=True)
++        # import ResidentReview MCP client from project
++        sys.path.insert(0, str(project_root / "Tools" / "ResidentReview"))
++        from resident_mcp import LOG_PATH, ResidentMcpClient, add_common_args, get_pie_world, iso_now  # type: ignore
++        self.LOG_PATH = LOG_PATH
++        self.iso_now = iso_now
++        self.client = ResidentMcpClient(args.url, args.expected_pid, max(float(args.timeout), 90.0)).connect()
++        if not self.client.is_pie_running():
++            raise RuntimeError("REFUSED: no active PIE (start via Tools/ResidentReview/start_pie.py first)")
++        pie = get_pie_world(self.client)
++        if not pie:
++            raise RuntimeError("REFUSED: no PIE world")
++        self.ref = (pie.get("world") or {}).get("refPath")
++        self.log_start = LOG_PATH.stat().st_size if LOG_PATH.exists() else 0
++        cfg_path = project_root / "Content/Data/threebody-hero-next.json"
++        self.config = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
++        self.prefix = self.config.get("appearance", {}).get("component_prefix", "HeroNext")
++        self.review = self.config.get("review", {})
++
++    def retry(self, fn, attempts: int = 90, delay: float = 1.0) -> Any:
++        last = None
++        for _ in range(attempts):
++            try:
++                return fn()
++            except Exception as exc:
++                last = exc
++                s = str(exc).lower()
++                if "slow task" in s or "blocks editor tools" in s or "timed out" in s or "timeout" in s:
++                    time.sleep(delay)
++                    continue
++                raise
++        raise last
++
++    def exec_py(self, code: str) -> Any:
++        return py_from_result(self.retry(lambda: self.client.call_toolset(
++            TS_PY, "execute_python", {"script": {"content": code, "language": "Python"}})))
++
++    def press(self, keys: Any, hold: float = 0.08) -> Any:
++        names = [keys] if isinstance(keys, str) else list(keys)
++        entries = [{"key": {"keyName": k}, "value": {"x": 1.0, "y": 0.0, "z": 0.0}} for k in names]
++        return self.retry(lambda: self.client.apply_input(entries, duration=hold, world_ref=self.ref))
++
++    def inspect_hero(self) -> Dict[str, Any]:
++        code = _INSPECT_HERO.replace("__PREFIX__", json.dumps(self.prefix))
++        return self.exec_py(code) or {}
++
++    def teleport_spot(self, yaw: float, settle: float = 0.5) -> Any:
++        if self.args.no_teleport:
++            return {"ok": True, "skipped": True}
++        spot = self.review.get("test_spot_cm", [-70400.0, 20400.0, 1200.0])
++        mid = float(self.review.get("front_arm_cm", 400.0))
++        args = (float(spot[0]), float(spot[1]), float(yaw), float(yaw), -8.0, mid + 80.0, 60.0, 62.0, float(spot[2]))
++        code = _TELEPORT.replace("__ARGS__", repr(args))
++        res = self.exec_py(code) or {}
++        time.sleep(settle)
++        return res
++
++    def start_capture(self, max_frames: int) -> Dict[str, Any]:
++        code = (_START_CAPTURE
++                .replace("__PREFIX__", json.dumps(self.prefix))
++                .replace("__BONES__", json.dumps(self.rig["capture_bones"]))
++                .replace("__MAX_FRAMES__", str(int(max_frames))))
++        return self.exec_py(code) or {}
++
++    def stop_capture(self, phase: str) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
++        out_path = (self.raw_dir / f"{phase}.json").as_posix()
++        code = _STOP_CAPTURE.replace("__OUT_PATH__", json.dumps(out_path))
++        info = self.exec_py(code) or {}
++        samples: List[Dict[str, Any]] = []
++        errors: List[str] = []
++        if info.get("ok") and pathlib.Path(out_path).exists():
++            raw = json.loads(pathlib.Path(out_path).read_text(encoding="utf-8"))
++            samples = raw.get("samples", [])
++            errors = raw.get("errors", [])
++        else:
++            errors = [str(info.get("error") or info)]
++        return samples, {"info": info, "errors": errors, "file": out_path if pathlib.Path(out_path).exists() else None}
++
++    def capture_phase(self, phase: str, keys: Optional[Any], duration: float, settle_before: float,
++                      yaw: float) -> Dict[str, Any]:
++        self.teleport_spot(yaw, settle=settle_before)
++        max_frames = int(max(120, math.ceil((duration + 1.0) * 120)))
++        start_info = self.start_capture(max_frames)
++        samples: List[Dict[str, Any]] = []
++        stop_meta: Dict[str, Any] = {}
++        apply_error = None
++        try:
++            if keys:
++                if callable(keys):
++                    keys()
++                else:
++                    names = [keys] if isinstance(keys, str) else list(keys)
++                    entries = [{"key": {"keyName": k}, "value": {"x": 1.0, "y": 0.0, "z": 0.0}} for k in names]
++                    self.retry(lambda: self.client.apply_input(entries, duration=duration, world_ref=self.ref))
++            else:
++                time.sleep(duration)
++        except Exception as exc:
++            apply_error = str(exc)
++        finally:
++            try:
++                samples, stop_meta = self.stop_capture(phase)
++            except Exception as exc:
++                stop_meta = {"errors": [f"stop_capture failed: {exc}"]}
++        if apply_error:
++            stop_meta.setdefault("errors", []).append(f"input error: {apply_error}")
++        return {"phase": phase, "start": start_info, "stop": stop_meta, "samples": samples}
++
++    def log_text(self) -> str:
++        try:
++            data = self.LOG_PATH.read_bytes()
++        except Exception:
++            return ""
++        start = self.log_start if 0 <= self.log_start <= len(data) else 0
++        return data[start:].decode("utf-8", "replace")
++
++    def run(self) -> int:
++        args = self.args
++        wall_start = time.time()
++        # wait for hero components to be built
++        ready = False
++        last = None
++        for _ in range(90):
++            try:
++                last = self.inspect_hero()
++                comps = (last or {}).get("components", {})
++                if comps.get("Body") and comps.get("Head"):
++                    ready = True
++                    break
++            except Exception as exc:
++                last = {"error": str(exc)}
++            time.sleep(0.5)
++        if not ready:
++            raise RuntimeError(f"hero appearance not ready in PIE: {last}")
++        time.sleep(0.6)
++        initial = self.inspect_hero()
++        try:
++            self.press("H", 0.08)
++            time.sleep(0.25)
++        except Exception:
++            pass
++        yaw = float(self.review.get("test_yaw_deg", 0.0))
++        phases_raw: Dict[str, Any] = {}
++        analysis: Dict[str, Any] = {}
++        thresholds = {"idle": 0.0, "walk": float(args.walk_min_speed), "jog": float(args.jog_min_speed)}
++
++        def do_phase(name: str, keys: Any, duration: float, settle: float) -> None:
++            res = self.capture_phase(name, keys, duration, settle, yaw)
++            phases_raw[name] = res
++            phase_frames = res["samples"]
++            if not phase_frames:
++                analysis[name] = {"phase": name, "summary": {"frames": 0, "error": "no frames captured", "stop": res["stop"]}}
++                return
++            try:
++                res_a = analyze_phase(self.rig, name, phase_frames, min_speed=thresholds.get(name, 40.0))
++                if res["stop"].get("errors"):
++                    res_a["summary"]["capture_errors"] = res["stop"]["errors"]
++                analysis[name] = res_a
++            except Exception as exc:
++                analysis[name] = {"phase": name, "summary": {"frames": len(phase_frames), "error": f"analysis failed: {exc}"}}
++
++        do_phase("idle", None, float(args.idle_duration), 0.5)
++        do_phase("walk", "W", float(args.walk_duration), 0.45)
++        # reset velocity before jog
++        self.teleport_spot(yaw, settle=0.35)
++        do_phase("jog", ["LeftShift", "W"], float(args.jog_duration), 0.45)
++        if args.repeat_phases:
++            # repeat walk/jog once from the rest spot to reduce single-pass noise
++            do_phase("walk_2", "W", float(args.walk_duration), 0.45)
++            self.teleport_spot(yaw, settle=0.35)
++            do_phase("jog_2", ["LeftShift", "W"], float(args.jog_duration), 0.45)
++
++        logs = self.log_text()
++        hero_log_lines = [ln for ln in logs.splitlines() if "ThreeBodyHeroNext" in ln]
++        build_lines = [ln for ln in hero_log_lines if "HERO_BUILD" in ln]
++        cloth_disabled_log = any("cloth_disabled=1" in ln for ln in build_lines)
++        cloth_enabled_log = any("cloth_disabled=0" in ln for ln in build_lines)
++        body = ((initial.get("components") or {}).get("Body") or {})
++        itr = body.get("interactor") or {}
++        cloth_runtime = {
++            "allow_cloth_actors": body.get("allow_cloth_actors"),
++            "disable_cloth_simulation": body.get("disable_cloth_simulation"),
++            "cloth_blend_weight": body.get("cloth_blend_weight"),
++            "cloth_max_distance_scale": body.get("cloth_max_distance_scale"),
++            "interactor": itr,
++            "hero_build_lines": build_lines[-3:],
++            "cloth_enabled_log": cloth_enabled_log,
++            "cloth_disabled_log": cloth_disabled_log,
++        }
++        cloth_active = (body.get("allow_cloth_actors") is True and body.get("disable_cloth_simulation") is False
++                        and isinstance(itr, dict) and int(itr.get("num_cloths") or 0) >= 1
++                        and int(itr.get("dynamic_particles") or 0) > 0 and int(itr.get("kinematic_particles") or 0) > 0)
++        # write raw samples compactly (already written raw files)
++        report = {
++            "schema": 1,
++            "tool": "Tools/SkirtAudit/gait_probe.py",
++            "mode": "live_pie",
++            "generatedAt": self.iso_now(),
++            "wallSeconds": round(time.time() - wall_start, 3),
++            "projectRoot": str(self.project_root),
++            "editorPid": int(self.client.instance_meta.get("processId")),
++            "engineVersion": self.client.instance_meta.get("engineVersion"),
++            "pieWorld": self.ref,
++            "rig": {
++                "sk_guard": str(self.rig["sk_path"].relative_to(self.project_root)).replace("\\", "/"),
++                "phys_guard": str(self.rig["phys_path"].relative_to(self.project_root)).replace("\\", "/"),
++                "section": 0,
++                "clothing_asset": CLOTH_ASSET_NAME,
++                "collision_thickness_cm": 3.0,
++                "vertices": len(self.rig["vertices"]),
++                "capture_bones": len(self.rig["capture_bones"]),
++            },
++            "initial": initial,
++            "cloth_runtime": cloth_runtime,
++            "phases": {k: v["summary"] for k, v in analysis.items()},
++            "rawPhases": {k: {"frames": len(v["samples"]), "errors": v["stop"].get("errors", []),
++                              "rawFile": v["stop"].get("file")} for k, v in phases_raw.items()},
++            "acceptance": {
++                "cloth_runtime_active": cloth_active,
++                "cloth_simulation_time_ms": itr.get("simulation_time_ms") if isinstance(itr, dict) else None,
++                "cloth_dynamic_particles": itr.get("dynamic_particles") if isinstance(itr, dict) else None,
++                "cloth_kinematic_particles": itr.get("kinematic_particles") if isinstance(itr, dict) else None,
++                "cloth_vertex_clearance_available": any(
++                    (analysis.get(p, {}).get("summary", {}).get("cloth_particles") is not None)
++                    for p in analysis),
++                "note": "skinned_baseline_without_cloth metrics quantify the outer-skirt/leg penetration that ChaosCloth is enabled to avoid; actual simulated cloth vertices are not exposed by official UE Python. Use review_hero_next.py screenshots and optional cloth diag draft for visual/particle proof.",
++                "result": "SAMPLED" if cloth_active and phases_raw else "CHECK",
++            },
++        }
++        out_path = self.out_dir / "gait_report.json"
++        out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++        # also write a compact phase report without per-frame arrays for quick reading
++        compact = dict(report)
++        compact["phases"] = {}
++        for k, v in analysis.items():
++            s = dict(v["summary"])
++            s.pop("per_frame", None)
++            compact["phases"][k] = s
++        (self.out_dir / "gait_report_summary.json").write_text(json.dumps(compact, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++        print(f"[OK] live gait report: {out_path}")
++        for k, v in analysis.items():
++            s = v["summary"]
++            gw = s.get("continuous_gait_window", {})
++            print(f"[PHASE] {k}: frames={s.get('frames')} dur={s.get('duration_s')} speed_mean={s.get('speed_cm_s', {}).get('mean')} "
++                  f"skinned_pen_ratio={s.get('penetration_frame_ratio')} pen_frames={s.get('penetrating_frames')} "
++                  f"max_depth={s.get('max_depth_cm_per_frame', {}).get('max')} window_pen_ratio={gw.get('penetration_frame_ratio')} "
++                  f"window_max_vertices={gw.get('penetrating_vertices_max')} cycles={gw.get('stride_cycles_estimated')}")
++        print(f"[CLOTH] active={cloth_active} flags=allow:{body.get('allow_cloth_actors')}/disable:{body.get('disable_cloth_simulation')} "
++              f"interactor={itr} log_enabled={cloth_enabled_log}")
++        return 0 if cloth_active else 1
++
++
++# --------------------------------------------------------------------------- offline modes
++def load_frames_file(path: pathlib.Path) -> Dict[str, List[Dict[str, Any]]]:
++    data = json.loads(path.read_text(encoding="utf-8"))
++    phases: Dict[str, List[Dict[str, Any]]] = {}
++    if isinstance(data, dict) and "samples" in data:
++        phases["frames"] = data["samples"]
++    elif isinstance(data, dict) and "phases" in data:
++        for k, v in data["phases"].items():
++            if isinstance(v, dict) and "per_frame" in v:
++                # cannot reconstruct raw frames from analyzed report
++                raise ValueError("file is an analyzed report; provide raw capture JSON with samples")
++            if isinstance(v, list):
++                phases[k] = v
++        if "rawPhases" in data:
++            raw_root = path.parent
++            for k, meta in data["rawPhases"].items():
++                rf = meta.get("rawFile")
++                if rf and pathlib.Path(rf).exists():
++                    rd = json.loads(pathlib.Path(rf).read_text(encoding="utf-8"))
++                    phases[k] = rd.get("samples", [])
++    elif isinstance(data, dict):
++        for k, v in data.items():
++            if isinstance(v, list) and v and isinstance(v[0], dict) and ("bones" in v[0] or "cloth_positions_world" in v[0]):
++                phases[k] = v
++    elif isinstance(data, list):
++        phases["frames"] = data
++    if not phases:
++        raise ValueError(f"no frame samples found in {path}")
++    return phases
++
++
++def analyze_offline_file(project_root: pathlib.Path, file_path: pathlib.Path, out_dir: pathlib.Path,
++                         min_speeds: Optional[Dict[str, float]] = None) -> Dict[str, Any]:
++    rig = get_rig(project_root)
++    phases = load_frames_file(file_path)
++    out_dir.mkdir(parents=True, exist_ok=True)
++    report: Dict[str, Any] = {"schema": 1, "tool": "Tools/SkirtAudit/gait_probe.py", "mode": "offline_analysis",
++                              "sourceFile": str(file_path), "projectRoot": str(project_root), "phases": {}}
++    for name, frames in phases.items():
++        ms = 40.0
++        if min_speeds and name in min_speeds:
++            ms = min_speeds[name]
++        elif name.startswith("walk"):
++            ms = 40.0
++        elif name.startswith("jog"):
++            ms = 100.0
++        res = analyze_phase(rig, name, frames, min_speed=ms)
++        report["phases"][name] = res["summary"]
++    out_path = out_dir / "gait_report_offline.json"
++    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    return report
++
++
++def _synth_frames(rig: Dict[str, Any], n_frames: int, fps: float, mode: str,
++                  cloth_override: Optional[Dict[int, List[float]]] = None) -> List[Dict[str, Any]]:
++    """Build synthetic world-identity frames using real rest transforms + animated thigh rotation."""
++    frames: List[Dict[str, Any]] = []
++    rest = rig["rest_local_comp"]
++    for fi in range(n_frames):
++        t = fi / fps
++        bones: Dict[str, List[float]] = {}
++        for name in rig["capture_bones"]:
++            q, tr = rest[name]
++            bones[name] = [tr[0], tr[1], tr[2], q[0], q[1], q[2], q[3]]
++        if mode in ("walk", "jog"):
++            freq = 1.5 if mode == "walk" else 1.8
++            amp = 28.0 if mode == "walk" else 40.0
++            phase = 2.0 * math.pi * freq * t
++            ang_l = amp * math.sin(phase)
++            ang_r = -ang_l
++            # rotate thigh_l/r about world X around their rest translation; rotate calf_l/r additionally
++            for bone_name, ang_deg, extra in (("thigh_l", ang_l, -0.5 * abs(ang_l)), ("thigh_r", ang_r, -0.5 * abs(ang_r))):
++                qr, trr = rest[bone_name]
++                # rotation about X combined with rest rotation: q_new = qx * qr? local bend around bone-space axis; use world X for capsule swing
++                half = math.radians(ang_deg) * 0.5
++                qx = (math.sin(half), 0.0, 0.0, math.cos(half))
++                # rotate rest bone world orientation about X; keep translation equal to rest translation
++                qn = uc.qnorm(uc.qmul(qx, qr))
++                bones[bone_name] = [trr[0], trr[1], trr[2], qn[0], qn[1], qn[2], qn[3]]
++                # calf follows thigh swing + extra bend
++                cname = "calf_l" if bone_name == "thigh_l" else "calf_r"
++                cq, ct = rest[cname]
++                chalf = math.radians(ang_deg + extra) * 0.5
++                qcx = (math.sin(chalf), 0.0, 0.0, math.cos(chalf))
++                qcn = uc.qnorm(uc.qmul(qcx, cq))
++                # calf translation should rotate with thigh around hip; approximate by rotating offset around thigh rest position
++                hip = trr
++                off = (ct[0] - hip[0], ct[1] - hip[1], ct[2] - hip[2])
++                off_rot = uc.qrot(qx, off)
++                bones[cname] = [hip[0] + off_rot[0], hip[1] + off_rot[1], hip[2] + off_rot[2],
++                                qcn[0], qcn[1], qcn[2], qcn[3]]
++                # foot follows calf swing around hip (keeps the foot signal oscillating for cycle detection)
++                fname = "foot_l" if bone_name == "thigh_l" else "foot_r"
++                fq, ft = rest[fname]
++                fcn = uc.qnorm(uc.qmul(qcx, fq))
++                foff = (ft[0] - hip[0], ft[1] - hip[1], ft[2] - hip[2])
++                foff_rot = uc.qrot(qx, foff)
++                bones[fname] = [hip[0] + foff_rot[0], hip[1] + foff_rot[1], hip[2] + foff_rot[2],
++                                fcn[0], fcn[1], fcn[2], fcn[3]]
++            speed = 170.0 if mode == "walk" else 450.0
++        else:
++            speed = 0.0
++        fr: Dict[str, Any] = {
++            "dt": 1.0 / fps,
++            "world_time": t,
++            "hero_loc": [0.0, 0.0, 100.0],
++            "hero_yaw": 0.0,
++            "hero_vel": [speed, 0.0, 0.0],
++            "hero_speed": speed,
++            "body_world": {"t": [0.0, 0.0, 0.0], "rotator": [0.0, 0.0, 0.0]},
++            "bones": bones,
++            "cloth": {"allow_cloth_actors": True, "disable_cloth_simulation": False,
++                      "interactor": {"num_cloths": 1, "dynamic_particles": 2079, "kinematic_particles": 273,
++                                     "simulation_time_ms": 0.5 + 0.01 * fi}},
++        }
++        if cloth_override is not None and fi in cloth_override:
++            fr["cloth_positions_world"] = cloth_override[fi]
++        frames.append(fr)
++    return frames
++
++
++def run_self_test(project_root: pathlib.Path) -> Dict[str, Any]:
++    rig = get_rig(project_root)
++    checks: List[Dict[str, Any]] = []
++
++    def check(name: str, cond: bool, detail: Any = "") -> None:
++        checks.append({"name": name, "pass": bool(cond), "detail": detail})
++
++    # 1) rest-idle CPU skinning reproduces real rest vertices and rest clearance stats
++    idle = analyze_skinned_frame(rig, _synth_frames(rig, 1, 60.0, "idle")[0])
++    ev = uc.collect_evidence(project_root)
++    exp0 = ev["rest_clearance"]["render_section0_MI_Guard_Skirt"]
++    check("rest CPU skinning penetrating_vertices == 0", idle["penetrating_vertices"] == 0, idle)
++    check("rest CPU skinning near_within_3cm matches asset rest stat", abs(idle["near_within_3cm"] - exp0["near_within_3cm"]) <= 2,
++          {"got": idle["near_within_3cm"], "expected": exp0["near_within_3cm"]})
++    check("rest CPU skinning min_clearance matches asset rest stat",
++          abs(float(idle["min_clearance_cm"]) - float(exp0["min_cm"])) < 0.15,
++          {"got": idle["min_clearance_cm"], "expected": exp0["min_cm"]})
++
++    # 2) synthetic walk phase => non-trivial skinned-baseline penetration, runs and cycles populated
++    walk_frames = _synth_frames(rig, 72, 30.0, "walk")
++    walk = analyze_phase(rig, "walk", walk_frames, min_speed=40.0)["summary"]
++    check("synthetic walk captures frames/duration", walk["frames"] == 72 and walk["duration_s"] > 0.0, walk["duration_s"])
++    check("synthetic walk produces skinned penetration (penetrating frames > 0)",
++          walk["penetrating_frames"] > 0 and walk["penetration_frame_ratio"] > 0.0,
++          {"pen_frames": walk["penetrating_frames"], "ratio": walk["penetration_frame_ratio"]})
++    check("synthetic walk max penetration depth > 0.5 cm", float(walk["max_depth_cm_per_frame"]["max"]) > 0.5,
++          walk["max_depth_cm_per_frame"])
++    gw = walk["continuous_gait_window"]
++    check("synthetic walk continuous gait window detected (>=80% frames)",
++          gw["frames"] >= 0.8 * len(walk_frames), {"window": gw["frames"], "total": len(walk_frames)})
++    check("synthetic walk stride cycles estimated", len(walk["cycles"]) >= 2,
++          {"cycles": len(walk["cycles"]), "gw_cycles": gw.get("stride_cycles_estimated"),
++           "cycle_durations": [c["duration_s"] for c in walk["cycles"]]})
++    check("synthetic walk runs include contiguous fields",
++          all(("frames" in r and "max_vertices" in r and "max_depth_cm" in r) for r in walk["runs"]),
++          walk["runs"][:2])
++    check("per-frame series contains required metrics",
++          all(k in walk["per_frame"][0] for k in ("penetrating_vertices", "max_depth_cm", "min_clearance_cm", "speed_cm_s")),
++          sorted(walk["per_frame"][0].keys()))
++
++    # 3) synthetic cloth particles: place 7 points inside capsule surface with known depths; expect 7
++    rest_particles = rig["sk_guard"]["cloth_asset"]["_physical_vertices"]
++    leg_caps = rig["phys_guard"]["_leg_capsules_clean"]
++    cap = leg_caps[0]
++    mid = [(cap["a"][i] + cap["b"][i]) * 0.5 for i in range(3)]
++    # points along radius direction: center itself is depth = radius; 2cm inside surface is depth 2
++    test_points: List[List[float]] = []
++    for k in range(7):
++        d = (k + 1) * 0.5  # depth 0.5..3.5 cm
++        # move from midpoint toward center? midpoint is on axis so signed dist = -radius; instead offset radially
++        # sign distance = |p - closest| - radius; choose offset (radius - d) along +X from axis midpoint
++        rr = max(0.01, cap["radius"] - d)
++        test_points.append([mid[0] + rr, mid[1], mid[2]])
++    # other particles placed far away from capsules (shift +200 X)
++    far = [[p[0] + 200.0, p[1], p[2]] for p in rest_particles[7:]]
++    cloth_pos = test_points + far
++    cframes = _synth_frames(rig, 2, 30.0, "idle", cloth_override={0: cloth_pos, 1: cloth_pos})
++    cm = analyze_cloth_particles_frame(rig, cframes[0])
++    check("cloth particle analysis counts 7 synthetic penetrations", cm is not None and cm["penetrating_vertices"] == 7, cm)
++    check("cloth particle max depth matches ~3.5cm", cm is not None and abs(cm["max_depth_cm"] - 3.5) <= 0.05, cm)
++    cp_phase = analyze_phase(rig, "idle", cframes, min_speed=0.0)["summary"]
++    check("cloth particles phase summary computed", "cloth_particles" in cp_phase and cp_phase["cloth_particles"]["frames"] == 2,
++          cp_phase.get("cloth_particles", {}).get("penetrating_frames"))
++
++    # 4) continuous run accounting: synthetic flags via cloth particles phase? test _contiguous_runs directly
++    runs = _contiguous_runs([True, True, False, True, False, False, True, True, True], [i * 0.1 for i in range(9)])
++    check("contiguous run helper counts 3 runs and longest 3 frames",
++          len(runs) == 3 and max(r["frames"] for r in runs) == 3 and abs(runs[0]["duration_s"] - 0.1) < 1e-6, runs)
++
++    # 5) cloth runtime natural particles / kinematic counts in asset evidence
++    ca = ev["sk_guard"]["cloth_asset"]["physical_mesh"]
++    wm1 = ca["weight_maps"]["1"]
++    check("asset MaxDistance map has 2352 values / 273 zeros / 2079 positive",
++          wm1["num_values"] == 2352 and wm1["zeros"] == 273 and wm1["positive"] == 2079, wm1)
++
++    passed = sum(1 for c in checks if c["pass"])
++    return {"ok": passed == len(checks), "passed": passed, "failed": len(checks) - passed, "checks": checks}
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser(description="Continuous gait penetration probe for ThreeBody traveler (official resident MCP only in live mode)")
++    ap.add_argument("--url", default="http://127.0.0.1:8000/mcp")
++    ap.add_argument("--expected-pid", type=int, default=27876)
++    ap.add_argument("--timeout", type=float, default=30.0)
++    ap.add_argument("--project-root", default="")
++    ap.add_argument("--out-dir", default="")
++    ap.add_argument("--idle-duration", type=float, default=0.8)
++    ap.add_argument("--walk-duration", type=float, default=2.4)
++    ap.add_argument("--jog-duration", type=float, default=2.0)
++    ap.add_argument("--walk-min-speed", type=float, default=40.0)
++    ap.add_argument("--jog-min-speed", type=float, default=100.0)
++    ap.add_argument("--repeat-phases", action="store_true")
++    ap.add_argument("--no-teleport", action="store_true", help="do not reset hero to configured review test spot before phases")
++    ap.add_argument("--analyze-frames", default="", help="offline: analyze raw capture JSON / NDJSON frame list")
++    ap.add_argument("--self-test", action="store_true", help="offline geometry + metrics self-test (no UE)")
++    args = ap.parse_args()
++    project_root = pathlib.Path(args.project_root).resolve() if args.project_root else (PROJECT_ROOT or pathlib.Path.cwd())
++    if args.self_test:
++        res = run_self_test(project_root)
++        print(json.dumps(res, ensure_ascii=False, indent=2))
++        return 0 if res["ok"] else 1
++    if args.analyze_frames:
++        out_dir = pathlib.Path(args.out_dir) if args.out_dir else pathlib.Path(args.analyze_frames).resolve().parent
++        rep = analyze_offline_file(project_root, pathlib.Path(args.analyze_frames).resolve(), out_dir)
++        print(json.dumps({k: {"frames": v.get("frames"), "penetration_frame_ratio": v.get("penetration_frame_ratio"),
++                              "max_depth_cm": v.get("max_depth_cm_per_frame", {}).get("max"),
++                              "gait_window": v.get("continuous_gait_window", {}).get("frames"),
++                              "cloth_particles": v.get("cloth_particles", {}).get("penetrating_frames")}
++                          for k, v in rep["phases"].items()}, ensure_ascii=False, indent=2))
++        print(f"[OK] offline report: {out_dir / 'gait_report_offline.json'}")
++        return 0
++    out_dir = pathlib.Path(args.out_dir) if args.out_dir else (project_root / "Saved" / "ResidentReview" / ("skirtaudit_" + time.strftime("%Y%m%d_%H%M%S")))
++    out_dir = out_dir.resolve()
++    try:
++        rig = get_rig(project_root)
++        probe = LiveProbe(args, project_root, rig, out_dir)
++        return probe.run()
++    except Exception as exc:
++        print(f"GAIT PROBE FAILED: {exc}", file=sys.stderr)
++        return 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/Tools/SkirtAudit/verify_skirtaudit.py b/Tools/SkirtAudit/verify_skirtaudit.py
+new file mode 100644
+index 0000000..0254724
+--- /dev/null
++++ b/Tools/SkirtAudit/verify_skirtaudit.py
+@@ -0,0 +1,580 @@
++#!/usr/bin/env python3
++# -*- coding: utf-8 -*-
++"""Offline verifier for ThreeBody SkirtAudit (traveler outer-skirt cloth fix).
++
++Checks (no UE Editor / MCP / compilation / network / project writes outside Stage):
++  * baseline + control hashes (Source inl/cpp/h/Character, Guard assets, uproject, tools)
++  * candidates are minimal: JSON differs from baseline only in performance.disable_cloth
++    (true -> false) and truth.cloth_fix_reason; generator reproduces candidate byte-exactly
++  * C++ source stays byte-identical (existing native switch maps disable_cloth to
++    bAllowClothActors / bDisableClothSimulation before RegisterComponent)
++  * real SK_Guard / Wuxia_Clothing / ChaosClothConfig / ChaosClothSharedSimConfig / PHYS_Guard
++    evidence parsed read-only from the project assets (sections, cloth binding, 2352-vertex
++    physical mesh, MaxDistance 0..100, thigh/calf capsule colliders, rest clearance)
++  * updated HeroNext tools compile / checks updated to cloth-enabled; gait_probe self-test
++    validates CPU skinning against asset rest geometry, synthetic walk penetration metrics,
++    cloth-particle ingest metrics and contiguous run accounting
++  * unified patches replay byte-exactly in an isolated git sandbox (real git apply)
++  * incremental installer dry-run / apply / idempotent / conflict refusal / force+backup / restore
++    in an isolated sandbox project
++
++Writes Docs/OFFLINE_EVIDENCE.json and Docs/OFFLINE_REPORT.json inside Stage/SkirtAudit when
++running in stage mode (or when Stage/SkirtAudit exists in installed mode).
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import importlib.util
++import json
++import os
++import pathlib
++import re
++import shutil
++import subprocess
++import sys
++import tempfile
++import time
++from typing import Any, Dict, List, Optional, Tuple
++
++SCRIPT = pathlib.Path(__file__).resolve()
++PROJECT_ROOT = next(p for p in SCRIPT.parents if (p / "ThreeBody.uproject").exists())
++STAGE_ROOT = None
++if (len(SCRIPT.parents) > 4 and SCRIPT.parents[0].name == "SkirtAudit" and SCRIPT.parents[1].name == "Tools"
++        and SCRIPT.parents[2].name == "SkirtAudit" and SCRIPT.parents[3].name == "Stage"):
++    STAGE_ROOT = SCRIPT.parents[2]
++MODE = "stage" if STAGE_ROOT is not None else "installed"
++CAND_ROOT = STAGE_ROOT if STAGE_ROOT is not None else PROJECT_ROOT
++DOCS_DIR = (STAGE_ROOT or (PROJECT_ROOT / "Stage" / "SkirtAudit")) / "Docs"
++
++OVERLAY_FILES = [
++    "Content/Data/threebody-hero-next.json",
++    "Tools/HeroNext/build_hero_next.py",
++    "Tools/HeroNext/verify_hero_next.py",
++    "Tools/HeroNext/review_hero_next.py",
++]
++NEW_TOOL_FILES = [
++    "Tools/SkirtAudit/uasset_cloth.py",
++    "Tools/SkirtAudit/gait_probe.py",
++    "Tools/SkirtAudit/install_skirtaudit.py",
++    "Tools/SkirtAudit/verify_skirtaudit.py",
++]
++PATCH_NAMES = [
++    "01_threebody-hero-next.json.patch",
++    "02_build_hero_next.py.patch",
++    "03_verify_hero_next.py.patch",
++    "04_review_hero_next.py.patch",
++    "05_skirtaudit_tools.patch",
++]
++
++passed = 0
++failed = 0
++failures: List[str] = []
++
++
++def check(cond: bool, name: str, detail: Any = "") -> bool:
++    global passed, failed
++    if cond:
++        passed += 1
++        print(f"[PASS] {name}")
++    else:
++        failed += 1
++        failures.append(f"{name} :: {detail}")
++        print(f"[FAIL] {name} {detail}")
++    return bool(cond)
++
++
++def sha256(path: pathlib.Path) -> str:
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def load_module(path: pathlib.Path, name: str):
++    spec = importlib.util.spec_from_file_location(name, str(path))
++    if spec is None or spec.loader is None:
++        raise RuntimeError(f"cannot load module {path}")
++    mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(mod)
++    return mod
++
++
++def deep_diff(a: Any, b: Any, prefix: str = "") -> List[Tuple[str, Any, Any]]:
++    out: List[Tuple[str, Any, Any]] = []
++    if type(a) is not type(b):
++        return [(prefix, a, b)]
++    if isinstance(a, dict):
++        for k in sorted(set(a.keys()) | set(b.keys())):
++            p = f"{prefix}.{k}" if prefix else str(k)
++            if k not in a:
++                out.append((p, "<missing>", b[k]))
++            elif k not in b:
++                out.append((p, a[k], "<missing>"))
++            else:
++                out.extend(deep_diff(a[k], b[k], p))
++    elif isinstance(a, list):
++        if len(a) != len(b):
++            out.append((prefix, a, b))
++        else:
++            for i, (x, y) in enumerate(zip(a, b)):
++                out.extend(deep_diff(x, y, f"{prefix}[{i}]"))
++    elif a != b:
++        out.append((prefix, a, b))
++    return out
++
++
++def git_apply_replay(project_root: pathlib.Path, stage_root: pathlib.Path, git_exe: str) -> Tuple[bool, str]:
++    base_dir = stage_root / "Baseline"
++    patches_dir = stage_root / "Patches"
++    with tempfile.TemporaryDirectory() as td:
++        groot = pathlib.Path(td)
++        try:
++            subprocess.run([git_exe, "init", "-q"], cwd=groot, check=True, capture_output=True)
++            # all baseline modified files at repo paths
++            for rel in OVERLAY_FILES:
++                src = base_dir / rel
++                if not src.exists():
++                    return False, f"missing baseline file {rel}"
++                dst = groot / rel
++                dst.parent.mkdir(parents=True, exist_ok=True)
++                shutil.copyfile(src, dst)
++            for pname in PATCH_NAMES:
++                patch = patches_dir / pname
++                if not patch.exists():
++                    return False, f"missing patch {pname}"
++                r = subprocess.run([git_exe, "-c", "core.autocrlf=false", "apply", "--check", "--whitespace=nowarn", str(patch)],
++                                   cwd=groot, capture_output=True, timeout=60)
++                if r.returncode != 0:
++                    return False, f"git apply --check failed for {pname}: {r.stderr.decode('utf-8', 'replace')[:300]}"
++                r = subprocess.run([git_exe, "-c", "core.autocrlf=false", "apply", "--whitespace=nowarn", str(patch)],
++                                   cwd=groot, capture_output=True, timeout=60)
++                if r.returncode != 0:
++                    return False, f"git apply failed for {pname}: {r.stderr.decode('utf-8', 'replace')[:300]}"
++            for rel in OVERLAY_FILES:
++                staged = stage_root / rel
++                got = groot / rel
++                if got.read_bytes() != staged.read_bytes():
++                    return False, f"patched file differs byte-exactly: {rel}"
++            for rel in NEW_TOOL_FILES:
++                staged = stage_root / rel
++                got = groot / rel
++                if not got.exists():
++                    return False, f"new tool file missing after patch: {rel}"
++                if got.read_bytes() != staged.read_bytes():
++                    return False, f"new tool file differs byte-exactly: {rel}"
++            # no Source file must have been created/modified by patches
++            for p in groot.rglob("*"):
++                if p.is_file() and p.parts[-4:] and "Source" in p.parts:
++                    return False, f"patch unexpectedly wrote Source path {p}"
++            return True, "byte-exact replay of 5 patches (4 overlay files + 4 new tools)"
++        except Exception as exc:
++            return False, f"git apply sandbox exception: {exc}"
++
++
++def installer_sandbox(stage_root: pathlib.Path) -> Tuple[bool, str]:
++    inst = stage_root / "Tools" / "SkirtAudit" / "install_skirtaudit.py"
++    if not inst.exists():
++        return False, f"installer missing: {inst}"
++    base_dir = stage_root / "Baseline"
++    with tempfile.TemporaryDirectory() as td:
++        root = pathlib.Path(td) / "project"
++        backup = pathlib.Path(td) / "backup"
++        root.mkdir(parents=True, exist_ok=True)
++        (root / "ThreeBody.uproject").write_text("{}", encoding="utf-8")
++        for rel in OVERLAY_FILES:
++            src = base_dir / rel
++            dst = root / rel
++            dst.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copyfile(src, dst)
++        # dry run must not write
++        r0 = subprocess.run([sys.executable, str(inst), "--project-root", str(root), "--stage-root", str(stage_root),
++                             "--dry-run"], capture_output=True, text=True, encoding="utf-8", timeout=60)
++        if r0.returncode != 0:
++            return False, f"dry-run failed rc={r0.returncode}: {r0.stderr[-300:]}"
++        if any((root / rel).exists() for rel in NEW_TOOL_FILES) or (root / "docs/UE5/SKIRTAUDIT.md").exists():
++            return False, "dry-run wrote files"
++        # apply with docs
++        r1 = subprocess.run([sys.executable, str(inst), "--project-root", str(root), "--stage-root", str(stage_root),
++                             "--backup-dir", str(backup), "--apply", "--with-docs"],
++                            capture_output=True, text=True, encoding="utf-8", timeout=60)
++        if r1.returncode != 0:
++            return False, f"apply failed rc={r1.returncode}: {r1.stderr[-300:]}"
++        for rel in OVERLAY_FILES + NEW_TOOL_FILES:
++            if sha256(root / rel) != sha256(stage_root / rel):
++                return False, f"installed file mismatch: {rel}"
++        if (root / "docs/UE5/SKIRTAUDIT.md").exists():
++            if sha256(root / "docs/UE5/SKIRTAUDIT.md") != sha256(stage_root / "Docs/SKIRTAUDIT.md"):
++                return False, "installed docs mismatch"
++        else:
++            return False, "docs not installed with --with-docs"
++        bdirs = sorted(backup.glob("*"))
++        if not bdirs or not (bdirs[0] / "install_manifest.json").exists():
++            return False, "backup manifest missing"
++        # idempotent
++        r2 = subprocess.run([sys.executable, str(inst), "--project-root", str(root), "--stage-root", str(stage_root),
++                             "--backup-dir", str(backup), "--apply", "--with-docs"],
++                            capture_output=True, text=True, encoding="utf-8", timeout=60)
++        if r2.returncode != 0 or "already installed" not in (r2.stdout + r2.stderr).lower():
++            return False, f"idempotent apply failed: {r2.stdout[-200:]} {r2.stderr[-200:]}"
++        # conflict refusal on divergent modified file
++        cfg = root / "Content/Data/threebody-hero-next.json"
++        cfg.write_text("// user modified\n", encoding="utf-8")
++        r3 = subprocess.run([sys.executable, str(inst), "--project-root", str(root), "--stage-root", str(stage_root),
++                             "--apply"], capture_output=True, text=True, encoding="utf-8", timeout=60)
++        if r3.returncode == 0:
++            return False, "installer did not refuse divergent target"
++        # restore first backup should restore baseline byte-exact and remove new files/docs
++        r4 = subprocess.run([sys.executable, str(inst), "--project-root", str(root), "--restore-backup",
++                             str(bdirs[0])], capture_output=True, text=True, encoding="utf-8", timeout=60)
++        if r4.returncode != 0:
++            return False, f"restore failed: {r4.stderr[-300:]}"
++        for rel in OVERLAY_FILES:
++            if not (root / rel).exists() or sha256(root / rel) != sha256(base_dir / rel):
++                return False, f"restored file differs from baseline: {rel}"
++        for rel in NEW_TOOL_FILES:
++            if (root / rel).exists():
++                return False, f"restored project still has new file: {rel}"
++        if (root / "docs/UE5/SKIRTAUDIT.md").exists():
++            return False, "restored project still has installed docs"
++        # force overwrite path + restore (fresh sandbox)
++        root2 = pathlib.Path(td) / "project2"
++        backup2 = pathlib.Path(td) / "backup2"
++        shutil.copytree(root, root2)
++        (root2 / "Content/Data/threebody-hero-next.json").write_text("// divergent\n", encoding="utf-8")
++        before_div = (root2 / "Content/Data/threebody-hero-next.json").read_bytes()
++        r5 = subprocess.run([sys.executable, str(inst), "--project-root", str(root2), "--stage-root", str(stage_root),
++                             "--backup-dir", str(backup2), "--apply", "--force"],
++                            capture_output=True, text=True, encoding="utf-8", timeout=60)
++        if r5.returncode != 0:
++            return False, f"force apply failed: {r5.stderr[-300:]}"
++        b2 = sorted(backup2.glob("*"))
++        if not b2:
++            return False, "force backup missing"
++        r6 = subprocess.run([sys.executable, str(inst), "--project-root", str(root2), "--restore-backup",
++                             str(b2[0])], capture_output=True, text=True, encoding="utf-8", timeout=60)
++        if r6.returncode != 0 or (root2 / "Content/Data/threebody-hero-next.json").read_bytes() != before_div:
++            return False, "force backup restore did not restore divergent file byte-exact"
++    return True, "dry-run/apply+docs/idempotent/conflict refusal/restore/force+restore all pass"
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser(description="Offline verifier for ThreeBody SkirtAudit")
++    ap.add_argument("--report", default="")
++    args = ap.parse_args()
++    print(f"mode={MODE} project={PROJECT_ROOT} candidate_root={CAND_ROOT}")
++    base_dir = (STAGE_ROOT or (PROJECT_ROOT / "Stage/SkirtAudit")) / "Baseline"
++    bh_path = base_dir / "baseline_hashes.json"
++    check(bh_path.exists(), "baseline_hashes.json present", str(bh_path))
++    if not bh_path.exists():
++        return 1
++    bh = json.loads(bh_path.read_text(encoding="utf-8"))
++    files_meta = bh.get("files", {})
++    controls_meta = bh.get("controls", {})
++
++    # ------------------------------------------------------------------ baseline / control hashes
++    for rel, meta in files_meta.items():
++        p = base_dir / rel
++        check(p.exists(), f"baseline snapshot present {rel}", str(p))
++        if p.exists():
++            check(sha256(p) == meta["sha256"], f"baseline snapshot hash matches manifest {rel}", sha256(p)[:16])
++    for rel, meta in controls_meta.items():
++        p = PROJECT_ROOT / rel
++        if meta.get("missing"):
++            continue
++        ok = p.exists() and sha256(p) == meta["sha256"]
++        check(ok, f"control file unchanged {rel}", {"exists": p.exists(), "sha": sha256(p)[:16] if p.exists() else None})
++
++    # candidate files exist
++    for rel in OVERLAY_FILES:
++        check((CAND_ROOT / rel).exists(), f"candidate overlay file present {rel}", str(CAND_ROOT / rel))
++    # installed mode target equality; stage mode project is baseline or candidate
++    for rel in OVERLAY_FILES:
++        cand_p = CAND_ROOT / rel
++        proj_p = PROJECT_ROOT / rel
++        if not cand_p.exists() or not proj_p.exists():
++            continue
++        if MODE == "installed":
++            check(sha256(proj_p) == sha256(cand_p), f"installed target equals candidate {rel}")
++        else:
++            check(sha256(proj_p) in (sha256(base_dir / rel), sha256(cand_p)),
++                  f"project file is baseline or candidate {rel}", sha256(proj_p)[:16])
++
++    # ------------------------------------------------------------------ minimal config diff + generator
++    base_cfg_p = base_dir / "Content/Data/threebody-hero-next.json"
++    cand_cfg_p = CAND_ROOT / "Content/Data/threebody-hero-next.json"
++    base_cfg = json.loads(base_cfg_p.read_text(encoding="utf-8"))
++    cand_cfg = json.loads(cand_cfg_p.read_text(encoding="utf-8"))
++    diff = deep_diff(base_cfg, cand_cfg)
++    diff_paths = sorted(p for p, _, _ in diff)
++    check(diff_paths == ["performance.disable_cloth", "truth.cloth_fix_reason"],
++          "config differs from baseline only in performance.disable_cloth + truth.cloth_fix_reason", diff_paths)
++    check(base_cfg.get("performance", {}).get("disable_cloth") is True
++          and cand_cfg.get("performance", {}).get("disable_cloth") is False,
++          "performance.disable_cloth switches true -> false")
++    check(isinstance(cand_cfg.get("truth", {}).get("cloth_fix_reason"), str)
++          and "disable_cloth" in cand_cfg["truth"]["cloth_fix_reason"],
++          "truth.cloth_fix_reason documents the cloth fix + rollback")
++    build_p = CAND_ROOT / "Tools/HeroNext/build_hero_next.py"
++    build_mod = load_module(build_p, "skirtaudit_build_hero_next")
++    gen_cfg = build_mod.build_config()
++    check(gen_cfg == cand_cfg, "config reproducible from candidate build_hero_next.py")
++    check((json.dumps(gen_cfg, ensure_ascii=False, indent=2) + "\n").encode("utf-8") == cand_cfg_p.read_bytes(),
++          "build_hero_next.py serializes candidate JSON byte-exactly")
++    check(build_mod.build_config()["performance"]["disable_cloth"] is False,
++          "build_hero_next.py default disable_cloth is False")
++    # baseline build had True (sanity)
++    if (base_dir / "Tools/HeroNext/build_hero_next.py").exists():
++        base_build = load_module(base_dir / "Tools/HeroNext/build_hero_next.py", "skirtaudit_base_build_hero_next")
++        check(base_build.build_config()["performance"]["disable_cloth"] is True,
++              "baseline build_hero_next.py had disable_cloth=True (diff context confirmed)")
++
++    # ------------------------------------------------------------------ C++ controls / native switch
++    inl_p = PROJECT_ROOT / "Source/ThreeBody/ThreeBodyHeroGuardPass.inl"
++    inl_text = inl_p.read_text(encoding="utf-8-sig")
++    check(sha256(inl_p) == files_meta["Source/ThreeBody/ThreeBodyHeroGuardPass.inl"]["sha256"],
++          "ThreeBodyHeroGuardPass.inl byte-identical (no C++ change / no compile needed)")
++    a = inl_text.find("Body->bAllowClothActors = !Config.Perf.bDisableCloth;")
++    b = inl_text.find("Body->bDisableClothSimulation = Config.Perf.bDisableCloth;")
++    reg = inl_text.find("Body->RegisterComponent();", max(0, a))
++    check(a >= 0 and b > a and reg > b, "C++ native cloth switch assigned from Perf.bDisableCloth before RegisterComponent")
++    check('ReadBool(*PerfObj, TEXT("disable_cloth"), Out.Perf.bDisableCloth);' in inl_text,
++          "C++ reads performance.disable_cloth")
++    check('cloth_disabled=%d' in inl_text, "HERO_BUILD logs cloth_disabled flag")
++    # candidate only lives under Stage: no Source copies in stage root
++    check(not (CAND_ROOT / "Source").exists(), "stage overlay carries no Source files")
++
++    # ------------------------------------------------------------------ updated HeroNext tools
++    verify_txt = (CAND_ROOT / "Tools/HeroNext/verify_hero_next.py").read_text(encoding="utf-8")
++    review_txt = (CAND_ROOT / "Tools/HeroNext/review_hero_next.py").read_text(encoding="utf-8")
++    for p, txt, label in ((CAND_ROOT / "Tools/HeroNext/verify_hero_next.py", verify_txt, "verify_hero_next.py"),
++                          (CAND_ROOT / "Tools/HeroNext/review_hero_next.py", review_txt, "review_hero_next.py"),
++                          (CAND_ROOT / "Tools/HeroNext/build_hero_next.py", build_p.read_text(encoding="utf-8"), "build_hero_next.py")):
++        try:
++            compile(txt, str(p), "exec")
++            check(True, f"{label} compiles offline")
++        except Exception as exc:
++            check(False, f"{label} compiles offline", str(exc))
++    check('perf["disable_cloth"] is False' in verify_txt and "uasset_cloth.py" in verify_txt
++          and "collect_evidence" in verify_txt and "SkirtAudit" in verify_txt,
++          "verify_hero_next.py updated to cloth-enabled + real asset evidence")
++    check("Body cloth simulation enabled" in review_txt and "get_clothing_simulation_interactor" in review_txt
++          and "cloth_disabled=0" in review_txt and "Wuxia_Clothing" in review_txt,
++          "review_hero_next.py checks active cloth interactor + HERO_BUILD cloth_disabled=0")
++    check("StopPIE" not in review_txt and "StartPIE" not in review_txt and "CompileLiveCoding" not in review_txt
++          and "subprocess" not in review_txt and "os.system" not in review_txt,
++          "review_hero_next.py never stops/starts PIE, compiles or launches processes")
++
++    # run updated verify_hero_next.py in stage mode (skip legacy sandbox for speed but keep its real checks)
++    try:
++        proc = subprocess.run([sys.executable, str(CAND_ROOT / "Tools/HeroNext/verify_hero_next.py"),
++                               "--skip-sandbox", "--report", str(pathlib.Path(tempfile.gettempdir()) / "skirtaudit_verify_hero_next.json")],
++                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
++        ok = proc.returncode == 0 and "RESULT: PASS" in proc.stdout
++        check(ok, "updated verify_hero_next.py passes in stage mode", (proc.stdout + proc.stderr)[-500:])
++    except Exception as exc:
++        check(False, "updated verify_hero_next.py passes in stage mode", str(exc))
++
++    # ------------------------------------------------------------------ real asset evidence
++    uc_p = CAND_ROOT / "Tools/SkirtAudit/uasset_cloth.py"
++    gp_p = CAND_ROOT / "Tools/SkirtAudit/gait_probe.py"
++    check(uc_p.exists() and gp_p.exists(), "SkirtAudit parser + gait probe present in candidate tools")
++    ucmod = load_module(uc_p, "skirtaudit_uasset_cloth")
++    ev = ucmod.collect_evidence(PROJECT_ROOT)
++    skv = ev["sk_guard"]
++    cav = skv["cloth_asset"]
++    pmv = cav["physical_mesh"]
++    phv = ev["phys_guard"]
++    rc = ev["rest_clearance"]
++    check([m["material"] for m in skv["material_slots"]]
++          == ["MI_Guard_Skirt", "M_Transparent", "MI_Guard_Pants", "MI_Guard_Clo", "MI_Guard_Weapon", "MI_Guard_Misc"],
++          "SK_Guard 6 finished material slots (MI_Guard_Skirt first)", [m["material"] for m in skv["material_slots"]])
++    s0 = skv["sections"][0]
++    check(skv["totals"]["section_count"] == 6 and skv["totals"]["vertices"] == 77632
++          and skv["totals"]["triangles"] == 125362 and skv["totals"]["index_buffer_count"] == 376086
++          and skv["totals"]["active_bone_indices_count"] == 143,
++          "SK_Guard LOD0 6 sections/77632 verts/125362 tris/376086 indices", skv["totals"])
++    check(s0["material"] == "MI_Guard_Skirt" and s0["num_vertices"] == 11218 and s0["num_triangles"] == 18966
++          and s0["cloth_mapping_lods"] == [56090] and s0["correspond_cloth_asset_index"] == 0
++          and s0["clothing_asset_guid"] == cav["asset_guid"] and s0["clothing_asset_lod_index"] == 0
++          and s0["bone_map_length"] == 78 and s0["max_bone_influences"] == 12,
++          "SK_Guard section 0 cloth-driven outer skirt (11218 verts, 5x cloth mappings, Wuxia GUID/LOD0)",
++          {k: s0[k] for k in ("num_vertices", "num_triangles", "cloth_mapping_lods", "correspond_cloth_asset_index", "clothing_asset_guid")})
++    check(cav["asset_guid"] == "3327ce3a5f3f7845ac0df51ae3f6d182" and cav["physics_asset"] == "PHYS_Guard"
++          and cav["reference_bone_index"] == 1 and cav["reference_bone_name"] == "pelvis"
++          and cav["used_bone_count"] == 78 and cav["used_bone_indices_match_skeleton_names"] is True
++          and cav["lod_map"] == [0] and cav["lod_data_count"] == 1,
++          "Wuxia_Clothing metadata: GUID/PHYS_Guard/pelvis refbone/78 used bones/LodMap[0]")
++    check(pmv["vertices"] == 2352 and pmv["normals"] == 2352 and pmv["indices"] == 13200
++          and pmv["triangles"] == 4400 and pmv["max_bone_weights"] == 12 and pmv["num_fixed_verts"] == 0
++          and pmv["bone_data_vertices"] == 2352 and pmv["bone_data_weight_errors"] == 0
++          and pmv["bone_data_max_nonzero_influences"] == 12,
++          "Wuxia_Clothing physical mesh 2352 verts/4400 tris/clean 12-influence weights", pmv.get("bounds"))
++    wm1 = pmv["weight_maps"]["1"]
++    check(set(pmv["weight_maps"].keys()) == {"1", "2", "3", "4"} and wm1["num_values"] == 2352
++          and wm1["min"] == 0.0 and wm1["max"] == 100.0 and wm1["zeros"] == 273 and wm1["positive"] == 2079
++          and abs(wm1["mean"] - 65.9369) < 0.05
++          and all(pmv["weight_maps"][k]["num_values"] == 0 for k in ("2", "3", "4")),
++          "MaxDistance weight map: 2352 values, 0..100, 273 kinematic / 2079 dynamic; other maps empty", wm1)
++    pw = pmv["point_weight_maps"]
++    check(len(pw) == 1 and pw[0]["target"] == "MaxDistance" and pw[0]["enabled"] is True
++          and pw[0]["num_values"] == 2352 and pw[0]["values_equal_weightmap_1"] is True
++          and pmv["point_weight_maps_equal_weightmap_1"] is True,
++          "editable PointWeightMaps has 1 enabled MaxDistance map equal to runtime map")
++    lf = pmv["lod_flags"]
++    check(lf["bUseMultipleInfluences"] is True and abs(lf["SkinningKernelRadius"] - 100.0) < 1e-6
++          and lf["bSmoothTransition"] is True
++          and pmv["tethers"]["GeodesicTethers"]["tethers"] == 1871
++          and pmv["tethers"]["EuclideanTethers"]["tethers"] == 0,
++          "Wuxia_Clothing LOD0: multiple influences/kernel 100/smooth transition/geodesic tethers 1871",
++          {"flags": lf, "tethers": pmv["tethers"]})
++    ws = pmv["cloth_weight_sums_by_group"]
++    check(abs(ws.get("skirt", 0) - 1473.22) < 0.5 and abs(ws.get("front", 0) - 307.28) < 0.5
++          and abs(ws.get("pelvis", 0) - 303.93) < 0.5 and abs(ws.get("thigh", 0) - 160.46) < 0.5
++          and abs(ws.get("spine", 0) - 107.11) < 0.5 and ws.get("calf", 0) < 0.2,
++          "cloth physical weights concentrated on skirt/front/pelvis/thigh/spine", ws)
++    cc = skv["cloth_configs"]["ChaosClothConfig"]
++    sc = skv["cloth_configs"]["ChaosClothSharedSimConfig"]
++    cov = cc["overrides"]
++    ceff = cc["effective"]
++    sov = sc["overrides"]
++    seff = sc["effective"]
++    check(set(cov.keys()) == {"bUseBendingElements", "CollisionThickness", "FrictionCoefficient", "bUseCCD",
++                              "DampingCoefficient", "AnimDriveStiffness"}
++          and cov["bUseBendingElements"] is True and abs(cov["CollisionThickness"] - 3.0) < 1e-6
++          and abs(cov["FrictionCoefficient"] - 0.0) < 1e-6 and cov["bUseCCD"] is True
++          and abs(cov["DampingCoefficient"] - 0.05) < 1e-6 and cov["AnimDriveStiffness"] == {"Low": 0.4}
++          and ceff["AnimDriveStiffness"] == {"Low": 0.4, "High": 1.0},
++          "ChaosClothConfig overrides match parsed asset (thickness 3, CCD, friction 0, damping .05, anim drive .4..1)", cov)
++    check(ceff["bUseLegacyBackstop"] is False and ceff["bUseSelfCollisions"] is False
++          and ceff["bUseSelfCollisionSpheres"] is False and abs(ceff["Density"] - 0.35) < 1e-6
++          and ceff["bUseGeodesicDistance"] is True
++          and ceff["EdgeStiffnessWeighted"] == {"Low": 1.0, "High": 1.0},
++          "ChaosClothConfig effective defaults: density .35/geodesic/no self-collision", ceff["Density"])
++    check(sov == {"IterationCount": 2} and seff["MaxIterationCount"] == 10 and seff["SubdivisionCount"] == 1
++          and seff["bUseLocalSpaceSimulation"] is True and seff["bUseXPBDConstraints"] is False,
++          "ChaosClothSharedSimConfig: 2 iterations/max 10/1 substep/local-space simulation", {"overrides": sov})
++    check(phv["body_count"] == 22 and phv["shape_count"] == 23 and phv["bones_without_requested_colliders"] == []
++          and len(phv["leg_capsules"]) == 4 and len(phv["pelvis_capsules"]) == 2
++          and [c["bone"] for c in phv["leg_capsules"]] == ["thigh_l", "calf_l", "thigh_r", "calf_r"]
++          and abs(phv["leg_capsules"][0]["radius"] - 9.75) < 1e-3
++          and abs(phv["leg_capsules"][1]["radius"] - 10.0) < 1e-3
++          and abs(phv["leg_capsules"][2]["radius"] - 9.75) < 1e-3
++          and abs(phv["leg_capsules"][3]["radius"] - 10.5) < 1e-3,
++          "PHYS_Guard 22 bodies/23 shapes with thigh+calf Sphyl colliders (radii 9.75/10/9.75/10.5)", phv["body_count"])
++    check(rc["cloth_physical_mesh"]["penetrating_gt_0cm"] == 0
++          and abs(rc["cloth_physical_mesh"]["min_cm"] - 1.904) < 0.05
++          and rc["cloth_physical_mesh"]["near_within_3cm"] == 65
++          and rc["render_section0_MI_Guard_Skirt"]["penetrating_gt_0cm"] == 0
++          and abs(rc["render_section0_MI_Guard_Skirt"]["min_cm"] - 0.978) < 0.05
++          and rc["render_section0_MI_Guard_Skirt"]["near_within_3cm"] == 405
++          and rc["render_section1_M_Transparent"]["near_within_3cm"] == 65,
++          "rest-pose clearance clean: cloth min 1.90cm, section0 min 0.98cm, 0 inside leg capsules",
++          {"cloth": rc["cloth_physical_mesh"], "section0": rc["render_section0_MI_Guard_Skirt"]})
++
++    # ------------------------------------------------------------------ gait_probe self-test
++    try:
++        proc = subprocess.run([sys.executable, str(gp_p), "--project-root", str(PROJECT_ROOT), "--self-test"],
++                              capture_output=True, text=True, encoding="utf-8", timeout=120)
++        st = json.loads(proc.stdout)
++        ok = proc.returncode == 0 and st.get("ok") is True and st.get("failed") == 0
++        check(ok, f"gait_probe.py self-test passes ({st.get('passed')}/{st.get('passed', 0) + st.get('failed', 0)})",
++              [c["name"] for c in st.get("checks", []) if not c["pass"]])
++    except Exception as exc:
++        check(False, "gait_probe.py self-test passes", str(exc))
++    gp_txt = gp_p.read_text(encoding="utf-8")
++    check("StartPIE" not in gp_txt and "StopPIE" not in gp_txt and "CompileLiveCoding" not in gp_txt
++          and "AllowStandalone" not in gp_txt and "subprocess" not in gp_txt,
++          "gait_probe.py never starts/stops PIE, compiles, launches processes or requests standalone")
++    check("register_slate_post_tick_callback" in gp_txt and "execute_python" in gp_txt and "apply_input" in gp_txt
++          and "ResidentReview" in gp_txt,
++          "gait_probe.py uses official MCP Python/Input + Slate post-tick callback only")
++    check("get_clothing_simulation_interactor" in gp_txt and "get_num_dynamic_particles" in gp_txt
++          and "get_simulation_time" in gp_txt and "cloth_positions_world" in gp_txt,
++          "gait_probe.py samples interactor telemetry + supports true cloth particle ingest")
++
++    # ------------------------------------------------------------------ docs / patches / installer
++    for rel in NEW_TOOL_FILES[2:]:
++        check((CAND_ROOT / rel).exists(), f"candidate new tool exists {rel}")
++    for rel in NEW_TOOL_FILES:
++        p = CAND_ROOT / rel
++        if p.exists():
++            try:
++                compile(p.read_text(encoding="utf-8"), str(p), "exec")
++                check(True, f"{rel} compiles offline")
++            except Exception as exc:
++                check(False, f"{rel} compiles offline", str(exc))
++    check((CAND_ROOT / "Docs/SKIRTAUDIT.md").exists() and (CAND_ROOT / "README.md").exists(),
++          "SkirtAudit docs + README present")
++    check((CAND_ROOT / "Docs/CLOTH_DIAG_DRAFT.md").exists(), "optional cloth particle diagnostic draft present")
++
++    git_exe = shutil.which("git")
++    check(bool(git_exe), "git executable available for patch replay")
++    if git_exe and STAGE_ROOT is not None:
++        ok, detail = git_apply_replay(PROJECT_ROOT, STAGE_ROOT, git_exe)
++        check(ok, "5 unified patches replay byte-exactly via real git apply", detail)
++    elif git_exe:
++        # installed mode: replay patches against project baseline stage if present
++        st = PROJECT_ROOT / "Stage/SkirtAudit"
++        if st.exists():
++            ok, detail = git_apply_replay(PROJECT_ROOT, st, git_exe)
++            check(ok, "5 unified patches replay byte-exactly via real git apply", detail)
++    stage_for_inst = STAGE_ROOT if STAGE_ROOT is not None else PROJECT_ROOT / "Stage/SkirtAudit"
++    if stage_for_inst.exists():
++        ok, detail = installer_sandbox(stage_for_inst)
++        check(ok, "installer sandbox (dry-run/apply+docs/idempotent/conflict/force/restore) passes", detail)
++
++    # write refreshed evidence + offline report inside Stage/SkirtAudit only
++    try:
++        if STAGE_ROOT is not None or (PROJECT_ROOT / "Stage/SkirtAudit").exists():
++            DOCS_DIR.mkdir(parents=True, exist_ok=True)
++            if STAGE_ROOT is not None:
++                (DOCS_DIR / "OFFLINE_EVIDENCE.json").write_text(json.dumps(ev, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    except Exception as exc:
++        check(False, "write OFFLINE_EVIDENCE.json under Stage/SkirtAudit", str(exc))
++
++    report = {
++        "schema": 1,
++        "pass": "SKIRT_AUDIT",
++        "mode": MODE,
++        "projectRoot": str(PROJECT_ROOT),
++        "candidateRoot": str(CAND_ROOT),
++        "completedAt": time.strftime("%Y-%m-%dT%H:%M:%S"),
++        "passed": passed,
++        "failed": failed,
++        "failures": failures,
++        "hashes": {
++            "baseline": {rel: meta.get("sha256") for rel, meta in files_meta.items()},
++            "candidate": {rel: sha256(CAND_ROOT / rel) for rel in OVERLAY_FILES + NEW_TOOL_FILES if (CAND_ROOT / rel).exists()},
++            "controls": {rel: meta.get("sha256") for rel, meta in controls_meta.items()},
++        },
++        "evidenceSummary": {
++            "sk_guard_sections": skv["totals"]["section_count"],
++            "sk_guard_vertices": skv["totals"]["vertices"],
++            "sk_guard_triangles": skv["totals"]["triangles"],
++            "section0_vertices": s0["num_vertices"],
++            "section0_cloth_mappings": s0["cloth_mapping_lods"],
++            "cloth_asset_guid": cav["asset_guid"],
++            "cloth_physical_vertices": pmv["vertices"],
++            "cloth_physical_triangles": pmv["triangles"],
++            "cloth_max_distance": {"min": wm1["min"], "max": wm1["max"], "zeros": wm1["zeros"], "positive": wm1["positive"], "mean": wm1["mean"]},
++            "chaos_cloth_overrides": cov,
++            "chaos_shared_overrides": sov,
++            "phys_guard_bodies": phv["body_count"],
++            "phys_guard_shapes": phv["shape_count"],
++            "leg_capsules": phv["leg_capsules"],
++            "rest_clearance": {k: v for k, v in rc.items() if k not in ("definition", "leg_capsules")},
++        },
++        "notes": [
++            "Offline only: no UE/MCP/PIE/Live Coding/compile executed.",
++            "Core merge fix is the JSON switch performance.disable_cloth=false; C++/assets/animation/lighting untouched.",
++            "Real in-PIE cloth activation and visual clearance must be verified later via review_hero_next.py + gait_probe.py.",
++        ],
++    }
++    out = pathlib.Path(args.report) if args.report else (DOCS_DIR / "OFFLINE_REPORT.json")
++    out.parent.mkdir(parents=True, exist_ok=True)
++    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    print(f"RESULT: {'PASS' if failed == 0 else 'FAIL'} passed={passed} failed={failed}")
++    print(f"report: {out}")
++    return 0 if failed == 0 else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

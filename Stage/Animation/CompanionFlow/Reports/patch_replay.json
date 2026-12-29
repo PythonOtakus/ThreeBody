@@ -1,0 +1,99 @@
+{
+  "tool": "CompanionFlow/make_patches.py",
+  "patches": [
+    {
+      "path": "Patches\\01_ThreeBodyWorldDirectorFollower.loco.patch",
+      "file": "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl",
+      "added": 377,
+      "removed": 48,
+      "hunks": 11,
+      "sha256": "1e8811556d48ed893d0079b2227eea6181fbbfa536d83acc1006e49c9cd31e73",
+      "bytes": 23620
+    },
+    {
+      "path": "Patches\\02_ThreeBodyBoWardrobe.sameframe.patch",
+      "file": "Source/ThreeBody/ThreeBodyBoWardrobe.inl",
+      "added": 51,
+      "removed": 2,
+      "hunks": 6,
+      "sha256": "a42b9de495eaf2408f62451a32df5faf780581e3fc492564c02414d2d0e6ec7c",
+      "bytes": 4545
+    },
+    {
+      "path": "Patches\\CompanionFlow_combined.patch",
+      "combined": true,
+      "sha256": "50c62bd71215595e607a50ffe350b6776ef7c14229d1a209ddb189790573dd3e",
+      "bytes": 28165
+    }
+  ],
+  "replays": [
+    {
+      "patch": "Patches\\01_ThreeBodyWorldDirectorFollower.loco.patch",
+      "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+      "files": [
+        "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl"
+      ],
+      "check_returncode": 0,
+      "check_stderr": "",
+      "apply_returncode": 0,
+      "apply_stderr": "",
+      "matches": {
+        "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl": {
+          "matchesCandidateBytes": true,
+          "sha256": "35ce307a97362ce422edadc70271cb5616d93692dd14edc3b799149fc87fd14d",
+          "bytes": 40673
+        }
+      },
+      "ok": true,
+      "kind": "individual"
+    },
+    {
+      "patch": "Patches\\02_ThreeBodyBoWardrobe.sameframe.patch",
+      "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+      "files": [
+        "Source/ThreeBody/ThreeBodyBoWardrobe.inl"
+      ],
+      "check_returncode": 0,
+      "check_stderr": "",
+      "apply_returncode": 0,
+      "apply_stderr": "",
+      "matches": {
+        "Source/ThreeBody/ThreeBodyBoWardrobe.inl": {
+          "matchesCandidateBytes": true,
+          "sha256": "ff9c34b4c82a410981d1d426cd942b2117dfc107da9434f92c628f7ece815558",
+          "bytes": 41239
+        }
+      },
+      "ok": true,
+      "kind": "individual"
+    },
+    {
+      "patch": "Patches\\CompanionFlow_combined.patch",
+      "git": "C:\\Program Files\\Git\\cmd\\git.EXE",
+      "files": [
+        "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl",
+        "Source/ThreeBody/ThreeBodyBoWardrobe.inl"
+      ],
+      "check_returncode": 0,
+      "check_stderr": "",
+      "apply_returncode": 0,
+      "apply_stderr": "",
+      "matches": {
+        "Source/ThreeBody/ThreeBodyWorldDirectorFollower.inl": {
+          "matchesCandidateBytes": true,
+          "sha256": "35ce307a97362ce422edadc70271cb5616d93692dd14edc3b799149fc87fd14d",
+          "bytes": 40673
+        },
+        "Source/ThreeBody/ThreeBodyBoWardrobe.inl": {
+          "matchesCandidateBytes": true,
+          "sha256": "ff9c34b4c82a410981d1d426cd942b2117dfc107da9434f92c628f7ece815558",
+          "bytes": 41239
+        }
+      },
+      "ok": true,
+      "kind": "combined"
+    }
+  ],
+  "baselineSnapshot": "E:\\Projects\\ThreeBody\\Stage\\CompanionFlow\\Baseline\\baseline_hashes.json",
+  "all_replays_ok": true
+}

@@ -1,0 +1,159 @@
+--- a/Source/ThreeBody/ThreeBodyBoWardrobe.inl
++++ b/Source/ThreeBody/ThreeBodyBoWardrobe.inl
+@@ -30,6 +30,8 @@
+ #include "Materials/MaterialInstanceDynamic.h"
+ #include "GameFramework/Actor.h"
+ #include "ThreeBody.h"
++#include "Misc/FileHelper.h"
++#include "Misc/Paths.h"
+ 
+ #include "ThreeBodyBoWardrobeData.inl"
+ 
+@@ -42,6 +44,122 @@
+ 		static const int32 VertexRecordBytes = 26;
+ 		static const float DefaultShellOffsetCm = 1.0f;
+ 		static const int32 MaxMissingJointSlots = 16;
++
++		// ---- 可选外部专属权重覆写（Stage/BoGarmentFit，数据驱动，不改几何/UV/三角/关节布局）----
++		static const TCHAR* const WeightOverrideRelativePath = TEXT("Chaoge/Wardrobe/BoGarmentFit/bo_garment_weights_v1.bin");
++		static const uint32 WeightOverrideVersion = 1;
++		static const int32 WeightOverrideHeaderBytes = 40;
++		static const int32 WeightOverrideRecordBytes = 12;
++
++		inline uint32 ReadU32LE(const uint8* P)
++		{
++			return static_cast<uint32>(P[0]) | (static_cast<uint32>(P[1]) << 8) | (static_cast<uint32>(P[2]) << 16) | (static_cast<uint32>(P[3]) << 24);
++		}
++
++		inline uint64 ReadU64LE(const uint8* P)
++		{
++			return static_cast<uint64>(ReadU32LE(P)) | (static_cast<uint64>(ReadU32LE(P + 4)) << 32);
++		}
++
++		inline uint64 Fnv1a64(const uint8* Data, int32 Num)
++		{
++			uint64 Hash = 1469598103934665603ULL;
++			for (int32 I = 0; I < Num; ++I)
++			{
++				Hash ^= static_cast<uint64>(Data[I]);
++				Hash *= 1099511628211ULL;
++			}
++			return Hash;
++		}
++
++		/** 读取专属权重覆写文件并原子替换 Verts[].J/W（仅关节槽/权重字节）。
++		 *  文件：Content/Chaoge/Wardrobe/BoGarmentFit/bo_garment_weights_v1.bin；头部 40B：
++		 *  "BOGFIT01" + u32 版本/顶点数/关节槽数/记录数/记录字节(12) + u64 载荷 FNV-1a + u32 保留；
++		 *  记录 12B：u32 顶点索引（严格递增）+ u8 关节槽[4] + u8 权重[4]（权重和=255）。
++		 *  先全量校验（头/长度/FNV/索引/槽/权重和）再写入；缺失或非法时不改动内嵌基线权重。
++		 *  bOutFilePresent: 文件是否存在；返回 true 表示已成功应用覆写。 */
++		inline bool TryApplyWeightOverride(TArray<FBoVertex>& Verts, int32 ExpectedVerts, int32 ExpectedSlots, bool& bOutFilePresent, FString& OutDetail)
++		{
++			bOutFilePresent = false;
++			const FString Path = FPaths::ProjectContentDir() / WeightOverrideRelativePath;
++			TArray<uint8> Bytes;
++			if (!FFileHelper::LoadFileToArray(Bytes, *Path))
++			{
++				OutDetail = FString::Printf(TEXT("absent path=%s"), *Path);
++				return false;
++			}
++			bOutFilePresent = true;
++			if (Bytes.Num() < WeightOverrideHeaderBytes || FMemory::Memcmp(Bytes.GetData(), "BOGFIT01", 8) != 0)
++			{
++				OutDetail = FString::Printf(TEXT("invalid_header path=%s bytes=%d"), *Path, Bytes.Num());
++				return false;
++			}
++			const uint8* H = Bytes.GetData();
++			const uint32 FileVersion = ReadU32LE(H + 8);
++			const uint32 FileNumVerts = ReadU32LE(H + 12);
++			const uint32 FileNumSlots = ReadU32LE(H + 16);
++			const uint32 FileNumRecords = ReadU32LE(H + 20);
++			const uint32 FileRecordSize = ReadU32LE(H + 24);
++			const uint64 FilePayloadHash = ReadU64LE(H + 28);
++			const int64 FileExpectedBytes = static_cast<int64>(WeightOverrideHeaderBytes) + static_cast<int64>(FileNumRecords) * static_cast<int64>(WeightOverrideRecordBytes);
++			if (FileVersion != WeightOverrideVersion
++				|| FileNumVerts != static_cast<uint32>(ExpectedVerts)
++				|| FileNumSlots != static_cast<uint32>(ExpectedSlots)
++				|| FileRecordSize != static_cast<uint32>(WeightOverrideRecordBytes)
++				|| FileNumRecords > static_cast<uint32>(ExpectedVerts)
++				|| FileExpectedBytes != static_cast<int64>(Bytes.Num()))
++			{
++				OutDetail = FString::Printf(TEXT("header_mismatch version=%u verts=%u slots=%u records=%u recBytes=%u fileBytes=%d"), FileVersion, FileNumVerts, FileNumSlots, FileNumRecords, FileRecordSize, Bytes.Num());
++				return false;
++			}
++			const int32 PayloadBytes = Bytes.Num() - WeightOverrideHeaderBytes;
++			if (Fnv1a64(H + WeightOverrideHeaderBytes, PayloadBytes) != FilePayloadHash)
++			{
++				OutDetail = FString::Printf(TEXT("hash_mismatch path=%s"), *Path);
++				return false;
++			}
++			int32 PrevIndex = -1;
++			for (uint32 R = 0; R < FileNumRecords; ++R)
++			{
++				const uint8* P = H + WeightOverrideHeaderBytes + static_cast<int32>(R) * WeightOverrideRecordBytes;
++				const uint32 VertexIndex = ReadU32LE(P);
++				if (VertexIndex >= static_cast<uint32>(ExpectedVerts) || static_cast<int32>(VertexIndex) <= PrevIndex)
++				{
++					OutDetail = FString::Printf(TEXT("bad_vertex_order record=%u vertex=%u"), R, VertexIndex);
++					return false;
++				}
++				PrevIndex = static_cast<int32>(VertexIndex);
++				int32 WeightSum = 0;
++				for (int32 K = 0; K < 4; ++K)
++				{
++					const uint8 Slot = P[4 + K];
++					const uint8 Weight = P[8 + K];
++					if (Weight > 0 && static_cast<int32>(Slot) >= ExpectedSlots)
++					{
++						OutDetail = FString::Printf(TEXT("bad_slot record=%u slot=%u"), R, static_cast<uint32>(Slot));
++						return false;
++					}
++					WeightSum += static_cast<int32>(Weight);
++				}
++				if (WeightSum != 255)
++				{
++					OutDetail = FString::Printf(TEXT("bad_weight_sum record=%u sum=%d"), R, WeightSum);
++					return false;
++				}
++			}
++			for (uint32 R = 0; R < FileNumRecords; ++R)
++			{
++				const uint8* P = H + WeightOverrideHeaderBytes + static_cast<int32>(R) * WeightOverrideRecordBytes;
++				FBoVertex& V = Verts[static_cast<int32>(ReadU32LE(P))];
++				for (int32 K = 0; K < 4; ++K)
++				{
++					V.J[K] = P[4 + K];
++					V.W[K] = P[8 + K];
++				}
++			}
++			OutDetail = FString::Printf(TEXT("records=%u path=%s"), FileNumRecords, *Path);
++			return true;
++		}
+ 
+ 		inline bool DecodeBase64(const char* In, TArray<uint8>& Out)
+ 		{
+@@ -561,6 +679,24 @@
+ 						MissingSlots.Num(), MaxMissingJointSlots);
+ 					return false;
+ 				}
++				// 可选专属权重覆写：只替换部分顶点关节槽/权重字节（数据文件见 Stage/BoGarmentFit）。
++				{
++					bool bWeightOverrideFile = false;
++					FString WeightOverrideDetail;
++					const bool bWeightOverrideApplied = TryApplyWeightOverride(Verts, N, ThreeBodyWardrobeData::NumJointSlots, bWeightOverrideFile, WeightOverrideDetail);
++					if (bWeightOverrideApplied)
++					{
++						UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyWardrobe: WEIGHT_OVERRIDE applied %s"), *WeightOverrideDetail);
++					}
++					else if (bWeightOverrideFile)
++					{
++						UE_LOG(LogThreeBody, Warning, TEXT("ThreeBodyWardrobe: WEIGHT_OVERRIDE rejected %s; keeping embedded baseline weights"), *WeightOverrideDetail);
++					}
++					else
++					{
++						UE_LOG(LogThreeBody, Log, TEXT("ThreeBodyWardrobe: WEIGHT_OVERRIDE %s; keeping embedded baseline weights"), *WeightOverrideDetail);
++					}
++				}
+ 				for (int32 I = 0; I < N; ++I)
+ 				{
+ 					for (int32 K = 0; K < 4; ++K)

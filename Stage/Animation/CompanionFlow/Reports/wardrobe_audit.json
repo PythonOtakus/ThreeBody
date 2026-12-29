@@ -1,0 +1,528 @@
+{
+  "tool": "CompanionFlow/audit_wardrobe.py",
+  "dataFile": {
+    "path": "E:\\Projects\\ThreeBody\\Source\\ThreeBody\\ThreeBodyBoWardrobeData.inl",
+    "sha256": "96c943f0dd200f2d18e8ade56ea8843f3138f6e997f235acd2a821b1dd17b553",
+    "bytes": 912423
+  },
+  "counts": {
+    "verts": 17986,
+    "tris": 31695,
+    "jointSlots": 77,
+    "weightSumBad": 0,
+    "slotOob": 0,
+    "idxOob": 0
+  },
+  "analysis": {
+    "tile_stats": [
+      {
+        "tile": 0,
+        "name": "Robe",
+        "verts": 3286,
+        "bbox_cm": {
+          "x": [
+            -54.97,
+            54.06
+          ],
+          "y": [
+            -29.92,
+            31.29
+          ],
+          "z": [
+            10.96,
+            159.0
+          ]
+        },
+        "top_weights_pct": [
+          [
+            "pelvis",
+            20.22
+          ],
+          [
+            "spine_01",
+            11.27
+          ],
+          [
+            "spine_05",
+            9.97
+          ],
+          [
+            "thigh_l",
+            6.11
+          ],
+          [
+            "spine_03",
+            6.1
+          ],
+          [
+            "thigh_r",
+            6.06
+          ],
+          [
+            "lowerarm_l",
+            6.04
+          ],
+          [
+            "lowerarm_r",
+            6.04
+          ],
+          [
+            "upperarm_l",
+            6.02
+          ],
+          [
+            "upperarm_r",
+            6.02
+          ]
+        ]
+      },
+      {
+        "tile": 1,
+        "name": "Cloak",
+        "verts": 1892,
+        "bbox_cm": {
+          "x": [
+            -32.5,
+            31.55
+          ],
+          "y": [
+            -21.79,
+            19.11
+          ],
+          "z": [
+            90.16,
+            155.1
+          ]
+        },
+        "top_weights_pct": [
+          [
+            "spine_05",
+            38.17
+          ],
+          [
+            "spine_03",
+            16.02
+          ],
+          [
+            "spine_04",
+            15.46
+          ],
+          [
+            "spine_02",
+            7.57
+          ],
+          [
+            "neck_01",
+            6.1
+          ],
+          [
+            "clavicle_r",
+            5.11
+          ],
+          [
+            "clavicle_l",
+            5.08
+          ],
+          [
+            "spine_01",
+            4.86
+          ],
+          [
+            "upperarm_l",
+            0.83
+          ],
+          [
+            "upperarm_r",
+            0.8
+          ]
+        ]
+      },
+      {
+        "tile": 2,
+        "name": "Hide",
+        "verts": 1168,
+        "bbox_cm": {
+          "x": [
+            -36.11,
+            8.08
+          ],
+          "y": [
+            -23.83,
+            16.9
+          ],
+          "z": [
+            93.53,
+            148.53
+          ]
+        },
+        "top_weights_pct": [
+          [
+            "spine_05",
+            24.65
+          ],
+          [
+            "spine_03",
+            23.23
+          ],
+          [
+            "spine_04",
+            17.22
+          ],
+          [
+            "spine_02",
+            12.0
+          ],
+          [
+            "spine_01",
+            7.83
+          ],
+          [
+            "clavicle_r",
+            7.35
+          ],
+          [
+            "upperarm_r",
+            6.01
+          ],
+          [
+            "clavicle_l",
+            1.4
+          ],
+          [
+            "upperarm_l",
+            0.29
+          ]
+        ]
+      },
+      {
+        "tile": 3,
+        "name": "Leather",
+        "verts": 3504,
+        "bbox_cm": {
+          "x": [
+            -34.79,
+            29.46
+          ],
+          "y": [
+            -22.45,
+            28.85
+          ],
+          "z": [
+            0.6,
+            147.4
+          ]
+        },
+        "top_weights_pct": [
+          [
+            "pelvis",
+            23.92
+          ],
+          [
+            "spine_01",
+            12.55
+          ],
+          [
+            "foot_l",
+            8.66
+          ],
+          [
+            "foot_r",
+            8.61
+          ],
+          [
+            "calf_twist_01_r",
+            7.39
+          ],
+          [
+            "calf_twist_01_l",
+            7.38
+          ],
+          [
+            "ankle_fwd_l",
+            1.96
+          ],
+          [
+            "ankle_fwd_r",
+            1.96
+          ],
+          [
+            "ball_r",
+            1.89
+          ],
+          [
+            "ball_l",
+            1.84
+          ]
+        ]
+      },
+      {
+        "tile": 4,
+        "name": "Wrap",
+        "verts": 2461,
+        "bbox_cm": {
+          "x": [
+            -51.35,
+            51.45
+          ],
+          "y": [
+            -9.44,
+            25.23
+          ],
+          "z": [
+            13.47,
+            145.09
+          ]
+        },
+        "top_weights_pct": [
+          [
+            "calf_twist_01_r",
+            12.63
+          ],
+          [
+            "calf_twist_01_l",
+            12.61
+          ],
+          [
+            "calf_knee_l",
+            10.99
+          ],
+          [
+            "calf_knee_r",
+            10.98
+          ],
+          [
+            "lowerarm_twist_01_l",
+            6.99
+          ],
+          [
+            "lowerarm_twist_01_r",
+            6.56
+          ],
+          [
+            "calf_twistCor_02_l",
+            6.26
+          ],
+          [
+            "calf_twistCor_02_r",
+            6.25
+          ],
+          [
+            "lowerarm_twist_02_l",
+            3.08
+          ],
+          [
+            "lowerarm_twist_02_r",
+            3.02
+          ]
+        ]
+      },
+      {
+        "tile": 5,
+        "name": "Sash",
+        "verts": 1584,
+        "bbox_cm": {
+          "x": [
+            -23.47,
+            23.77
+          ],
+          "y": [
+            -14.77,
+            30.45
+          ],
+          "z": [
+            59.0,
+            111.37
+          ]
+        },
+        "top_weights_pct": [
+          [
+            "pelvis",
+            62.72
+          ],
+          [
+            "spine_01",
+            36.57
+          ],
+          [
+            "thigh_l",
+            0.6
+          ],
+          [
+            "calf_l",
+            0.12
+          ]
+        ]
+      },
+      {
+        "tile": 6,
+        "name": "Bronze",
+        "verts": 3298,
+        "bbox_cm": {
+          "x": [
+            -36.83,
+            27.85
+          ],
+          "y": [
+            -19.59,
+            30.35
+          ],
+          "z": [
+            10.7,
+            146.82
+          ]
+        },
+        "top_weights_pct": [
+          [
+            "pelvis",
+            50.71
+          ],
+          [
+            "spine_01",
+            23.94
+          ],
+          [
+            "spine_05",
+            9.64
+          ],
+          [
+            "spine_04",
+            3.56
+          ],
+          [
+            "clavicle_l",
+            3.51
+          ],
+          [
+            "upperarm_l",
+            1.75
+          ],
+          [
+            "foot_l",
+            1.46
+          ],
+          [
+            "foot_r",
+            1.46
+          ],
+          [
+            "clavicle_r",
+            1.14
+          ],
+          [
+            "spine_03",
+            1.08
+          ]
+        ]
+      },
+      {
+        "tile": 7,
+        "name": "Dark",
+        "verts": 793,
+        "bbox_cm": {
+          "x": [
+            -36.44,
+            18.67
+          ],
+          "y": [
+            -4.85,
+            29.52
+          ],
+          "z": [
+            69.81,
+            118.98
+          ]
+        },
+        "top_weights_pct": [
+          [
+            "pelvis",
+            69.44
+          ],
+          [
+            "spine_01",
+            30.56
+          ]
+        ]
+      }
+    ],
+    "robe_hem_weights": {
+      "z_lt_100cm": {
+        "verts": 1245,
+        "mean_leg_weight": 0.3273,
+        "max_leg_weight": 0.6824,
+        "verts_with_leg_weight": 1078,
+        "pelvis_pct": 47.08,
+        "thigh_l_pct": 16.12,
+        "thigh_r_pct": 15.98,
+        "calf_foot_pct": 0.621
+      },
+      "z_lt_80cm": {
+        "verts": 850,
+        "mean_leg_weight": 0.458,
+        "max_leg_weight": 0.6824,
+        "verts_with_leg_weight": 850,
+        "pelvis_pct": 40.64,
+        "thigh_l_pct": 22.78,
+        "thigh_r_pct": 22.65,
+        "calf_foot_pct": 0.377
+      },
+      "z_lt_60cm": {
+        "verts": 560,
+        "mean_leg_weight": 0.5649,
+        "max_leg_weight": 0.6824,
+        "verts_with_leg_weight": 560,
+        "pelvis_pct": 32.64,
+        "thigh_l_pct": 27.75,
+        "thigh_r_pct": 28.75,
+        "calf_foot_pct": 0.0
+      },
+      "z_lt_40cm": {
+        "verts": 412,
+        "mean_leg_weight": 0.6135,
+        "max_leg_weight": 0.6824,
+        "verts_with_leg_weight": 412,
+        "pelvis_pct": 28.99,
+        "thigh_l_pct": 29.78,
+        "thigh_r_pct": 31.57,
+        "calf_foot_pct": 0.0
+      },
+      "z_lt_30cm": {
+        "verts": 275,
+        "mean_leg_weight": 0.6477,
+        "max_leg_weight": 0.6824,
+        "verts_with_leg_weight": 275,
+        "pelvis_pct": 26.44,
+        "thigh_l_pct": 30.57,
+        "thigh_r_pct": 34.2,
+        "calf_foot_pct": 0.0
+      },
+      "z_lt_20cm": {
+        "verts": 92,
+        "mean_leg_weight": 0.6792,
+        "max_leg_weight": 0.6824,
+        "verts_with_leg_weight": 92,
+        "pelvis_pct": 24.13,
+        "thigh_l_pct": 24.66,
+        "thigh_r_pct": 43.26,
+        "calf_foot_pct": 0.0
+      }
+    },
+    "robe_below_60_dominant_joint": {
+      "thigh_r": 242,
+      "thigh_l": 228,
+      "pelvis": 90
+    },
+    "notes": "LBS uses up to 4 influences per vertex on 77 official skeleton joint slots; no cloth/Chaos simulation and no per-frame collision; secondary 'sway' is absolute-time sinusoid in UpdateCloth."
+  },
+  "wardrobePatch": {
+    "candidate_sha256": "ff9c34b4c82a410981d1d426cd942b2117dfc107da9434f92c628f7ece815558",
+    "candidate_bytes": 41239,
+    "diff_added_lines": 51,
+    "diff_removed_lines": 2,
+    "keeps_bo_fit_matrix_order": true,
+    "registers_bone_finalized_delegate": true,
+    "unregisters_delegate": true,
+    "delegate_refreshes_cloth": true,
+    "ticker_skips_when_delegate_active": true,
+    "no_geometry_or_weight_edits": true
+  }
+}

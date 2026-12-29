@@ -1,0 +1,903 @@
+{
+  "generated_at": "2026-12-22 18:48:34",
+  "stage": "E:\\Projects\\ThreeBody\\Stage\\WenwangCast",
+  "offline_only": true,
+  "ue_started": false,
+  "ue_code_compiled": false,
+  "pie_run": false,
+  "network_used": false,
+  "git_writes_or_commits": false,
+  "note": "Offline checks use real local bytes/pixels/scan data and sandbox guard mocks. C++ was NOT compiled in UE; resident UE compile/PIE validation remains required.",
+  "total": 118,
+  "passed": 118,
+  "failed": 0,
+  "ok": true,
+  "failed_checks": [],
+  "checks": [
+    {
+      "group": "baseline",
+      "name": "live_cpp_hash_equals_baseline",
+      "ok": true,
+      "detail": {
+        "live_sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887",
+        "baseline_sha256": "c993cd7bdef39ed913c626362bf62fc51ed964218d4d6d3495767f5ae9eb4887"
+      }
+    },
+    {
+      "group": "patch",
+      "name": "patch_exists",
+      "ok": true,
+      "detail": {
+        "bytes": 71733,
+        "sha256": "deea4fa8dd4bf0e53cca29530185da742d966f79429c454fae7f144f3ec8f2d5"
+      }
+    },
+    {
+      "group": "patch",
+      "name": "patch_matches_current_overlay",
+      "ok": true,
+      "detail": "PATCH_CURRENT"
+    },
+    {
+      "group": "patch",
+      "name": "git_apply_check_passes_readonly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "patch",
+      "name": "patch_touches_only_three_expected_source_paths",
+      "ok": true,
+      "detail": [
+        [
+          "Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+          "Source/ThreeBody/ThreeBodyWorldDirector.cpp"
+        ],
+        [
+          "Source/ThreeBody/ThreeBodyWenwang.inl",
+          "Source/ThreeBody/ThreeBodyWenwang.inl"
+        ],
+        [
+          "Source/ThreeBody/ThreeBodyWenwangWardrobe.inl",
+          "Source/ThreeBody/ThreeBodyWenwangWardrobe.inl"
+        ]
+      ]
+    },
+    {
+      "group": "patch",
+      "name": "patch_headers_have_no_stage_paths_or_backslashes",
+      "ok": true,
+      "detail": [
+        "diff --git a/Source/ThreeBody/ThreeBodyWorldDirector.cpp b/Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+        "--- a/Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+        "+++ b/Source/ThreeBody/ThreeBodyWorldDirector.cpp",
+        "diff --git a/Source/ThreeBody/ThreeBodyWenwang.inl b/Source/ThreeBody/ThreeBodyWenwang.inl",
+        "--- /dev/null",
+        "+++ b/Source/ThreeBody/ThreeBodyWenwang.inl",
+        "diff --git a/Source/ThreeBody/ThreeBodyWenwangWardrobe.inl b/Source/ThreeBody/ThreeBodyWenwangWardrobe.inl",
+        "--- /dev/null",
+        "+++ b/Source/ThreeBody/ThreeBodyWenwangWardrobe.inl"
+      ]
+    },
+    {
+      "group": "patch",
+      "name": "existing_cpp_minimal_diff",
+      "ok": true,
+      "detail": "15\t1\t\"E:\\\\Projects\\\\ThreeBody\\\\Stage\\\\WenwangCast\\\\Baseline\\\\Source\\\\ThreeBody\\\\ThreeBodyWorldDirector.cpp\" => \"E:\\\\Projects\\\\ThreeBody\\\\Stage\\\\WenwangCast\\\\Overlay\\\\Source\\\\ThreeBody\\\\ThreeBodyWorldDirector.cpp\""
+    },
+    {
+      "group": "patch",
+      "name": "overlay_include_order_after_follower",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "patch",
+      "name": "overlay_contains:ThreeBodyWenwang::ResetWenwang(this);",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "patch",
+      "name": "overlay_contains:ThreeBodyWenwang::BuildRealWenwang(this, Root,",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "patch",
+      "name": "overlay_contains:if (!bBuiltRealWenwang && !bBuiltRealFollower)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "patch",
+      "name": "overlay_contains:ThreeBodyWenwang::UpdateWenwang(this, Time, De",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "patch",
+      "name": "overlay_contains:legacy_geometry_wenwang=on (softlock guard onl",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "patch",
+      "name": "new_file_absent_from_live_source:ThreeBodyWenwang.inl",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "patch",
+      "name": "overlay_file_exists:ThreeBodyWenwang.inl",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "patch",
+      "name": "new_file_absent_from_live_source:ThreeBodyWenwangWardrobe.inl",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "patch",
+      "name": "overlay_file_exists:ThreeBodyWenwangWardrobe.inl",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "balanced:ThreeBodyWenwang.inl",
+      "ok": true,
+      "detail": {
+        "{": 0,
+        "(": 0,
+        "[": 0
+      }
+    },
+    {
+      "group": "cpp",
+      "name": "no_nul:ThreeBodyWenwang.inl",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "balanced:ThreeBodyWenwangWardrobe.inl",
+      "ok": true,
+      "detail": {
+        "{": 0,
+        "(": 0,
+        "[": 0
+      }
+    },
+    {
+      "group": "cpp",
+      "name": "no_nul:ThreeBodyWenwangWardrobe.inl",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "balanced:ThreeBodyWorldDirector.cpp",
+      "ok": true,
+      "detail": {
+        "{": 0,
+        "(": 0,
+        "[": 0
+      }
+    },
+    {
+      "group": "cpp",
+      "name": "no_nul:ThreeBodyWorldDirector.cpp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "no_reflection_macros_in_new_inl",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "cpp",
+      "name": "no_placeholder_tokens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_includes_wardrobe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_state_uses_weak_objects",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_has_world_cleanup",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_bo_asset_guard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_atomic_failure_cleanup",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_uses_only_legacy_box_sections",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_calls_follower_animation_helpers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_expression_default_cvar_zero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_wardrobe_namespace_isolated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_wardrobe_material_path",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "wardrobe_does_not_reinclude_unprotected_data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "wardrobe_no_bo_attach_symbols",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "group": "cpp",
+      "name": "wardrobe_keeps_proven_ticker_cleanup",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "cpp",
+      "name": "runtime_no_direct_cloud_or_fab_tokens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "selection",
+      "name": "unarmed_by_default",
+      "ok": true,
+      "detail": {
+        "preset": "",
+        "operator_confirmed": false
+      }
+    },
+    {
+      "group": "selection",
+      "name": "cloud_binding_not_authorized",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "selection",
+      "name": "preset_registry_exactly_walter_aoi",
+      "ok": true,
+      "detail": [
+        "aoi",
+        "walter"
+      ]
+    },
+    {
+      "group": "engine_presets",
+      "name": "preset_file_bytes_sha_match:walter",
+      "ok": true,
+      "detail": {
+        "path": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Presets\\Walter.uasset",
+        "bytes": 9999940
+      }
+    },
+    {
+      "group": "engine_presets",
+      "name": "expected_grooms_in_preset:walter",
+      "ok": true,
+      "detail": [
+        "WI_Hair_S_BobLayered",
+        "WI_Goatee_L_Wavy",
+        "WI_Goatee_S_SoulpatchStrip",
+        "WI_Mustache_L_Wavy"
+      ]
+    },
+    {
+      "group": "engine_presets",
+      "name": "preset_file_bytes_sha_match:aoi",
+      "ok": true,
+      "detail": {
+        "path": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Presets\\Aoi.uasset",
+        "bytes": 9301192
+      }
+    },
+    {
+      "group": "engine_presets",
+      "name": "expected_grooms_in_preset:aoi",
+      "ok": true,
+      "detail": [
+        "WI_Hair_S_UpdoBuns",
+        "WI_Beard_L_Full",
+        "WI_Mustache_L_Full"
+      ]
+    },
+    {
+      "group": "engine_presets",
+      "name": "local_preset_count_is_29",
+      "ok": true,
+      "detail": 29
+    },
+    {
+      "group": "engine_presets",
+      "name": "bo_preset_exists_but_not_selected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "engine_assets",
+      "name": "groom_binding_exists:WI_Goatee_L_Wavy",
+      "ok": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Grooms\\Bindings\\Beards\\WI_Goatee_L_Wavy.uasset"
+    },
+    {
+      "group": "engine_assets",
+      "name": "groom_binding_exists:WI_Mustache_L_Wavy",
+      "ok": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Grooms\\Bindings\\Mustaches\\WI_Mustache_L_Wavy.uasset"
+    },
+    {
+      "group": "engine_assets",
+      "name": "groom_binding_exists:WI_Hair_S_BobLayered",
+      "ok": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Grooms\\Bindings\\Hair\\WI_Hair_S_BobLayered.uasset"
+    },
+    {
+      "group": "engine_assets",
+      "name": "groom_binding_exists:WI_Beard_L_Full",
+      "ok": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Grooms\\Bindings\\Beards\\WI_Beard_L_Full.uasset"
+    },
+    {
+      "group": "engine_assets",
+      "name": "groom_binding_exists:WI_Mustache_L_Full",
+      "ok": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Grooms\\Bindings\\Mustaches\\WI_Mustache_L_Full.uasset"
+    },
+    {
+      "group": "engine_assets",
+      "name": "groom_binding_exists:WI_Hair_S_UpdoBuns",
+      "ok": true,
+      "detail": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Grooms\\Bindings\\Hair\\WI_Hair_S_UpdoBuns.uasset"
+    },
+    {
+      "group": "engine_animations",
+      "name": "exactly_9_ue_asset_paths_in_runtime_validated",
+      "ok": true,
+      "detail": 9
+    },
+    {
+      "group": "engine_animations",
+      "name": "runtime_asset_valid:mhc_mh002_fmn_f_facialloop_angry_m_s001",
+      "ok": true,
+      "detail": {
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\TemplateAnimations\\Expression_Loops\\AngerB\\mhc_mh002_fmn_f_facialloop_angry_m_s001.uasset",
+        "bytes": 6982442
+      }
+    },
+    {
+      "group": "engine_animations",
+      "name": "runtime_asset_valid:mhc_mh002_fmn_f_facialloop_fear_m_s001",
+      "ok": true,
+      "detail": {
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\TemplateAnimations\\Expression_Loops\\FearB\\mhc_mh002_fmn_f_facialloop_fear_m_s001.uasset",
+        "bytes": 6907038
+      }
+    },
+    {
+      "group": "engine_animations",
+      "name": "runtime_asset_valid:ue_mh002_fmn_f_facialloop_happy_m_s001",
+      "ok": true,
+      "detail": {
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\TemplateAnimations\\Expression_Loops\\HappyB\\ue_mh002_fmn_f_facialloop_happy_m_s001.uasset",
+        "bytes": 6191427
+      }
+    },
+    {
+      "group": "engine_animations",
+      "name": "runtime_asset_valid:mhc_mh002_fmn_f_facialloop_sad_m_s001",
+      "ok": true,
+      "detail": {
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\TemplateAnimations\\Expression_Loops\\SadB\\mhc_mh002_fmn_f_facialloop_sad_m_s001.uasset",
+        "bytes": 7061068
+      }
+    },
+    {
+      "group": "engine_animations",
+      "name": "runtime_asset_valid:mhc_mh002_fmn_f_facialloop_surprise_m_s001",
+      "ok": true,
+      "detail": {
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\TemplateAnimations\\Expression_Loops\\SurpriseB\\mhc_mh002_fmn_f_facialloop_surprise_m_s001.uasset",
+        "bytes": 8300859
+      }
+    },
+    {
+      "group": "engine_animations",
+      "name": "runtime_asset_valid:mhc_mh001_fmn_b_idle",
+      "ok": true,
+      "detail": {
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\TemplateAnimations\\Technical_Loops\\Idle\\mhc_mh001_fmn_b_idle.uasset",
+        "bytes": 8883205
+      }
+    },
+    {
+      "group": "engine_animations",
+      "name": "runtime_asset_valid:AS_MH_Neutral_Run_Loop_F",
+      "ok": true,
+      "detail": {
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Run_Loop_F.uasset",
+        "bytes": 703806
+      }
+    },
+    {
+      "group": "engine_animations",
+      "name": "runtime_asset_valid:AS_MH_Neutral_Stand_Idle_Loop",
+      "ok": true,
+      "detail": {
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Stand_Idle_Loop.uasset",
+        "bytes": 1285527
+      }
+    },
+    {
+      "group": "engine_animations",
+      "name": "runtime_asset_valid:AS_MH_Neutral_Walk_Loop_F",
+      "ok": true,
+      "detail": {
+        "file": "E:\\DevTools\\UE_5.9\\Engine\\Plugins\\MetaHuman\\MetaHumanCharacter\\Content\\Optional\\Animation\\UEFNAnimPreset\\Locomotion\\AS_MH_Neutral_Walk_Loop_F.uasset",
+        "bytes": 824259
+      }
+    },
+    {
+      "group": "evidence",
+      "name": "preset_evidence_image:all_presets_headshots.jpg",
+      "ok": true,
+      "detail": 212494
+    },
+    {
+      "group": "evidence",
+      "name": "preset_evidence_image:all_presets_face_BC_sheet.jpg",
+      "ok": true,
+      "detail": 228812
+    },
+    {
+      "group": "evidence",
+      "name": "preset_evidence_image:candidates_full.jpg",
+      "ok": true,
+      "detail": 115656
+    },
+    {
+      "group": "evidence",
+      "name": "preset_evidence_image:shortlist_walter_aoi_sookja.jpg",
+      "ok": true,
+      "detail": 187575
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "atlas_dims_2048x2048",
+      "ok": true,
+      "detail": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "normal_byte_identical_to_bo_source",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "robe_is_earth_brown_darker",
+      "ok": true,
+      "detail": {
+        "src_mean_rgb": [
+          127.2,
+          112.7,
+          92.5
+        ],
+        "out_mean_rgb": [
+          109.5,
+          90.8,
+          71.9
+        ]
+      }
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "cloth_roughness_increased:Robe",
+      "ok": true,
+      "detail": {
+        "src_G_mean": 183.17,
+        "out_G_mean": 198.17
+      }
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "cloak_purple_removed_to_umber",
+      "ok": true,
+      "detail": {
+        "src_mean_rgb": [
+          91.7,
+          81.1,
+          100.6
+        ],
+        "out_mean_rgb": [
+          82.5,
+          64.5,
+          49.3
+        ]
+      }
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "cloth_roughness_increased:Cloak",
+      "ok": true,
+      "detail": {
+        "src_G_mean": 187.6,
+        "out_G_mean": 207.6
+      }
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "kept_tile_byte_identical:Leather",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "wraps_dirtier_darker_warm",
+      "ok": true,
+      "detail": {
+        "src_mean_rgb": [
+          148.9,
+          132.8,
+          109.3
+        ],
+        "out_mean_rgb": [
+          112.5,
+          97.5,
+          78.9
+        ]
+      }
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "cloth_roughness_increased:Wraps",
+      "ok": true,
+      "detail": {
+        "src_G_mean": 196.92,
+        "out_G_mean": 206.92
+      }
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "sash_shifted_from_rust_to_umber",
+      "ok": true,
+      "detail": {
+        "src_mean_rgb": [
+          132.3,
+          81.8,
+          60.7
+        ],
+        "out_mean_rgb": [
+          102.0,
+          73.6,
+          53.0
+        ]
+      }
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "cloth_roughness_increased:Sash",
+      "ok": true,
+      "detail": {
+        "src_G_mean": 178.64,
+        "out_G_mean": 193.64
+      }
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "kept_tile_byte_identical:Bronze",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "hardware_orm_roughness_unchanged:Bronze",
+      "ok": true,
+      "detail": {
+        "src_G_mean": 114.19,
+        "out_G_mean": 114.19
+      }
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "kept_tile_byte_identical:Dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "hardware_orm_roughness_unchanged:Dark",
+      "ok": true,
+      "detail": {
+        "src_G_mean": 182.81,
+        "out_G_mean": 182.81
+      }
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "bronze_metal_channel_unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "report_hash_matches:T_WenwangWardrobe_BC.png",
+      "ok": true,
+      "detail": "2ad4d2c8f47ef7dd666e70dcbfb873db5d3a7b63a28683688e5a6cb9afa87f5d"
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "report_hash_matches:T_WenwangWardrobe_N.png",
+      "ok": true,
+      "detail": "6b4e6742cb7fa7f66749cf15c6c16a4d39a55d857bc0b58e96076ebb19049789"
+    },
+    {
+      "group": "wardrobe_tex",
+      "name": "report_hash_matches:T_WenwangWardrobe_ORM.png",
+      "ok": true,
+      "detail": "2aae2d5c718ace3bd00edaa9348632e1459b33eb2cf78d52199e2c15b7434a4a"
+    },
+    {
+      "group": "tools",
+      "name": "python_ast_parse:generate_wenwang_wardrobe_textures.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "python_ast_parse:make_runtime_patch.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "python_ast_parse:ue/build_optimized_low.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "python_ast_parse:ue/duplicate_preset_local.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "python_ast_parse:ue/import_wenwang_wardrobe_ue.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "python_ast_parse:ue/import_wenwang_wardrobe_via_mcp.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "python_ast_parse:ue/preflight_wenwang.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "python_ast_parse:ue/verify_wenwang_asset.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "python_ast_parse:verify_offline.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "ue_tool_no_cloud_or_network:build_optimized_low.py",
+      "ok": true,
+      "detail": {
+        "tokens": [],
+        "calls": []
+      }
+    },
+    {
+      "group": "tools",
+      "name": "ue_tool_no_cloud_or_network:duplicate_preset_local.py",
+      "ok": true,
+      "detail": {
+        "tokens": [],
+        "calls": []
+      }
+    },
+    {
+      "group": "tools",
+      "name": "ue_tool_no_cloud_or_network:import_wenwang_wardrobe_ue.py",
+      "ok": true,
+      "detail": {
+        "tokens": [],
+        "calls": []
+      }
+    },
+    {
+      "group": "tools",
+      "name": "ue_tool_no_cloud_or_network:import_wenwang_wardrobe_via_mcp.py",
+      "ok": true,
+      "detail": {
+        "tokens": [],
+        "calls": []
+      }
+    },
+    {
+      "group": "tools",
+      "name": "ue_tool_no_cloud_or_network:preflight_wenwang.py",
+      "ok": true,
+      "detail": {
+        "tokens": [],
+        "calls": []
+      }
+    },
+    {
+      "group": "tools",
+      "name": "ue_tool_no_cloud_or_network:verify_wenwang_asset.py",
+      "ok": true,
+      "detail": {
+        "tokens": [],
+        "calls": []
+      }
+    },
+    {
+      "group": "tools",
+      "name": "wardrobe_import_target_isolated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "wardrobe_import_preserves_proven_graph_builder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "wardrobe_import_wrapper_uses_threebody_uproject",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "preflight_is_read_only_no_build_call",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "duplicate_requires_operator_confirmed_and_walter_aoi",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "build_requires_rigged_textured_candidate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "build_uses_independent_output_names",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "verify_is_read_only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "sandbox_guard_script_runs_without_exception:preflight_wenwang.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "sandbox_guard_script_runs_without_exception:duplicate_preset_local.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "sandbox_guard_script_runs_without_exception:build_optimized_low.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "sandbox_guard_script_runs_without_exception:verify_wenwang_asset.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "tools",
+      "name": "sandbox_preflight_unarmed_ready_flags_false",
+      "ok": true,
+      "detail": {
+        "success": true,
+        "ready_dup": false,
+        "ready_build": false,
+        "next": "user_must_choose_preset_and_operator_must_arm_Selection/build_choice.json_then_run_duplicate_preset_local"
+      }
+    },
+    {
+      "group": "tools",
+      "name": "sandbox_duplicate_refuses_unarmed",
+      "ok": true,
+      "detail": "Traceback (most recent call last):\n  File \"E:\\Projects\\ThreeBody\\Stage\\WenwangCast\\Tools\\ue\\duplicate_preset_local.py\", line 39, in main\n    raise RuntimeError("
+    },
+    {
+      "group": "tools",
+      "name": "sandbox_build_refuses_without_candidate",
+      "ok": true,
+      "detail": "Traceback (most recent call last):\n  File \"E:\\Projects\\ThreeBody\\Stage\\WenwangCast\\Tools\\ue\\build_optimized_low.py\", line 56, in main\n    raise RuntimeError(\"ca"
+    },
+    {
+      "group": "tools",
+      "name": "sandbox_verify_refuses_without_built_assets",
+      "ok": true,
+      "detail": "Traceback (most recent call last):\n  File \"E:\\Projects\\ThreeBody\\Stage\\WenwangCast\\Tools\\ue\\verify_wenwang_asset.py\", line 50, in main\n    raise RuntimeError(\"b"
+    }
+  ]
+}

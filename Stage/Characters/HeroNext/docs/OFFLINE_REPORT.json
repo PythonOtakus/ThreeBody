@@ -1,0 +1,23 @@
+{
+  "mode": "stage",
+  "projectRoot": "E:\\Projects\\ThreeBody",
+  "candidateRoot": "E:\\Projects\\ThreeBody\\Stage\\HeroNext",
+  "passed": 252,
+  "failed": 0,
+  "failures": [],
+  "baselineSha256": {
+    "ThreeBodyHeroAppearance.cpp": "00f7ff4c17bf8b3290b90415a6da66c0988ac6d13542aa92b5a138f5395039dd",
+    "ThreeBodyCharacter.cpp": "d9a0a6463bff4dad45b16052d3f2dca96a310b13758e5d9524dfd0464a947f4d",
+    "ThreeBodyHeroAppearance.h": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c"
+  },
+  "candidateSha256": {
+    "ThreeBodyHeroAppearance.cpp": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122",
+    "ThreeBodyHeroGuardPass.inl": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+    "threebody-hero-next.json": "d8662c7d866ea4497e100e5bae3a959a210727b2cffdb04c8b85ddf0eb1d5d42"
+  },
+  "assetRefs": 22,
+  "assetSerializedBytes": 79720770,
+  "runtimeAsyncSubsetBytes": 63891848,
+  "tintRtBytes": 18350080,
+  "completedAt": "2026-12-22T05:29:52"
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三体 · 人物近照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0e12;color:#f3ebdf;font:15px/1.65 "Microsoft YaHei",sans-serif}
+main{width:min(92vw,1320px);margin:6vh auto 10vh}
+header,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1,strong{font:normal 30px SimSun,serif;letter-spacing:.12em}strong{font-size:20px}
+p{color:#abb1ba;margin:0 0 32px}a{color:#dfc597;text-decoration:none}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,308px),1fr));gap:28px 20px}
+img{width:100%;display:block;aspect-ratio:1;object-fit:cover;background:#191b1f}
+figure{margin:0}figcaption{padding:14px 0;border-bottom:1px solid #c398603f}
+a:hover,a:focus-visible{color:#fff;outline:1px solid #dfc597;outline-offset:3px}
+</style>
+<main><header><h1>三体 · 人物近照</h1><a href="演出回放.html">演出回放 ↗</a></header>
+<p>用游戏内的摄影模式拍摄。点击照片查看原尺寸，点击场景名进入对应章节的演出。部分人物位于镜头外。</p>
+<p>胡须贴合检查　<a href="media/pbr/head-final21-wen-side.jpg">周文王侧面</a>　<a href="media/pbr/head-final21-king-front.jpg">纣王正面</a>　<a href="media/pbr/head-final21-king-side.jpg">纣王侧面</a></p>
+<section></section></main>
+<script>
+const cast=[
+['0-hero','玩家','0.0','荒原初遇'],['1-wenwang','周文王','0.4','阴阳交汇之地'],['follower','追随者','0.0','荒原初遇'],
+['2-zhouwang','纣王','0.6','万年历'],['minister','殿中侍臣','0.7','浸泡之令'],['mozi','墨子','1.1','空心的宇宙'],
+['pontiff','教皇','2.2','教廷辩论'],['galileo','伽利略','2.2','教廷辩论'],['philosopher','亚里士多德','2.3','三颗太阳'],
+['3-scholar','冯·诺伊曼','3.0','三千万人'],['scientist','牛顿','3.0','三千万人'],['emperor','秦始皇','3.0','三千万人'],
+['violin','爱因斯坦','4.0','一曲莫扎特'],['delegate','秘书长','4.1','大撕裂'],['witness','送行人','5.0','四光年之外']]
+for(const [key,who,id,title] of cast){
+ const figure=document.createElement('figure'),src='media/pbr/head-final21-'+key+'.jpg'
+ figure.innerHTML='<a href="'+src+'"><img alt="'+who+'" src="'+src+'"></a><figcaption><strong>'+who+'</strong><a href="../index.html?replay='+id+'">'+title+' ↗</a></figcaption>'
+ document.querySelector('section').append(figure)
+}
+</script></html>

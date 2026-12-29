@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "stage": "OpeningArt",
+  "note": "Offline Blender headless plan: weld scan triangles, optional quadric decimation LOD, export source GLB. Original scan geometry only; no modeling.",
+  "weld_m": 0.0001,
+  "items": [
+    {
+      "id": "Crate",
+      "src": ".work/intermediate_glb/SM_OpeningArt_Crate.raw.glb",
+      "out": "SourceAssets/Meshes/SM_OpeningArt_Crate.glb",
+      "target_tris": 8000,
+      "sharp_angle_deg": 42.0
+    },
+    {
+      "id": "CrateLid",
+      "src": ".work/intermediate_glb/SM_OpeningArt_CrateLid.raw.glb",
+      "out": "SourceAssets/Meshes/SM_OpeningArt_CrateLid.glb",
+      "target_tris": 2600,
+      "sharp_angle_deg": 42.0
+    },
+    {
+      "id": "BranchA",
+      "src": ".work/intermediate_glb/SM_OpeningArt_BranchA.raw.glb",
+      "out": "SourceAssets/Meshes/SM_OpeningArt_BranchA.glb",
+      "target_tris": 3200,
+      "sharp_angle_deg": 70.0
+    },
+    {
+      "id": "BranchB",
+      "src": ".work/intermediate_glb/SM_OpeningArt_BranchB.raw.glb",
+      "out": "SourceAssets/Meshes/SM_OpeningArt_BranchB.glb",
+      "target_tris": 2400,
+      "sharp_angle_deg": 70.0
+    },
+    {
+      "id": "DeadTreeA",
+      "src": ".work/intermediate_glb/SM_OpeningArt_DeadTreeA.raw.glb",
+      "out": "SourceAssets/Meshes/SM_OpeningArt_DeadTreeA.glb",
+      "target_tris": null,
+      "sharp_angle_deg": 78.0
+    },
+    {
+      "id": "DeadTreeB",
+      "src": ".work/intermediate_glb/SM_OpeningArt_DeadTreeB.raw.glb",
+      "out": "SourceAssets/Meshes/SM_OpeningArt_DeadTreeB.glb",
+      "target_tris": null,
+      "sharp_angle_deg": 78.0
+    },
+    {
+      "id": "GrassA",
+      "src": ".work/intermediate_glb/SM_OpeningArt_GrassA.raw.glb",
+      "out": "SourceAssets/Meshes/SM_OpeningArt_GrassA.glb",
+      "target_tris": null,
+      "sharp_angle_deg": 180.0
+    },
+    {
+      "id": "GrassB",
+      "src": ".work/intermediate_glb/SM_OpeningArt_GrassB.raw.glb",
+      "out": "SourceAssets/Meshes/SM_OpeningArt_GrassB.glb",
+      "target_tris": null,
+      "sharp_angle_deg": 180.0
+    },
+    {
+      "id": "GrassC",
+      "src": ".work/intermediate_glb/SM_OpeningArt_GrassC.raw.glb",
+      "out": "SourceAssets/Meshes/SM_OpeningArt_GrassC.glb",
+      "target_tris": null,
+      "sharp_angle_deg": 180.0
+    },
+    {
+      "id": "GrassD",
+      "src": ".work/intermediate_glb/SM_OpeningArt_GrassD.raw.glb",
+      "out": "SourceAssets/Meshes/SM_OpeningArt_GrassD.glb",
+      "target_tris": null,
+      "sharp_angle_deg": 180.0
+    }
+  ]
+}

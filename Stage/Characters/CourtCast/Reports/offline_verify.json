@@ -1,0 +1,339 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-22T19:26:23",
+ "stage": "CourtCast",
+ "ue_executed": false,
+ "pie_executed": false,
+ "mcp_used": false,
+ "editor_touched": false,
+ "result": "PASS",
+ "passed": 65,
+ "total": 65,
+ "checks": [
+  {
+   "name": "protected_baseline_hashes_unchanged",
+   "ok": true,
+   "detail": "{'changed': [], 'missing': []}"
+  },
+  {
+   "name": "external_stage_changes_not_owned_by_this_task",
+   "ok": true,
+   "detail": "[{'path': 'Stage/MotionSourceReview/Data/bundles/MSR_M_Relaxed_Stand_Idle_Loop.json', 'baseline_sha256': '767ad6e36f28cccec91e7cd26468a6933a75312a7b2738bcac4492fb75d77831', 'current_sha256': 'eea06c741cf486acf77dd230e5ddd52a78878fc3df99f26174ce9089fb9a1ef0'}]"
+  },
+  {
+   "name": "pinned_base_reference_present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "protected_files_count",
+   "ok": true,
+   "detail": "27"
+  },
+  {
+   "name": "overlay_include_added",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay_reset_hook",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay_28_creation_point",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay_dry_warehouse_branch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay_tick_hook",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "king_untouched_in_overlay",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "king_style2_branch_untouched",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "guard_pass01_hooks_untouched",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "overlay_only_expected_files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cpp_patch_single_digit_hunks",
+   "ok": true,
+   "detail": "hunks=5"
+  },
+  {
+   "name": "no_reflection_UCLASS",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no_reflection_USTRUCT",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no_reflection_UPROPERTY",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no_reflection_UFUNCTION",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no_reflection_GENERATED_BODY",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "inl_balanced_delimiters",
+   "ok": true,
+   "detail": "{'{': [137, 137], '(': [802, 802], '[': [123, 123]}"
+  },
+  {
+   "name": "inl_namespace",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "inl_28_layout_constants",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "inl_rope_anim_path",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "inl_idle_fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "inl_no_cloth_sim",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "inl_leader_pose_nonthick",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pullers_no_groom_creation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pullers_no_morph_updates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "warehouse_grooms_max_two",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "world_cleanup_hook",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "weak_runtime_key",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no_static_uobject_globals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no_original_source_anim_loaded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no_guardpass01_modification_reference",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "station_play_rate_pendulum",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rope_alignment_helper",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "inl_includes_exist",
+   "ok": true,
+   "detail": "{'includes': 24, 'missing': []}"
+  },
+  {
+   "name": "ue59_api_signatures",
+   "ok": true,
+   "detail": "{'found': 19, 'total': 19, 'missing': []}"
+  },
+  {
+   "name": "ue59_world_cleanup_delegate_exists",
+   "ok": true,
+   "detail": "Public\\ActorDeferredScriptManager.h"
+  },
+  {
+   "name": "ue59_rendertarget_game_thread_exists",
+   "ok": true,
+   "detail": "Classes\\Engine\\TextureRenderTarget.h"
+  },
+  {
+   "name": "bundle_sha256_matches",
+   "ok": true,
+   "detail": "6772466e693fbf9a9523cd8bb2f65ad7580af0d9d57cb5d1094d0f6016d342db"
+  },
+  {
+   "name": "bundle_timing",
+   "ok": true,
+   "detail": "{'fps': [30, 1], 'source_length_sec': 4.0, 'source_frames': 120, 'source_keys': 121, 'trim': None, 'trim_start_frame': 0, 'trim_end_frame': 120, 'output_frames': 120, 'output_keys': 121, 'output_length_sec': 4.0}"
+  },
+  {
+   "name": "bundle_bone_count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bundle_track_lengths",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "bundle_finite_quat_unit_scale",
+   "ok": true,
+   "detail": "quat_norm_max_err=1.88e-07"
+  },
+  {
+   "name": "bundle_loop_seam",
+   "ok": true,
+   "detail": "{'pos_cm': 0.0, 'quat_component_max_diff': 0.0}"
+  },
+  {
+   "name": "bundle_feet_planted",
+   "ok": true,
+   "detail": "{'foot_l': 0.000183, 'foot_r': 0.003636}"
+  },
+  {
+   "name": "bundle_hand_rope_band_and_stroke",
+   "ok": true,
+   "detail": "{'hand_l_z_range': [99.95, 101.55], 'hand_r_z_range': [109.35, 110.95], 'hand_l_y_frame0_50': [41.0, 21.0], 'hand_r_y_frame0_50': [27.0, 7.0]}"
+  },
+  {
+   "name": "validation_ik_residuals",
+   "ok": true,
+   "detail": "{'wrist': {'l': 0.0, 'r': 0.005}, 'ankle': {'l': 0.001, 'r': 0.004}}"
+  },
+  {
+   "name": "validation_lean_range",
+   "ok": true,
+   "detail": "[-5.83, 18.17]"
+  },
+  {
+   "name": "fbx_asset_present",
+   "ok": true,
+   "detail": "bytes=1254476"
+  },
+  {
+   "name": "offline_kinematics_sheet_present",
+   "ok": true,
+   "detail": "bytes=44804"
+  },
+  {
+   "name": "bundle_pose_checks_present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "py_compile_build_ropepull_animation.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "py_compile_render_ropepull_kinematics.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "py_compile_ue_import_ropepull.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "py_compile_make_overlay_and_patches.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "py_compile_verify_offline.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "import_guarded_root",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "import_default_preflight",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "import_no_standalone_or_editor_launch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "import_target_paths_match_runtime",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "import_retarget_prefix_cc",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "import_removes_temp_source_after_verify",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "new_anim_uasset_import_pending_expected",
+   "ok": true,
+   "detail": "{'path': 'Content/Guard/CourtCast/Anims/CC_RopePull_Loop.uasset', 'exists': False}"
+  }
+ ]
+}

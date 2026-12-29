@@ -1,0 +1,1116 @@
+{
+  "axes": [
+    {
+      "name": "Direction",
+      "min": -180.0,
+      "max": 180.0,
+      "grid": 8,
+      "snap": true
+    },
+    {
+      "name": "Speed",
+      "min": 0.0,
+      "max": 900.0,
+      "grid": 9,
+      "snap": false
+    }
+  ],
+  "rate_scale_clamp": [
+    0.75,
+    1.35
+  ],
+  "samples": [
+    {
+      "row": "idle",
+      "direction": -180.0,
+      "speed": 0.0,
+      "role_requested": "idle",
+      "role_used": "idle",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "tier": "A",
+      "rate_scale": 1.0,
+      "natural_speed_cm_s": 0.0,
+      "natural_speed_source": "idle",
+      "rate_clamped": false,
+      "markers_planned": 0,
+      "marker_pattern_ok": false,
+      "is_marked_loop": false,
+      "slip": {
+        "direction_deg": -180.0,
+        "anchor_speed_cm_s": 0.0,
+        "rate_scale": 1.0,
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        },
+        "clip_direction_error_deg": 0.0
+      }
+    },
+    {
+      "row": "idle",
+      "direction": -135.0,
+      "speed": 0.0,
+      "role_requested": "idle",
+      "role_used": "idle",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "tier": "A",
+      "rate_scale": 1.0,
+      "natural_speed_cm_s": 0.0,
+      "natural_speed_source": "idle",
+      "rate_clamped": false,
+      "markers_planned": 0,
+      "marker_pattern_ok": false,
+      "is_marked_loop": false,
+      "slip": {
+        "direction_deg": -135.0,
+        "anchor_speed_cm_s": 0.0,
+        "rate_scale": 1.0,
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        },
+        "clip_direction_error_deg": 0.0
+      }
+    },
+    {
+      "row": "idle",
+      "direction": -90.0,
+      "speed": 0.0,
+      "role_requested": "idle",
+      "role_used": "idle",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "tier": "A",
+      "rate_scale": 1.0,
+      "natural_speed_cm_s": 0.0,
+      "natural_speed_source": "idle",
+      "rate_clamped": false,
+      "markers_planned": 0,
+      "marker_pattern_ok": false,
+      "is_marked_loop": false,
+      "slip": {
+        "direction_deg": -90.0,
+        "anchor_speed_cm_s": 0.0,
+        "rate_scale": 1.0,
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        },
+        "clip_direction_error_deg": 0.0
+      }
+    },
+    {
+      "row": "idle",
+      "direction": -45.0,
+      "speed": 0.0,
+      "role_requested": "idle",
+      "role_used": "idle",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "tier": "A",
+      "rate_scale": 1.0,
+      "natural_speed_cm_s": 0.0,
+      "natural_speed_source": "idle",
+      "rate_clamped": false,
+      "markers_planned": 0,
+      "marker_pattern_ok": false,
+      "is_marked_loop": false,
+      "slip": {
+        "direction_deg": -45.0,
+        "anchor_speed_cm_s": 0.0,
+        "rate_scale": 1.0,
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        },
+        "clip_direction_error_deg": 0.0
+      }
+    },
+    {
+      "row": "idle",
+      "direction": 0.0,
+      "speed": 0.0,
+      "role_requested": "idle",
+      "role_used": "idle",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "tier": "A",
+      "rate_scale": 1.0,
+      "natural_speed_cm_s": 0.0,
+      "natural_speed_source": "idle",
+      "rate_clamped": false,
+      "markers_planned": 0,
+      "marker_pattern_ok": false,
+      "is_marked_loop": false,
+      "slip": {
+        "direction_deg": 0.0,
+        "anchor_speed_cm_s": 0.0,
+        "rate_scale": 1.0,
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        },
+        "clip_direction_error_deg": 0.0
+      }
+    },
+    {
+      "row": "idle",
+      "direction": 45.0,
+      "speed": 0.0,
+      "role_requested": "idle",
+      "role_used": "idle",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "tier": "A",
+      "rate_scale": 1.0,
+      "natural_speed_cm_s": 0.0,
+      "natural_speed_source": "idle",
+      "rate_clamped": false,
+      "markers_planned": 0,
+      "marker_pattern_ok": false,
+      "is_marked_loop": false,
+      "slip": {
+        "direction_deg": 45.0,
+        "anchor_speed_cm_s": 0.0,
+        "rate_scale": 1.0,
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        },
+        "clip_direction_error_deg": 0.0
+      }
+    },
+    {
+      "row": "idle",
+      "direction": 90.0,
+      "speed": 0.0,
+      "role_requested": "idle",
+      "role_used": "idle",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "tier": "A",
+      "rate_scale": 1.0,
+      "natural_speed_cm_s": 0.0,
+      "natural_speed_source": "idle",
+      "rate_clamped": false,
+      "markers_planned": 0,
+      "marker_pattern_ok": false,
+      "is_marked_loop": false,
+      "slip": {
+        "direction_deg": 90.0,
+        "anchor_speed_cm_s": 0.0,
+        "rate_scale": 1.0,
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        },
+        "clip_direction_error_deg": 0.0
+      }
+    },
+    {
+      "row": "idle",
+      "direction": 135.0,
+      "speed": 0.0,
+      "role_requested": "idle",
+      "role_used": "idle",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "tier": "A",
+      "rate_scale": 1.0,
+      "natural_speed_cm_s": 0.0,
+      "natural_speed_source": "idle",
+      "rate_clamped": false,
+      "markers_planned": 0,
+      "marker_pattern_ok": false,
+      "is_marked_loop": false,
+      "slip": {
+        "direction_deg": 135.0,
+        "anchor_speed_cm_s": 0.0,
+        "rate_scale": 1.0,
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        },
+        "clip_direction_error_deg": 0.0
+      }
+    },
+    {
+      "row": "idle",
+      "direction": 180.0,
+      "speed": 0.0,
+      "role_requested": "idle",
+      "role_used": "idle",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_relaxed_idle_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "tier": "A",
+      "rate_scale": 1.0,
+      "natural_speed_cm_s": 0.0,
+      "natural_speed_source": "idle",
+      "rate_clamped": false,
+      "markers_planned": 0,
+      "marker_pattern_ok": false,
+      "is_marked_loop": false,
+      "slip": {
+        "direction_deg": 180.0,
+        "anchor_speed_cm_s": 0.0,
+        "rate_scale": 1.0,
+        "ankle": {
+          "n": 0
+        },
+        "ball": {
+          "n": 0
+        },
+        "clip_direction_error_deg": 0.0
+      }
+    },
+    {
+      "row": "walk",
+      "direction": -135.0,
+      "speed": 230.0,
+      "role_requested": "walk_bl",
+      "role_used": "walk_f",
+      "fallback_used": true,
+      "clip_id": "LookAtPOI_test_walk_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+      "tier": "A",
+      "rate_scale": 1.3494,
+      "natural_speed_cm_s": 170.45,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": false,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": -135.0,
+        "anchor_speed_cm_s": 230.0,
+        "rate_scale": 1.3494,
+        "ankle": {
+          "world_vx": 163.9,
+          "world_vy": -361.83,
+          "along_cm_s": 371.75,
+          "lateral_cm_s": -139.96,
+          "residual_cm_s": 397.22
+        },
+        "ball": {
+          "world_vx": 164.44,
+          "world_vy": -378.33,
+          "along_cm_s": 383.79,
+          "lateral_cm_s": -151.24,
+          "residual_cm_s": 412.52
+        },
+        "clip_dir_alignment": -0.7071,
+        "clip_direction_error_deg": 135.0,
+        "clip_root_speed_cm_s": 170.45,
+        "anchored_cadence_steps_per_min": 157.97,
+        "anchored_cycle_sec": 0.7596,
+        "anchored_stride_cm": 174.71
+      }
+    },
+    {
+      "row": "walk",
+      "direction": -45.0,
+      "speed": 230.0,
+      "role_requested": "walk_fl",
+      "role_used": "walk_f",
+      "fallback_used": true,
+      "clip_id": "LookAtPOI_test_walk_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+      "tier": "A",
+      "rate_scale": 1.3494,
+      "natural_speed_cm_s": 170.45,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": false,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": -45.0,
+        "anchor_speed_cm_s": 230.0,
+        "rate_scale": 1.3494,
+        "ankle": {
+          "world_vx": 163.9,
+          "world_vy": -36.56,
+          "along_cm_s": 90.04,
+          "lateral_cm_s": -141.75,
+          "residual_cm_s": 167.93
+        },
+        "ball": {
+          "world_vx": 164.44,
+          "world_vy": -53.06,
+          "along_cm_s": 78.76,
+          "lateral_cm_s": -153.79,
+          "residual_cm_s": 172.78
+        },
+        "clip_dir_alignment": 0.7071,
+        "clip_direction_error_deg": 45.0,
+        "clip_root_speed_cm_s": 170.45,
+        "anchored_cadence_steps_per_min": 157.97,
+        "anchored_cycle_sec": 0.7596,
+        "anchored_stride_cm": 174.71
+      }
+    },
+    {
+      "row": "walk",
+      "direction": 0.0,
+      "speed": 230.0,
+      "role_requested": "walk_f",
+      "role_used": "walk_f",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_walk_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+      "tier": "A",
+      "rate_scale": 1.3494,
+      "natural_speed_cm_s": 170.45,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": false,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": 0.0,
+        "anchor_speed_cm_s": 230.0,
+        "rate_scale": 1.3494,
+        "ankle": {
+          "world_vx": 1.27,
+          "world_vy": 30.8,
+          "along_cm_s": 30.8,
+          "lateral_cm_s": -1.27,
+          "residual_cm_s": 30.83
+        },
+        "ball": {
+          "world_vx": 1.8,
+          "world_vy": 14.31,
+          "along_cm_s": 14.31,
+          "lateral_cm_s": -1.8,
+          "residual_cm_s": 14.42
+        },
+        "clip_dir_alignment": 1.0,
+        "clip_direction_error_deg": 0.0,
+        "clip_root_speed_cm_s": 170.45,
+        "anchored_cadence_steps_per_min": 157.97,
+        "anchored_cycle_sec": 0.7596,
+        "anchored_stride_cm": 174.71
+      }
+    },
+    {
+      "row": "walk",
+      "direction": 45.0,
+      "speed": 230.0,
+      "role_requested": "walk_fr",
+      "role_used": "walk_f",
+      "fallback_used": true,
+      "clip_id": "LookAtPOI_test_walk_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+      "tier": "A",
+      "rate_scale": 1.3494,
+      "natural_speed_cm_s": 170.45,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": false,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": 45.0,
+        "anchor_speed_cm_s": 230.0,
+        "rate_scale": 1.3494,
+        "ankle": {
+          "world_vx": -161.37,
+          "world_vy": -36.56,
+          "along_cm_s": 88.25,
+          "lateral_cm_s": 139.96,
+          "residual_cm_s": 165.46
+        },
+        "ball": {
+          "world_vx": -160.83,
+          "world_vy": -53.06,
+          "along_cm_s": 76.21,
+          "lateral_cm_s": 151.24,
+          "residual_cm_s": 169.36
+        },
+        "clip_dir_alignment": 0.7071,
+        "clip_direction_error_deg": 45.0,
+        "clip_root_speed_cm_s": 170.45,
+        "anchored_cadence_steps_per_min": 157.97,
+        "anchored_cycle_sec": 0.7596,
+        "anchored_stride_cm": 174.71
+      }
+    },
+    {
+      "row": "walk",
+      "direction": 135.0,
+      "speed": 230.0,
+      "role_requested": "walk_br",
+      "role_used": "walk_f",
+      "fallback_used": true,
+      "clip_id": "LookAtPOI_test_walk_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+      "tier": "A",
+      "rate_scale": 1.3494,
+      "natural_speed_cm_s": 170.45,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": false,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": 135.0,
+        "anchor_speed_cm_s": 230.0,
+        "rate_scale": 1.3494,
+        "ankle": {
+          "world_vx": -161.37,
+          "world_vy": -361.83,
+          "along_cm_s": 369.96,
+          "lateral_cm_s": 141.75,
+          "residual_cm_s": 396.18
+        },
+        "ball": {
+          "world_vx": -160.83,
+          "world_vy": -378.33,
+          "along_cm_s": 381.24,
+          "lateral_cm_s": 153.79,
+          "residual_cm_s": 411.09
+        },
+        "clip_dir_alignment": -0.7071,
+        "clip_direction_error_deg": 135.0,
+        "clip_root_speed_cm_s": 170.45,
+        "anchored_cadence_steps_per_min": 157.97,
+        "anchored_cycle_sec": 0.7596,
+        "anchored_stride_cm": 174.71
+      }
+    },
+    {
+      "row": "run",
+      "direction": -135.0,
+      "speed": 435.0,
+      "role_requested": "run_bl",
+      "role_used": "run_f",
+      "fallback_used": true,
+      "clip_id": "LookAtPOI_test_sprint_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "tier": "A",
+      "rate_scale": 0.75,
+      "natural_speed_cm_s": 723.14,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": true,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": -135.0,
+        "anchor_speed_cm_s": 435.0,
+        "rate_scale": 0.75,
+        "ankle": {
+          "world_vx": 324.24,
+          "world_vy": -744.58,
+          "along_cm_s": 755.77,
+          "lateral_cm_s": -297.23,
+          "residual_cm_s": 812.11
+        },
+        "ball": {
+          "world_vx": 319.0,
+          "world_vy": -795.7,
+          "along_cm_s": 788.21,
+          "lateral_cm_s": -337.08,
+          "residual_cm_s": 857.26
+        },
+        "clip_dir_alignment": -0.7071,
+        "clip_direction_error_deg": 135.0,
+        "clip_root_speed_cm_s": 723.14,
+        "anchored_cadence_steps_per_min": 180.0,
+        "anchored_cycle_sec": 0.6667,
+        "anchored_stride_cm": 290.0
+      }
+    },
+    {
+      "row": "run",
+      "direction": -45.0,
+      "speed": 435.0,
+      "role_requested": "run_fl",
+      "role_used": "run_fl",
+      "fallback_used": false,
+      "clip_id": "M_Relaxed_Run_Loop_FL",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+      "tier": "A",
+      "rate_scale": 1.1229,
+      "natural_speed_cm_s": 387.39,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": false,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": -45.0,
+        "anchor_speed_cm_s": 435.0,
+        "rate_scale": 1.1229,
+        "ankle": {
+          "world_vx": 63.39,
+          "world_vy": 79.18,
+          "along_cm_s": 100.82,
+          "lateral_cm_s": 11.16,
+          "residual_cm_s": 101.43
+        },
+        "ball": {
+          "world_vx": 25.81,
+          "world_vy": 34.34,
+          "along_cm_s": 42.53,
+          "lateral_cm_s": 6.03,
+          "residual_cm_s": 42.96
+        },
+        "clip_dir_alignment": 1.0,
+        "clip_direction_error_deg": 0.0,
+        "clip_root_speed_cm_s": 387.39,
+        "anchored_cadence_steps_per_min": 185.86,
+        "anchored_cycle_sec": 0.6456,
+        "anchored_stride_cm": 280.86
+      }
+    },
+    {
+      "row": "run",
+      "direction": 0.0,
+      "speed": 435.0,
+      "role_requested": "run_f",
+      "role_used": "run_f",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_sprint_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "tier": "A",
+      "rate_scale": 0.75,
+      "natural_speed_cm_s": 723.14,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": true,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": 0.0,
+        "anchor_speed_cm_s": 435.0,
+        "rate_scale": 0.75,
+        "ankle": {
+          "world_vx": 16.64,
+          "world_vy": -1.99,
+          "along_cm_s": -1.99,
+          "lateral_cm_s": -16.64,
+          "residual_cm_s": 16.76
+        },
+        "ball": {
+          "world_vx": 11.41,
+          "world_vy": -53.11,
+          "along_cm_s": -53.11,
+          "lateral_cm_s": -11.41,
+          "residual_cm_s": 54.32
+        },
+        "clip_dir_alignment": 1.0,
+        "clip_direction_error_deg": 0.0,
+        "clip_root_speed_cm_s": 723.14,
+        "anchored_cadence_steps_per_min": 180.0,
+        "anchored_cycle_sec": 0.6667,
+        "anchored_stride_cm": 290.0
+      }
+    },
+    {
+      "row": "run",
+      "direction": 45.0,
+      "speed": 435.0,
+      "role_requested": "run_fr",
+      "role_used": "run_f",
+      "fallback_used": true,
+      "clip_id": "LookAtPOI_test_sprint_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "tier": "A",
+      "rate_scale": 0.75,
+      "natural_speed_cm_s": 723.14,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": true,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": 45.0,
+        "anchor_speed_cm_s": 435.0,
+        "rate_scale": 0.75,
+        "ankle": {
+          "world_vx": -290.95,
+          "world_vy": -129.39,
+          "along_cm_s": 114.23,
+          "lateral_cm_s": 297.23,
+          "residual_cm_s": 318.42
+        },
+        "ball": {
+          "world_vx": -296.18,
+          "world_vy": -180.52,
+          "along_cm_s": 81.79,
+          "lateral_cm_s": 337.08,
+          "residual_cm_s": 346.86
+        },
+        "clip_dir_alignment": 0.7071,
+        "clip_direction_error_deg": 45.0,
+        "clip_root_speed_cm_s": 723.14,
+        "anchored_cadence_steps_per_min": 180.0,
+        "anchored_cycle_sec": 0.6667,
+        "anchored_stride_cm": 290.0
+      }
+    },
+    {
+      "row": "run",
+      "direction": 135.0,
+      "speed": 435.0,
+      "role_requested": "run_br",
+      "role_used": "run_f",
+      "fallback_used": true,
+      "clip_id": "LookAtPOI_test_sprint_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "tier": "A",
+      "rate_scale": 0.75,
+      "natural_speed_cm_s": 723.14,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": true,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": 135.0,
+        "anchor_speed_cm_s": 435.0,
+        "rate_scale": 0.75,
+        "ankle": {
+          "world_vx": -290.95,
+          "world_vy": -744.58,
+          "along_cm_s": 732.23,
+          "lateral_cm_s": 320.77,
+          "residual_cm_s": 799.4
+        },
+        "ball": {
+          "world_vx": -296.18,
+          "world_vy": -795.7,
+          "along_cm_s": 772.08,
+          "lateral_cm_s": 353.21,
+          "residual_cm_s": 849.04
+        },
+        "clip_dir_alignment": -0.7071,
+        "clip_direction_error_deg": 135.0,
+        "clip_root_speed_cm_s": 723.14,
+        "anchored_cadence_steps_per_min": 180.0,
+        "anchored_cycle_sec": 0.6667,
+        "anchored_stride_cm": 290.0
+      }
+    },
+    {
+      "row": "sprint",
+      "direction": -45.0,
+      "speed": 810.0,
+      "role_requested": "sprint_fl",
+      "role_used": "sprint_fl",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_sprint_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "tier": "A",
+      "rate_scale": 1.1201,
+      "natural_speed_cm_s": 723.14,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": false,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": -45.0,
+        "anchor_speed_cm_s": 810.0,
+        "rate_scale": 1.1201,
+        "ankle": {
+          "world_vx": 597.62,
+          "world_vy": -79.88,
+          "along_cm_s": 366.1,
+          "lateral_cm_s": -479.06,
+          "residual_cm_s": 602.93
+        },
+        "ball": {
+          "world_vx": 589.79,
+          "world_vy": -156.23,
+          "along_cm_s": 306.58,
+          "lateral_cm_s": -527.52,
+          "residual_cm_s": 610.13
+        },
+        "clip_dir_alignment": 0.7071,
+        "clip_direction_error_deg": 45.0,
+        "clip_root_speed_cm_s": 723.14,
+        "anchored_cadence_steps_per_min": 268.83,
+        "anchored_cycle_sec": 0.4464,
+        "anchored_stride_cm": 361.57
+      }
+    },
+    {
+      "row": "sprint",
+      "direction": 0.0,
+      "speed": 810.0,
+      "role_requested": "sprint_f",
+      "role_used": "sprint_f",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_sprint_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "tier": "A",
+      "rate_scale": 1.1201,
+      "natural_speed_cm_s": 723.14,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": false,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": 0.0,
+        "anchor_speed_cm_s": 810.0,
+        "rate_scale": 1.1201,
+        "ankle": {
+          "world_vx": 24.86,
+          "world_vy": 157.37,
+          "along_cm_s": 157.37,
+          "lateral_cm_s": -24.86,
+          "residual_cm_s": 159.32
+        },
+        "ball": {
+          "world_vx": 17.04,
+          "world_vy": 81.02,
+          "along_cm_s": 81.02,
+          "lateral_cm_s": -17.04,
+          "residual_cm_s": 82.79
+        },
+        "clip_dir_alignment": 1.0,
+        "clip_direction_error_deg": 0.0,
+        "clip_root_speed_cm_s": 723.14,
+        "anchored_cadence_steps_per_min": 268.83,
+        "anchored_cycle_sec": 0.4464,
+        "anchored_stride_cm": 361.57
+      }
+    },
+    {
+      "row": "sprint",
+      "direction": 45.0,
+      "speed": 810.0,
+      "role_requested": "sprint_fr",
+      "role_used": "sprint_fr",
+      "fallback_used": false,
+      "clip_id": "LookAtPOI_test_sprint_loop",
+      "package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "tier": "A",
+      "rate_scale": 1.1201,
+      "natural_speed_cm_s": 723.14,
+      "natural_speed_source": "pre_root_speed_avg_cm_s",
+      "rate_clamped": false,
+      "markers_planned": 8,
+      "marker_pattern_ok": true,
+      "is_marked_loop": true,
+      "slip": {
+        "direction_deg": 45.0,
+        "anchor_speed_cm_s": 810.0,
+        "rate_scale": 1.1201,
+        "ankle": {
+          "world_vx": -547.9,
+          "world_vy": -79.88,
+          "along_cm_s": 330.94,
+          "lateral_cm_s": 443.9,
+          "residual_cm_s": 553.69
+        },
+        "ball": {
+          "world_vx": -555.72,
+          "world_vy": -156.23,
+          "along_cm_s": 282.48,
+          "lateral_cm_s": 503.42,
+          "residual_cm_s": 577.26
+        },
+        "clip_dir_alignment": 0.7071,
+        "clip_direction_error_deg": 45.0,
+        "clip_root_speed_cm_s": 723.14,
+        "anchored_cadence_steps_per_min": 268.83,
+        "anchored_cycle_sec": 0.4464,
+        "anchored_stride_cm": 361.57
+      }
+    }
+  ],
+  "problems": [],
+  "skipped_optional": [
+    {
+      "row": "walk",
+      "direction": -180.0,
+      "speed": 230.0,
+      "role": "walk_b",
+      "optional": true
+    },
+    {
+      "row": "walk",
+      "direction": 180.0,
+      "speed": 230.0,
+      "role": "walk_b",
+      "optional": true
+    },
+    {
+      "row": "run",
+      "direction": -180.0,
+      "speed": 435.0,
+      "role": "run_b",
+      "optional": true
+    },
+    {
+      "row": "run",
+      "direction": 180.0,
+      "speed": 435.0,
+      "role": "run_b",
+      "optional": true
+    }
+  ],
+  "used_roles": {
+    "idle": 9,
+    "walk_f": 5,
+    "run_f": 4,
+    "run_fl": 1,
+    "sprint_fl": 1,
+    "sprint_f": 1,
+    "sprint_fr": 1
+  },
+  "marker_validation": {
+    "sample_count": 22,
+    "marked_sample_count": 13,
+    "unmarked_sample_count": 9,
+    "expected_sample_index_with_markers": 9,
+    "marker_sync_will_activate": true,
+    "note": "UE5.9 ValidateSampleData_Internal requires every marked sample to share a cyclic marker-name pattern; unmarked samples (idle/fall) are ignored."
+  },
+  "summary": {
+    "sample_count": 22,
+    "moving_sample_count": 13,
+    "unique_clips": [
+      "LookAtPOI_test_sprint_loop",
+      "LookAtPOI_test_walk_loop",
+      "M_Relaxed_Run_Loop_FL"
+    ],
+    "used_roles": {
+      "idle": 9,
+      "walk_f": 5,
+      "run_f": 4,
+      "run_fl": 1,
+      "sprint_fl": 1,
+      "sprint_f": 1,
+      "sprint_fr": 1
+    },
+    "problems": [],
+    "skipped_optional": [
+      {
+        "row": "walk",
+        "direction": -180.0,
+        "speed": 230.0,
+        "role": "walk_b",
+        "optional": true
+      },
+      {
+        "row": "walk",
+        "direction": 180.0,
+        "speed": 230.0,
+        "role": "walk_b",
+        "optional": true
+      },
+      {
+        "row": "run",
+        "direction": -180.0,
+        "speed": 435.0,
+        "role": "run_b",
+        "optional": true
+      },
+      {
+        "row": "run",
+        "direction": 180.0,
+        "speed": 435.0,
+        "role": "run_b",
+        "optional": true
+      }
+    ],
+    "marker_validation": {
+      "sample_count": 22,
+      "marked_sample_count": 13,
+      "unmarked_sample_count": 9,
+      "expected_sample_index_with_markers": 9,
+      "marker_sync_will_activate": true,
+      "note": "UE5.9 ValidateSampleData_Internal requires every marked sample to share a cyclic marker-name pattern; unmarked samples (idle/fall) are ignored."
+    },
+    "mean_ball_residual_cm_s": 353.91,
+    "max_ball_residual_cm_s": 857.26,
+    "mean_ankle_residual_cm_s": 347.82,
+    "max_ankle_residual_cm_s": 812.11,
+    "mean_direction_error_deg": 58.85,
+    "max_direction_error_deg": 135.0,
+    "direction_mismatch_sample_count": 9,
+    "rate_clamped_sample_count": 4,
+    "fallback_sample_count": 7,
+    "direction_mismatch_samples": [
+      {
+        "row": "walk",
+        "dir": -135.0,
+        "speed": 230.0,
+        "role": "walk_bl",
+        "clip": "LookAtPOI_test_walk_loop",
+        "dir_err_deg": 135.0,
+        "ball_residual_cm_s": 412.52
+      },
+      {
+        "row": "walk",
+        "dir": -45.0,
+        "speed": 230.0,
+        "role": "walk_fl",
+        "clip": "LookAtPOI_test_walk_loop",
+        "dir_err_deg": 45.0,
+        "ball_residual_cm_s": 172.78
+      },
+      {
+        "row": "walk",
+        "dir": 45.0,
+        "speed": 230.0,
+        "role": "walk_fr",
+        "clip": "LookAtPOI_test_walk_loop",
+        "dir_err_deg": 45.0,
+        "ball_residual_cm_s": 169.36
+      },
+      {
+        "row": "walk",
+        "dir": 135.0,
+        "speed": 230.0,
+        "role": "walk_br",
+        "clip": "LookAtPOI_test_walk_loop",
+        "dir_err_deg": 135.0,
+        "ball_residual_cm_s": 411.09
+      },
+      {
+        "row": "run",
+        "dir": -135.0,
+        "speed": 435.0,
+        "role": "run_bl",
+        "clip": "LookAtPOI_test_sprint_loop",
+        "dir_err_deg": 135.0,
+        "ball_residual_cm_s": 857.26
+      },
+      {
+        "row": "run",
+        "dir": 45.0,
+        "speed": 435.0,
+        "role": "run_fr",
+        "clip": "LookAtPOI_test_sprint_loop",
+        "dir_err_deg": 45.0,
+        "ball_residual_cm_s": 346.86
+      },
+      {
+        "row": "run",
+        "dir": 135.0,
+        "speed": 435.0,
+        "role": "run_br",
+        "clip": "LookAtPOI_test_sprint_loop",
+        "dir_err_deg": 135.0,
+        "ball_residual_cm_s": 849.04
+      },
+      {
+        "row": "sprint",
+        "dir": -45.0,
+        "speed": 810.0,
+        "role": "sprint_fl",
+        "clip": "LookAtPOI_test_sprint_loop",
+        "dir_err_deg": 45.0,
+        "ball_residual_cm_s": 610.13
+      },
+      {
+        "row": "sprint",
+        "dir": 45.0,
+        "speed": 810.0,
+        "role": "sprint_fr",
+        "clip": "LookAtPOI_test_sprint_loop",
+        "dir_err_deg": 45.0,
+        "ball_residual_cm_s": 577.26
+      }
+    ],
+    "rate_clamped_samples": [
+      {
+        "row": "run",
+        "dir": -135.0,
+        "speed": 435.0,
+        "clip": "LookAtPOI_test_sprint_loop",
+        "natural_speed": 723.14,
+        "rate_scale": 0.75,
+        "ball_residual_cm_s": 857.26,
+        "ankle_residual_cm_s": 812.11
+      },
+      {
+        "row": "run",
+        "dir": 0.0,
+        "speed": 435.0,
+        "clip": "LookAtPOI_test_sprint_loop",
+        "natural_speed": 723.14,
+        "rate_scale": 0.75,
+        "ball_residual_cm_s": 54.32,
+        "ankle_residual_cm_s": 16.76
+      },
+      {
+        "row": "run",
+        "dir": 45.0,
+        "speed": 435.0,
+        "clip": "LookAtPOI_test_sprint_loop",
+        "natural_speed": 723.14,
+        "rate_scale": 0.75,
+        "ball_residual_cm_s": 346.86,
+        "ankle_residual_cm_s": 318.42
+      },
+      {
+        "row": "run",
+        "dir": 135.0,
+        "speed": 435.0,
+        "clip": "LookAtPOI_test_sprint_loop",
+        "natural_speed": 723.14,
+        "rate_scale": 0.75,
+        "ball_residual_cm_s": 849.04,
+        "ankle_residual_cm_s": 799.4
+      }
+    ],
+    "selected_roles": {
+      "idle": "LookAtPOI_test_relaxed_idle_loop",
+      "walk_f": "LookAtPOI_test_walk_loop",
+      "walk_fl": null,
+      "walk_fr": null,
+      "walk_bl": null,
+      "walk_br": null,
+      "walk_b": null,
+      "run_f": "LookAtPOI_test_sprint_loop",
+      "run_fl": "M_Relaxed_Run_Loop_FL",
+      "run_fr": null,
+      "run_bl": null,
+      "run_br": null,
+      "run_b": null,
+      "sprint_f": "LookAtPOI_test_sprint_loop",
+      "sprint_fl": "LookAtPOI_test_sprint_loop",
+      "sprint_fr": "LookAtPOI_test_sprint_loop",
+      "fall": "M_Relaxed_Jump_Loop_Fall",
+      "crouch_idle": "LookAtPOI_test_crouch_loop",
+      "crouch_walk": null,
+      "jump_start": null,
+      "land": null
+    },
+    "selection_problems": []
+  }
+}

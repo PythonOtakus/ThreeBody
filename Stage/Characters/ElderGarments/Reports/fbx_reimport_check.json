@@ -1,0 +1,47 @@
+{
+  "fbx": "E:\\Projects\\ThreeBody\\Stage\\ElderGarments\\Assets\\Export\\SK_Wenwang_ElderGarments.fbx",
+  "armatures": [
+    {
+      "name": "Wenwang_MetaHuman_Rig",
+      "bones": 342
+    }
+  ],
+  "meshes": [
+    {
+      "name": "SK_Wenwang_ElderGarments",
+      "verts": 84109,
+      "tris": 138488,
+      "materials": [
+        "M_Elder_Hemp",
+        "M_Elder_Leather",
+        "M_Elder_Rope",
+        "M_Elder_Bronze",
+        "M_Elder_FurPelt",
+        "M_Elder_Wood"
+      ],
+      "color_attributes": [
+        "Col"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Wenwang_MetaHuman_Rig"
+        ]
+      ],
+      "unweighted": 0,
+      "bad_weight_sum": 0,
+      "max_groups": 4,
+      "bounds_min": [
+        -0.5795,
+        -0.2684,
+        -0.012
+      ],
+      "bounds_max": [
+        0.5663,
+        0.2632,
+        1.5657
+      ]
+    }
+  ],
+  "ok": true
+}

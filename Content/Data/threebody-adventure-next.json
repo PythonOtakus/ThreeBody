@@ -1,0 +1,826 @@
+{
+  "schema": 1,
+  "pass": "ADVENTURE_NEXT",
+  "naming": "ThreeBody",
+  "notes": "朝歌之路 A–H 至长夜 · 第三人称冒险玩法数据。只由 Source/ThreeBody/ThreeBodyAdventureNext.inl 读取；所有坐标为导出引擎坐标（米）：x 向东、z 向南，加载时用导出的 3 m 地形计算地面高度。",
+  "tuning": {
+    "shade_hold_seconds": 2.0,
+    "c_aid_heat_scale": 0.75,
+    "c_shade_old_radius_m": 3.2,
+    "c_shade_new_radius_m": 3.2,
+    "c_overhead_wait_seconds": 4.5,
+    "c_overhead_heat_pause": 65.0,
+    "c_overhead_heat_resume": 50.0,
+    "ice_crack_seconds": 1.5,
+    "ice_aid_extra_seconds": 0.9,
+    "ice_fail_warmth_loss": 8.0,
+    "ladder_traverse_seconds": 3.2,
+    "vault_traverse_seconds": 0.85,
+    "climb_traverse_seconds": 1.05,
+    "patrol_climb_seconds": 0.9,
+    "lake_soak_seconds": 2.8,
+    "lake_cool_per_sec": 14.0,
+    "lake_trigger_radius_m": 26.0,
+    "lake_zone_radius_m": 175.0,
+    "lake_heat_rate_scale": 0.75,
+    "wet_clothes_seconds": 12.0,
+    "wet_drain_scale": 2.0,
+    "patrol_low_hold_seconds": 0.35,
+    "gate_transit_seconds": 2.0,
+    "prophecy_cooldown_seconds": 0.75,
+    "press_debounce_seconds": 0.3,
+    "dialogue_hold_seconds": 3.6,
+    "pendulum_dust_radius_cm": 150.0,
+    "pendulum_dust_cooldown_seconds": 0.9,
+    "checkpoint_sample_seconds": 0.3,
+    "revive_scrolls_required": 2,
+    "pendulum_fails_for_aid": 2
+  },
+  "points": {
+    "c_pre_shade": [
+      -281.0,
+      152.0
+    ],
+    "c_shade_old": [
+      -295.0,
+      158.0
+    ],
+    "c_shade_new": [
+      -303.0,
+      158.0
+    ],
+    "c_handoff": [
+      -303.0,
+      158.0
+    ],
+    "c_new_sun": [
+      0.36,
+      0.42,
+      -0.83
+    ],
+    "upper_anchor_1": [
+      -262.0,
+      73.0
+    ],
+    "upper_anchor_1_to": [
+      -259.8,
+      71.7
+    ],
+    "upper_anchor_2": [
+      -167.0,
+      16.0
+    ],
+    "upper_anchor_2_to": [
+      -164.8,
+      17.4
+    ],
+    "lower_dry_checkpoint": [
+      -117.0,
+      150.0
+    ],
+    "lower_kindling": [
+      -115.0,
+      145.0
+    ],
+    "lower_exit": [
+      -90.0,
+      84.0
+    ],
+    "ladder_foot": [
+      -154.0,
+      114.0
+    ],
+    "ladder_top": [
+      -157.0,
+      103.0
+    ],
+    "lake_shelf": [
+      32.0,
+      -23.0
+    ],
+    "lake_follower": [
+      31.0,
+      -22.0
+    ],
+    "lake_shallow": [
+      34.0,
+      -26.0
+    ],
+    "f_alcove_1": [
+      416.0,
+      -62.0
+    ],
+    "f_alcove_2": [
+      471.0,
+      -106.0
+    ],
+    "patrol_low": [
+      492.0,
+      39.0
+    ],
+    "patrol_climb": [
+      611.0,
+      3.0
+    ],
+    "patrol_climb_to": [
+      613.8,
+      0.5
+    ]
+  },
+  "f_gates": [
+    {
+      "pendulum": 0,
+      "normal": [
+        0.0,
+        1.0
+      ],
+      "half_width_m": 2.6,
+      "range_m": 8.0
+    },
+    {
+      "pendulum": 2,
+      "normal": [
+        0.6,
+        0.8
+      ],
+      "half_width_m": 2.8,
+      "range_m": 8.0
+    }
+  ],
+  "ice_zones": [
+    {
+      "x": -110.0,
+      "z": 133.0,
+      "radius_m": 2.6
+    },
+    {
+      "x": -97.0,
+      "z": 101.0,
+      "radius_m": 2.6
+    }
+  ],
+  "soak_days": [
+    "@day.1",
+    "@day.2",
+    "@day.3",
+    "@day.4",
+    "@day.5",
+    "@day.6",
+    "@day.7",
+    "@day.8"
+  ],
+  "dialogues": [
+    {
+      "key": "a_follow",
+      "lines": [
+        {
+          "id": "dialogue.a_follow.01"
+        },
+        {
+          "id": "dialogue.a_follow.02"
+        },
+        {
+          "id": "dialogue.a_follow.03"
+        },
+        {
+          "id": "dialogue.a_follow.04"
+        }
+      ]
+    },
+    {
+      "key": "a_box_help",
+      "lines": [
+        {
+          "id": "dialogue.a_box_help.01"
+        },
+        {
+          "id": "dialogue.a_box_help.02"
+        }
+      ]
+    },
+    {
+      "key": "b_fire_talk",
+      "lines": [
+        {
+          "id": "dialogue.b_fire_talk.01"
+        },
+        {
+          "id": "dialogue.b_fire_talk.02"
+        },
+        {
+          "id": "dialogue.b_fire_talk.03"
+        }
+      ]
+    },
+    {
+      "key": "b_fire_lit",
+      "lines": [
+        {
+          "id": "dialogue.b_fire_lit.01"
+        },
+        {
+          "id": "dialogue.b_fire_lit.02"
+        },
+        {
+          "id": "dialogue.b_fire_lit.03"
+        },
+        {
+          "id": "dialogue.b_fire_lit.04"
+        }
+      ]
+    },
+    {
+      "key": "c_before_shade",
+      "lines": [
+        {
+          "id": "dialogue.c_before_shade.01"
+        },
+        {
+          "id": "dialogue.c_before_shade.02"
+        }
+      ]
+    },
+    {
+      "key": "c_arrive",
+      "lines": [
+        {
+          "id": "dialogue.c_arrive.01"
+        },
+        {
+          "id": "dialogue.c_arrive.02"
+        }
+      ]
+    },
+    {
+      "key": "c_old_shade",
+      "lines": [
+        {
+          "id": "dialogue.c_old_shade.01"
+        }
+      ]
+    },
+    {
+      "key": "c_overhead",
+      "lines": [
+        {
+          "id": "dialogue.c_overhead.01"
+        },
+        {
+          "id": "dialogue.c_overhead.02"
+        }
+      ]
+    },
+    {
+      "key": "c_new_shade",
+      "lines": [
+        {
+          "id": "dialogue.c_new_shade.01"
+        }
+      ]
+    },
+    {
+      "key": "c_fail_2",
+      "lines": [
+        {
+          "id": "dialogue.c_fail_2.01"
+        }
+      ]
+    },
+    {
+      "key": "c_fail_once",
+      "lines": [
+        {
+          "id": "dialogue.c_fail_once.01"
+        }
+      ]
+    },
+    {
+      "key": "c_handoff",
+      "lines": [
+        {
+          "id": "dialogue.c_handoff.01"
+        },
+        {
+          "id": "dialogue.c_handoff.02"
+        },
+        {
+          "id": "dialogue.c_handoff.03"
+        },
+        {
+          "id": "dialogue.c_handoff.04"
+        }
+      ]
+    },
+    {
+      "key": "c_handoff_help",
+      "lines": [
+        {
+          "id": "dialogue.c_handoff_help.01"
+        }
+      ]
+    },
+    {
+      "key": "c_handoff_done",
+      "lines": [
+        {
+          "id": "dialogue.c_handoff_done.01"
+        },
+        {
+          "id": "dialogue.c_handoff_done.02"
+        }
+      ]
+    },
+    {
+      "key": "c_after_handoff",
+      "lines": [
+        {
+          "id": "dialogue.c_after_handoff.01"
+        },
+        {
+          "id": "dialogue.c_after_handoff.02"
+        }
+      ]
+    },
+    {
+      "key": "c_upper_1",
+      "lines": [
+        {
+          "id": "dialogue.c_upper_1.01"
+        }
+      ]
+    },
+    {
+      "key": "c_upper_2",
+      "lines": [
+        {
+          "id": "dialogue.c_upper_2.01"
+        }
+      ]
+    },
+    {
+      "key": "c_upper_done",
+      "lines": [
+        {
+          "id": "dialogue.c_upper_done.01"
+        }
+      ]
+    },
+    {
+      "key": "c_lower_1",
+      "lines": [
+        {
+          "id": "dialogue.c_lower_1.01"
+        }
+      ]
+    },
+    {
+      "key": "c_lower_ice",
+      "lines": [
+        {
+          "id": "dialogue.c_lower_ice.01"
+        }
+      ]
+    },
+    {
+      "key": "c_lower_kindling",
+      "lines": [
+        {
+          "id": "dialogue.c_lower_kindling.01"
+        }
+      ]
+    },
+    {
+      "key": "c_lower_done",
+      "lines": [
+        {
+          "id": "dialogue.c_lower_done.01"
+        }
+      ]
+    },
+    {
+      "key": "c_ladder_unlock",
+      "lines": [
+        {
+          "id": "dialogue.c_ladder_unlock.01"
+        }
+      ]
+    },
+    {
+      "key": "c_ladder_done",
+      "lines": [
+        {
+          "id": "dialogue.c_ladder_done.01"
+        }
+      ]
+    },
+    {
+      "key": "d_lake_talk",
+      "lines": [
+        {
+          "id": "dialogue.d_lake_talk.01"
+        }
+      ]
+    },
+    {
+      "key": "d_lake_start",
+      "lines": [
+        {
+          "id": "dialogue.d_lake_start.01"
+        },
+        {
+          "id": "dialogue.d_lake_start.02"
+        }
+      ]
+    },
+    {
+      "key": "d_lake_done",
+      "lines": [
+        {
+          "id": "dialogue.d_lake_done.01"
+        },
+        {
+          "id": "dialogue.d_lake_done.02"
+        }
+      ]
+    },
+    {
+      "key": "d_lake_gate",
+      "lines": [
+        {
+          "id": "dialogue.d_lake_gate.01"
+        }
+      ]
+    },
+    {
+      "key": "d_lake_retrieve",
+      "lines": [
+        {
+          "id": "dialogue.d_lake_retrieve.01"
+        }
+      ]
+    },
+    {
+      "key": "e_observe_talk",
+      "lines": [
+        {
+          "id": "dialogue.e_observe_talk.01"
+        }
+      ]
+    },
+    {
+      "key": "e_observe_1",
+      "lines": [
+        {
+          "id": "dialogue.e_observe_1.01"
+        }
+      ]
+    },
+    {
+      "key": "e_observe_2",
+      "lines": [
+        {
+          "id": "dialogue.e_observe_2.01"
+        }
+      ]
+    },
+    {
+      "key": "e_stars",
+      "lines": [
+        {
+          "id": "dialogue.e_stars.01"
+        },
+        {
+          "id": "dialogue.e_stars.02"
+        },
+        {
+          "id": "dialogue.e_stars.03"
+        },
+        {
+          "id": "dialogue.e_stars.04"
+        },
+        {
+          "id": "dialogue.e_stars.05"
+        },
+        {
+          "id": "dialogue.e_stars.06"
+        },
+        {
+          "id": "dialogue.e_stars.07"
+        }
+      ]
+    },
+    {
+      "key": "e_after",
+      "lines": [
+        {
+          "id": "dialogue.e_after.01"
+        }
+      ]
+    },
+    {
+      "key": "f_intro",
+      "lines": [
+        {
+          "id": "dialogue.f_intro.01"
+        },
+        {
+          "id": "dialogue.f_intro.02"
+        }
+      ]
+    },
+    {
+      "key": "f_rhythm_done",
+      "lines": [
+        {
+          "id": "dialogue.f_rhythm_done.01"
+        }
+      ]
+    },
+    {
+      "key": "f_cross_1",
+      "lines": [
+        {
+          "id": "dialogue.f_cross_1.01"
+        }
+      ]
+    },
+    {
+      "key": "f_cross_2",
+      "lines": [
+        {
+          "id": "dialogue.f_cross_2.01"
+        }
+      ]
+    },
+    {
+      "key": "f_passed",
+      "lines": [
+        {
+          "id": "dialogue.f_passed.01"
+        }
+      ]
+    },
+    {
+      "key": "f_patrol_low",
+      "lines": [
+        {
+          "id": "dialogue.f_patrol_low.01"
+        }
+      ]
+    },
+    {
+      "key": "f_patrol_climb",
+      "lines": [
+        {
+          "id": "dialogue.f_patrol_climb.01"
+        }
+      ]
+    },
+    {
+      "key": "f_fail_aid",
+      "lines": [
+        {
+          "id": "dialogue.f_fail_aid.01"
+        }
+      ]
+    },
+    {
+      "key": "g_outside",
+      "lines": [
+        {
+          "id": "dialogue.g_outside.01"
+        }
+      ]
+    },
+    {
+      "key": "g_inside_talk",
+      "lines": [
+        {
+          "id": "dialogue.g_inside_talk.01"
+        }
+      ]
+    },
+    {
+      "key": "g_report",
+      "lines": [
+        {
+          "id": "dialogue.g_report.01"
+        },
+        {
+          "id": "dialogue.g_report.02"
+        },
+        {
+          "id": "dialogue.g_report.03"
+        }
+      ]
+    },
+    {
+      "key": "g_report_done",
+      "lines": [
+        {
+          "id": "dialogue.g_report_done.01"
+        }
+      ]
+    },
+    {
+      "key": "g_inside_intro",
+      "lines": [
+        {
+          "id": "dialogue.g_inside_intro.01"
+        },
+        {
+          "id": "dialogue.g_inside_intro.02"
+        }
+      ]
+    },
+    {
+      "key": "g_prophecy_1",
+      "lines": [
+        {
+          "id": "dialogue.g_prophecy_1.01"
+        },
+        {
+          "id": "dialogue.g_prophecy_1.02"
+        }
+      ]
+    },
+    {
+      "key": "g_prophecy_2",
+      "lines": [
+        {
+          "id": "dialogue.g_prophecy_2.01"
+        },
+        {
+          "id": "dialogue.g_prophecy_2.02"
+        }
+      ]
+    },
+    {
+      "key": "g_prophecy_3",
+      "lines": [
+        {
+          "id": "dialogue.g_prophecy_3.01"
+        },
+        {
+          "id": "dialogue.g_prophecy_3.02"
+        }
+      ]
+    },
+    {
+      "key": "g_prophecy_4",
+      "lines": [
+        {
+          "id": "dialogue.g_prophecy_4.01"
+        },
+        {
+          "id": "dialogue.g_prophecy_4.02"
+        }
+      ]
+    },
+    {
+      "key": "g_prophecy_5",
+      "lines": [
+        {
+          "id": "dialogue.g_prophecy_5.01"
+        },
+        {
+          "id": "dialogue.g_prophecy_5.02"
+        }
+      ]
+    },
+    {
+      "key": "g_prophecy_6",
+      "lines": [
+        {
+          "id": "dialogue.g_prophecy_6.01"
+        },
+        {
+          "id": "dialogue.g_prophecy_6.02"
+        }
+      ]
+    },
+    {
+      "key": "g_prophecy_done",
+      "lines": [
+        {
+          "id": "dialogue.g_prophecy_done.01"
+        }
+      ]
+    },
+    {
+      "key": "g_exit",
+      "lines": [
+        {
+          "id": "dialogue.g_exit.01"
+        }
+      ]
+    },
+    {
+      "key": "h_shore",
+      "lines": [
+        {
+          "id": "dialogue.h_shore.01"
+        }
+      ]
+    },
+    {
+      "key": "h_inspect",
+      "lines": [
+        {
+          "id": "dialogue.h_inspect.01"
+        }
+      ]
+    },
+    {
+      "key": "h_revive",
+      "lines": [
+        {
+          "id": "dialogue.h_revive.01"
+        },
+        {
+          "id": "dialogue.h_revive.02"
+        }
+      ]
+    },
+    {
+      "key": "h_after_revive",
+      "lines": [
+        {
+          "id": "dialogue.h_after_revive.01"
+        }
+      ]
+    },
+    {
+      "key": "h_after_celebration",
+      "lines": [
+        {
+          "id": "dialogue.h_after_celebration.01"
+        }
+      ]
+    },
+    {
+      "key": "h_celebrate",
+      "lines": [
+        {
+          "id": "dialogue.h_celebrate.01"
+        },
+        {
+          "id": "dialogue.h_celebrate.02"
+        }
+      ]
+    },
+    {
+      "key": "h_final_1",
+      "lines": [
+        {
+          "id": "dialogue.h_final_1.01"
+        },
+        {
+          "id": "dialogue.h_final_1.02"
+        }
+      ]
+    },
+    {
+      "key": "h_final_2",
+      "lines": [
+        {
+          "id": "dialogue.h_final_2.01"
+        },
+        {
+          "id": "dialogue.h_final_2.02"
+        },
+        {
+          "id": "dialogue.h_final_2.03"
+        },
+        {
+          "id": "dialogue.h_final_2.04"
+        }
+      ]
+    },
+    {
+      "key": "h_final_3",
+      "lines": [
+        {
+          "id": "dialogue.h_final_3.01"
+        }
+      ]
+    },
+    {
+      "key": "ending",
+      "lines": [
+        {
+          "id": "dialogue.ending.01"
+        },
+        {
+          "id": "dialogue.ending.02"
+        },
+        {
+          "id": "dialogue.ending.03"
+        },
+        {
+          "id": "dialogue.ending.04"
+        }
+      ]
+    }
+  ]
+}

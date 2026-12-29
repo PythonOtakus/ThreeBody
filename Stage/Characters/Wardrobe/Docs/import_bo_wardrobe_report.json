@@ -1,0 +1,28 @@
+{
+  "start_time": "2026-12-21 23:04:11",
+  "success": true,
+  "project_dir": "E:\\Projects\\ThreeBody",
+  "stage_dir": "E:\\Projects\\ThreeBody\\Stage\\Wardrobe",
+  "source_files": {
+    "T_BoWardrobe_BC.png": 9237537,
+    "T_BoWardrobe_N.png": 3789883,
+    "T_BoWardrobe_ORM.png": 6234933
+  },
+  "imported": {
+    "T_BoWardrobe_BC": false,
+    "T_BoWardrobe_N": false,
+    "T_BoWardrobe_ORM": false
+  },
+  "material_path": "/Game/Chaoge/Wardrobe/M_BoWardrobe.M_BoWardrobe",
+  "material_info": {
+    "reused": false,
+    "texture_parameters": [
+      "BaseColorTex",
+      "NormalTex",
+      "OrmTex"
+    ],
+    "node_count": 15
+  },
+  "reader_material_path": "/Game/Chaoge/Wardrobe/M_BoWardrobe.M_BoWardrobe",
+  "end_time": "2026-12-21 23:04:18"
+}

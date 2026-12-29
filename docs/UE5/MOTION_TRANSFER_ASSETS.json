@@ -1,0 +1,4524 @@
+{
+  "schema": 1,
+  "name": "ThreeBody MotionTransfer clean-stage actual outputs and role map",
+  "generated_at": "2026-12-22T16:40:58.474820",
+  "result": "PASS",
+  "run_id": "mt_clean_v3_20261222",
+  "stage": "Content add-only Epic GASP 5.9 -> project SK_Mannequin IK retargeting (clean Tier-A sources only)",
+  "editor": {
+    "pid": 11876,
+    "engine": "5.9.0-61469031",
+    "project_directory": "E:/Projects/ThreeBody/",
+    "pie_running_at_end": false,
+    "editor_restarted": false,
+    "live_coding_used": false,
+    "cplusplus_changed": false,
+    "plugins_changed": false,
+    "uproject_changed": false,
+    "standalone_process_started": false
+  },
+  "target": {
+    "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin",
+    "target_skeleton_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+    "target_mesh": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+    "target_ik_rig": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple",
+    "source_mesh": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin",
+    "source_ik_rig": "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin",
+    "source_skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+    "template_retargeter": "/Game/Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin",
+    "retargeter": "/Game/Guard/MotionTransfer/Rigs/RTG_UEFN_to_Manny",
+    "retargeter_mode": "duplicate_repointed",
+    "retargeter_validation": {
+      "is_ready": true,
+      "ops_that_cannot_run": [],
+      "errors": [],
+      "chain_map_count": 28,
+      "ops_disabled": []
+    },
+    "movement_axis_convention": "Target skeleton world/local pose faces +Y (left=+X, right=-X); clean LookAtPOI walk/sprint/crouch loops move +Y (forward); run diagonals FL=forward-left(+X,+Y), FR=forward-right(-X,+Y), BL=back-left(+X,-Y), BR=back-right(-X,-Y)."
+  },
+  "runtime_chain_preserved": {
+    "status": "untouched",
+    "chain": "ABP_Guard (AnimGraphNode_RetargetPoseFromMesh) -> RTG_Guard (IK_SKM_Manny_Simple -> IK_Guard) -> SK_Guard; outputs on SK_Mannequin are compatible with source mesh SKM_Quinn_Simple/SKM_Manny_Simple via existing runtime retarget chain",
+    "protected_files_hash_verified": [
+      "Content/Guard/Blueprints/ABP_Guard.uasset",
+      "Content/Guard/Characters/Guard/RTG_Guard.uasset",
+      "Content/Guard/Characters/Guard/IK_Guard.uasset",
+      "Content/Guard/Characters/Guard/SK_Guard.uasset",
+      "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.uasset",
+      "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.uasset",
+      "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Quinn_Simple.uasset",
+      "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple.uasset",
+      "Content/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.uasset",
+      "Content/Data/threebody-hero-next.json"
+    ],
+    "note": "No existing assets, Content/Data config, Source/, Config/, Tools/, or ThreeBody.uproject modified; no current animation slots switched; no PIE started; GaitStudio not applied this stage."
+  },
+  "outputs": [
+    {
+      "id": "LookAtPOI_test_relaxed_idle_loop",
+      "output_asset_name": "MT_LookAtPOI_test_relaxed_idle_loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_idle_loop",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "35058fd8213278e61cda8d19565fecb6775f47cce2ee3724f77f906f3c2a0c78",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "idle",
+      "manifest_role": "idle_fallback",
+      "semantic_role_hints": [
+        "idle"
+      ],
+      "length_sec": 11.666667,
+      "frames": 350,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "disablefaceoverride",
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h"
+      ],
+      "output_curves_actual": [
+        "disablefaceoverride",
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h"
+      ],
+      "curves_preserved": [
+        "disablefaceoverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 351,
+        "length_sec": 11.666667,
+        "frames": 350,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 89.4262,
+          "height_avg_cm": 90.3885,
+          "height_max_cm": 91.6317,
+          "xy_span_cm": [
+            5.6202,
+            3.7748
+          ],
+          "loop_seam_cm": 0.0
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 15.7569,
+            "height_avg_cm": 16.3079,
+            "height_max_cm": 16.6971,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 1.0,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                11.6667
+              ]
+            ],
+            "contact_height_avg_cm": 16.3079,
+            "contact_slide_speed_max_cm_s": 2.264,
+            "contact_slide_speed_avg_cm_s": 0.56,
+            "loop_seam_cm": 0.0
+          },
+          "foot_r": {
+            "height_min_cm": 16.4712,
+            "height_avg_cm": 17.3101,
+            "height_max_cm": 17.7911,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 1.0,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                11.6667
+              ]
+            ],
+            "contact_height_avg_cm": 17.3101,
+            "contact_slide_speed_max_cm_s": 3.138,
+            "contact_slide_speed_avg_cm_s": 0.628,
+            "loop_seam_cm": 0.0
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 176,
+        "net_xy_cm": 0.0,
+        "net_xyz_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_xy_from_start_cm": 0.0,
+        "path_xy_cm": 0.0,
+        "avg_speed_cm_s": 0.0,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop.uasset",
+      "bytes": 2423167,
+      "sha256": "029df1521bb78d5e0f68127eb7dea96d6bbef22a425ea52d60f0551fb809092e",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_relaxed_idle_loop.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_relaxed_idle_loop.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "LookAtPOI_test_walk_loop",
+      "output_asset_name": "MT_LookAtPOI_test_walk_loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_walk_loop",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "52cd49227a9cd34d7d0d9e77ac7fff63e7e3076f0dc7be563745999b9fe599ab",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "walk",
+      "manifest_role": "walk_fallback",
+      "semantic_role_hints": [
+        "walk_f"
+      ],
+      "length_sec": 4.1,
+      "frames": 123,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "DisableFaceOverride"
+      ],
+      "output_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "DisableFaceOverride"
+      ],
+      "curves_preserved": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 124,
+        "length_sec": 4.1,
+        "frames": 123,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 80.859,
+          "height_avg_cm": 87.9913,
+          "height_max_cm": 94.4794,
+          "xy_span_cm": [
+            9.5604,
+            17.1077
+          ],
+          "loop_seam_cm": 10.5152
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 9.1527,
+            "height_avg_cm": 23.8899,
+            "height_max_cm": 44.7928,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.1129,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.0333
+              ],
+              [
+                0.9667,
+                1.0333
+              ],
+              [
+                1.9667,
+                2.0667
+              ],
+              [
+                3.0,
+                3.0667
+              ],
+              [
+                4.0667,
+                4.1
+              ]
+            ],
+            "contact_height_avg_cm": 10.3871,
+            "contact_slide_speed_max_cm_s": 124.489,
+            "contact_slide_speed_avg_cm_s": 72.773,
+            "loop_seam_cm": 22.4325
+          },
+          "foot_r": {
+            "height_min_cm": 8.3013,
+            "height_avg_cm": 24.0135,
+            "height_max_cm": 44.3547,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.0806,
+            "contact_intervals_sec": [
+              [
+                0.4333,
+                0.5333
+              ],
+              [
+                1.5,
+                1.5667
+              ],
+              [
+                2.4667,
+                2.5333
+              ]
+            ],
+            "contact_height_avg_cm": 9.4882,
+            "contact_slide_speed_max_cm_s": 135.17,
+            "contact_slide_speed_avg_cm_s": 85.176,
+            "loop_seam_cm": 20.8414
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 124,
+        "net_xy_cm": 698.8585,
+        "net_xyz_cm": [
+          0.0,
+          698.8585,
+          0.0
+        ],
+        "max_xy_from_start_cm": 698.8585,
+        "path_xy_cm": 698.8585,
+        "avg_speed_cm_s": 170.45,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          698.8585,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop.uasset",
+      "bytes": 1153743,
+      "sha256": "6c31350d1091814bb2dd936ae6daf45d2c520e2e1b381a89d611aefc9590652a",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_walk_loop.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_walk_loop.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "LookAtPOI_test_sprint_loop",
+      "output_asset_name": "MT_LookAtPOI_test_sprint_loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_sprint_loop",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "39b95ef673d38d2672a17a430defe1dc3e29b4d2e8786cd33fc871eb041fc83d",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "jog",
+      "manifest_role": "run_fallback",
+      "semantic_role_hints": [
+        "run_f_fallback",
+        "sprint_f_fallback"
+      ],
+      "length_sec": 2.0,
+      "frames": 60,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "DisableFaceOverride"
+      ],
+      "output_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "DisableFaceOverride"
+      ],
+      "curves_preserved": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 61,
+        "length_sec": 2.0,
+        "frames": 60,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 78.9142,
+          "height_avg_cm": 87.6225,
+          "height_max_cm": 97.4487,
+          "xy_span_cm": [
+            6.7326,
+            42.3017
+          ],
+          "loop_seam_cm": 25.6941
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 15.9615,
+            "height_avg_cm": 46.5948,
+            "height_max_cm": 78.9091,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.0328,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.5,
+                0.5
+              ]
+            ],
+            "contact_height_avg_cm": 16.2611,
+            "contact_slide_speed_max_cm_s": 0.0,
+            "contact_slide_speed_avg_cm_s": 0.0,
+            "loop_seam_cm": 44.4523
+          },
+          "foot_r": {
+            "height_min_cm": 13.4853,
+            "height_avg_cm": 45.9477,
+            "height_max_cm": 77.7948,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.0656,
+            "contact_intervals_sec": [
+              [
+                0.2333,
+                0.2667
+              ],
+              [
+                0.7333,
+                0.7667
+              ]
+            ],
+            "contact_height_avg_cm": 14.7619,
+            "contact_slide_speed_max_cm_s": 499.823,
+            "contact_slide_speed_avg_cm_s": 450.351,
+            "loop_seam_cm": 45.1616
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 61,
+        "net_xy_cm": 1446.2704,
+        "net_xyz_cm": [
+          0.0,
+          1446.2704,
+          0.0
+        ],
+        "max_xy_from_start_cm": 1446.2704,
+        "path_xy_cm": 1446.2704,
+        "avg_speed_cm_s": 723.14,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          1446.2704,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop.uasset",
+      "bytes": 804532,
+      "sha256": "93876075250a7a65acab9c7d3b1f116cbc9f18476a4441f0b9337258a58211fa",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_sprint_loop.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_sprint_loop.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_Relaxed_Run_Loop_FL",
+      "output_asset_name": "MT_M_Relaxed_Run_Loop_FL",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_FL",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "bffdb61e243b2004aacea2efc8664a2633eeec604e0aa690966da006c9582492",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "jog",
+      "manifest_role": "run_diag_left",
+      "semantic_role_hints": [
+        "run_fl",
+        "run_f_diagonal_fallback"
+      ],
+      "length_sec": 2.9,
+      "frames": 87,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 88,
+        "length_sec": 2.9,
+        "frames": 87,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 82.0558,
+          "height_avg_cm": 93.292,
+          "height_max_cm": 103.7598,
+          "xy_span_cm": [
+            26.2305,
+            23.5
+          ],
+          "loop_seam_cm": 23.3767
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 10.8754,
+            "height_avg_cm": 36.2022,
+            "height_max_cm": 61.4191,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 0.2273,
+            "contact_intervals_sec": [
+              [
+                0.0667,
+                0.2
+              ],
+              [
+                0.7667,
+                0.9
+              ],
+              [
+                1.4667,
+                1.6
+              ],
+              [
+                2.2,
+                2.3333
+              ]
+            ],
+            "contact_height_avg_cm": 23.5312,
+            "contact_slide_speed_max_cm_s": 350.494,
+            "contact_slide_speed_avg_cm_s": 282.608,
+            "loop_seam_cm": 35.8737
+          },
+          "foot_r": {
+            "height_min_cm": 8.4727,
+            "height_avg_cm": 37.4567,
+            "height_max_cm": 63.5402,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 0.2386,
+            "contact_intervals_sec": [
+              [
+                0.4,
+                0.5333
+              ],
+              [
+                1.1333,
+                1.2667
+              ],
+              [
+                1.8333,
+                1.9667
+              ],
+              [
+                2.5667,
+                2.7333
+              ]
+            ],
+            "contact_height_avg_cm": 23.3888,
+            "contact_slide_speed_max_cm_s": 369.12,
+            "contact_slide_speed_avg_cm_s": 293.931,
+            "loop_seam_cm": 30.1577
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 88,
+        "net_xy_cm": 1123.4422,
+        "net_xyz_cm": [
+          794.3936,
+          794.3936,
+          0.0
+        ],
+        "max_xy_from_start_cm": 1123.4422,
+        "path_xy_cm": 1123.4422,
+        "avg_speed_cm_s": 387.39,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          794.3936,
+          794.3936,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL.uasset",
+      "bytes": 1011489,
+      "sha256": "87332196b20300db2deec8157acd63baef71e40bebcffc852cb0a27336844907",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Run_Loop_FL.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Run_Loop_FL.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "LookAtPOI_test_crouch_loop",
+      "output_asset_name": "MT_LookAtPOI_test_crouch_loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_crouch_loop",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "105c1d24bbe2383f82b4edfc24d9b0f57f9658d15ce47b0b920a1d9724643c67",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "crouch",
+      "manifest_role": "crouch_idle",
+      "semantic_role_hints": [
+        "crouch_walk_forward_clean"
+      ],
+      "length_sec": 3.7,
+      "frames": 111,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "DisableFaceOverride"
+      ],
+      "output_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "DisableFaceOverride"
+      ],
+      "curves_preserved": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 112,
+        "length_sec": 3.7,
+        "frames": 111,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 60.6907,
+          "height_avg_cm": 69.4199,
+          "height_max_cm": 80.2118,
+          "xy_span_cm": [
+            10.3657,
+            32.8088
+          ],
+          "loop_seam_cm": 14.2762
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 8.8356,
+            "height_avg_cm": 23.5948,
+            "height_max_cm": 38.0377,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.1161,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.0333
+              ],
+              [
+                0.8667,
+                0.9333
+              ],
+              [
+                1.8,
+                1.8667
+              ],
+              [
+                2.7333,
+                2.7667
+              ],
+              [
+                3.6333,
+                3.7
+              ]
+            ],
+            "contact_height_avg_cm": 10.2189,
+            "contact_slide_speed_max_cm_s": 140.886,
+            "contact_slide_speed_avg_cm_s": 99.818,
+            "loop_seam_cm": 27.4251
+          },
+          "foot_r": {
+            "height_min_cm": 7.4492,
+            "height_avg_cm": 23.5158,
+            "height_max_cm": 39.136,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.0714,
+            "contact_intervals_sec": [
+              [
+                0.4,
+                0.5
+              ],
+              [
+                1.3667,
+                1.4
+              ],
+              [
+                3.2,
+                3.2333
+              ]
+            ],
+            "contact_height_avg_cm": 9.0611,
+            "contact_slide_speed_max_cm_s": 157.172,
+            "contact_slide_speed_avg_cm_s": 89.248,
+            "loop_seam_cm": 24.4891
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 112,
+        "net_xy_cm": 860.0262,
+        "net_xyz_cm": [
+          0.0,
+          860.0262,
+          0.0
+        ],
+        "max_xy_from_start_cm": 860.0262,
+        "path_xy_cm": 860.0262,
+        "avg_speed_cm_s": 232.44,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          860.0262,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop.uasset",
+      "bytes": 1090686,
+      "sha256": "7cd06dc781d26462a48c27c30e0465398cdb31cfa260594298be241954f3c7bb",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_crouch_loop.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_crouch_loop.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": "MOVING forward crouch loop: pre-root displacement +Y 860.03cm / 3.7s (232.44 cm/s, facing axis +Y), pelvis avg 69.42cm (~21cm below standing 90.39cm), stride contact cycles. Manifest role label 'crouch_idle' was a naming assumption; objective motion data verifies forward crouch-walk loop."
+    },
+    {
+      "id": "M_Neutral_Stand_Idle_Break_v01",
+      "output_asset_name": "MT_M_Neutral_Stand_Idle_Break_v01",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Stand_Idle_Break_v01",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Idle/M_Neutral_Stand_Idle_Break_v01",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "bc886f48f9ce985399823f9de07e55f49847650aee1d41fa25d4597b57ba7bd9",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "idle",
+      "manifest_role": "idle_variation",
+      "semantic_role_hints": [
+        "idle_variation"
+      ],
+      "length_sec": 4.733333,
+      "frames": 142,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r",
+        "movedata_speed"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 143,
+        "length_sec": 4.733333,
+        "frames": 142,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 89.5449,
+          "height_avg_cm": 89.8884,
+          "height_max_cm": 90.1961,
+          "xy_span_cm": [
+            1.3265,
+            2.0181
+          ],
+          "loop_seam_cm": 0.0
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 14.4845,
+            "height_avg_cm": 14.676,
+            "height_max_cm": 14.9428,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 1.0,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                4.7333
+              ]
+            ],
+            "contact_height_avg_cm": 14.676,
+            "contact_slide_speed_max_cm_s": 1.572,
+            "contact_slide_speed_avg_cm_s": 0.296,
+            "loop_seam_cm": 0.0
+          },
+          "foot_r": {
+            "height_min_cm": 16.4196,
+            "height_avg_cm": 16.9081,
+            "height_max_cm": 17.36,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 1.0,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                4.7333
+              ]
+            ],
+            "contact_height_avg_cm": 16.9081,
+            "contact_slide_speed_max_cm_s": 1.133,
+            "contact_slide_speed_avg_cm_s": 0.415,
+            "loop_seam_cm": 0.0
+          }
+        },
+        "movedata_speed": {
+          "avg": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 143,
+        "net_xy_cm": 0.0,
+        "net_xyz_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_xy_from_start_cm": 0.0,
+        "path_xy_cm": 0.0,
+        "avg_speed_cm_s": 0.0,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Neutral_Stand_Idle_Break_v01.uasset",
+      "bytes": 1010598,
+      "sha256": "c332e15b02f1cb4178f3e531120776793ef001778feaf92738a4d3014a82f448",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Neutral_Stand_Idle_Break_v01.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Neutral_Stand_Idle_Break_v01.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_Relaxed_Jump_Loop_Fall",
+      "output_asset_name": "MT_M_Relaxed_Jump_Loop_Fall",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Jump/M_Relaxed_Jump_Loop_Fall",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "ac2e74e38e6313a4757930c945539bddc982d4fc37f3b9c38c8671f6bdc107e2",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "fall",
+      "manifest_role": "fall_main",
+      "semantic_role_hints": [
+        "fall"
+      ],
+      "length_sec": 3.333333,
+      "frames": 100,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [],
+      "output_curves_actual": [],
+      "curves_preserved": [],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 101,
+        "length_sec": 3.333333,
+        "frames": 100,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 75.3723,
+          "height_avg_cm": 96.6235,
+          "height_max_cm": 138.2463,
+          "xy_span_cm": [
+            5.7144,
+            41.2179
+          ],
+          "loop_seam_cm": 57.5638
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 30.898,
+            "height_avg_cm": 78.2304,
+            "height_max_cm": 119.3996,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.0198,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.0333
+              ]
+            ],
+            "contact_height_avg_cm": 31.9945,
+            "contact_slide_speed_max_cm_s": 94.712,
+            "contact_slide_speed_avg_cm_s": 94.712,
+            "loop_seam_cm": 88.6635
+          },
+          "foot_r": {
+            "height_min_cm": 25.3244,
+            "height_avg_cm": 77.2823,
+            "height_max_cm": 121.1059,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.0099,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "contact_height_avg_cm": 25.3244,
+            "contact_slide_speed_max_cm_s": 0.0,
+            "contact_slide_speed_avg_cm_s": 0.0,
+            "loop_seam_cm": 96.0371
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 101,
+        "net_xy_cm": 0.0,
+        "net_xyz_cm": [
+          0.0,
+          0.0,
+          -3082.0735
+        ],
+        "max_xy_from_start_cm": 0.0,
+        "path_xy_cm": 0.0,
+        "avg_speed_cm_s": 0.0,
+        "z_min_cm": -3082.0735,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          0.0,
+          -3082.0735
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall.uasset",
+      "bytes": 1122983,
+      "sha256": "5c7a4c04086f4c60f3a6fb275ecbf1950daca713af50750c53ddb8be28177908",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Jump_Loop_Fall.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Jump_Loop_Fall.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "output_asset_name": "MT_M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Avoidance/M_Neutral_avoid_idle_move_0_6m_F_Rfoot",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "5af6b76c335fb35b8d916d048fa96bbb34d73072f03dfa3f57f44ec951262065",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "avoidance",
+      "manifest_role": "avoid_step",
+      "semantic_role_hints": [
+        "avoid_step_start"
+      ],
+      "length_sec": 2.833333,
+      "frames": 85,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 86,
+        "length_sec": 2.833333,
+        "frames": 85,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 82.3991,
+          "height_avg_cm": 88.9828,
+          "height_max_cm": 91.2874,
+          "xy_span_cm": [
+            6.7021,
+            17.3311
+          ],
+          "loop_seam_cm": 1.0798
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 14.4146,
+            "height_avg_cm": 18.8775,
+            "height_max_cm": 40.5728,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 0.8953,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.5
+              ],
+              [
+                0.8333,
+                2.8333
+              ]
+            ],
+            "contact_height_avg_cm": 17.2916,
+            "contact_slide_speed_max_cm_s": 137.878,
+            "contact_slide_speed_avg_cm_s": 17.647,
+            "loop_seam_cm": 1.9421
+          },
+          "foot_r": {
+            "height_min_cm": 15.8456,
+            "height_avg_cm": 18.1821,
+            "height_max_cm": 33.0488,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 0.814,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.0333
+              ],
+              [
+                0.3333,
+                0.9
+              ],
+              [
+                1.2,
+                2.8333
+              ]
+            ],
+            "contact_height_avg_cm": 17.1377,
+            "contact_slide_speed_max_cm_s": 121.956,
+            "contact_slide_speed_avg_cm_s": 11.342,
+            "loop_seam_cm": 1.8837
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 86,
+        "net_xy_cm": 61.983,
+        "net_xyz_cm": [
+          0.0,
+          61.983,
+          0.0
+        ],
+        "max_xy_from_start_cm": 61.9831,
+        "path_xy_cm": 61.9832,
+        "avg_speed_cm_s": 21.88,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          61.983,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Neutral_avoid_idle_move_0_6m_F_Rfoot.uasset",
+      "bytes": 1000456,
+      "sha256": "faec8e5694cc4dff5fa9a2b35b0b43572d6eee62ece1f4d1b89f18ddb707af1a",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Neutral_avoid_idle_move_0_6m_F_Rfoot.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Neutral_avoid_idle_move_0_6m_F_Rfoot.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "LookAtPOI_test_relaxed_gesture_agree_v2",
+      "output_asset_name": "MT_LookAtPOI_test_relaxed_gesture_agree_v2",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_agree_v2",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_agree_v2",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "a2fba6debc41238fbc5ebff599cabcdef23a896f46d4e985cbf827799d2d9ea0",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "interaction",
+      "manifest_role": "gesture_agree",
+      "semantic_role_hints": [
+        "interaction_gesture_agree"
+      ],
+      "length_sec": 10.8,
+      "frames": 324,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "lookatpoi_hips_override",
+        "lookatpoi_hips_limit_v_neg",
+        "lookatpoi_hips_limit_h_pos",
+        "lookatpoi_hips_limit_h_neg",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_eyes_override",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_override",
+        "lookatpoi_torso_limit_h_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_override",
+        "lookatpoi_LArm_weight",
+        "lookatpoi_LArm_override",
+        "lookatpoi_LArm_limit_v_neg",
+        "lookatpoi_LArm_limit_v_pos",
+        "lookatpoi_LArm_limit_h_neg",
+        "lookatpoi_LArm_limit_h_pos",
+        "LookAtPOI_eyes_limit_h_pos",
+        "LookAtPOI_eyes_limit_h_neg",
+        "LookAtPOI_eyes_limit_v_pos",
+        "LookAtPOI_eyes_limit_v_neg",
+        "DisableFaceOverride"
+      ],
+      "output_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "lookatpoi_hips_override",
+        "lookatpoi_hips_limit_v_neg",
+        "lookatpoi_hips_limit_h_pos",
+        "lookatpoi_hips_limit_h_neg",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_eyes_override",
+        "lookatpoi_torso_override",
+        "lookatpoi_torso_limit_h_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_override",
+        "lookatpoi_LArm_weight",
+        "lookatpoi_LArm_override",
+        "lookatpoi_LArm_limit_v_neg",
+        "lookatpoi_LArm_limit_v_pos",
+        "lookatpoi_LArm_limit_h_neg",
+        "lookatpoi_LArm_limit_h_pos",
+        "LookAtPOI_eyes_limit_h_pos",
+        "LookAtPOI_eyes_limit_h_neg",
+        "LookAtPOI_eyes_limit_v_pos",
+        "LookAtPOI_eyes_limit_v_neg",
+        "DisableFaceOverride",
+        "lookatpoi_torso_limit_v_neg"
+      ],
+      "curves_preserved": [
+        "DisableFaceOverride",
+        "LookAtPOI_eyes_limit_h_neg",
+        "LookAtPOI_eyes_limit_h_pos",
+        "LookAtPOI_eyes_limit_v_neg",
+        "LookAtPOI_eyes_limit_v_pos",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v",
+        "lookatpoi_LArm_limit_h_neg",
+        "lookatpoi_LArm_limit_h_pos",
+        "lookatpoi_LArm_limit_v_neg",
+        "lookatpoi_LArm_limit_v_pos",
+        "lookatpoi_LArm_override",
+        "lookatpoi_LArm_weight",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_override",
+        "lookatpoi_hips_limit_h_neg",
+        "lookatpoi_hips_limit_h_pos",
+        "lookatpoi_hips_limit_v_neg",
+        "lookatpoi_hips_override",
+        "lookatpoi_torso_limit_h_pos",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_override"
+      ],
+      "curves_missing": [],
+      "curve_repair": {
+        "curve": "lookatpoi_torso_limit_v_neg",
+        "reason": "source curve is constant 0.0 across all frames; official IK retarget intentionally omitted zero curve",
+        "method": "official AnimationLibrary.add_curve + add_float_curve_keys with per-frame values sampled from source AnimPoseExtensions",
+        "keys_added": 325,
+        "verified_after_repair": true
+      },
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 325,
+        "length_sec": 10.8,
+        "frames": 324,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 90.0469,
+          "height_avg_cm": 90.5971,
+          "height_max_cm": 91.2866,
+          "xy_span_cm": [
+            11.4537,
+            4.4073
+          ],
+          "loop_seam_cm": 0.0
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 15.5162,
+            "height_avg_cm": 16.3345,
+            "height_max_cm": 16.8783,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 1.0,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                10.8
+              ]
+            ],
+            "contact_height_avg_cm": 16.3345,
+            "contact_slide_speed_max_cm_s": 3.325,
+            "contact_slide_speed_avg_cm_s": 0.452,
+            "loop_seam_cm": 0.0001
+          },
+          "foot_r": {
+            "height_min_cm": 16.1122,
+            "height_avg_cm": 16.9877,
+            "height_max_cm": 18.3467,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 1.0,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                10.8
+              ]
+            ],
+            "contact_height_avg_cm": 16.9877,
+            "contact_slide_speed_max_cm_s": 10.6,
+            "contact_slide_speed_avg_cm_s": 0.656,
+            "loop_seam_cm": 0.0001
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 163,
+        "net_xy_cm": 0.0,
+        "net_xyz_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_xy_from_start_cm": 0.0,
+        "path_xy_cm": 0.0,
+        "avg_speed_cm_s": 0.0,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_agree_v2.uasset",
+      "bytes": 2738703,
+      "sha256": "50c7b65bd1b96fc908bc2c793c4acd82af9771209dd316511badbe7aed2da78e",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_relaxed_gesture_agree_v2.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_relaxed_gesture_agree_v2.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "LookAtPOI_test_relaxed_gesture_come_on_in",
+      "output_asset_name": "MT_LookAtPOI_test_relaxed_gesture_come_on_in",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_come_on_in",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_come_on_in",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "9415027719334f0ef726e2213f0bfbb0134d309c41d09bf7c86b989f03c4f334",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "interaction",
+      "manifest_role": "gesture_come_on",
+      "semantic_role_hints": [
+        "interaction_gesture_come_on"
+      ],
+      "length_sec": 5.8,
+      "frames": 174,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_head_override",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_torso_override",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_limit_h_pos",
+        "lookatpoi_torso_limit_h_neg",
+        "lookatpoi_RArm_weight",
+        "lookatpoi_RArm_override",
+        "lookatpoi_RArm_limit_v_neg",
+        "lookatpoi_RArm_limit_v_pos",
+        "lookatpoi_RArm_limit_h_neg",
+        "lookatpoi_RArm_limit_h_pos",
+        "DisableFaceOverride"
+      ],
+      "output_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_head_override",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_torso_override",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_limit_h_pos",
+        "lookatpoi_torso_limit_h_neg",
+        "lookatpoi_RArm_weight",
+        "lookatpoi_RArm_override",
+        "lookatpoi_RArm_limit_v_neg",
+        "lookatpoi_RArm_limit_v_pos",
+        "lookatpoi_RArm_limit_h_neg",
+        "lookatpoi_RArm_limit_h_pos",
+        "DisableFaceOverride"
+      ],
+      "curves_preserved": [
+        "DisableFaceOverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v",
+        "lookatpoi_RArm_limit_h_neg",
+        "lookatpoi_RArm_limit_h_pos",
+        "lookatpoi_RArm_limit_v_neg",
+        "lookatpoi_RArm_limit_v_pos",
+        "lookatpoi_RArm_override",
+        "lookatpoi_RArm_weight",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_override",
+        "lookatpoi_torso_limit_h_neg",
+        "lookatpoi_torso_limit_h_pos",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_override"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 175,
+        "length_sec": 5.8,
+        "frames": 174,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 87.5426,
+          "height_avg_cm": 90.7484,
+          "height_max_cm": 92.1502,
+          "xy_span_cm": [
+            8.3678,
+            28.8715
+          ],
+          "loop_seam_cm": 0.0029
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 14.7797,
+            "height_avg_cm": 16.0767,
+            "height_max_cm": 21.1779,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.9314,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                1.1333
+              ],
+              [
+                1.2667,
+                3.4667
+              ],
+              [
+                3.8,
+                5.8
+              ]
+            ],
+            "contact_height_avg_cm": 15.8643,
+            "contact_slide_speed_max_cm_s": 106.737,
+            "contact_slide_speed_avg_cm_s": 5.182,
+            "loop_seam_cm": 0.0436
+          },
+          "foot_r": {
+            "height_min_cm": 12.1884,
+            "height_avg_cm": 15.4456,
+            "height_max_cm": 26.4316,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.5314,
+            "contact_intervals_sec": [
+              [
+                1.0667,
+                4.1333
+              ]
+            ],
+            "contact_height_avg_cm": 13.0564,
+            "contact_slide_speed_max_cm_s": 14.624,
+            "contact_slide_speed_avg_cm_s": 2.361,
+            "loop_seam_cm": 0.0032
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 175,
+        "net_xy_cm": 0.0,
+        "net_xyz_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_xy_from_start_cm": 0.0,
+        "path_xy_cm": 0.0,
+        "avg_speed_cm_s": 0.0,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_come_on_in.uasset",
+      "bytes": 1622740,
+      "sha256": "cee4110c29336a0e59a0474dd50a97f0147061d068bf95d95bf33fc46539eb4a",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_relaxed_gesture_come_on_in.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_relaxed_gesture_come_on_in.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "output_asset_name": "MT_LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_relaxed_gesture_disagree_v2",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "bc082c1988486590f45ee533d0d842de18e8093fc4226261b0d439f1170758ff",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "interaction",
+      "manifest_role": "gesture_disagree",
+      "semantic_role_hints": [
+        "interaction_gesture_disagree"
+      ],
+      "length_sec": 7.233333,
+      "frames": 217,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "disablefaceoverride",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_hips_override",
+        "lookatpoi_hips_limit_v_neg",
+        "lookatpoi_hips_limit_h_pos",
+        "lookatpoi_hips_limit_h_neg",
+        "lookatpoi_torso_override",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_head_override",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_LArm_override",
+        "lookatpoi_LArm_weight",
+        "lookatpoi_LArm_limit_h_pos",
+        "lookatpoi_LArm_limit_h_neg",
+        "lookatpoi_LArm_limit_v_pos",
+        "lookatpoi_LArm_limit_v_neg"
+      ],
+      "output_curves_actual": [
+        "face__r_eye_v",
+        "face__r_eye_h",
+        "face__l_eye_v",
+        "face__l_eye_h",
+        "disablefaceoverride",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_hips_override",
+        "lookatpoi_hips_limit_v_neg",
+        "lookatpoi_hips_limit_h_pos",
+        "lookatpoi_hips_limit_h_neg",
+        "lookatpoi_torso_override",
+        "lookatpoi_head_override",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_LArm_override",
+        "lookatpoi_LArm_weight",
+        "lookatpoi_LArm_limit_h_pos",
+        "lookatpoi_LArm_limit_h_neg",
+        "lookatpoi_LArm_limit_v_pos",
+        "lookatpoi_LArm_limit_v_neg",
+        "lookatpoi_torso_limit_v_neg"
+      ],
+      "curves_preserved": [
+        "disablefaceoverride",
+        "face__l_eye_h",
+        "face__l_eye_v",
+        "face__r_eye_h",
+        "face__r_eye_v",
+        "lookatpoi_LArm_limit_h_neg",
+        "lookatpoi_LArm_limit_h_pos",
+        "lookatpoi_LArm_limit_v_neg",
+        "lookatpoi_LArm_limit_v_pos",
+        "lookatpoi_LArm_override",
+        "lookatpoi_LArm_weight",
+        "lookatpoi_eyes_override",
+        "lookatpoi_eyes_weight",
+        "lookatpoi_head_limit_h_neg",
+        "lookatpoi_head_limit_h_pos",
+        "lookatpoi_head_limit_v_neg",
+        "lookatpoi_head_limit_v_pos",
+        "lookatpoi_head_override",
+        "lookatpoi_hips_limit_h_neg",
+        "lookatpoi_hips_limit_h_pos",
+        "lookatpoi_hips_limit_v_neg",
+        "lookatpoi_hips_override",
+        "lookatpoi_torso_limit_v_neg",
+        "lookatpoi_torso_override"
+      ],
+      "curves_missing": [],
+      "curve_repair": {
+        "curve": "lookatpoi_torso_limit_v_neg",
+        "reason": "source curve is constant 0.0 across all frames; official IK retarget intentionally omitted zero curve",
+        "method": "official AnimationLibrary.add_curve + add_float_curve_keys with per-frame values sampled from source AnimPoseExtensions",
+        "keys_added": 325,
+        "verified_after_repair": true
+      },
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 218,
+        "length_sec": 7.233333,
+        "frames": 217,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 87.9148,
+          "height_avg_cm": 90.5354,
+          "height_max_cm": 92.2465,
+          "xy_span_cm": [
+            12.6714,
+            10.7003
+          ],
+          "loop_seam_cm": 0.0001
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 13.7349,
+            "height_avg_cm": 15.5373,
+            "height_max_cm": 18.0384,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.633,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.1
+              ],
+              [
+                2.0667,
+                4.3667
+              ],
+              [
+                4.6,
+                6.1
+              ],
+              [
+                6.5,
+                6.9667
+              ],
+              [
+                7.1667,
+                7.2333
+              ]
+            ],
+            "contact_height_avg_cm": 14.7922,
+            "contact_slide_speed_max_cm_s": 21.81,
+            "contact_slide_speed_avg_cm_s": 4.008,
+            "loop_seam_cm": 0.0001
+          },
+          "foot_r": {
+            "height_min_cm": 12.1993,
+            "height_avg_cm": 15.8864,
+            "height_max_cm": 28.0211,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.3991,
+            "contact_intervals_sec": [
+              [
+                1.4,
+                3.8667
+              ],
+              [
+                4.6667,
+                5.0333
+              ]
+            ],
+            "contact_height_avg_cm": 13.4221,
+            "contact_slide_speed_max_cm_s": 5.441,
+            "contact_slide_speed_avg_cm_s": 2.087,
+            "loop_seam_cm": 0.0001
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 110,
+        "net_xy_cm": 0.0,
+        "net_xyz_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_xy_from_start_cm": 0.0,
+        "path_xy_cm": 0.0,
+        "avg_speed_cm_s": 0.0,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_gesture_disagree_v2.uasset",
+      "bytes": 1921358,
+      "sha256": "cc90ad52d158361923d1281266dff98b9b5cf28ab1f9a4193aaaa157aa16101d",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_relaxed_gesture_disagree_v2.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\LookAtPOI_test_relaxed_gesture_disagree_v2.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_interaction_bench_idle_loop",
+      "output_asset_name": "MT_M_interaction_bench_idle_loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_interaction_bench_idle_loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Interactions/Bench/M_interaction_bench_idle_loop",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "8b69f36bb37228494c369fd4164c58b1d2b5c2f464a145e85b7ce26e0d0f098a",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "interaction",
+      "manifest_role": "bench_idle_loop",
+      "semantic_role_hints": [
+        "interaction_bench_idle"
+      ],
+      "length_sec": 25.0,
+      "frames": 750,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 251,
+        "length_sec": 25.0,
+        "frames": 750,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 49.7352,
+          "height_avg_cm": 50.859,
+          "height_max_cm": 51.4125,
+          "xy_span_cm": [
+            0.8618,
+            1.5181
+          ],
+          "loop_seam_cm": 0.0
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 18.516,
+            "height_avg_cm": 19.3776,
+            "height_max_cm": 20.3908,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 0.0,
+            "contact_intervals_sec": [],
+            "contact_height_avg_cm": null,
+            "contact_slide_speed_max_cm_s": 0.0,
+            "contact_slide_speed_avg_cm_s": 0.0,
+            "loop_seam_cm": 0.0
+          },
+          "foot_r": {
+            "height_min_cm": 9.2378,
+            "height_avg_cm": 9.6032,
+            "height_max_cm": 12.5897,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 0.0,
+            "contact_intervals_sec": [],
+            "contact_height_avg_cm": null,
+            "contact_slide_speed_max_cm_s": 0.0,
+            "contact_slide_speed_avg_cm_s": 0.0,
+            "loop_seam_cm": 0.0
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 151,
+        "net_xy_cm": 0.0,
+        "net_xyz_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_xy_from_start_cm": 0.0,
+        "path_xy_cm": 0.0,
+        "avg_speed_cm_s": 0.0,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          20.661,
+          0.0
+        ],
+        "last": [
+          0.0,
+          20.661,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_interaction_bench_idle_loop.uasset",
+      "bytes": 5082729,
+      "sha256": "e4a7013f8f8968fb2ec3179de505413aef01c28311c54a9c8a67d55940101434",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_interaction_bench_idle_loop.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_interaction_bench_idle_loop.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "output_asset_name": "MT_M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Traversal/Vault/M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "a42c570e31cd6e39b18320e0c7e0e8fe42e430db38e5130bcf40076809b1b908",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "interaction",
+      "manifest_role": "traversal_vault_stand",
+      "semantic_role_hints": [
+        "traversal_vault"
+      ],
+      "length_sec": 2.566667,
+      "frames": 77,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [],
+      "output_curves_actual": [],
+      "curves_preserved": [],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 78,
+        "length_sec": 2.566667,
+        "frames": 77,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 48.8918,
+          "height_avg_cm": 80.4825,
+          "height_max_cm": 97.9342,
+          "xy_span_cm": [
+            10.6876,
+            42.8732
+          ],
+          "loop_seam_cm": 34.6762
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 15.633,
+            "height_avg_cm": 43.581,
+            "height_max_cm": 75.5505,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.0513,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.1
+              ]
+            ],
+            "contact_height_avg_cm": 16.8056,
+            "contact_slide_speed_max_cm_s": 94.884,
+            "contact_slide_speed_avg_cm_s": 55.892,
+            "loop_seam_cm": 66.4705
+          },
+          "foot_r": {
+            "height_min_cm": 16.7595,
+            "height_avg_cm": 44.7133,
+            "height_max_cm": 76.1657,
+            "contact_source": "height_threshold_2.5cm",
+            "contact_duty": 0.0385,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.0667
+              ]
+            ],
+            "contact_height_avg_cm": 17.9298,
+            "contact_slide_speed_max_cm_s": 32.572,
+            "contact_slide_speed_avg_cm_s": 20.431,
+            "loop_seam_cm": 56.5443
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 78,
+        "net_xy_cm": 771.3417,
+        "net_xyz_cm": [
+          0.0,
+          771.3417,
+          -1562.844
+        ],
+        "max_xy_from_start_cm": 771.3417,
+        "path_xy_cm": 771.3417,
+        "avg_speed_cm_s": 300.52,
+        "z_min_cm": -1562.844,
+        "z_max_cm": 103.305,
+        "first": [
+          0.0,
+          -77.4788,
+          0.0
+        ],
+        "last": [
+          0.0,
+          693.8629,
+          -1562.844
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot.uasset",
+      "bytes": 981586,
+      "sha256": "f217e414ae838a5f5ae1580bd6c27e83c506a739ccbcca22229ec554879d1137",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Traversal_Vault_1_0_stand_F_Lfoot.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_relaxed_ragdoll_shove_stand_F_A",
+      "output_asset_name": "MT_M_relaxed_ragdoll_shove_stand_F_A",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_relaxed_ragdoll_shove_stand_F_A",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Interactions/Shoves/M_relaxed_ragdoll_shove_stand_F_A",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "b09c5d0dcf480f3a0a09b0ded8131c22125efa00423c5c4877cc430ce270ac6e",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "interaction",
+      "manifest_role": "hit_react_shove",
+      "semantic_role_hints": [
+        "reaction_shove"
+      ],
+      "length_sec": 3.333333,
+      "frames": 100,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 101,
+        "length_sec": 3.333333,
+        "frames": 100,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 78.4101,
+          "height_avg_cm": 89.1658,
+          "height_max_cm": 92.2608,
+          "xy_span_cm": [
+            8.7152,
+            22.5563
+          ],
+          "loop_seam_cm": 0.0
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 12.946,
+            "height_avg_cm": 16.3944,
+            "height_max_cm": 24.6476,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 0.7822,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.2333
+              ],
+              [
+                0.6,
+                0.9
+              ],
+              [
+                1.3333,
+                3.3333
+              ]
+            ],
+            "contact_height_avg_cm": 15.9419,
+            "contact_slide_speed_max_cm_s": 22.389,
+            "contact_slide_speed_avg_cm_s": 2.422,
+            "loop_seam_cm": 0.0
+          },
+          "foot_r": {
+            "height_min_cm": 16.8271,
+            "height_avg_cm": 19.6124,
+            "height_max_cm": 34.8787,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 0.8812,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.6
+              ],
+              [
+                1.0333,
+                3.3333
+              ]
+            ],
+            "contact_height_avg_cm": 18.1177,
+            "contact_slide_speed_max_cm_s": 32.323,
+            "contact_slide_speed_avg_cm_s": 3.921,
+            "loop_seam_cm": 0.0
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 101,
+        "net_xy_cm": 0.0,
+        "net_xyz_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_xy_from_start_cm": 0.0,
+        "path_xy_cm": 0.0,
+        "avg_speed_cm_s": 0.0,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_relaxed_ragdoll_shove_stand_F_A.uasset",
+      "bytes": 1139611,
+      "sha256": "b2f904423e6e26c233bdf5c4cc8c42c6358d54c4eca15c623452f0074c2dbe1f",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_relaxed_ragdoll_shove_stand_F_A.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_relaxed_ragdoll_shove_stand_F_A.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_Neutral_Slide_FootOut_Into_Lfoot",
+      "output_asset_name": "MT_M_Neutral_Slide_FootOut_Into_Lfoot",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Into_Lfoot",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Into_Lfoot",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "52f1acb3cc60b10f5d74e8e96a9f7ff6efd25472d25c90888c19c713a069c761",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "slide",
+      "manifest_role": "slide_into",
+      "semantic_role_hints": [
+        "slide_into"
+      ],
+      "length_sec": 6.066667,
+      "frames": 182,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 183,
+        "length_sec": 6.066667,
+        "frames": 182,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 19.4315,
+          "height_avg_cm": 34.4894,
+          "height_max_cm": 88.1467,
+          "xy_span_cm": [
+            12.0083,
+            75.5833
+          ],
+          "loop_seam_cm": 78.5778
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 1.7439,
+            "height_avg_cm": 9.053,
+            "height_max_cm": 77.0253,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 0.0219,
+            "contact_intervals_sec": [
+              [
+                0.0,
+                0.0333
+              ],
+              [
+                0.6,
+                0.6333
+              ]
+            ],
+            "contact_height_avg_cm": 21.3628,
+            "contact_slide_speed_max_cm_s": 428.915,
+            "contact_slide_speed_avg_cm_s": 427.852,
+            "loop_seam_cm": 20.4259
+          },
+          "foot_r": {
+            "height_min_cm": 2.1837,
+            "height_avg_cm": 12.737,
+            "height_max_cm": 76.8031,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 0.0164,
+            "contact_intervals_sec": [
+              [
+                0.3,
+                0.3667
+              ]
+            ],
+            "contact_height_avg_cm": 21.1651,
+            "contact_slide_speed_max_cm_s": 473.065,
+            "contact_slide_speed_avg_cm_s": 421.572,
+            "loop_seam_cm": 81.4052
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 92,
+        "net_xy_cm": 2859.8277,
+        "net_xyz_cm": [
+          0.0,
+          2859.8277,
+          0.0
+        ],
+        "max_xy_from_start_cm": 2859.8277,
+        "path_xy_cm": 2859.8277,
+        "avg_speed_cm_s": 471.4,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          -535.4644,
+          0.0
+        ],
+        "last": [
+          0.0,
+          2324.3633,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Into_Lfoot.uasset",
+      "bytes": 1695307,
+      "sha256": "7ddcdac0069e2a2ffdd28e638d2c08e859f0240a0f2b2a5a1a9fb28df9161b28",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Neutral_Slide_FootOut_Into_Lfoot.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Neutral_Slide_FootOut_Into_Lfoot.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_Neutral_Slide_FootOut_Loop",
+      "output_asset_name": "MT_M_Neutral_Slide_FootOut_Loop",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Loop",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Loop",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "8965e212e5ec35cf6908ff2a1427b7e7ac94996bba76fc710250f15152a7373d",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "slide",
+      "manifest_role": "slide_loop",
+      "semantic_role_hints": [
+        "slide_loop"
+      ],
+      "length_sec": 10.0,
+      "frames": 300,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 301,
+        "length_sec": 10.0,
+        "frames": 300,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 23.0117,
+          "height_avg_cm": 28.3193,
+          "height_max_cm": 31.3726,
+          "xy_span_cm": [
+            12.675,
+            125.4585
+          ],
+          "loop_seam_cm": 125.0392
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 0.1233,
+            "height_avg_cm": 2.0269,
+            "height_max_cm": 4.169,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 0.0,
+            "contact_intervals_sec": [],
+            "contact_height_avg_cm": null,
+            "contact_slide_speed_max_cm_s": 0.0,
+            "contact_slide_speed_avg_cm_s": 0.0,
+            "loop_seam_cm": 145.6773
+          },
+          "foot_r": {
+            "height_min_cm": -0.0987,
+            "height_avg_cm": 4.709,
+            "height_max_cm": 9.5677,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 0.0,
+            "contact_intervals_sec": [],
+            "contact_height_avg_cm": null,
+            "contact_slide_speed_max_cm_s": 0.0,
+            "contact_slide_speed_avg_cm_s": 0.0,
+            "loop_seam_cm": 139.8913
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 151,
+        "net_xy_cm": 4648.7266,
+        "net_xyz_cm": [
+          0.0,
+          4648.7266,
+          0.0
+        ],
+        "max_xy_from_start_cm": 4648.7266,
+        "path_xy_cm": 4648.7266,
+        "avg_speed_cm_s": 464.87,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          0.0,
+          4648.7266,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Loop.uasset",
+      "bytes": 2229511,
+      "sha256": "d71743171d4ca1160a03a9ddc994478c5f0420949446912fe4f31981832d2b5a",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Neutral_Slide_FootOut_Loop.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Neutral_Slide_FootOut_Loop.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "output_asset_name": "MT_M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Neutral_Slide_FootOut_Out_Idle_Stand",
+      "source_origin": "Stage/MotionTransfer/StagedContent",
+      "source_sha256": "a110fbe009954516327ae5e1c77fa0870312f817ebbe84a9c9945f9066d21dc1",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "slide",
+      "manifest_role": "slide_out_stand",
+      "semantic_role_hints": [
+        "slide_out_to_stand"
+      ],
+      "length_sec": 6.0,
+      "frames": 180,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 181,
+        "length_sec": 6.0,
+        "frames": 180,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 20.5415,
+          "height_avg_cm": 84.0597,
+          "height_max_cm": 90.6944,
+          "xy_span_cm": [
+            12.7576,
+            35.424
+          ],
+          "loop_seam_cm": 73.7161
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 2.0771,
+            "height_avg_cm": 13.6314,
+            "height_max_cm": 15.0239,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 0.9171,
+            "contact_intervals_sec": [
+              [
+                0.5,
+                6.0
+              ]
+            ],
+            "contact_height_avg_cm": 14.3534,
+            "contact_slide_speed_max_cm_s": 74.272,
+            "contact_slide_speed_avg_cm_s": 3.444,
+            "loop_seam_cm": 58.6811
+          },
+          "foot_r": {
+            "height_min_cm": 4.3298,
+            "height_avg_cm": 16.9387,
+            "height_max_cm": 41.2749,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 0.8619,
+            "contact_intervals_sec": [
+              [
+                0.8333,
+                6.0
+              ]
+            ],
+            "contact_height_avg_cm": 16.5348,
+            "contact_slide_speed_max_cm_s": 21.171,
+            "contact_slide_speed_avg_cm_s": 0.775,
+            "loop_seam_cm": 47.5993
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 181,
+        "net_xy_cm": 232.4363,
+        "net_xyz_cm": [
+          0.0,
+          232.4363,
+          0.0
+        ],
+        "max_xy_from_start_cm": 232.4363,
+        "path_xy_cm": 232.4363,
+        "avg_speed_cm_s": 38.74,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          -232.4363,
+          0.0
+        ],
+        "last": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Neutral_Slide_FootOut_Out_Idle_Stand.uasset",
+      "bytes": 1683173,
+      "sha256": "c5de7b96d11e0be5970db83a1321160c3662b1a8db2dc21fa35c5b14851a3cfd",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Neutral_Slide_FootOut_Out_Idle_Stand.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Neutral_Slide_FootOut_Out_Idle_Stand.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_Relaxed_Run_Loop_FR",
+      "output_asset_name": "MT_M_Relaxed_Run_Loop_FR",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FR",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_FR",
+      "source_origin": "readonly_cache_extra_clean",
+      "source_sha256": "1fd5ee065af6e9d2eb6b2e1548a865934d984d30caf24bcfd7f1d53e15c28e8b",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "jog",
+      "manifest_role": "run_diag_fr",
+      "semantic_role_hints": [
+        "run_fr"
+      ],
+      "length_sec": 2.9,
+      "frames": 87,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 88,
+        "length_sec": 2.9,
+        "frames": 87,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 82.5007,
+          "height_avg_cm": 93.4543,
+          "height_max_cm": 104.2122,
+          "xy_span_cm": [
+            23.6977,
+            23.2066
+          ],
+          "loop_seam_cm": 19.9083
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 10.9439,
+            "height_avg_cm": 36.119,
+            "height_max_cm": 61.2955,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 0.2273,
+            "contact_intervals_sec": [
+              [
+                0.0667,
+                0.2
+              ],
+              [
+                0.7667,
+                0.9
+              ],
+              [
+                1.4667,
+                1.6
+              ],
+              [
+                2.2,
+                2.3333
+              ]
+            ],
+            "contact_height_avg_cm": 23.2705,
+            "contact_slide_speed_max_cm_s": 353.186,
+            "contact_slide_speed_avg_cm_s": 284.067,
+            "loop_seam_cm": 36.0587
+          },
+          "foot_r": {
+            "height_min_cm": 9.8892,
+            "height_avg_cm": 38.2832,
+            "height_max_cm": 63.3888,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 0.2386,
+            "contact_intervals_sec": [
+              [
+                0.4,
+                0.5333
+              ],
+              [
+                1.1333,
+                1.2667
+              ],
+              [
+                1.8333,
+                1.9667
+              ],
+              [
+                2.5667,
+                2.7333
+              ]
+            ],
+            "contact_height_avg_cm": 24.5729,
+            "contact_slide_speed_max_cm_s": 358.156,
+            "contact_slide_speed_avg_cm_s": 287.619,
+            "loop_seam_cm": 30.8186
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 88,
+        "net_xy_cm": 1123.4422,
+        "net_xyz_cm": [
+          -794.3936,
+          794.3936,
+          0.0
+        ],
+        "max_xy_from_start_cm": 1123.4422,
+        "path_xy_cm": 1123.4422,
+        "avg_speed_cm_s": 387.39,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          -794.3936,
+          794.3936,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FR.uasset",
+      "bytes": 1012018,
+      "sha256": "3b6fb282082fd59d8a77c0d4f11d70ce0c7f69daa902f14ab82d9a79a1d382a4",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Run_Loop_FR.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Run_Loop_FR.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_Relaxed_Run_Loop_BL",
+      "output_asset_name": "MT_M_Relaxed_Run_Loop_BL",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BL",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_BL",
+      "source_origin": "readonly_cache_extra_clean",
+      "source_sha256": "90e63ad81d5626cb1cc3a26ac177a58da7ec8c71b1883bb2abe6affd0cba63db",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "jog",
+      "manifest_role": "run_diag_bl",
+      "semantic_role_hints": [
+        "run_bl"
+      ],
+      "length_sec": 2.6,
+      "frames": 78,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 79,
+        "length_sec": 2.6,
+        "frames": 78,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 82.6582,
+          "height_avg_cm": 90.1464,
+          "height_max_cm": 100.643,
+          "xy_span_cm": [
+            24.3449,
+            12.1846
+          ],
+          "loop_seam_cm": 17.0043
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 16.1595,
+            "height_avg_cm": 26.6688,
+            "height_max_cm": 44.0302,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 0.2025,
+            "contact_intervals_sec": [
+              [
+                0.1333,
+                0.2333
+              ],
+              [
+                0.8,
+                0.9
+              ],
+              [
+                1.4667,
+                1.5667
+              ],
+              [
+                2.0667,
+                2.1667
+              ]
+            ],
+            "contact_height_avg_cm": 18.1932,
+            "contact_slide_speed_max_cm_s": 391.926,
+            "contact_slide_speed_avg_cm_s": 368.85,
+            "loop_seam_cm": 26.9132
+          },
+          "foot_r": {
+            "height_min_cm": 5.5867,
+            "height_avg_cm": 26.2048,
+            "height_max_cm": 50.2888,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 0.2658,
+            "contact_intervals_sec": [
+              [
+                0.4333,
+                0.5667
+              ],
+              [
+                1.0667,
+                1.2333
+              ],
+              [
+                1.7333,
+                1.8667
+              ],
+              [
+                2.4,
+                2.5333
+              ]
+            ],
+            "contact_height_avg_cm": 15.8952,
+            "contact_slide_speed_max_cm_s": 385.987,
+            "contact_slide_speed_avg_cm_s": 360.21,
+            "loop_seam_cm": 34.1646
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 79,
+        "net_xy_cm": 1007.224,
+        "net_xyz_cm": [
+          712.2149,
+          -712.2149,
+          0.0
+        ],
+        "max_xy_from_start_cm": 1007.224,
+        "path_xy_cm": 1007.224,
+        "avg_speed_cm_s": 387.39,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          712.2149,
+          -712.2149,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BL.uasset",
+      "bytes": 960215,
+      "sha256": "49d605c1391d34247446fd811a3692743ec2ba96207714cdc55e3420fa01d2f3",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Run_Loop_BL.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Run_Loop_BL.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    },
+    {
+      "id": "M_Relaxed_Run_Loop_BR",
+      "output_asset_name": "MT_M_Relaxed_Run_Loop_BR",
+      "output_package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BR",
+      "source_package": "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_BR",
+      "source_origin": "readonly_cache_extra_clean",
+      "source_sha256": "abf533a417f7573a826b2894039668574b3b923986a61fc5b1b3a04f4876da10",
+      "tier": "A",
+      "clean_class": "A_clean_no_foley_no_poseseach_no_psd",
+      "category": "jog",
+      "manifest_role": "run_diag_br",
+      "semantic_role_hints": [
+        "run_br"
+      ],
+      "length_sec": 2.6,
+      "frames": 78,
+      "skeleton": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin",
+      "retarget_source_asset": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+      "source_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "output_curves_actual": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_preserved": [
+        "contact_l",
+        "contact_r"
+      ],
+      "curves_missing": [],
+      "curve_repair": null,
+      "motion": {
+        "eval_type": "COMPRESSED",
+        "eval_error": null,
+        "sample_count": 79,
+        "length_sec": 2.6,
+        "frames": 78,
+        "root": {
+          "drift_max_xy_cm": 0.0,
+          "net_xy_cm": 0.0,
+          "net_xyz_cm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "z_min_cm": 0.0,
+          "z_max_cm": 0.0
+        },
+        "pelvis": {
+          "height_min_cm": 80.3165,
+          "height_avg_cm": 88.6549,
+          "height_max_cm": 100.9866,
+          "xy_span_cm": [
+            18.9546,
+            22.1434
+          ],
+          "loop_seam_cm": 16.5002
+        },
+        "feet": {
+          "foot_l": {
+            "height_min_cm": 15.4631,
+            "height_avg_cm": 26.6635,
+            "height_max_cm": 44.1901,
+            "contact_source": "curve:contact_l",
+            "contact_duty": 0.2025,
+            "contact_intervals_sec": [
+              [
+                0.1333,
+                0.2333
+              ],
+              [
+                0.8,
+                0.9
+              ],
+              [
+                1.4667,
+                1.5667
+              ],
+              [
+                2.0667,
+                2.1667
+              ]
+            ],
+            "contact_height_avg_cm": 17.8692,
+            "contact_slide_speed_max_cm_s": 387.818,
+            "contact_slide_speed_avg_cm_s": 369.12,
+            "loop_seam_cm": 27.4967
+          },
+          "foot_r": {
+            "height_min_cm": 3.951,
+            "height_avg_cm": 26.746,
+            "height_max_cm": 49.6162,
+            "contact_source": "curve:contact_r",
+            "contact_duty": 0.2658,
+            "contact_intervals_sec": [
+              [
+                0.4333,
+                0.5667
+              ],
+              [
+                1.0667,
+                1.2333
+              ],
+              [
+                1.7333,
+                1.8667
+              ],
+              [
+                2.4,
+                2.5333
+              ]
+            ],
+            "contact_height_avg_cm": 16.2119,
+            "contact_slide_speed_max_cm_s": 394.389,
+            "contact_slide_speed_avg_cm_s": 360.905,
+            "loop_seam_cm": 33.2782
+          }
+        },
+        "movedata_speed": null,
+        "phase": null
+      },
+      "pre_root_motion": {
+        "samples": 79,
+        "net_xy_cm": 1007.224,
+        "net_xyz_cm": [
+          -712.2149,
+          -712.2149,
+          0.0
+        ],
+        "max_xy_from_start_cm": 1007.224,
+        "path_xy_cm": 1007.224,
+        "avg_speed_cm_s": 387.39,
+        "z_min_cm": 0.0,
+        "z_max_cm": 0.0,
+        "first": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "last": [
+          -712.2149,
+          -712.2149,
+          0.0
+        ]
+      },
+      "postprocess": {
+        "root_track_removed": true,
+        "root_motion_enabled": false,
+        "root_motion_lock_forced": true,
+        "root_motion_lock_type": "<RootMotionRootLock.ZERO: 2>",
+        "notify_tracks_after": [
+          "1"
+        ],
+        "notify_events_after": [],
+        "notify_note": "UE5.9 RemoveAllAnimationNotifyTracks retains one empty default track ('1'); zero events and zero sync markers; official API semantics."
+      },
+      "validation": {
+        "verify_valid": true,
+        "reasons": [],
+        "pose_valid": true,
+        "bone_count": 161,
+        "required_bones_ok": true,
+        "root_pose_cm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "loaded_after_cleanup": true,
+        "exists_after_cleanup": true,
+        "offline_uasset_ok": true
+      },
+      "file_rel": "Content/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BR.uasset",
+      "bytes": 960470,
+      "sha256": "4f7ec812e7ebb2d4e80e0c185d5139556152f753355135f54ea61ad7f9152138",
+      "motion_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Run_Loop_BR.json",
+      "verify_report": "E:\\Projects\\ThreeBody\\Saved\\MotionTransfer\\Reports\\mt_clean_v3_20261222\\M_Relaxed_Run_Loop_BR.verify.json",
+      "raw_motion_samples_available": true,
+      "semantic_note": null
+    }
+  ],
+  "output_count": 20,
+  "gaitstudio": {
+    "docs_read": [
+      "Stage/GaitStudio/Docs/GaitStudio.md",
+      "Stage/GaitStudio/Selection/gait_extra_selection.json",
+      "Stage/GaitStudio/Selection/gait_asset_map.json",
+      "Stage/GaitStudio/Selection/gait_extra_manifest.json"
+    ],
+    "applied_this_stage": false,
+    "roles": {
+      "idle": {
+        "status": "available_clean_fallback",
+        "preferred_clean_output": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "available_clean_outputs": [
+          "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+          "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Stand_Idle_Break_v01"
+        ],
+        "note": "GaitStudio role map priority-1 Tier-A fallback is available; priority-0 M_Relaxed_Stand_Idle_Loop (Tier B, /Script/PoseSearch import) not attempted."
+      },
+      "walk_f": {
+        "status": "available_clean_fallback",
+        "preferred_clean_output": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "note": "Forward walk loop 4.1s, pre-root +Y 698.86cm / 170.45 cm/s."
+      },
+      "walk_fl": {
+        "status": "missing_clean",
+        "available_clean_outputs": [],
+        "note": "M_Relaxed_Walk_Loop_FL (Tier A) references Foley notify blueprints; excluded (no stubs). GaitStudio fallback_role walk_f is available."
+      },
+      "walk_fr": {
+        "status": "missing_clean",
+        "available_clean_outputs": [],
+        "note": "M_Relaxed_Walk_Loop_FR (Tier A) references Foley notify blueprints; excluded. GaitStudio fallback_role walk_f is available."
+      },
+      "walk_bl": {
+        "status": "missing_clean",
+        "available_clean_outputs": [],
+        "note": "GaitStudio extra M_Neutral_Walk_Loop_BL is Tier A with Foley notify refs; excluded. Fallback walk_f available."
+      },
+      "walk_br": {
+        "status": "missing_clean",
+        "available_clean_outputs": [],
+        "note": "GaitStudio extra M_Neutral_Walk_Loop_BR is Tier A with Foley notify refs; excluded. Fallback walk_f available."
+      },
+      "walk_b": {
+        "status": "missing_clean_optional",
+        "note": "Tier B PoseSearch+PSD source excluded."
+      },
+      "run_f": {
+        "status": "available_clean_fallback",
+        "preferred_clean_output": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "available_clean_outputs": [
+          "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+          "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL"
+        ],
+        "note": "No pure-forward clean Tier-A jog loop exists in staged/extra selection (M_Relaxed_Run_Loop_F and M_Neutral_Run_Loop_F are Tier B PoseSearch/Foley). LookAtPOI_test_sprint_loop is GaitStudio role-map Tier-A fallback (forward +Y, 723.14 cm/s; use RateScale clamp); M_Relaxed_Run_Loop_FL is a clean 45-degree forward-left run loop (387.39 cm/s), not pure forward."
+      },
+      "run_fl": {
+        "status": "available_clean",
+        "preferred_clean_output": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+        "note": "45-degree forward-left run loop, 387.39 cm/s, contact_l/r curves preserved."
+      },
+      "run_fr": {
+        "status": "available_clean_override_name",
+        "preferred_clean_output": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FR",
+        "gaitstudio_expected_name": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_FR",
+        "note": "Clean Relaxed Run Loop FR added from read-only GASP cache (symmetric to FL, 387.39 cm/s, contact_l/r). GaitStudio map expects MT_M_Neutral_Run_Loop_FR (Tier A Foley, excluded); next session should override map candidate to MT_M_Relaxed_Run_Loop_FR."
+      },
+      "run_bl": {
+        "status": "available_clean_override_name",
+        "preferred_clean_output": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BL",
+        "gaitstudio_expected_name": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_BL",
+        "note": "Clean back-left run loop added from cache, 387.39 cm/s; override GaitStudio candidate from Foley-dependent Neutral name."
+      },
+      "run_br": {
+        "status": "available_clean_override_name",
+        "preferred_clean_output": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BR",
+        "gaitstudio_expected_name": "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Run_Loop_BR",
+        "note": "Clean back-right run loop added from cache, 387.39 cm/s; override GaitStudio candidate from Foley-dependent Neutral name."
+      },
+      "run_b": {
+        "status": "missing_clean_optional",
+        "note": "Tier B PoseSearch+PSD source excluded."
+      },
+      "sprint_f": {
+        "status": "available_clean_fallback",
+        "preferred_clean_output": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "note": "Forward sprint loop 2.0s, 723.14 cm/s, clean Tier A."
+      },
+      "sprint_fl": {
+        "status": "missing_clean",
+        "available_clean_outputs": [],
+        "note": "M_Neutral_Sprint_Loop_FL (Tier A) references Foley notify blueprints; excluded. Fallback sprint_f available."
+      },
+      "sprint_fr": {
+        "status": "missing_clean",
+        "available_clean_outputs": [],
+        "note": "GaitStudio extra M_Neutral_Sprint_Loop_FR Tier A Foley refs excluded; fallback sprint_f available."
+      },
+      "fall": {
+        "status": "available_clean",
+        "preferred_clean_output": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall",
+        "note": "Clean in-place fall loop 3.33s; feet off ground (pelvis avg 96.62cm)."
+      },
+      "crouch_idle": {
+        "status": "missing_clean",
+        "available_clean_outputs": [],
+        "note": "Manifest assigned LookAtPOI_test_crouch_loop role=crouch_idle, but objective data proves it MOVES forward (+Y 860.03cm/3.7s, 232.44 cm/s, pelvis 69.42cm). It is mapped to crouch_walk, NOT crouch idle. No clean stationary crouch idle in selected/cache clean set; Tier B/dirty crouch sources excluded."
+      },
+      "crouch_walk": {
+        "status": "available_clean_override_name",
+        "preferred_clean_output": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop",
+        "gaitstudio_expected_names": [
+          "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Loop_F",
+          "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Crouch_Loop_F",
+          "/Game/Guard/MotionTransfer/Anims/MT_M_Neutral_Crouch_Loop_FL"
+        ],
+        "note": "Clean forward crouch-walk loop discovered in clean Tier-A LookAtPOI_test_crouch_loop: 3.7s, +Y 860.03cm (232.44 cm/s), pelvis avg 69.42cm (crouch drop ~21cm vs standing 90.39cm), periodic foot contacts. GaitStudio map must point crouch_walk to MT_LookAtPOI_test_crouch_loop in next session instead of Foley/PoseSearch-dependent M_Neutral_Crouch_Loop_* candidates."
+      },
+      "jump_start": {
+        "status": "missing_clean",
+        "note": "M_Relaxed_Jump_F_Start_Stand_Lfoot is Tier B /Script/PoseSearch-only; excluded due plugin not loaded/import risk. GaitStudio intentionally keeps native ABP Jump anyway."
+      },
+      "land": {
+        "status": "missing_clean",
+        "note": "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot is Tier B /Script/PoseSearch-only; excluded. GaitStudio keeps native ABP Land."
+      }
+    },
+    "next_session_override_candidates": {
+      "crouch_walk": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop",
+      "run_fr": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FR",
+      "run_bl": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BL",
+      "run_br": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BR",
+      "idle": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+      "walk_f": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+      "run_f_fallback": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "sprint_f_fallback": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+      "fall": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall"
+    },
+    "coverage_summary": {
+      "forward_loops_available_clean": {
+        "idle": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+        "walk": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "run_forward_fallback": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "sprint": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop",
+        "crouch_forward": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_crouch_loop"
+      },
+      "symmetry_available_clean": {
+        "run_fl": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FL",
+        "run_fr": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FR",
+        "run_bl": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BL",
+        "run_br": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BR"
+      },
+      "missing_clean_roles": [
+        "walk_fl",
+        "walk_fr",
+        "walk_bl",
+        "walk_br",
+        "walk_b",
+        "sprint_fl",
+        "sprint_fr",
+        "crouch_idle",
+        "run_b_optional",
+        "jump_start",
+        "land"
+      ],
+      "gaitstudio_fallbacks_available": {
+        "walk_diagonals -> walk_f": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_walk_loop",
+        "sprint_diagonals -> sprint_f": "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_sprint_loop"
+      }
+    },
+    "discovery_note": "LookAtPOI_test_crouch_loop is mislabeled as crouch_idle in manifest/GaitStudio role map; actual pre-root motion +Y 860.03cm/3.7s (232.44 cm/s) with pelvis 69.42cm verifies forward crouch-walk loop. Do not use as stationary crouch idle; use for crouch_walk override."
+  },
+  "excluded_sources": {
+    "policy": "No Foley blueprint notify refs, no notify stubs, no PoseSearch/PSD missing-dependency loads, no binary edits, no plugin enabling/reopen. Only Tier-A sources with zero notify_bp_refs, zero poseseach_psd_refs, zero extra script imports (only skeleton + SandboxAnimCurveCompressionSettings) selected.",
+    "motiontransfer_manifest": {
+      "total": 42,
+      "selected_clean": 17,
+      "excluded": 25,
+      "tier_a_foley_excluded": 8,
+      "tier_b_excluded": 17,
+      "items": [
+        {
+          "id": "M_Neutral_Crouch_Loop_FL",
+          "tier": "A",
+          "category": "crouch",
+          "role": "crouch_walk_diag_left",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [],
+          "reason": "no /Script/PoseSearch and no PSD references"
+        },
+        {
+          "id": "M_Neutral_Crouch_Start_F_Lfoot",
+          "tier": "A",
+          "category": "crouch",
+          "role": "crouch_start",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [],
+          "reason": "no /Script/PoseSearch and no PSD references"
+        },
+        {
+          "id": "M_Relaxed_Stand_Idle_Loop",
+          "tier": "B",
+          "category": "idle",
+          "role": "idle_main",
+          "notify_bp_refs": [],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Relaxed_Run_Loop_F",
+          "tier": "B",
+          "category": "jog",
+          "role": "jog_main",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Relaxed_Jump_F_Start_Stand_Lfoot",
+          "tier": "B",
+          "category": "jump",
+          "role": "jump_main",
+          "notify_bp_refs": [],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Relaxed_Jump_F_Land_Stand_Light_Lfoot",
+          "tier": "B",
+          "category": "land",
+          "role": "land_main",
+          "notify_bp_refs": [],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Neutral_Sprint_Loop_FL",
+          "tier": "A",
+          "category": "sprint",
+          "role": "sprint_diag_left",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [],
+          "reason": "no /Script/PoseSearch and no PSD references"
+        },
+        {
+          "id": "M_Neutral_Sprint_Stop_FL_Lfoot",
+          "tier": "A",
+          "category": "sprint_stop",
+          "role": "sprint_stop",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [],
+          "reason": "no /Script/PoseSearch and no PSD references"
+        },
+        {
+          "id": "M_Relaxed_Walk_Loop_F",
+          "tier": "B",
+          "category": "walk",
+          "role": "walk_main",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Relaxed_Walk_Loop_FL",
+          "tier": "A",
+          "category": "walk",
+          "role": "walk_diag_left",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [],
+          "reason": "no /Script/PoseSearch and no PSD references"
+        },
+        {
+          "id": "M_Relaxed_Walk_Loop_FR",
+          "tier": "A",
+          "category": "walk",
+          "role": "walk_diag_right",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [],
+          "reason": "no /Script/PoseSearch and no PSD references"
+        },
+        {
+          "id": "M_Neutral_Walk_Start_FL_Lfoot",
+          "tier": "A",
+          "category": "walk_start",
+          "role": "walk_start",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [],
+          "reason": "no /Script/PoseSearch and no PSD references"
+        },
+        {
+          "id": "M_Neutral_Crouch_Stop_FL_Lfoot",
+          "tier": "A",
+          "category": "crouch",
+          "role": "crouch_stop",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [],
+          "reason": "no /Script/PoseSearch and no PSD references"
+        },
+        {
+          "id": "M_Relaxed_Transition_Crouch_to_Stand",
+          "tier": "B",
+          "category": "crouch_transition",
+          "role": "crouch_up",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [
+            "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Idles"
+          ],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Relaxed_Transition_Stand_to_Crouch",
+          "tier": "B",
+          "category": "crouch_transition",
+          "role": "crouch_down",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [
+            "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Idles"
+          ],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Relaxed_Transition_Run_to_Sprint_Lfoot",
+          "tier": "B",
+          "category": "gait_transition",
+          "role": "gait_run_to_sprint",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Relaxed_Transition_Run_to_Walk_Lfoot",
+          "tier": "B",
+          "category": "gait_transition",
+          "role": "gait_run_to_walk",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Relaxed_Transition_Walk_to_Run_Lfoot",
+          "tier": "B",
+          "category": "gait_transition",
+          "role": "gait_walk_to_run",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Neutral_Run_Loop_B",
+          "tier": "B",
+          "category": "jog",
+          "role": "run_backward",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [
+            "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Loops"
+          ],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Neutral_Run_Stop_FL_Lfoot",
+          "tier": "B",
+          "category": "run_stop",
+          "role": "run_stop",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Relaxed_Sprint_Loop_F",
+          "tier": "B",
+          "category": "sprint",
+          "role": "sprint_main",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Neutral_Stand_Turn_090_L",
+          "tier": "B",
+          "category": "turn",
+          "role": "turn_090_left",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Neutral_Stand_Turn_090_R",
+          "tier": "B",
+          "category": "turn",
+          "role": "turn_090_right",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Neutral_Stand_Turn_180_L",
+          "tier": "B",
+          "category": "turn",
+          "role": "turn_180_left",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Scuff_R",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        },
+        {
+          "id": "M_Neutral_Walk_Loop_B",
+          "tier": "B",
+          "category": "walk",
+          "role": "walk_backward",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [
+            "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/PSD_SM_CMC_Loops"
+          ],
+          "extra_script_pkgs": [
+            "/Script/PoseSearch"
+          ],
+          "reason": "imports /Script/PoseSearch and/or PSD (plugin not loaded by resident editor)"
+        }
+      ]
+    },
+    "gaitstudio_extra": {
+      "total": 10,
+      "tier_a_foley_excluded": 6,
+      "tier_b_excluded": 4,
+      "items": [
+        {
+          "id": "M_Neutral_Crouch_Loop_F",
+          "tier": "B",
+          "role": "crouch_walk_forward_main",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "tier_reason": "imports /Script/PoseSearch and/or PSD (preflight-gated)",
+          "reason": "Excluded: Tier B PoseSearch/PSD/Foley dependencies (plugin not loaded)"
+        },
+        {
+          "id": "M_Relaxed_Crouch_Loop_F",
+          "tier": "B",
+          "role": "crouch_walk_forward_alt",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "tier_reason": "imports /Script/PoseSearch and/or PSD (preflight-gated)",
+          "reason": "Excluded: Tier B PoseSearch/PSD/Foley dependencies (plugin not loaded)"
+        },
+        {
+          "id": "M_Neutral_Walk_Loop_BL",
+          "tier": "A",
+          "role": "walk_back_diag_left",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+          "reason": "Excluded: Tier A Foley blueprint notify refs require stubs (forbidden)"
+        },
+        {
+          "id": "M_Neutral_Walk_Loop_BR",
+          "tier": "A",
+          "role": "walk_back_diag_right",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R"
+          ],
+          "poseseach_psd_refs": [],
+          "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+          "reason": "Excluded: Tier A Foley blueprint notify refs require stubs (forbidden)"
+        },
+        {
+          "id": "M_Neutral_Run_Loop_FR",
+          "tier": "A",
+          "role": "run_diag_right",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+          "reason": "Excluded: Tier A Foley blueprint notify refs require stubs (forbidden)"
+        },
+        {
+          "id": "M_Neutral_Run_Loop_BL",
+          "tier": "A",
+          "role": "run_back_diag_left",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+          "reason": "Excluded: Tier A Foley blueprint notify refs require stubs (forbidden)"
+        },
+        {
+          "id": "M_Neutral_Run_Loop_BR",
+          "tier": "A",
+          "role": "run_back_diag_right",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+          "reason": "Excluded: Tier A Foley blueprint notify refs require stubs (forbidden)"
+        },
+        {
+          "id": "M_Neutral_Run_Loop_F",
+          "tier": "B",
+          "role": "run_forward_alt",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "tier_reason": "imports /Script/PoseSearch and/or PSD (preflight-gated)",
+          "reason": "Excluded: Tier B PoseSearch/PSD/Foley dependencies (plugin not loaded)"
+        },
+        {
+          "id": "M_Neutral_Sprint_Loop_F",
+          "tier": "B",
+          "role": "sprint_forward_alt",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L"
+          ],
+          "poseseach_psd_refs": [],
+          "tier_reason": "imports /Script/PoseSearch and/or PSD (preflight-gated)",
+          "reason": "Excluded: Tier B PoseSearch/PSD/Foley dependencies (plugin not loaded)"
+        },
+        {
+          "id": "M_Neutral_Sprint_Loop_FR",
+          "tier": "A",
+          "role": "sprint_diag_right",
+          "notify_bp_refs": [
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L",
+            "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R"
+          ],
+          "poseseach_psd_refs": [],
+          "tier_reason": "no PoseSearch import; only Foley notify stubs (Tier A)",
+          "reason": "Excluded: Tier A Foley blueprint notify refs require stubs (forbidden)"
+        }
+      ]
+    },
+    "extra_clean_replacements_added": [
+      {
+        "id": "M_Relaxed_Run_Loop_FR",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_FR",
+        "source": "read-only GASP 5.9 cache, hash verified",
+        "reason": "Completes clean 4-way run symmetry with staged clean M_Relaxed_Run_Loop_FL (replaces Foley-dependent Neutral FR)"
+      },
+      {
+        "id": "M_Relaxed_Run_Loop_BL",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BL",
+        "source": "read-only GASP 5.9 cache, hash verified",
+        "reason": "Clean back-left run symmetry"
+      },
+      {
+        "id": "M_Relaxed_Run_Loop_BR",
+        "package": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Run_Loop_BR",
+        "source": "read-only GASP 5.9 cache, hash verified",
+        "reason": "Clean back-right run symmetry"
+      }
+    ]
+  },
+  "support_assets_kept": [
+    {
+      "dest_rel": "Content/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget.uasset",
+      "sha256": "6ae8add1f462794e82abdd9f9c1833054d3bb29431b8722a4369998ef20ca6f1",
+      "bytes": 142436,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin.uasset",
+      "sha256": "32d4535930beaa0ecb7571ea839e611b33f35a0245462ed2cfd0b07f85b29e59",
+      "bytes": 40033,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_B.uasset",
+      "sha256": "9db3045bffb71028f59589d84d3df8cc179d77043340fae1166ef1552aa42c35",
+      "bytes": 521880,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_B",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_Base.uasset",
+      "sha256": "711d0e5a619f8298c5dfcdaef7393d9919a978b726050adbca39b23a1d8ec746",
+      "bytes": 521392,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Poses/M_Relaxed_Run_Pose_Lean_Base",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Materials/M_UEFN_Mannequin.uasset",
+      "sha256": "bcfa65da372e63730ee4b11d9f1d3229fcdcba22a75225fd224935a2fa8ef171",
+      "bytes": 16407,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Materials/M_UEFN_Mannequin",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Meshes/Character_LodSettings.uasset",
+      "sha256": "5b9817fb1b2956f5f9157000cad472d54745e90b0887fb1405e5681e407b3048",
+      "bytes": 8856,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Meshes/Character_LodSettings",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin.uasset",
+      "sha256": "0e8512588864e5c614ceacb9ba54481ee38f731fb2b8353de5cf3a4db933bfcf",
+      "bytes": 3333669,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.uasset",
+      "sha256": "26aa510d87237584db9d6e27c382699f22d8ea2d0935dc0caa929faba70f2c70",
+      "bytes": 107472,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Rigs/ABP_UEFN_Mannequin_PostProcess.uasset",
+      "sha256": "4b5a7d470ce7611b5e5d37a5ff23534dd1495c59e8c2144063e013de9627e8f7",
+      "bytes": 140563,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Rigs/ABP_UEFN_Mannequin_PostProcess",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin.uasset",
+      "sha256": "a8e2deb80f32df27438a905faa10e5d9c911fba81bb5f31ab5c2b0d779ae41cf",
+      "bytes": 91255,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin.uasset",
+      "sha256": "88d2a7d4c1a578cc27de3544e7ba29b47de429c006d33d41584dd13d9d5d97e8",
+      "bytes": 225619,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Rigs/PA_UEFN_Mannequin",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Rigs/PM_UEFN_Mannequin.uasset",
+      "sha256": "6b6d4f9a37bf51bb2296414827b23d7f9b93e1e67f191174381662ca1d188229",
+      "bytes": 1868,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Rigs/PM_UEFN_Mannequin",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_D.uasset",
+      "sha256": "9fc2f66ba1cce01a7b0f278697e81d1d7ee588126c9f0889c25c71be7878822e",
+      "bytes": 2165808,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_D",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_N.uasset",
+      "sha256": "3e61904f2106d7f7529f0a70d3a5560793c22b7d5970e70360267548f8fe899c",
+      "bytes": 2465524,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Characters/UEFN_Mannequin/Textures/T_UEFN_Mannequin_N",
+      "id": null
+    },
+    {
+      "dest_rel": "Content/Misc/SandboxAnimCurveCompressionSettings.uasset",
+      "sha256": "a78a6957190eaad8e1868a20c03e925e3b3b8158f641ec486931f82d0aba69c6",
+      "bytes": 1763,
+      "kind": "support",
+      "owned": true,
+      "package": "/Game/Misc/SandboxAnimCurveCompressionSettings",
+      "id": null
+    }
+  ],
+  "temp_sources_removed": {
+    "count": 20,
+    "method": "official EditorAssetLibrary.delete_asset",
+    "report": "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/temp_source_cleanup_mcp.json"
+  },
+  "validation": {
+    "probe_report": "Saved/MotionTransfer/Reports/20261222-162807_probe/probe.json",
+    "probe_note": "Probe found unreal.AnimationBlueprintLibrary not exposed in resident editor; adapted resident runner to official unreal.AnimationLibrary (same UE5.9 methods). Template validate_retargeter is_ready=true, ops_that_cannot_run=[], chain_map=28.",
+    "source_inspection": "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/source_inspection.json",
+    "final_load_verification": "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/final_load_verification.json",
+    "offline_verification": "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/offline_verification.json",
+    "motion_summary": "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/motion_summary.json",
+    "preservation_report": "Saved/MotionTransfer/Backups/20261222-162718_clean_retarget/preservation_report.json",
+    "rollback_rehearsal": "Saved/MotionTransfer/Backups/20261222-162718_clean_retarget/rollback_rehearsal/rollback_rehearsal_report.json",
+    "all_outputs_verified": true,
+    "offline_verification_ok": true,
+    "original_content_files_unchanged": true,
+    "baseline_content_files": 702,
+    "baseline_unchanged": 702,
+    "new_content_files": 36,
+    "temp_sources_remaining": [],
+    "editor_state_at_end": {
+      "retargeter_loaded": true,
+      "retargeter_exists": true,
+      "source_ik_rig": "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin.IK_UEFN_Mannequin",
+      "target_ik_rig": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple.IK_SKM_Manny_Simple",
+      "chain_map_count": 28,
+      "protected_exist": {
+        "/Game/Guard/Blueprints/ABP_Guard": true,
+        "/Game/Guard/Characters/Guard/RTG_Guard": true,
+        "/Game/Guard/Characters/Guard/IK_Guard": true,
+        "/Game/Guard/Characters/Guard/SK_Guard": true,
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SK_Mannequin": true,
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Manny_Simple": true,
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/SKM_Quinn_Simple": true,
+        "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Meshes/IK_SKM_Manny_Simple": true,
+        "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin": true,
+        "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin": true,
+        "/Game/Characters/UE5_Mannequins/Rigs/RTG_UEFN_to_UE5_Mannequin": true,
+        "/Game/Misc/SandboxAnimCurveCompressionSettings": true
+      },
+      "temp_sources_absent": {
+        "/Game/Characters/UEFN_Mannequin/Animations/LookAtPOI/LookAtPOI_test_walk_loop": true,
+        "/Game/Characters/UEFN_Mannequin/Animations/Run/M_Relaxed_Run_Loop_FR": true
+      },
+      "dirty_content": [],
+      "dirty_map": [],
+      "editor_world": "/Engine/Maps/Entry.Entry"
+    },
+    "notify_track_note": "UE5.9 UAnimationBlueprintLibrary::RemoveAllAnimationNotifyTracks keeps 1 empty default track by design (SetNum(1)); all outputs have notify_events=[] and no notify blueprint deps; offline pipeline's expected empty list was over-strict.",
+    "raw_motion_evidence": "Saved/MotionTransfer/Reports/mt_clean_v3_20261222/raw_motion_evidence.json"
+  },
+  "backup_and_rollback": {
+    "backup_dir": "Saved/MotionTransfer/Backups/20261222-162718_clean_retarget",
+    "files": [
+      "pre_state.json",
+      "existing_content_manifest.json",
+      "post_state_content_manifest.json",
+      "protected_assets_sha256.json",
+      "planned_additions.json",
+      "clean_clip_registry.json",
+      "install_ledger.json",
+      "ue_assets_ledger.json",
+      "rollback_manifest.json",
+      "final_rollback_manifest.json",
+      "preservation_report.json",
+      "rollback_rehearsal/rollback_rehearsal_report.json",
+      "clean_retarget_runner.py",
+      "rollback_owned_files.py"
+    ],
+    "rehearsal_result": "PASS (37 files removed in sandbox, 2 preexisting sentinels preserved, tampered hash refused)",
+    "owned_new_content_files": 36,
+    "preexisting_content_never_modified_or_deleted": true,
+    "final_rollback_manifest": "Saved/MotionTransfer/Backups/20261222-162718_clean_retarget/final_rollback_manifest.json"
+  },
+  "docs": {
+    "result_markdown": "docs/UE5/MOTION_TRANSFER_RESULT.md",
+    "assets_json": "docs/UE5/MOTION_TRANSFER_ASSETS.json"
+  },
+  "limitations": [
+    "No pure-forward clean Tier-A jog loop; run_f uses clean LookAtPOI_test_sprint_loop fallback or 45-degree forward-left M_Relaxed_Run_Loop_FL. GaitStudio RateScale clamp applies.",
+    "No clean walk diagonal, sprint diagonal, stationary crouch idle, jump start, landing, turn, walk/run/sprint start-stop sources; excluded because they require Foley blueprint notify stubs or missing PoseSearch/PSD dependencies.",
+    "LookAtPOI_test_crouch_loop is actually a forward crouch-walk loop (not stationary crouch idle); mapped accordingly; GaitStudio role map needs override for crouch_walk and run_fr/bl/br next session.",
+    "LookAtPOI clips lack contact_l/r/movedata_speed/phase curves; foot contact for them uses height_threshold_2.5cm fallback in reports, with full per-frame samples retained. Run/slide/shove/avoidance clips retain their source contact curves.",
+    "Two gesture outputs dropped a constant-zero lookatpoi_torso_limit_v_neg curve during official IK retarget; repaired via official AnimationLibrary curve API with 325/218 keys sampled from source; verified exact curve set match.",
+    "No visual/PIE verification performed this stage per instruction; motion metrics/path/pose data verified in editor and offline. GaitStudio/config integration deferred to next session."
+  ]
+}

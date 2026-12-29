@@ -1,0 +1,1215 @@
+diff --git a/Source/ThreeBody/ThreeBodyLandscape.cpp b/Source/ThreeBody/ThreeBodyLandscape.cpp
+--- a/Source/ThreeBody/ThreeBodyLandscape.cpp
++++ b/Source/ThreeBody/ThreeBodyLandscape.cpp
+@@ -6,7 +6,9 @@
+ 
+ #include "ProceduralMeshComponent.h"
+ #include "Components/InstancedStaticMeshComponent.h"
++#include "Components/HierarchicalInstancedStaticMeshComponent.h"
+ #include "Components/StaticMeshComponent.h"
++#include "Components/DecalComponent.h"
+ #include "Components/SceneComponent.h"
+ #include "Materials/MaterialInstanceDynamic.h"
+ #include "Materials/MaterialInterface.h"
+@@ -15,6 +17,7 @@
+ 
+ using namespace ThreeBodyWorldData;
+ using namespace ThreeBodyLand;
++#include "OpeningLandRocks.inl"
+ 
+ // ============================================================================
+ // ThreeBodyLand 公共查询：调色板 / 视觉地表高度与法线 / 脚印带净空
+@@ -236,6 +239,8 @@
+ 	// M_ChaogeTerrain_Blend 与绝对世界坐标连续噪声/PBR 双尺度贴图实时混合，彻底取消按面离散材质。
+ 	// 顶点色由 PMC 以 bSRGBConversion=false 写入线性权重（8-bit 量化后仍连续插值）。
+ 	// ========================================================================
++	const TCHAR* const OpeningTerrainMaterialPath = TEXT("/Game/Chaoge/OpeningLand/Materials/M_OpeningLand_Terrain.M_OpeningLand_Terrain");
++	const TCHAR* const OpeningRockParentPath = TEXT("/Game/Chaoge/DarkRuins/Materials/M_ChaogeDarkRuinsRock.M_ChaogeDarkRuinsRock");
+ 	const TCHAR* const TerrainBlendMaterialPath = TEXT("/Game/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_Blend.M_ChaogeTerrain_Blend");
+ 	const TCHAR* const LegacyTerrainMaterialPath = TEXT("/Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR.M_ChaogeTerrain_PBR");
+ 
+@@ -396,12 +401,6 @@
+ 		return FLinearColor(Cold, Rock, Burn, Tone);
+ 	}
+ 
+-	/** 脚印顶点色：低冷度=暖暗土，中等冷度=灰褐土；G=0、B 极低，不带焦土斑。 */
+-	FLinearColor MakeFootprintMaskColor(float Cold)
+-	{
+-		return FLinearColor(FMath::Clamp(Cold, 0.0f, 1.0f), 0.0f, 0.02f, 0.5f);
+-	}
+-
+ 	/** 按精细地表网格的真实三角剖分取高度，让足迹严格贴合渲染地面而不是悬在连续噪声上。 */
+ 	float FineRenderedHeightM(float X, float Z)
+ 	{
+@@ -438,156 +437,100 @@
+ 	}
+ 
+ 	// ------------------------------------------------------------------------
+-	// 自然断口岩石几何（构建期一次性生成，合并进 PMC 批量绘制；不改动碰撞）
++	// OpeningLand 运行时栅格贴地 / 扫描岩体归一 / HISM 构造（无碰撞、非反射）
+ 	// ------------------------------------------------------------------------
+-	struct FRockSection
+-	{
+-		TArray<FVector> Verts;
+-		TArray<FVector> Normals;
+-		TArray<int32> Tris;
+-	};
+-
+-	void AddRockTri(FRockSection& Sec, FVector A, FVector B, FVector C, const FVector& Interior)
+-	{
+-		FVector N = FVector::CrossProduct(C - A, B - A).GetSafeNormal();
+-		const FVector Centroid = (A + B + C) * (1.0f / 3.0f);
+-		if (FVector::DotProduct(N, Centroid - Interior) < 0.0f)
+-		{
+-			Swap(B, C);
+-			N = FVector::CrossProduct(C - A, B - A).GetSafeNormal();
+-		}
+-		if (N.IsNearlyZero()) return;
+-		const int32 Base = Sec.Verts.Num();
+-		Sec.Verts.Add(A);
+-		Sec.Verts.Add(B);
+-		Sec.Verts.Add(C);
+-		Sec.Normals.Add(N);
+-		Sec.Normals.Add(N);
+-		Sec.Normals.Add(N);
+-		Sec.Tris.Add(Base);
+-		Sec.Tris.Add(Base + 1);
+-		Sec.Tris.Add(Base + 2);
+-	}
+-
+-	/** 细碎砾石：不规则双锥/腰环 8 面（平直断口法线），用于近景砂砾与成簇碎屑。 */
+-	void AppendGravelRock(FRockSection& Sec, const FVector& CenterCm, const FRotator& Rot, const FVector& RadiiCm, int32 Seed)
+-	{
+-		FRandomStream R(Seed);
+-		const float Phase = R.FRandRange(0.0f, 2.0f * PI);
+-		FVector Local[6];
+-		for (int32 I = 0; I < 4; ++I)
+-		{
+-			const float Ang = Phase + (2.0f * PI * static_cast<float>(I)) / 4.0f + R.FRandRange(-0.24f, 0.24f);
+-			const float Radius = 0.78f + 0.46f * R.FRand();
+-			Local[I] = FVector(FMath::Cos(Ang) * Radius, FMath::Sin(Ang) * Radius, R.FRandRange(-0.16f, 0.16f));
+-		}
+-		Local[4] = FVector(R.FRandRange(-0.20f, 0.20f), R.FRandRange(-0.20f, 0.20f), 0.58f + 0.24f * R.FRand());
+-		Local[5] = FVector(R.FRandRange(-0.20f, 0.20f), R.FRandRange(-0.20f, 0.20f), -0.50f);
+-		FVector W[6];
+-		for (int32 I = 0; I < 6; ++I)
+-		{
+-			W[I] = CenterCm + Rot.RotateVector(FVector(Local[I].X * RadiiCm.X, Local[I].Y * RadiiCm.Y, Local[I].Z * RadiiCm.Z));
+-		}
+-		for (int32 I = 0; I < 4; ++I)
+-		{
+-			const int32 J = (I + 1) % 4;
+-			AddRockTri(Sec, W[4], W[I], W[J], CenterCm);
+-			AddRockTri(Sec, W[5], W[J], W[I], CenterCm);
+-		}
+-	}
+-
+-	/** 中大型断口岩块：扰动二十面体（20 个平直断面），彻底取代方盒与规则圆柱。 */
+-	void AppendBoulderRock(FRockSection& Sec, const FVector& CenterCm, const FRotator& Rot, const FVector& RadiiCm, int32 Seed)
+-	{
+-		const float T = 1.6180339887f;
+-		const FVector Base[12] = {
+-			FVector(-1.0f, T, 0.0f), FVector(1.0f, T, 0.0f), FVector(-1.0f, -T, 0.0f), FVector(1.0f, -T, 0.0f),
+-			FVector(0.0f, -1.0f, T), FVector(0.0f, 1.0f, T), FVector(0.0f, -1.0f, -T), FVector(0.0f, 1.0f, -T),
+-			FVector(T, 0.0f, -1.0f), FVector(T, 0.0f, 1.0f), FVector(-T, 0.0f, -1.0f), FVector(-T, 0.0f, 1.0f)
+-		};
+-		static const int32 Faces[20][3] = {
+-			{0, 11, 5}, {0, 5, 1}, {0, 1, 7}, {0, 7, 10}, {0, 10, 11},
+-			{1, 5, 9}, {5, 11, 4}, {11, 10, 2}, {10, 7, 6}, {7, 1, 8},
+-			{3, 9, 4}, {3, 4, 2}, {3, 2, 6}, {3, 6, 8}, {3, 8, 9},
+-			{4, 9, 5}, {2, 4, 11}, {6, 2, 10}, {8, 6, 7}, {9, 8, 1}
+-		};
+-		FRandomStream R(Seed);
+-		FVector W[12];
+-		for (int32 I = 0; I < 12; ++I)
+-		{
+-			const float Perturb = 0.72f + 0.56f * R.FRand();
+-			FVector V = Base[I].GetSafeNormal() * Perturb;
+-			V.X += R.FRandRange(-0.12f, 0.12f);
+-			V.Y += R.FRandRange(-0.12f, 0.12f);
+-			V.Z += R.FRandRange(-0.09f, 0.09f);
+-			W[I] = CenterCm + Rot.RotateVector(FVector(V.X * RadiiCm.X, V.Y * RadiiCm.Y, V.Z * RadiiCm.Z));
+-		}
+-		for (int32 F = 0; F < 20; ++F)
+-		{
+-			AddRockTri(Sec, W[Faces[F][0]], W[Faces[F][1]], W[Faces[F][2]], CenterCm);
+-		}
+-	}
+-
+-	/** 露头岩板/断裂岩柱：上下不规则多边形环 + 偏移顶部断口棱线，取代叠层圆盘与方盒台阶。 */
+-	void AppendOutcropRock(FRockSection& Sec, const FVector& CenterCm, const FRotator& Rot, const FVector& RadiiCm, int32 Seed, int32 SideCount)
+-	{
+-		FRandomStream R(Seed);
+-		const int32 N = FMath::Clamp(SideCount, 5, 8);
+-		const float Phase = R.FRandRange(0.0f, 2.0f * PI);
+-		FVector Bot[8];
+-		FVector Top[8];
+-		for (int32 I = 0; I < N; ++I)
+-		{
+-			const float Ang = Phase + (2.0f * PI * static_cast<float>(I)) / static_cast<float>(N) + R.FRandRange(-0.18f, 0.18f);
+-			const float RB = 0.78f + 0.42f * R.FRand();
+-			const float RT = 0.48f + 0.46f * R.FRand();
+-			const float AngT = Ang + R.FRandRange(-0.20f, 0.20f);
+-			const FVector LB(FMath::Cos(Ang) * RB, FMath::Sin(Ang) * RB, -0.36f + R.FRandRange(-0.08f, 0.08f));
+-			const FVector LT(FMath::Cos(AngT) * RT + R.FRandRange(-0.12f, 0.12f), FMath::Sin(AngT) * RT + R.FRandRange(-0.12f, 0.12f),
+-				0.28f + R.FRandRange(-0.12f, 0.16f));
+-			Bot[I] = CenterCm + Rot.RotateVector(FVector(LB.X * RadiiCm.X, LB.Y * RadiiCm.Y, LB.Z * RadiiCm.Z));
+-			Top[I] = CenterCm + Rot.RotateVector(FVector(LT.X * RadiiCm.X, LT.Y * RadiiCm.Y, LT.Z * RadiiCm.Z));
+-		}
+-		const FVector LApex(R.FRandRange(-0.24f, 0.24f), R.FRandRange(-0.24f, 0.24f), 0.66f + 0.16f * R.FRand());
+-		const FVector Apex = CenterCm + Rot.RotateVector(FVector(LApex.X * RadiiCm.X, LApex.Y * RadiiCm.Y, LApex.Z * RadiiCm.Z));
+-		for (int32 I = 0; I < N; ++I)
+-		{
+-			const int32 J = (I + 1) % N;
+-			if (((I + N) & 1) == 0)
++	/** 粗网格（3 m）三角剖分的可见高度（米）：与 AppendTile 的三角对角线一致。 */
++	float CoarseRenderedHeightM(float X, float Z)
++	{
++		const float Step = TerrainCellM;
++		const float MaxCol = static_cast<float>(TerrainCols - 1);
++		const float MaxRow = static_cast<float>(TerrainRows - 1);
++		const float U = FMath::Clamp((X - TerrainOriginX) / Step, 0.0f, MaxCol - 1.0e-4f);
++		const float V = FMath::Clamp((Z - TerrainOriginZ) / Step, 0.0f, MaxRow - 1.0e-4f);
++		const int32 Ix = FMath::Clamp(FMath::FloorToInt(U), 0, static_cast<int32>(MaxCol) - 1);
++		const int32 Iz = FMath::Clamp(FMath::FloorToInt(V), 0, static_cast<int32>(MaxRow) - 1);
++		const float Fx = U - static_cast<float>(Ix);
++		const float Fz = V - static_cast<float>(Iz);
++		const float X0 = TerrainOriginX + static_cast<float>(Ix) * Step;
++		const float Z0 = TerrainOriginZ + static_cast<float>(Iz) * Step;
++		const float H00 = ThreeBodyLand::VisualHeightM(X0, Z0);
++		const float H10 = ThreeBodyLand::VisualHeightM(X0 + Step, Z0);
++		const float H01 = ThreeBodyLand::VisualHeightM(X0, Z0 + Step);
++		const float H11 = ThreeBodyLand::VisualHeightM(X0 + Step, Z0 + Step);
++		return (Fx + Fz <= 1.0f)
++			? H00 + (H10 - H00) * Fx + (H01 - H00) * Fz
++			: H11 + (H01 - H11) * (1.0f - Fx) + (H10 - H11) * (1.0f - Fz);
++	}
++
++	/** 可见地表高度（米）：焦点精修层优先，其余用粗网格真实三角剖分，供落石/砾石贴地。 */
++	float RenderedGroundHeightM(float X, float Z)
++	{
++		if (X >= FineX0 && X <= FineX1 && Z >= FineZ0 && Z <= FineZ1)
++		{
++			return FineRenderedHeightM(X, Z);
++		}
++		return CoarseRenderedHeightM(X, Z);
++	}
++
++	/** 扫描岩体统一按真实 AABB 归一：目标高度 + 水平 MaxRadius 硬上限；底面按最低落地点贴地。 */
++	bool ComputeOpeningRockTransform(const FBoxSphereBounds& Bounds, float X, float Z, float YawDeg,
++		float HeightM, float MaxRadiusM, float SinkFrac, float FootRadiusM, FTransform& OutTransform)
++	{
++		const float ExtX = FMath::Max(static_cast<float>(Bounds.BoxExtent.X), 0.0f);
++		const float ExtY = FMath::Max(static_cast<float>(Bounds.BoxExtent.Y), 0.0f);
++		const float ExtZ = FMath::Max(static_cast<float>(Bounds.BoxExtent.Z), 1.0f);
++		const float Horiz = FMath::Max(FMath::Sqrt(ExtX * ExtX + ExtY * ExtY), 1.0f);
++		const float ScaleFromHeight = HeightM * 100.0f / (2.0f * ExtZ);
++		const float ScaleFromRadius = MaxRadiusM * 100.0f / Horiz;
++		const float Scale = FMath::Min(ScaleFromHeight, ScaleFromRadius);
++		if (!(Scale > 1.0e-4f) || !FMath::IsFinite(Scale)) return false;
++		const float BottomLocalZ = (static_cast<float>(Bounds.Origin.Z) - static_cast<float>(Bounds.BoxExtent.Z)) * Scale;
++		float GroundMinM = RenderedGroundHeightM(X, Z);
++		if (FootRadiusM > 0.02f)
++		{
++			const float R = FMath::Clamp(FootRadiusM, 0.02f, 30.0f);
++			for (int32 K = 0; K < 8; ++K)
+ 			{
+-				AddRockTri(Sec, Bot[I], Top[I], Top[J], CenterCm);
+-				AddRockTri(Sec, Bot[I], Top[J], Bot[J], CenterCm);
++				const float Ang = (2.0f * PI * static_cast<float>(K)) / 8.0f;
++				GroundMinM = FMath::Min(GroundMinM, RenderedGroundHeightM(X + FMath::Cos(Ang) * R, Z + FMath::Sin(Ang) * R));
+ 			}
+-			else
+-			{
+-				AddRockTri(Sec, Bot[I], Top[I], Bot[J], CenterCm);
+-				AddRockTri(Sec, Top[I], Top[J], Bot[J], CenterCm);
+-			}
+-			AddRockTri(Sec, Top[I], Apex, Top[J], CenterCm);
+-		}
+-		for (int32 I = 1; I < N - 1; ++I)
+-		{
+-			AddRockTri(Sec, Bot[0], Bot[I], Bot[I + 1], CenterCm);
+-		}
+-	}
+-
+-	/** 依附地形法线的岩石朝向；倾角抖动让岩面不完全水平，避免“台阶”重复感。 */
+-	FRotator AlignedRockRotator(float X, float Z, float YawRad, float TiltJitter)
+-	{
+-		const float E = 1.5f;
+-		const float Gx = (ThreeBody::TerrainHeightM(X + E, Z) - ThreeBody::TerrainHeightM(X - E, Z)) / (2.0f * E);
+-		const float Gz = (ThreeBody::TerrainHeightM(X, Z + E) - ThreeBody::TerrainHeightM(X, Z - E)) / (2.0f * E);
+-		FVector N = FVector(-Gx, -Gz, 1.0f).GetSafeNormal();
+-		N += FVector(
+-			ThreeBody::VNoise(X * 0.37f + 1.7f, Z * 0.37f - 3.1f) - 0.5f,
+-			ThreeBody::VNoise(X * 0.37f - 5.3f, Z * 0.37f + 2.9f) - 0.5f,
+-			0.0f) * TiltJitter;
+-		N.Normalize();
+-		const FVector Fwd0(FMath::Cos(YawRad), FMath::Sin(YawRad), 0.0f);
+-		FVector Fwd = Fwd0 - N * FVector::DotProduct(Fwd0, N);
+-		if (Fwd.SizeSquared() < 1.0e-4f) Fwd = FVector(1.0f, 0.0f, 0.0f);
+-		Fwd.Normalize();
+-		return FRotationMatrix::MakeFromZX(N, Fwd).Rotator();
++		}
++		const float CenterZcm = GroundMinM * 100.0f + SinkFrac * HeightM * 100.0f - BottomLocalZ;
++		if (!FMath::IsFinite(CenterZcm)) return false;
++		// 归一后包围盒中心落在 (X,Z)，补偿非居中轴心（水平随 Yaw 旋转；Z 轴心已计入 CenterZcm）。
++		const float YawRad = FMath::DegreesToRadians(YawDeg);
++		const float Cy = FMath::Cos(YawRad);
++		const float Sy = FMath::Sin(YawRad);
++		const float Pix = static_cast<float>(Bounds.Origin.X) * Scale;
++		const float Piy = static_cast<float>(Bounds.Origin.Y) * Scale;
++		const float OffX = Pix * Cy - Piy * Sy;
++		const float OffY = Pix * Sy + Piy * Cy;
++		OutTransform = FTransform(FRotator(0.0f, YawDeg, 0.0f), FVector(X * 100.0f - OffX, Z * 100.0f - OffY, CenterZcm), FVector(Scale));
++		return true;
++	}
++
++	/** 新建并注册纯视觉 HISM：无碰撞/无重叠/无导航/无物理，材质按色调实例覆盖。 */
++	UHierarchicalInstancedStaticMeshComponent* NewOpeningRockHISM(AActor* Owner, USceneComponent* Root,
++		UStaticMesh* Mesh, UMaterialInterface* Material, bool bCastShadow)
++	{
++		if (!Owner || !Root || !Mesh) return nullptr;
++		UHierarchicalInstancedStaticMeshComponent* H = NewObject<UHierarchicalInstancedStaticMeshComponent>(Owner);
++		if (!H) return nullptr;
++		H->SetMobility(EComponentMobility::Movable);
++		H->SetupAttachment(Root);
++		H->SetStaticMesh(Mesh);
++		if (Material) H->SetMaterial(0, Material);
++		H->SetCollisionEnabled(ECollisionEnabled::NoCollision);
++		H->SetGenerateOverlapEvents(false);
++		H->SetSimulatePhysics(false);
++		H->SetEnableGravity(false);
++		H->SetCanEverAffectNavigation(false);
++		H->SetReceivesDecals(false);
++		H->SetCastShadow(bCastShadow);
++		H->bAffectDistanceFieldLighting = false;
++		H->bAffectDynamicIndirectLighting = false;
++		H->RegisterComponent();
++		return H;
+ 	}
+ }
+ 
+@@ -626,16 +569,32 @@
+ 
+ void AThreeBodyWorldDirector::BuildVisualTerrain()
+ {
+-	UMaterialInterface* TerrainBlend = LoadObject<UMaterialInterface>(nullptr, TerrainBlendMaterialPath);
+-	UMaterialInstanceDynamic* TerrainMat = CreateTerrainBlendInstance(this, TerrainBlend, 0.80f, 1.0f, 0.44f);
+-	if (TerrainMat)
+-	{
+-		MaterialRoots.Add(TerrainMat);
+-		UE_LOG(LogThreeBody, Log, TEXT("Land 连续混合地表已启用：M_ChaogeTerrain_Blend（顶点线性掩码 + 世界坐标连续大中尺度噪声 + 双尺度 PBR；粗/精修各 1 Section，不再按面拆分材质）。"));
+-	}
+-	else
+-	{
+-		UE_LOG(LogThreeBody, Warning, TEXT("Land 未找到 /Game/Chaoge/SurfaceNext/Materials/M_ChaogeTerrain_Blend，尝试回退旧 PBR 单材质；请先运行 Stage/SurfaceNext/Scripts/import_surface_next_ue.py。"));
++	UMaterialInstanceDynamic* TerrainMat = nullptr;
++	if (UMaterialInterface* OpeningTerrain = LoadObject<UMaterialInterface>(nullptr, OpeningTerrainMaterialPath))
++	{
++		// OpeningLand: 真实 2K Gravel/Rock 扫描 + 世界坐标斑驳霜壳；更高法线权重、压低霜面亮度上限。
++		TerrainMat = CreateTerrainBlendInstance(this, OpeningTerrain, 0.92f, 1.0f, 0.46f);
++		if (TerrainMat)
++		{
++			TerrainMat->SetScalarParameterValue(FName(TEXT("SnowCoverage")), 0.55f);
++			TerrainMat->SetScalarParameterValue(FName(TEXT("AlbedoScale")), 0.92f);
++			TerrainMat->SetScalarParameterValue(FName(TEXT("MicroContrast")), 1.35f);
++			MaterialRoots.Add(TerrainMat);
++			UE_LOG(LogThreeBody, Log, TEXT("Land Opening 冻土地表已启用：M_OpeningLand_Terrain（Gravel/Rock 2K 双尺度扫描 PBR + 斑驳霜壳；亮雪不再整片铺白）。"));
++		}
++	}
++	if (!TerrainMat)
++	{
++		UE_LOG(LogThreeBody, Warning, TEXT("Land Opening 母材质缺失：回退 M_ChaogeTerrain_Blend；请先在编辑器运行 Stage/OpeningLand/Scripts/create_opening_land_assets_ue.py。"));
++		if (UMaterialInterface* TerrainBlend = LoadObject<UMaterialInterface>(nullptr, TerrainBlendMaterialPath))
++		{
++			TerrainMat = CreateTerrainBlendInstance(this, TerrainBlend, 0.80f, 1.0f, 0.44f);
++			if (TerrainMat) MaterialRoots.Add(TerrainMat);
++		}
++	}
++	if (!TerrainMat)
++	{
++		UE_LOG(LogThreeBody, Warning, TEXT("Land 连续混合地表也缺失：尝试回退旧 PBR 单材质。"));
+ 		if (UMaterialInterface* LegacyPBR = LoadObject<UMaterialInterface>(nullptr, LegacyTerrainMaterialPath))
+ 		{
+ 			FTonePreset FallbackPreset;
+@@ -647,11 +606,11 @@
+ 			TerrainMat = CreateTerrainToneMID(this, LegacyPBR, FallbackPreset);
+ 			if (TerrainMat) MaterialRoots.Add(TerrainMat);
+ 		}
+-		if (!TerrainMat)
+-		{
+-			TerrainMat = GetMaterialHex(PaletteHex(P_Sand));
+-			UE_LOG(LogThreeBody, Warning, TEXT("Land 新旧 PBR 母材质均缺失：可见地表整块回退暖砂纯色（无三角马赛克，但无 PBR/焦土混合）。"));
+-		}
++	}
++	if (!TerrainMat)
++	{
++		TerrainMat = GetMaterialHex(PaletteHex(P_Sand));
++		UE_LOG(LogThreeBody, Warning, TEXT("Land 新旧 PBR 母材质均缺失：可见地表整块回退暖砂纯色（无三角马赛克，但无 PBR/焦土混合）。"));
+ 	}
+ 
+ 	struct FTerrainBuffer
+@@ -725,7 +684,8 @@
+ 		PMC->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+ 		PMC->SetGenerateOverlapEvents(false);
+ 		PMC->SetCastShadow(bCastShadow);
+-		PMC->SetReceivesDecals(false);
++		// OpeningLand 脚印改用 Deferred Decal 投射在可见地表上；只开接收，不改碰撞/材质槽。
++		PMC->SetReceivesDecals(true);
+ 		MeshRoots.Add(PMC);
+ 		if (Buf.Verts.Num() == 0 || Buf.Tris.Num() == 0) return PMC;
+ 
+@@ -748,628 +708,243 @@
+ }
+ 
+ // ============================================================================
+-// 2. 风蚀露头：沿坡半埋的自然断口岩板 + 错位断口岩块 + 坡脚碎屑簇，单个多 Section PMC。
+-//    取代旧版叠层 Cylinder/Cube 的“台阶重复”；PBR 岩石实例共享同一母材质，无碰撞、一次性构建。
++// 2. 风蚀扫描群岩：真实 Megascans 扫描网格（HISM）替换程序化多面体岩体。
++//    运行时按 UStaticMesh::GetBounds() 归一为目标高度 + 水平半径硬上限；取足印
++//    环最低可见地表半埋；无碰撞、无反射成员、一次性构建；缺失则跳过不退回多面体。
+ // ============================================================================
+ 
+ void AThreeBodyWorldDirector::BuildStrataOutcrops()
+ {
+-	UMaterialInterface* TerrainPBR = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR.M_ChaogeTerrain_PBR"));
+-	const uint32 RockHex[6] = { 0x30343Au, 0x3E3F42u, 0x5C5854u, 0x7D766Cu, 0x91887Bu, 0xA4ADB2u };
+-	UMaterialInstanceDynamic* RockMIDs[6] = { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr };
+-	for (int32 I = 0; I < 6; ++I)
+-	{
+-		const float V = static_cast<float>(I) / 5.0f;
+-		FTonePreset Preset;
+-		Preset.Tint = LimitTerrainAlbedo(ThreeBody::FromHex(RockHex[I]), 0.50f);
+-		Preset.TintStrength = FMath::Lerp(0.66f, 0.38f, V);
+-		Preset.RockAmount = 1.0f;
+-		Preset.NormalStrength = 0.70f;
+-		Preset.RoughnessScale = 1.0f;
+-		UMaterialInstanceDynamic* Mat = CreateTerrainToneMID(this, TerrainPBR, Preset);
+-		if (Mat)
+-		{
+-			MaterialRoots.Add(Mat);
+-			RockMIDs[I] = Mat;
++	using namespace ThreeBodyOpeningLand;
++	UMaterialInterface* ParentRock = LoadObject<UMaterialInterface>(nullptr, OpeningRockParentPath);
++	UMaterialInterface* ToneMI[OT_Count] = { nullptr, nullptr, nullptr };
++	for (int32 T = 0; T < OT_Count; ++T)
++	{
++		ToneMI[T] = LoadObject<UMaterialInterface>(nullptr, GToneMIPaths[T]);
++		if (!ToneMI[T]) ToneMI[T] = ParentRock;
++	}
++
++	UStaticMesh* Meshes[OA_Count] = {};
++	int32 LoadedMeshes = 0;
++	for (int32 A = 0; A < static_cast<int32>(OA_Count); ++A)
++	{
++		Meshes[A] = LoadObject<UStaticMesh>(nullptr, GRockMeshPaths[A]);
++		if (Meshes[A])
++		{
++			++LoadedMeshes;
+ 		}
+ 		else
+ 		{
+-			RockMIDs[I] = GetMaterialHex(RockHex[I]);
+-		}
+-	}
+-	FRockSection Sections[6];
+-	FRandomStream Rng(0x51A7E);
+-	int32 RockCount = 0;
+-
+-	auto RockToneAt = [&](float Cold, float X, float Z, float H, float Slope) -> int32
+-	{
+-		const float Strata = 0.5f + 0.5f * FMath::Sin((H * 0.21f + 0.60f * ThreeBody::VNoise(X * 0.033f + 8.1f, Z * 0.033f - 3.3f)
+-			+ X * 0.006f - Z * 0.004f) * 6.2831853f);
+-		const float T = FMath::Clamp(0.12f + 0.48f * Strata + 0.30f * Cold
+-			+ 0.14f * ThreeBody::SmoothStep(0.35f, 1.1f, Slope) + 0.12f * (Rng.FRand() - 0.5f), 0.0f, 1.0f);
+-		return FMath::Clamp(FMath::RoundToInt(T * 5.0f), 0, 5);
++			UE_LOG(LogThreeBody, Warning, TEXT("Land Opening 扫描岩石缺失 #%d path=%s（跳过其布置；不退回程序化多面体）。"), A, GRockMeshPaths[A]);
++		}
++	}
++
++	TMap<uint32, UHierarchicalInstancedStaticMeshComponent*> Groups;
++	int32 Built = 0;
++	int32 Skipped = 0;
++	int32 ShadowGroups = 0;
++	for (const FOpeningRockSpec& Spec : GRockSpecs)
++	{
++		if (Spec.Asset >= static_cast<uint8>(OA_Count) || Spec.Tone >= static_cast<uint8>(OT_Count)) { ++Skipped; continue; }
++		UStaticMesh* Mesh = Meshes[Spec.Asset];
++		if (!Mesh) { ++Skipped; continue; }
++		const float FootRadiusM = Spec.MaxRadiusM * Spec.FootprintScale;
++		FTransform InstanceTransform;
++		if (!ComputeOpeningRockTransform(Mesh->GetBounds(), Spec.X, Spec.Z, Spec.YawDeg, Spec.HeightM,
++			Spec.MaxRadiusM, Spec.SinkFrac, FootRadiusM, InstanceTransform))
++		{
++			++Skipped;
++			continue;
++		}
++		const uint32 Key = static_cast<uint32>(Spec.Asset) * 16u + static_cast<uint32>(Spec.Tone) * 2u
++			+ (Spec.bCastShadow ? 1u : 0u);
++		UHierarchicalInstancedStaticMeshComponent** Found = Groups.Find(Key);
++		UHierarchicalInstancedStaticMeshComponent* H = Found ? *Found : nullptr;
++		if (!H)
++		{
++			H = NewOpeningRockHISM(this, SceneRoot, Mesh, ToneMI[Spec.Tone], Spec.bCastShadow != 0);
++			if (!H) { ++Skipped; continue; }
++			Groups.Add(Key, H);
++			InstancedRoots.Add(H);
++			if (Spec.bCastShadow) ++ShadowGroups;
++		}
++		H->AddInstance(InstanceTransform, false);
++		++Built;
++	}
++	UE_LOG(LogThreeBody, Log, TEXT("Land Opening 扫描岩群：%d/%d 实例，%d 个 HISM（含投影 %d），扫描网格 %d/%d，缺失/跳过 %d；无碰撞。"),
++		Built, GNumRockSpecs, Groups.Num(), ShadowGroups, LoadedMeshes, static_cast<int32>(OA_Count), Skipped);
++}
++
++// ============================================================================
++// 3. 自然成簇碎砾：真实扫描卵石/小石（4 个 Megascans 小件 + HISM LOD），只放在
++//    路线两侧、岩脚与坡脚，保留等距步道与脚印带净空；无程序化多面体、无碰撞。
++// ============================================================================
++
++void AThreeBodyWorldDirector::BuildClusteredGravel()
++{
++	using namespace ThreeBodyOpeningLand;
++	UMaterialInterface* ParentRock = LoadObject<UMaterialInterface>(nullptr, OpeningRockParentPath);
++	UMaterialInterface* ToneMI[OT_Count] = { nullptr, nullptr, nullptr };
++	for (int32 T = 0; T < OT_Count; ++T)
++	{
++		ToneMI[T] = LoadObject<UMaterialInterface>(nullptr, GToneMIPaths[T]);
++		if (!ToneMI[T]) ToneMI[T] = ParentRock;
++	}
++
++	const int32 PebbleAssets[4] = { OA_rock_a, OA_rock_b, OA_pebble_c, OA_pebble_d };
++	UStaticMesh* Meshes[4] = { nullptr, nullptr, nullptr, nullptr };
++	int32 LoadedMeshes = 0;
++	for (int32 I = 0; I < 4; ++I)
++	{
++		Meshes[I] = LoadObject<UStaticMesh>(nullptr, GRockMeshPaths[PebbleAssets[I]]);
++		if (Meshes[I])
++		{
++			++LoadedMeshes;
++		}
++		else
++		{
++			UE_LOG(LogThreeBody, Warning, TEXT("Land Opening 扫描碎砾缺失 #%d path=%s（跳过其布置）。"), PebbleAssets[I], GRockMeshPaths[PebbleAssets[I]]);
++		}
++	}
++
++	TMap<uint32, UHierarchicalInstancedStaticMeshComponent*> Groups;
++	int32 Built = 0;
++	int32 Skipped = 0;
++	for (const FOpeningPebbleSpec& Spec : GPebbleSpecs)
++	{
++		int32 Slot = INDEX_NONE;
++		for (int32 I = 0; I < 4; ++I)
++		{
++			if (Spec.Asset == PebbleAssets[I]) { Slot = I; break; }
++		}
++		if (Slot == INDEX_NONE || Spec.Tone >= static_cast<uint8>(OT_Count) || !Meshes[Slot]) { ++Skipped; continue; }
++		FTransform InstanceTransform;
++		if (!ComputeOpeningRockTransform(Meshes[Slot]->GetBounds(), Spec.X, Spec.Z, Spec.YawDeg, Spec.HeightM,
++			Spec.MaxRadiusM, Spec.SinkFrac, 0.0f, InstanceTransform))
++		{
++			++Skipped;
++			continue;
++		}
++		const uint32 Key = static_cast<uint32>(Slot) * 8u + static_cast<uint32>(Spec.Tone);
++		UHierarchicalInstancedStaticMeshComponent** Found = Groups.Find(Key);
++		UHierarchicalInstancedStaticMeshComponent* H = Found ? *Found : nullptr;
++		if (!H)
++		{
++			H = NewOpeningRockHISM(this, SceneRoot, Meshes[Slot], ToneMI[Spec.Tone], false);
++			if (!H) { ++Skipped; continue; }
++			Groups.Add(Key, H);
++			InstancedRoots.Add(H);
++		}
++		H->AddInstance(InstanceTransform, false);
++		++Built;
++	}
++	UE_LOG(LogThreeBody, Log, TEXT("Land Opening 扫描碎砾：%d/%d 实例，%d 个 HISM，扫描小石 %d/4，跳过 %d；无碰撞/无投影。"),
++		Built, GNumPebbleSpecs, Groups.Num(), LoadedMeshes, Skipped);
++}
++
++// ============================================================================
++// 4. 两串可追踪脚印：Deferred Decal 贴花（2 条 16 m 周期条带 × 金线 4 段 = 8 块）。
++//    每块沿路线切向/横向投射在可见地表（ReceivesDecals=true，0.84 m 窄带居中贴地；每段相位取掩码
++//    空白带，首尾不切印、折点不叠画），不再创建悬空多边形靴印；
++//    周文王步幅约 0.842 m、追随者约 0.727 m；仅调 TrailVOffset/TrailVScale，不改玩法。
++// ============================================================================
++
++void AThreeBodyWorldDirector::BuildFootprintTrails()
++{
++	using namespace ThreeBodyOpeningLand;
++	UMaterialInterface* BaseMI[2] = {
++		LoadObject<UMaterialInterface>(nullptr, GFootprintMIPaths[0]),
++		LoadObject<UMaterialInterface>(nullptr, GFootprintMIPaths[1])
+ 	};
+-
+-	auto AddRockPiece = [&](int32 Sec, float X, float Z, float LenM, float WidM, float HgtM, float YawRad, int32 Kind, float Sink)
+-	{
+-		if (X < TerrainOriginX + 3.0f || X > 763.0f || Z < TerrainOriginZ + 3.0f || Z > 379.0f) return;
+-		if (!IsDryLand(X, Z, 1.03f)) return;
+-		if (ThreeBody::RouteDist(X, Z) < 3.2f) return;
+-		if (DistToBurnPit(X, Z) < 8.2f) return;
+-		if (IsNearAnyTree(X, Z, 1.2f)) return;
+-		if (IsNearPickup(X, Z, 1.5f)) return;
+-		if (IsNearFigureOrSpawn(X, Z, 2.8f)) return;
+-		const FRotator Rot = AlignedRockRotator(X, Z, YawRad, 0.26f);
+-		// 沿长轴取 3 点最低地面，让岩体半埋进坡面，斜地上也不悬空露底
+-		const float Cx = FMath::Cos(YawRad);
+-		const float Cz = FMath::Sin(YawRad);
+-		const float HalfLen = LenM * 0.42f;
+-		float G = ThreeBodyLand::VisualHeightM(X, Z);
+-		G = FMath::Min(G, ThreeBodyLand::VisualHeightM(X + Cx * HalfLen, Z + Cz * HalfLen));
+-		G = FMath::Min(G, ThreeBodyLand::VisualHeightM(X - Cx * HalfLen, Z - Cz * HalfLen));
+-		const FVector CenterCm(X * 100.0f, Z * 100.0f, (G + HgtM * Sink) * 100.0f);
+-		const FVector RadiiCm(LenM * 50.0f, WidM * 50.0f, HgtM * 100.0f);
+-		const int32 Seed = Rng.RandRange(1, 0x7FFFFFF0);
+-		if (Kind == 0)
+-		{
+-			AppendOutcropRock(Sections[Sec], CenterCm, Rot, RadiiCm, Seed, 5 + (Seed % 3));
+-		}
+-		else
+-		{
+-			AppendBoulderRock(Sections[Sec], CenterCm, Rot, RadiiCm, Seed);
+-		}
+-		++RockCount;
+-	};
+-
+-	struct FCluster
+-	{
+-		float X;
+-		float Z;
+-		float Width;
+-		int32 LayerCount;
+-		float Cold;
+-	};
+-
+-	auto PlaceCluster = [&](const FCluster& C)
+-	{
+-		const float E = 1.8f;
+-		const float Gx = (ThreeBody::TerrainHeightM(C.X + E, C.Z) - ThreeBody::TerrainHeightM(C.X - E, C.Z)) / (2.0f * E);
+-		const float Gz = (ThreeBody::TerrainHeightM(C.X, C.Z + E) - ThreeBody::TerrainHeightM(C.X, C.Z - E)) / (2.0f * E);
+-		const float Slope = FMath::Sqrt(Gx * Gx + Gz * Gz);
+-		float DownX = FMath::Cos(Rng.FRandRange(0.0f, 2.0f * PI));
+-		float DownZ = FMath::Sin(Rng.FRandRange(0.0f, 2.0f * PI));
+-		if (Slope > 0.04f)
+-		{
+-			DownX = Gx / Slope;
+-			DownZ = Gz / Slope;
+-		}
+-		const float ContourX = -DownZ;
+-		const float ContourZ = DownX;
+-		const float ContourYaw = FMath::Atan2(ContourZ, ContourX);
+-		const float W = C.Width;
+-		// 主岩板：沿等高线拉长、贴坡半埋，层理由连续岩色与断面表现，不再叠成台阶
+-		AddRockPiece(RockToneAt(C.Cold, C.X, C.Z, ThreeBody::TerrainHeightM(C.X, C.Z), Slope),
+-			C.X, C.Z, W * Rng.FRandRange(0.95f, 1.25f), W * Rng.FRandRange(0.52f, 0.74f),
+-			Rng.FRandRange(0.42f, 0.72f) * (0.82f + 0.10f * W),
+-			ContourYaw + Rng.FRandRange(-0.22f, 0.22f), 0, Rng.FRandRange(0.22f, 0.34f));
+-
+-		// 并列断口岩块：错位、不同朝向与倾斜，打破重复节奏
+-		const int32 Companions = 2 + ((C.LayerCount >= 5) ? 1 : 0);
+-		for (int32 K = 0; K < Companions; ++K)
+-		{
+-			const float Side = (K == 0) ? 1.0f : ((K == 1) ? -0.55f : 0.35f);
+-			const float AlongOff = W * Rng.FRandRange(-0.26f, 0.26f) + W * 0.16f * ((K == 2) ? -1.0f : 1.0f);
+-			const float SideOff = Side * W * Rng.FRandRange(0.28f, 0.52f);
+-			const float Px = C.X + ContourX * AlongOff + DownX * SideOff + Rng.FRandRange(-0.35f, 0.35f);
+-			const float Pz = C.Z + ContourZ * AlongOff + DownZ * SideOff + Rng.FRandRange(-0.35f, 0.35f);
+-			const int32 Sec = RockToneAt(C.Cold, Px, Pz, ThreeBody::TerrainHeightM(Px, Pz), Slope);
+-			if (Rng.FRand() < 0.45f)
++	if (!BaseMI[0] || !BaseMI[1])
++	{
++		UE_LOG(LogThreeBody, Warning, TEXT("Land Opening 脚印贴花材质缺失（Leader=%d Follower=%d）：跳过脚印；请先在编辑器运行 Stage/OpeningLand/Scripts/create_opening_land_assets_ue.py。"),
++			BaseMI[0] ? 1 : 0, BaseMI[1] ? 1 : 0);
++		return;
++	}
++	const float TileM = 16.0f;
++	const float BandHalfM = 0.42f;
++	float SegStartS[NumPrefixSegs];
++	float SegLen[NumPrefixSegs];
++	float Acc = 0.0f;
++	for (int32 I = 0; I < NumPrefixSegs; ++I)
++	{
++		SegStartS[I] = Acc;
++		const FColoredPoint& A = RoutePoints[I];
++		const FColoredPoint& B = RoutePoints[I + 1];
++		SegLen[I] = FMath::Sqrt(FMath::Square(B.X - A.X) + FMath::Square(B.Z - A.Z));
++		Acc += SegLen[I];
++	}
++	const float TrailBegin = TrailS0();
++	const float TrailEnd = FMath::Min(TrailS1(), Acc - 0.5f);
++	if (TrailEnd <= TrailBegin + 0.5f) return;
++
++	int32 DecalCount = 0;
++	for (int32 TrailIdx = 0; TrailIdx < 2; ++TrailIdx)
++	{
++		for (int32 Seg = 0; Seg < NumPrefixSegs; ++Seg)
++		{
++			const float SegStart = SegStartS[Seg];
++			const float SegEnd = SegStart + SegLen[Seg];
++			if (SegLen[Seg] < 0.5f) continue;
++			const float Cut0 = FMath::Max(TrailBegin, SegStart);
++			const float Cut1 = FMath::Min(TrailEnd, SegEnd);
++			if (Cut1 - Cut0 < 0.5f) continue;
++			const FColoredPoint& A = RoutePoints[Seg];
++			const FColoredPoint& B = RoutePoints[Seg + 1];
++			const float TanX = (B.X - A.X) / SegLen[Seg];
++			const float TanZ = (B.Z - A.Z) / SegLen[Seg];
++			const float NrmX = -TanZ;
++			const float NrmZ = TanX;
++			// 不在折点前后外延重叠：每段用 GTrailPhaseM 把贴图首尾对齐到掩码空白带，避免折角双画/切印。
++			const float SpanStart = Cut0;
++			const float SpanEnd = Cut1;
++			const float SpanLen = SpanEnd - SpanStart;
++			const float MidS = 0.5f * (SpanStart + SpanEnd);
++			const float MidT = MidS - SegStart;
++			const float LatM = (TrailIdx == 0) ? TrailLatWenwang(MidS) : TrailLatFollower(MidS);
++			const float CenterX = A.X + TanX * MidT + NrmX * LatM;
++			const float CenterZ = A.Z + TanZ * MidT + NrmZ * LatM;
++			float MinH = 1.0e9f;
++			float MaxH = -1.0e9f;
++			for (int32 Along = -2; Along <= 2; ++Along)
+ 			{
+-				AddRockPiece(Sec, Px, Pz, W * Rng.FRandRange(0.38f, 0.64f), W * Rng.FRandRange(0.34f, 0.56f),
+-					Rng.FRandRange(0.32f, 0.58f), Rng.FRandRange(0.0f, 2.0f * PI), 1, Rng.FRandRange(0.14f, 0.24f));
+-			}
+-			else
+-			{
+-				AddRockPiece(Sec, Px, Pz, W * Rng.FRandRange(0.60f, 0.98f), W * Rng.FRandRange(0.34f, 0.56f),
+-					Rng.FRandRange(0.26f, 0.50f), ContourYaw + Rng.FRandRange(-0.55f, 0.55f), 0, Rng.FRandRange(0.22f, 0.34f));
+-			}
+-		}
+-
+-		// 坡脚成簇碎屑：顺下坡散落、尺寸递减
+-		const int32 Chips = 2 + ((Rng.FRand() < 0.5f) ? 1 : 0) + ((Rng.FRand() < 0.25f) ? 1 : 0);
+-		for (int32 K = 0; K < Chips; ++K)
+-		{
+-			const float T = Rng.FRand();
+-			const float Trail = W * (0.42f + 0.72f * T);
+-			const float SideJit = Rng.FRandRange(-0.55f, 0.55f) * W * 0.35f;
+-			const float Px = C.X + DownX * Trail + ContourX * SideJit;
+-			const float Pz = C.Z + DownZ * Trail + ContourZ * SideJit;
+-			const int32 Sec = RockToneAt(C.Cold, Px, Pz, ThreeBody::TerrainHeightM(Px, Pz), Slope);
+-			const float SizeM = FMath::Lerp(0.55f, 0.20f, T) * Rng.FRandRange(0.8f, 1.2f);
+-			AddRockPiece(Sec, Px, Pz, SizeM * 1.3f, SizeM, SizeM * 0.7f, Rng.FRandRange(0.0f, 2.0f * PI), 1, Rng.FRandRange(0.12f, 0.20f));
+-		}
+-	};
+-
+-	TArray<FCluster> Clusters;
+-	auto TryAdd = [&](float X, float Z, float Width, int32 LayerCount, float Cold)
+-	{
+-		if (X < TerrainOriginX + 10.0f || X > 758.0f || Z < TerrainOriginZ + 10.0f || Z > 374.0f) return;
+-		if (!IsDryLand(X, Z, 1.06f)) return;
+-		if (ThreeBody::RouteDist(X, Z) < 3.8f) return;
+-		if (DistToBurnPit(X, Z) < 8.8f) return;
+-		if (IsNearAnyTree(X, Z, 1.6f)) return;
+-		if (IsNearPickup(X, Z, 1.8f)) return;
+-		if (IsNearFigureOrSpawn(X, Z, 3.2f)) return;
+-		Clusters.Add(FCluster{ X, Z, Width, LayerCount, Cold });
+-	};
+-
+-	// A 灰白曙光 → B 枯树火场：手选离路线 4 m 以外的视廊两侧
+-	TryAdd(-728.0f, 216.0f, 4.6f, 6, 0.85f);
+-	TryAdd(-714.0f, 176.0f, 3.8f, 5, 0.80f);
+-	TryAdd(-674.0f, 214.0f, 4.2f, 6, 0.75f);
+-	TryAdd(-646.0f, 166.0f, 3.4f, 5, 0.55f);
+-	TryAdd(-636.0f, 136.0f, 3.0f, 4, 0.50f);
+-	TryAdd(-604.0f, 76.0f, 4.4f, 6, 0.45f);
+-	TryAdd(-566.0f, 152.0f, 4.0f, 5, 0.55f);
+-	TryAdd(-534.0f, 158.0f, 3.4f, 5, 0.50f);
+-	TryAdd(-520.0f, 62.0f, 4.8f, 6, 0.35f);
+-	TryAdd(-470.0f, 58.0f, 4.2f, 5, 0.35f);
+-	TryAdd(-460.0f, 118.0f, 3.8f, 5, 0.35f);
+-	TryAdd(-544.0f, 104.0f, 3.0f, 4, 0.40f);
+-	TryAdd(-512.0f, 66.0f, 3.4f, 5, 0.35f);
+-
+-	// C 缩影岩 → 断层两侧的层岩唇
+-	TryAdd(-236.0f, 142.0f, 4.2f, 5, 0.60f);
+-	TryAdd(-212.0f, 104.0f, 3.8f, 5, 0.55f);
+-	TryAdd(-182.0f, 134.0f, 4.4f, 6, 0.55f);
+-	TryAdd(-164.0f, 94.0f, 3.6f, 5, 0.50f);
+-	TryAdd(-134.0f, 110.0f, 4.0f, 5, 0.50f);
+-	TryAdd(-108.0f, 68.0f, 3.8f, 5, 0.45f);
+-	TryAdd(-84.0f, 46.0f, 3.6f, 4, 0.45f);
+-	TryAdd(-62.0f, 44.0f, 3.2f, 4, 0.45f);
+-
+-	// 两片湖岸的层岩露头
+-	for (int32 LakeIdx = 0; LakeIdx < 2; ++LakeIdx)
+-	{
+-		const FWaterDef& W = (LakeIdx == 0) ? HotWater : SoakWater;
+-		for (int32 K = 0; K < 14; ++K)
+-		{
+-			const float A = 2.0f * PI * (static_cast<float>(K) + 0.35f) / 14.0f + LakeIdx * 0.4f;
+-			const float X = W.X + FMath::Cos(A) * W.Rx * 1.13f;
+-			const float Z = W.Z + FMath::Sin(A) * W.Rz * 1.13f;
+-			if (ThreeBody::LakeQ(W, X, Z) < 1.04f) continue;
+-			if ((K & 1) == 0) TryAdd(X, Z, 3.2f + 0.5f * static_cast<float>(K % 3), 4 + (K % 2), 0.60f);
+-		}
+-	}
+-
+-	// 全图陡坡/坡折带确定性散布（略提高陡崖覆盖率，遮住俯视投影拉伸）
+-	for (float Gz = -340.0f; Gz < 350.0f; Gz += 46.0f)
+-	{
+-		for (float Gx = -740.0f; Gx < 740.0f; Gx += 52.0f)
+-		{
+-			if (Rng.FRand() > 0.36f) continue;
+-			const float Jx = Gx + Rng.FRandRange(-19.0f, 19.0f);
+-			const float Jz = Gz + Rng.FRandRange(-19.0f, 19.0f);
+-			const float Slope = ThreeBody::SlopeAt(Jx, Jz);
+-			if (Slope < 0.30f || Slope > 1.25f) continue;
+-			const float Cold = FMath::Clamp(0.25f + 0.55f * (Jx + 768.0f) / 1536.0f + (Jz < 0.0f ? 0.10f : 0.0f), 0.0f, 1.0f);
+-			TryAdd(Jx, Jz, 3.0f + Rng.FRandRange(0.0f, 2.2f), 4 + ((Rng.FRand() < 0.4f) ? 1 : 0), Cold);
+-		}
+-	}
+-
+-	for (const FCluster& C : Clusters)
+-	{
+-		PlaceCluster(C);
+-	}
+-
+-	UProceduralMeshComponent* PMC = NewObject<UProceduralMeshComponent>(this);
+-	if (PMC)
+-	{
+-		PMC->SetMobility(EComponentMobility::Movable);
+-		PMC->SetupAttachment(SceneRoot);
+-		PMC->RegisterComponent();
+-		PMC->bUseAsyncCooking = false;
+-		PMC->bUseComplexAsSimpleCollision = false;
+-		PMC->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+-		PMC->SetGenerateOverlapEvents(false);
+-		PMC->SetCastShadow(true);
+-		PMC->SetReceivesDecals(false);
+-		MeshRoots.Add(PMC);
+-		int32 Section = 0;
+-		for (int32 I = 0; I < 6; ++I)
+-		{
+-			FRockSection& Sec = Sections[I];
+-			if (Sec.Tris.Num() == 0) continue;
+-			TArray<FVector2D> LUVs;
+-			LUVs.SetNumZeroed(Sec.Verts.Num());
+-			TArray<FLinearColor> LColors;
+-			LColors.Init(FLinearColor::White, Sec.Verts.Num());
+-			TArray<FProcMeshTangent> LTangents;
+-			LTangents.Reserve(Sec.Verts.Num());
+-			for (int32 V = 0; V < Sec.Verts.Num(); ++V)
+-			{
+-				LTangents.Add(TerrainTangent(Sec.Normals[V]));
+-			}
+-			PMC->CreateMeshSection_LinearColor(Section, Sec.Verts, Sec.Tris, Sec.Normals, LUVs, LColors, LTangents, false, false);
+-			if (RockMIDs[I])
+-			{
+-				PMC->SetMaterial(Section, RockMIDs[I]);
+-			}
+-			++Section;
+-		}
+-	}
+-	UE_LOG(LogThreeBody, Verbose, TEXT("Land 自然断口露头：%d 簇 / %d 块断口岩石。"), Clusters.Num(), RockCount);
+-}
+-
+-// ============================================================================
+-// 3. 自然成簇碎屑：幂律大小 + 顺坡尾迹 + 不规则断口/砾石面片，半埋贴地，
+-//    避开路线色带、两串脚印、火塘、树与拾取物；单个多 Section PMC，无方盒、无碰撞。
+-// ============================================================================
+-
+-void AThreeBodyWorldDirector::BuildClusteredGravel()
+-{
+-	UMaterialInterface* TerrainPBR = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Chaoge/Surface/Materials/M_ChaogeTerrain_PBR.M_ChaogeTerrain_PBR"));
+-	const uint32 GravelHex[8] = { 0x7A5E47u, 0x8E6C50u, 0x9F7E5Bu, 0x83786Au, 0x6C7277u, 0x565F68u, 0x45474Au, 0x98A6AFu };
+-	UMaterialInstanceDynamic* GravelMIDs[8] = { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr };
+-	for (int32 I = 0; I < 8; ++I)
+-	{
+-		const float Cold = static_cast<float>(I) / 7.0f;
+-		FTonePreset Preset;
+-		Preset.Tint = LimitTerrainAlbedo(ThreeBody::FromHex(GravelHex[I]), 0.50f);
+-		Preset.TintStrength = FMath::Lerp(0.64f, 0.80f, ThreeBody::SmoothStep(0.35f, 1.0f, Cold));
+-		Preset.RockAmount = FMath::Lerp(0.05f, 0.22f, Cold); // 以砂砾照片纹理为主，仅用 ZoneTint 调冷暖
+-		Preset.NormalStrength = 0.72f;
+-		Preset.RoughnessScale = 1.02f;
+-		UMaterialInstanceDynamic* Mat = CreateTerrainToneMID(this, TerrainPBR, Preset);
+-		if (Mat)
+-		{
+-			MaterialRoots.Add(Mat);
+-			GravelMIDs[I] = Mat;
+-		}
+-		else
+-		{
+-			GravelMIDs[I] = GetMaterialHex(GravelHex[I]);
+-		}
+-	}
+-	FRockSection Sections[8];
+-	FRandomStream Rng(0x6A2E1);
+-	int32 RockCount = 0;
+-
+-	auto ColdAt = [](float X)
+-	{
+-		return FMath::Clamp((X + 768.0f) / 1536.0f + 0.15f, 0.0f, 1.0f);
+-	};
+-	auto ToneAt = [](float Cold, float Roll)
+-	{
+-		return FMath::Clamp(FMath::RoundToInt(FMath::Clamp(Cold * 0.82f + 0.24f * Roll - 0.10f, 0.0f, 1.0f) * 7.0f), 0, 7);
+-	};
+-
+-	auto SpawnCluster = [&](float Cx, float Cz, float Radius, int32 Count, float ColdBias)
+-	{
+-		const float E = 1.5f;
+-		const float Gx = (ThreeBody::TerrainHeightM(Cx + E, Cz) - ThreeBody::TerrainHeightM(Cx - E, Cz)) / (2.0f * E);
+-		const float Gz = (ThreeBody::TerrainHeightM(Cx, Cz + E) - ThreeBody::TerrainHeightM(Cx, Cz - E)) / (2.0f * E);
+-		const float Slope = FMath::Sqrt(Gx * Gx + Gz * Gz);
+-		float DriftX = FMath::Cos(Rng.FRandRange(0.0f, 2.0f * PI));
+-		float DriftZ = FMath::Sin(Rng.FRandRange(0.0f, 2.0f * PI));
+-		if (Slope > 0.04f && Rng.FRand() < 0.75f)
+-		{
+-			DriftX = Gx / Slope;
+-			DriftZ = Gz / Slope;
+-		}
+-		const float PerpX = -DriftZ;
+-		const float PerpZ = DriftX;
+-		for (int32 K = 0; K < Count; ++K)
+-		{
+-			float OffX = 0.0f;
+-			float OffZ = 0.0f;
+-			float TrailT = 0.0f;
+-			if (K == 0)
+-			{
+-				OffX = Rng.FRandRange(-0.10f, 0.10f) * Radius;
+-				OffZ = Rng.FRandRange(-0.10f, 0.10f) * Radius;
+-			}
+-			else if ((K % 3) != 1)
+-			{
+-				// 成簇碎屑顺着坡向/风向拉出短尾迹，不全挤成圆饼
+-				TrailT = Rng.FRandRange(0.15f, 1.20f);
+-				const float Lateral = Rng.FRandRange(-0.42f, 0.42f) * Radius * (0.35f + 0.55f * TrailT);
+-				OffX = DriftX * Radius * TrailT + PerpX * Lateral + Rng.FRandRange(-0.12f, 0.12f) * Radius;
+-				OffZ = DriftZ * Radius * TrailT + PerpZ * Lateral + Rng.FRandRange(-0.12f, 0.12f) * Radius;
+-			}
+-			else
+-			{
+-				const float A = Rng.FRandRange(0.0f, 2.0f * PI);
+-				const float R = Radius * FMath::Sqrt(Rng.FRand()) * 0.70f;
+-				OffX = FMath::Cos(A) * R;
+-				OffZ = FMath::Sin(A) * R;
+-			}
+-			const float X = Cx + OffX;
+-			const float Z = Cz + OffZ;
+-			if (X < TerrainOriginX + 4.0f || X > 764.0f || Z < TerrainOriginZ + 4.0f || Z > 380.0f) continue;
+-			if (!IsDryLand(X, Z, 1.04f)) continue;
+-			if (ThreeBody::RouteDist(X, Z) < 1.35f) continue;
+-			if (ThreeBodyLand::DistanceToTrail(X, Z) < 0.58f) continue;
+-			if (DistToBurnPit(X, Z) < 6.4f) continue;
+-			if (IsNearAnyTree(X, Z, 0.35f)) continue;
+-			if (IsNearPickup(X, Z, 0.7f)) continue;
+-			if (IsNearFigureOrSpawn(X, Z, 1.0f)) continue;
+-
+-			const float SizeRoll = FMath::Pow(Rng.FRand(), 2.35f);
+-			float HalfM = FMath::Lerp(0.035f, 0.24f, SizeRoll);
+-			if (K == 0)
+-			{
+-				HalfM *= 1.45f;
+-			}
+-			else
+-			{
+-				HalfM *= FMath::Clamp(1.05f - 0.30f * TrailT - 0.03f * static_cast<float>(K), 0.52f, 1.05f);
+-			}
+-			if (SizeRoll > 0.78f && HalfM < 0.22f)
+-			{
+-				HalfM = Rng.FRandRange(0.20f, 0.34f);
+-			}
+-			const float G = ThreeBodyLand::VisualHeightM(X, Z);
+-			const int32 Seed = Rng.RandRange(1, 0x7FFFFFF0);
+-			const float PatchCold = FMath::Clamp(ColdBias + (ThreeBody::VNoise(X * 0.09f + 4.7f, Z * 0.09f - 2.3f) - 0.5f) * 0.30f, 0.0f, 1.0f);
+-			const int32 Tone = ToneAt(PatchCold, Rng.FRand());
+-			if (HalfM < 0.085f || (HalfM < 0.125f && Rng.FRand() < 0.55f))
+-			{
+-				// 小砾石：不规则 8 面双锥断口，自由翻滚并半埋
+-				const FRotator Rot(Rng.FRandRange(-30.0f, 30.0f), Rng.FRandRange(0.0f, 360.0f), Rng.FRandRange(-30.0f, 30.0f));
+-				const float SzM = HalfM * Rng.FRandRange(0.55f, 0.90f);
+-				const FVector CenterCm(X * 100.0f, Z * 100.0f, (G + SzM * 0.16f) * 100.0f);
+-				const FVector RadiiCm(HalfM * Rng.FRandRange(85.0f, 125.0f), HalfM * Rng.FRandRange(70.0f, 110.0f), SzM * 100.0f);
+-				AppendGravelRock(Sections[Tone], CenterCm, Rot, RadiiCm, Seed);
+-			}
+-			else
+-			{
+-				// 中大型碎块：沿坡对齐、取四向低地面半埋，混合二十面断口与不规则露头面片
+-				const FRotator Rot = AlignedRockRotator(X, Z, Rng.FRandRange(0.0f, 2.0f * PI), 0.30f);
+-				const float SzM = HalfM * Rng.FRandRange(0.55f, 0.85f);
+-				const float SideM = HalfM * 0.7f;
+-				float GMin = G;
+-				GMin = FMath::Min(GMin, ThreeBodyLand::VisualHeightM(X + SideM, Z));
+-				GMin = FMath::Min(GMin, ThreeBodyLand::VisualHeightM(X - SideM, Z));
+-				GMin = FMath::Min(GMin, ThreeBodyLand::VisualHeightM(X, Z + SideM));
+-				GMin = FMath::Min(GMin, ThreeBodyLand::VisualHeightM(X, Z - SideM));
+-				const FVector CenterCm(X * 100.0f, Z * 100.0f, (GMin + SzM * 0.22f) * 100.0f);
+-				const FVector RadiiCm(HalfM * Rng.FRandRange(90.0f, 125.0f), HalfM * Rng.FRandRange(65.0f, 95.0f), SzM * 100.0f);
+-				if (Rng.FRand() < 0.55f)
++				for (int32 Across = -1; Across <= 1; ++Across)
+ 				{
+-					AppendBoulderRock(Sections[Tone], CenterCm, Rot, RadiiCm, Seed);
+-				}
+-				else
+-				{
+-					AppendOutcropRock(Sections[Tone], CenterCm, Rot, RadiiCm, Seed, 5 + (Seed % 3));
++					const float AlongM = (static_cast<float>(Along) * 0.25f) * SpanLen;
++					const float AcrossM = static_cast<float>(Across) * BandHalfM;
++					const float Px = CenterX + TanX * AlongM + NrmX * AcrossM;
++					const float Pz = CenterZ + TanZ * AlongM + NrmZ * AcrossM;
++					const float H = RenderedGroundHeightM(Px, Pz);
++					MinH = FMath::Min(MinH, H);
++					MaxH = FMath::Max(MaxH, H);
+ 				}
+ 			}
+-			++RockCount;
+-		}
+-	};
+-
+-	// A–B 路线两侧的碎石带（脚印在左侧，碎石优先落在右侧或更外侧）
+-	const float PrefixLen = GoldPrefixLength();
+-	bool bRightSide = true;
+-	for (float S = 4.0f; S < PrefixLen - 4.0f; S += 3.8f)
+-	{
+-		const FGoldPathSample PS = SampleGoldPrefix(S);
+-		const FVector2D Nrm(-PS.Tan.Y, PS.Tan.X);
+-		const float Lat = bRightSide ? Rng.FRandRange(1.55f, 5.2f) : -Rng.FRandRange(3.65f, 6.8f);
+-		const float X = PS.Pos.X + Nrm.X * Lat + Rng.FRandRange(-0.4f, 0.4f);
+-		const float Z = PS.Pos.Y + Nrm.Y * Lat + Rng.FRandRange(-0.4f, 0.4f);
+-		SpawnCluster(X, Z, Rng.FRandRange(0.7f, 1.7f), 5 + (Rng.FRand() < 0.5f ? 1 : 0) + (Rng.FRand() < 0.25f ? 2 : 0), ColdAt(X));
+-		bRightSide = !bRightSide;
+-	}
+-
+-	// A–B 焦点手选碎石群
+-	const float FocusSpots[][3] = {
+-		{ -716.0f, 210.0f, 1.6f }, { -694.0f, 186.0f, 1.4f }, { -666.0f, 202.0f, 1.5f },
+-		{ -640.0f, 172.0f, 1.4f }, { -624.0f, 148.0f, 1.6f }, { -592.0f, 88.0f, 1.5f },
+-		{ -566.0f, 138.0f, 1.8f }, { -544.0f, 118.0f, 1.5f }, { -524.0f, 74.0f, 1.7f },
+-		{ -480.0f, 64.0f, 1.6f }, { -462.0f, 102.0f, 1.5f }, { -520.0f, 104.0f, 1.5f },
+-		{ -534.0f, 84.0f, 1.4f }, { -508.0f, 74.0f, 1.3f }
+-	};
+-	for (const auto& Spot : FocusSpots)
+-	{
+-		SpawnCluster(Spot[0], Spot[1], Spot[2], 10 + static_cast<int32>(Rng.FRand() * 5.0f), ColdAt(Spot[0]));
+-	}
+-
+-	// 全图稀疏碎石群
+-	for (float Gz = -372.0f; Gz < 372.0f; Gz += 21.0f)
+-	{
+-		for (float Gx = -756.0f; Gx < 756.0f; Gx += 21.0f)
+-		{
+-			if (Rng.FRand() > 0.18f) continue;
+-			const float X = Gx + Rng.FRandRange(-8.0f, 8.0f);
+-			const float Z = Gz + Rng.FRandRange(-8.0f, 8.0f);
+-			if (ThreeBody::SlopeAt(X, Z) > 0.95f) continue;
+-			if (!IsDryLand(X, Z, 1.03f)) continue;
+-			if (ThreeBody::RouteDist(X, Z) < 1.45f) continue;
+-			if (DistToBurnPit(X, Z) < 6.8f) continue;
+-			SpawnCluster(X, Z, Rng.FRandRange(0.55f, 1.5f), 4 + ((Rng.FRand() < 0.45f) ? 1 : 0) + ((Rng.FRand() < 0.2f) ? 1 : 0), ColdAt(X));
+-		}
+-	}
+-
+-	UProceduralMeshComponent* PMC = NewObject<UProceduralMeshComponent>(this);
+-	if (PMC)
+-	{
+-		PMC->SetMobility(EComponentMobility::Movable);
+-		PMC->SetupAttachment(SceneRoot);
+-		PMC->RegisterComponent();
+-		PMC->bUseAsyncCooking = false;
+-		PMC->bUseComplexAsSimpleCollision = false;
+-		PMC->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+-		PMC->SetGenerateOverlapEvents(false);
+-		PMC->SetCastShadow(false);
+-		PMC->SetReceivesDecals(false);
+-		MeshRoots.Add(PMC);
+-		int32 Section = 0;
+-		for (int32 I = 0; I < 8; ++I)
+-		{
+-			FRockSection& Sec = Sections[I];
+-			if (Sec.Tris.Num() == 0) continue;
+-			TArray<FVector2D> LUVs;
+-			LUVs.SetNumZeroed(Sec.Verts.Num());
+-			TArray<FLinearColor> LColors;
+-			LColors.Init(FLinearColor::White, Sec.Verts.Num());
+-			TArray<FProcMeshTangent> LTangents;
+-			LTangents.Reserve(Sec.Verts.Num());
+-			for (int32 V = 0; V < Sec.Verts.Num(); ++V)
+-			{
+-				LTangents.Add(TerrainTangent(Sec.Normals[V]));
+-			}
+-			PMC->CreateMeshSection_LinearColor(Section, Sec.Verts, Sec.Tris, Sec.Normals, LUVs, LColors, LTangents, false, false);
+-			if (GravelMIDs[I])
+-			{
+-				PMC->SetMaterial(Section, GravelMIDs[I]);
+-			}
+-			++Section;
+-		}
+-	}
+-	UE_LOG(LogThreeBody, Verbose, TEXT("Land 自然成簇碎屑：%d 颗不规则砂砾/碎块。"), RockCount);
+-}
+-
+-// ============================================================================
+-// 4. 两串可追踪脚印：周文王（步幅大、暖暗土印）+ 追随者（步幅小、灰褐土印）
+-//    每步轮廓/朝向/尺寸确定性抖动并贴合精细地表；整串单 Section 共用 M_ChaogeTerrain_Blend，
+-//    顶点线性掩码取低冷度土色（非纯黑纯色），整体更淡、边缘不规则，仍沿金线外侧指向 B 火场。
+-// ============================================================================
+-
+-void AThreeBodyWorldDirector::BuildFootprintTrails()
+-{
+-	// 单块无碰撞 PMC、单 Section：脚印不再使用离散黑/灰纯色分区，而是把连续顶点掩码交给
+-	// M_ChaogeTerrain_Blend 的同一套土/霜色带与细颗粒 PBR，整体更淡、随世界噪声自然斑驳。
+-	UMaterialInterface* TerrainBlend = LoadObject<UMaterialInterface>(nullptr, TerrainBlendMaterialPath);
+-	UMaterialInstanceDynamic* TrailMat = CreateTerrainBlendInstance(this, TerrainBlend, 0.80f, 1.0f, 0.44f);
+-	if (TrailMat) MaterialRoots.Add(TrailMat);
+-	if (!TrailMat)
+-	{
+-		TrailMat = GetMaterialHex(0x6E5A49u); // 新母材质缺失时回退单一淡土色，避免退回纯黑靴印
+-	}
+-
+-	struct FTrailBuffer
+-	{
+-		TArray<FVector> Verts;
+-		TArray<FVector> Normals;
+-		TArray<FVector2D> UVs;
+-		TArray<FLinearColor> Colors;
+-		TArray<FProcMeshTangent> Tangents;
+-		TArray<int32> Tris;
+-	};
+-	FTrailBuffer Trail;
+-
+-	// 靴底轮廓（单位米）：前掌宽、足弓收、后跟圆；每个顶点再叠加确定性径向抖动，使每步轮廓不同。
+-	static const float Outline[14][2] = {
+-		{ 0.215f, 0.000f }, { 0.195f, 0.060f }, { 0.130f, 0.085f }, { 0.050f, 0.080f },
+-		{ -0.015f, 0.050f }, { -0.070f, 0.062f }, { -0.135f, 0.045f }, { -0.160f, 0.000f },
+-		{ -0.135f, -0.045f }, { -0.070f, -0.062f }, { -0.015f, -0.050f }, { 0.050f, -0.080f },
+-		{ 0.130f, -0.085f }, { 0.195f, -0.060f }
+-	};
+-
+-	FRandomStream Rng(0x0F0075);
+-	auto AppendPrint = [&](const FVector2D& Center, const FVector2D& Fwd2D, const FVector2D& Nrm2D, float Scale, float LiftM,
+-		const FLinearColor& CenterColor, const FLinearColor& EdgeColor)
+-	{
+-		const int32 Base = Trail.Verts.Num();
+-		auto AddVert = [&](float LocalF, float LocalL, const FLinearColor& Color) -> int32
+-		{
+-			const float Px = Center.X + (Fwd2D.X * LocalF + Nrm2D.X * LocalL) * Scale;
+-			const float Pz = Center.Y + (Fwd2D.Y * LocalF + Nrm2D.Y * LocalL) * Scale;
+-			const float G = FineRenderedHeightM(Px, Pz) + LiftM;
+-			const FVector P(Px * 100.0f, Pz * 100.0f, G * 100.0f);
+-			const FVector N = ThreeBodyLand::VisualNormal(Px, Pz);
+-			const int32 Idx = Trail.Verts.Num();
+-			Trail.Verts.Add(P);
+-			Trail.Normals.Add(N);
+-			Trail.UVs.Add(FVector2D(0.5f + LocalF, 0.5f + LocalL));
+-			Trail.Colors.Add(Color);
+-			Trail.Tangents.Add(TerrainTangent(N));
+-			return Idx;
+-		};
+-		AddVert(0.0f, 0.0f, CenterColor);
+-		for (int32 I = 0; I < 14; ++I)
+-		{
+-			// 每步独立径向/前后抖动：不规则靴印边缘，不再像规则椭圆贴片
+-			const float EdgeJitter = 1.0f + Rng.FRandRange(-0.17f, 0.15f);
+-			const float FwdJitter = 0.010f * Rng.FRandRange(-1.0f, 1.0f);
+-			FLinearColor C = EdgeColor;
+-			C.R = FMath::Clamp(C.R + 0.035f * Rng.FRandRange(-1.0f, 1.0f), 0.0f, 1.0f);
+-			AddVert(Outline[I][0] * EdgeJitter + FwdJitter, Outline[I][1] * EdgeJitter, C);
+-		}
+-		for (int32 I = 0; I < 14; ++I)
+-		{
+-			// 朝上靴印在 UE 中需顺时针正面：cross 指向地面（负 Z）。
+-			Trail.Tris.Add(Base);
+-			Trail.Tris.Add(Base + 1 + ((I + 1) % 14));
+-			Trail.Tris.Add(Base + 1 + I);
+-		}
+-	};
+-
+-	int32 PrintCount = 0;
+-	auto EmitTrail = [&](bool bWenwang)
+-	{
+-		const float Stride = bWenwang ? 0.86f : 0.72f; // 步幅差保留两串脚印可区分
+-		const float Scale = bWenwang ? 0.88f : 0.76f;   // 略收小，避免大块黑斑感
+-		// 冷度：周文王=暖暗土（冷度低），追随者=偏灰褐土（冷度略高）；整体比旧纯黑靴印淡得多
+-		const FLinearColor SoleCenter = bWenwang ? MakeFootprintMaskColor(0.16f) : MakeFootprintMaskColor(0.25f);
+-		const FLinearColor SoleEdge = bWenwang ? MakeFootprintMaskColor(0.23f) : MakeFootprintMaskColor(0.33f);
+-		const FLinearColor RimCenter = bWenwang ? MakeFootprintMaskColor(0.35f) : MakeFootprintMaskColor(0.38f);
+-		const FLinearColor RimEdge = bWenwang ? MakeFootprintMaskColor(0.43f) : MakeFootprintMaskColor(0.45f);
+-		int32 Step = 0;
+-		for (float S = TrailS0(); S <= TrailS1(); S += Stride, ++Step)
+-		{
+-			const FGoldPathSample PS = SampleGoldPrefix(S);
+-			const FVector2D Nrm(-PS.Tan.Y, PS.Tan.X);
+-			const float Side = ((Step & 1) == 0) ? 1.0f : -1.0f;
+-			const float FootLat = Side * (bWenwang ? 0.145f : 0.125f) + Rng.FRandRange(-0.020f, 0.020f);
+-			const float TrailLat = (bWenwang ? TrailLatWenwang(S) : TrailLatFollower(S)) + FootLat;
+-			FVector2D Center(PS.Pos.X + Nrm.X * TrailLat, PS.Pos.Y + Nrm.Y * TrailLat);
+-			float ChkS = 0.0f;
+-			float ChkLat = 0.0f;
+-			NearestOnGoldPrefix(Center.X, Center.Y, ChkS, ChkLat);
+-			const float NeededLat = 1.60f;
+-			if (FMath::Abs(ChkLat) < NeededLat)
+-			{
+-				const float Push = NeededLat - FMath::Abs(ChkLat);
+-				const float Sign = (ChkLat <= 0.0f) ? -1.0f : 1.0f;
+-				Center.X += Nrm.X * Sign * Push;
+-				Center.Y += Nrm.Y * Sign * Push;
+-			}
+-			// 每步朝向小抖动 + 尺寸抖动；旋转基仍与路线切向大致一致，保持可追踪性
+-			const float YawJit = Rng.FRandRange(-0.11f, 0.11f);
+-			const float Cy = FMath::Cos(YawJit);
+-			const float Sy = FMath::Sin(YawJit);
+-			const FVector2D FwdJ(PS.Tan.X * Cy - PS.Tan.Y * Sy, PS.Tan.X * Sy + PS.Tan.Y * Cy);
+-			const FVector2D NrmJ(-FwdJ.Y, FwdJ.X);
+-			const float ScaleJit = Scale * Rng.FRandRange(0.90f, 1.04f);
+-			// 仅 0.5 cm 土缘 / 1.0 cm 靴底微抬，避免悬空与 z-fighting；比旧版更低
+-			AppendPrint(Center, FwdJ, NrmJ, ScaleJit * 1.16f, 0.005f, RimCenter, RimEdge);
+-			AppendPrint(Center, FwdJ, NrmJ, ScaleJit, 0.010f, SoleCenter, SoleEdge);
+-			++PrintCount;
+-		}
+-	};
+-	EmitTrail(true);
+-	EmitTrail(false);
+-
+-	UProceduralMeshComponent* PMC = NewObject<UProceduralMeshComponent>(this);
+-	if (!PMC) return;
+-	PMC->SetMobility(EComponentMobility::Movable);
+-	PMC->SetupAttachment(SceneRoot);
+-	PMC->RegisterComponent();
+-	PMC->bUseAsyncCooking = false;
+-	PMC->bUseComplexAsSimpleCollision = false;
+-	PMC->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+-	PMC->SetGenerateOverlapEvents(false);
+-	PMC->SetCastShadow(false);
+-	PMC->SetReceivesDecals(false);
+-	if (Trail.Verts.Num() > 0 && Trail.Tris.Num() > 0)
+-	{
+-		PMC->CreateMeshSection_LinearColor(0, Trail.Verts, Trail.Tris, Trail.Normals, Trail.UVs, Trail.Colors, Trail.Tangents, false, false);
+-		if (TrailMat) PMC->SetMaterial(0, TrailMat);
+-	}
+-	MeshRoots.Add(PMC);
+-	UE_LOG(LogThreeBody, Verbose, TEXT("Land 两串脚印：%d 步（周文王 + 追随者；单 Section 连续土色 + 不规则轮廓）。"), PrintCount);
++			const float MidH = 0.5f * (MinH + MaxH);
++			const float DepthHalfM = 0.5f * (MaxH - MinH) + 2.0f;
++			// Decal 本地 X=向下投射方向，本地 Y=路线右法向，Z=X×Y 即路线切向（U=切向/V=横带）。
++			const FVector XAxis(0.0f, 0.0f, -1.0f);
++			const FVector YAxis(NrmX, NrmZ, 0.0f);
++			const FRotator Rot = FRotationMatrix::MakeFromXY(XAxis, YAxis).Rotator();
++			UMaterialInstanceDynamic* TrailMID = UMaterialInstanceDynamic::Create(BaseMI[TrailIdx], this);
++			if (!TrailMID) continue;
++			TrailMID->SetScalarParameterValue(FName(TEXT("TrailVOffset")), GTrailPhaseM[TrailIdx][Seg] / TileM);
++			TrailMID->SetScalarParameterValue(FName(TEXT("TrailVScale")), SpanLen / TileM);
++			UDecalComponent* Decal = NewObject<UDecalComponent>(this);
++			if (!Decal) continue;
++			Decal->SetMobility(EComponentMobility::Movable);
++			Decal->SetupAttachment(SceneRoot);
++			Decal->DecalSize = FVector(DepthHalfM * 100.0f, BandHalfM * 100.0f, SpanLen * 50.0f);
++			Decal->SetDecalMaterial(TrailMID);
++			Decal->SetFadeScreenSize(0.0005f);
++			Decal->SetSortOrder(2);
++			Decal->RegisterComponent();
++			Decal->SetWorldLocationAndRotation(FVector(CenterX * 100.0f, CenterZ * 100.0f, MidH * 100.0f), Rot);
++			MaterialRoots.Add(TrailMID);
++			++DecalCount;
++		}
++	}
++	UE_LOG(LogThreeBody, Log, TEXT("Land Opening 脚印贴花：%d 块 Deferred Decal（2 串 × 金线分段，16m 周期条带；无多边形靴印/无碰撞）。"), DecalCount);
+ }
+ 
+ // ============================================================================

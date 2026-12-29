@@ -1,0 +1,596 @@
+{
+  "schema": 1,
+  "pass": "HEM_DYNAMICS",
+  "generated_utc": "2026-12-22T07:01:22Z",
+  "control_hashes": {
+    "Source/ThreeBody/ThreeBodyHeroGuardPass.inl": {
+      "ok": true,
+      "sha256": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+      "expected": "f7ce359aee835f0469956bd6eab614785289e7d973886aad1f7fa9f8bf60a237",
+      "bytes": 80875
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.cpp": {
+      "ok": true,
+      "sha256": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122",
+      "expected": "759dee788152f5f6ac97db2b10ff1cc43c7c2e794a266f1dc74c0903d8d8d122",
+      "bytes": 3868
+    },
+    "Source/ThreeBody/ThreeBodyHeroAppearance.h": {
+      "ok": true,
+      "sha256": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c",
+      "expected": "c258eabb508ecd519b273e3f09e7dfb5b0a123727db51a451dc6f8a59ed6994c",
+      "bytes": 2552
+    },
+    "Source/ThreeBody/ThreeBody.Build.cs": {
+      "ok": true,
+      "sha256": "729d65d74d4b6e9ef86f6f0437c844edee3f57200896c2156656cf7ec727e3a1",
+      "expected": "729d65d74d4b6e9ef86f6f0437c844edee3f57200896c2156656cf7ec727e3a1",
+      "bytes": 672
+    },
+    "ThreeBody.uproject": {
+      "ok": true,
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550",
+      "expected": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550",
+      "bytes": 554
+    },
+    "Content/Data/threebody-hero-next.json": {
+      "ok": true,
+      "sha256": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114",
+      "expected": "1962cbace9b9cbe93dbc002659781974fd576253028949b0b833006d80b59114",
+      "bytes": 9784
+    },
+    "Content/Guard/Characters/Guard/SK_Guard.uasset": {
+      "ok": true,
+      "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+      "expected": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+      "bytes": 24373274
+    },
+    "Content/Guard/Characters/Guard/PHYS_Guard.uasset": {
+      "ok": true,
+      "sha256": "4e907fc7751d96877165cc9d2d97f07da491d2b091a45aa72830e409ec4a8ff4",
+      "expected": "4e907fc7751d96877165cc9d2d97f07da491d2b091a45aa72830e409ec4a8ff4",
+      "bytes": 304024
+    },
+    "Tools/OpenEditor.ps1": {
+      "ok": true,
+      "sha256": "297eb11d5dcb545c7a6aeeb7934b8c8869054b7caefaa8ed190853dab0b4423d",
+      "expected": "297eb11d5dcb545c7a6aeeb7934b8c8869054b7caefaa8ed190853dab0b4423d",
+      "bytes": 9147
+    },
+    "Tools/SkirtAudit/uasset_cloth.py": {
+      "ok": true,
+      "sha256": "8a3f5bef77669fad9b41ceb4f27513af34bd85cd0151f5ac6d5dc503e1820534",
+      "expected": "8a3f5bef77669fad9b41ceb4f27513af34bd85cd0151f5ac6d5dc503e1820534",
+      "bytes": 58308
+    },
+    "Tools/SkirtAudit/gait_probe.py": {
+      "ok": true,
+      "sha256": "fbf96e71ca54c5bf621b1570fe19ab8fde85e578415b8c4fd5bdad80e06a5c0b",
+      "expected": "fbf96e71ca54c5bf621b1570fe19ab8fde85e578415b8c4fd5bdad80e06a5c0b",
+      "bytes": 75104
+    },
+    "Stage/SkirtAudit/Docs/OFFLINE_EVIDENCE.json": {
+      "ok": true,
+      "sha256": "3e77c982eb92fe3b24c98871d713d03ebbeeb3f9eae68cc18f9b530bd1a1bb08",
+      "expected": "3e77c982eb92fe3b24c98871d713d03ebbeeb3f9eae68cc18f9b530bd1a1bb08",
+      "bytes": 65587
+    }
+  },
+  "sidecar": {
+    "path": "E:\\Projects\\ThreeBody\\Stage\\HemDynamics\\Content\\Data\\threebody-hem-dynamics.json",
+    "sha256": "35f08c4be325df649d231b68308734d9a7db610806a8499b6d15931d40da3bad",
+    "default_preset": "balanced",
+    "presets": {
+      "asset_default": {
+        "status": "rollback",
+        "label": "原包参数回退（仍启用布料，不创建任何 tuning 命令）"
+      },
+      "minimal": {
+        "status": "validated_screenshot_same_session",
+        "label": "最小改动：仅将内侧/外侧风阻与升力置零"
+      },
+      "balanced": {
+        "status": "validated_fresh_pie",
+        "label": "推荐默认：零风阻 + 阻尼 0.12 + 迭代 1（30fps 实际 2 次）"
+      },
+      "fast": {
+        "status": "observed_same_session_needs_fresh_pie",
+        "label": "性能优先：balanced + 关闭 CCD（需 fresh PIE 复核高速穿模）"
+      },
+      "robust": {
+        "status": "candidate_unvalidated",
+        "label": "后续动捕/高速动作候选：2 子步 + 4.5cm 碰撞厚度 + 摩擦/动画拉力/阻尼增强（未实机验证）"
+      }
+    }
+  },
+  "real_assets": {
+    "assets": {
+      "SK_Guard": {
+        "sha256": "2b0a13a51a0fe84696d721fff6976649ed73cc6cb0fc4ed4a3faa306dc6fc3f3",
+        "bytes": 24373274
+      },
+      "PHYS_Guard": {
+        "sha256": "4e907fc7751d96877165cc9d2d97f07da491d2b091a45aa72830e409ec4a8ff4",
+        "bytes": 304024
+      }
+    },
+    "physical_mesh": {
+      "vertices": 2352,
+      "triangles": 4400,
+      "total_area_cm2": 10757.32,
+      "total_area_m2": 1.0757,
+      "density_kg_m2": 0.35,
+      "total_mass_raw_kg": 0.3765,
+      "total_mass_clamped_kg": 0.3853,
+      "vertices_clamped_to_min_mass_0_0001kg": 267,
+      "max_distance_weights": {
+        "min": 0.0,
+        "max": 100.0,
+        "zeros": 273,
+        "positive": 2079
+      },
+      "rest_clearance_vs_leg_capsules_cm": {
+        "points": 2352,
+        "min_cm": 1.9,
+        "median_cm": 8.049,
+        "p95_cm": 17.371,
+        "max_cm": 21.335,
+        "penetrating_gt_0cm": 0,
+        "near_within_3cm": 65,
+        "near_within_2cm": 5
+      }
+    },
+    "leg_capsules_bone_local": [
+      {
+        "bone": "thigh_l",
+        "radius": 9.75,
+        "local_a": [
+          -11.109247,
+          2.520154,
+          1.919769
+        ],
+        "local_b": [
+          -35.330032,
+          3.71015,
+          1.919769
+        ],
+        "roundtrip_err_cm": 1.4210854715202004e-14
+      },
+      {
+        "bone": "calf_l",
+        "radius": 10.0,
+        "local_a": [
+          5.252364,
+          2.115257,
+          0.757275
+        ],
+        "local_b": [
+          -44.246009,
+          2.099379,
+          0.356237
+        ],
+        "roundtrip_err_cm": 1.0658141036401503e-14
+      },
+      {
+        "bone": "thigh_r",
+        "radius": 9.75,
+        "local_a": [
+          11.09464,
+          -3.007747,
+          -2.300809
+        ],
+        "local_b": [
+          35.34464,
+          -3.007747,
+          -2.300809
+        ],
+        "roundtrip_err_cm": 1.4210854715202004e-14
+      },
+      {
+        "bone": "calf_r",
+        "radius": 10.5,
+        "local_a": [
+          -2.620535,
+          0.232609,
+          0.210519
+        ],
+        "local_b": [
+          41.628011,
+          0.246803,
+          0.569022
+        ],
+        "roundtrip_err_cm": 1.0658141036401503e-14
+      }
+    ],
+    "cloth_config_effective": {
+      "Drag_Low": 0.035,
+      "Lift_Low": 0.035,
+      "AirDensity_kg_m3_source": 1.225,
+      "DampingCoefficient": 0.05,
+      "LocalDampingCoefficient": 0.0,
+      "CollisionThickness": 3.0,
+      "FrictionCoefficient": 0.0,
+      "bUseCCD": true,
+      "AnimDriveStiffness_Low": 0.4,
+      "AnimDriveDamping_Low": 0.0,
+      "LinearVelocityScale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "AngularVelocityScale": 0.75,
+      "FictitiousAngularScale": 1.0,
+      "IterationCount": 2,
+      "SubdivisionCount": 1,
+      "MaxIterationCount": 10
+    },
+    "aero_estimate": {
+      "170": {
+        "relative_flow_cm_s_at_velocity_scale_0_75": 127.5,
+        "lift_normal_accel_cm_s2": 29.87,
+        "accel_g": 0.03
+      },
+      "435": {
+        "relative_flow_cm_s_at_velocity_scale_0_75": 326.2,
+        "lift_normal_accel_cm_s2": 195.58,
+        "accel_g": 0.199
+      },
+      "810": {
+        "relative_flow_cm_s_at_velocity_scale_0_75": 607.5,
+        "lift_normal_accel_cm_s2": 678.14,
+        "accel_g": 0.692
+      }
+    },
+    "aero_estimate_note": "Normal-direction lift-only estimate from UE5.9 VelocityField.h formula (Cl=Drag=0.035, density 0.35 kg/m2, V=0.75*travel speed); actual local flow depends on velocity scale, surface motion, and tether/anim-drive constraints. Empirical wind0 screenshots prove the flip-up disappears when Drag/Lift are zeroed."
+  },
+  "solver_30fps": {
+    "formula": "effective_iters = clamp(round(SolverFrequency * SmoothedDeltaTime * ConfigIterations), 1, MaxIterations); SolverFrequency=60Hz (ChaosClothingSimulationSolver.cpp L2245-2251)",
+    "time_step_smoothing": "p.ChaosCloth.UseTimeStepSmoothing=true, decay 0.1/frame, StartDeltaTime=1/30s (ChaosClothingSimulation.cpp L596-602; Solver.cpp L120); stable 30fps dt=1/30 is 1:1",
+    "substeps": "NumUsedSubsteps = ConfigNumSubsteps (DynamicSubstepDeltaTime=0 default); each substep dt = DeltaTime / NumSubsteps",
+    "table": {
+      "1": {
+        "config_iterations_at_60hz_reference": 1,
+        "effective_iterations_30fps": 2,
+        "effective_iterations_60fps": 1
+      },
+      "2": {
+        "config_iterations_at_60hz_reference": 2,
+        "effective_iterations_30fps": 4,
+        "effective_iterations_60fps": 2
+      },
+      "3": {
+        "config_iterations_at_60hz_reference": 3,
+        "effective_iterations_30fps": 6,
+        "effective_iterations_60fps": 3
+      },
+      "4": {
+        "config_iterations_at_60hz_reference": 4,
+        "effective_iterations_30fps": 8,
+        "effective_iterations_60fps": 4
+      }
+    },
+    "balanced": {
+      "iterations": 1,
+      "effective_30fps": 2,
+      "substeps": 1,
+      "relative_solver_steps_vs_baseline": 0.5
+    },
+    "fast": {
+      "iterations": 1,
+      "effective_30fps": 2,
+      "substeps": 1,
+      "ccd": false,
+      "relative_solver_steps_vs_baseline": 0.5
+    },
+    "robust": {
+      "iterations": 1,
+      "effective_30fps": 2,
+      "substeps": 2,
+      "relative_solver_steps_vs_baseline": 1.0
+    },
+    "asset_default": {
+      "iterations": 2,
+      "effective_30fps": 4,
+      "substeps": 1,
+      "relative_solver_steps_vs_baseline": 1.0
+    }
+  },
+  "existing_runtime_evidence": {
+    "clothpass01_20261222_141633": {
+      "dir": "E:\\Projects\\ThreeBody\\Saved\\LocomotionQA\\clothpass01_20261222_141633",
+      "exists": true,
+      "result": "PASS",
+      "passed": 58,
+      "failed": 0,
+      "onlyFilter": null,
+      "interactor": {
+        "num_cloths": 1,
+        "kinematic_particles": 481,
+        "dynamic_particles": 1871,
+        "num_iterations": 4,
+        "num_substeps": 1,
+        "simulation_time_ms": 8.4296
+      },
+      "fps30_perf": {
+        "capFps": 30,
+        "validFrameSamples": 42,
+        "frameMsMean": 33.399,
+        "frameMsP95": 33.3414,
+        "gpuMsMean": 7.3744,
+        "gpuMsP95": 7.6744,
+        "estFps": 29.94,
+        "fpsSampleP05": 29.99
+      },
+      "screenshots": 104,
+      "contact_sheets": [
+        "hem_crouch_walk_back.jpg",
+        "hem_jog_back.jpg",
+        "hem_jog_front.jpg",
+        "hem_jog_side_L.jpg",
+        "hem_jog_side_R.jpg",
+        "hem_sprint_back.jpg",
+        "hem_sprint_front.jpg",
+        "sheet_backlight_idle.jpg",
+        "sheet_backlit_jog_front.jpg",
+        "sheet_crouch_walk_back.jpg",
+        "sheet_default_hud.jpg",
+        "sheet_fps_cap0.jpg",
+        "sheet_fps_cap30.jpg",
+        "sheet_fps_cap60.jpg",
+        "sheet_idle_lit.jpg",
+        "sheet_jog_back.jpg",
+        "sheet_jog_front.jpg",
+        "sheet_jog_side_L.jpg",
+        "sheet_jog_side_R.jpg",
+        "sheet_jump.jpg",
+        "sheet_sprint_back.jpg",
+        "sheet_sprint_front.jpg",
+        "sheet_turn_180.jpg",
+        "sheet_turn_90.jpg"
+      ],
+      "pose_samples": 1454
+    },
+    "tune_wind0_20261222_142419": {
+      "dir": "E:\\Projects\\ThreeBody\\Saved\\LocomotionQA\\tune_wind0_20261222_142419",
+      "exists": true,
+      "result": "FAIL",
+      "passed": 25,
+      "failed": 5,
+      "onlyFilter": [
+        "jog_front",
+        "jog_side_L",
+        "setup_close",
+        "sprint_front"
+      ],
+      "interactor": {
+        "num_cloths": 1,
+        "kinematic_particles": 481,
+        "dynamic_particles": 1871,
+        "num_iterations": 4,
+        "num_substeps": 1,
+        "simulation_time_ms": 8.7456
+      },
+      "fps30_perf": {},
+      "screenshots": 28,
+      "contact_sheets": [
+        "hem_jog_front.jpg",
+        "hem_jog_side_L.jpg",
+        "hem_sprint_front.jpg",
+        "sheet_jog_front.jpg",
+        "sheet_jog_side_L.jpg",
+        "sheet_sprint_front.jpg"
+      ],
+      "pose_samples": 317
+    },
+    "tune_wind0_damp_iter1_20261222_142648": {
+      "dir": "E:\\Projects\\ThreeBody\\Saved\\LocomotionQA\\tune_wind0_damp_iter1_20261222_142648",
+      "exists": true,
+      "result": "FAIL",
+      "passed": 35,
+      "failed": 5,
+      "onlyFilter": [
+        "fps",
+        "jog_front",
+        "jog_side_L",
+        "setup_close",
+        "sprint_front"
+      ],
+      "interactor": {
+        "num_cloths": 1,
+        "kinematic_particles": 481,
+        "dynamic_particles": 1871,
+        "num_iterations": 2,
+        "num_substeps": 1,
+        "simulation_time_ms": 4.8142
+      },
+      "fps30_perf": {
+        "capFps": 30,
+        "validFrameSamples": 45,
+        "frameMsMean": 33.3413,
+        "frameMsP95": 33.3849,
+        "gpuMsMean": 7.4036,
+        "gpuMsP95": 7.96,
+        "estFps": 29.99,
+        "fpsSampleP05": 29.95
+      },
+      "screenshots": 33,
+      "contact_sheets": [
+        "hem_jog_front.jpg",
+        "hem_jog_side_L.jpg",
+        "hem_sprint_front.jpg",
+        "sheet_fps_cap0.jpg",
+        "sheet_fps_cap30.jpg",
+        "sheet_fps_cap60.jpg",
+        "sheet_jog_front.jpg",
+        "sheet_jog_side_L.jpg",
+        "sheet_sprint_front.jpg"
+      ],
+      "pose_samples": 646
+    },
+    "tune_noccd_20261222_142906": {
+      "dir": "E:\\Projects\\ThreeBody\\Saved\\LocomotionQA\\tune_noccd_20261222_142906",
+      "exists": true,
+      "result": "FAIL",
+      "passed": 35,
+      "failed": 5,
+      "onlyFilter": [
+        "fps",
+        "jog_side_L",
+        "setup_close",
+        "sprint_back",
+        "sprint_front"
+      ],
+      "interactor": {
+        "num_cloths": 1,
+        "kinematic_particles": 481,
+        "dynamic_particles": 1871,
+        "num_iterations": 2,
+        "num_substeps": 1,
+        "simulation_time_ms": 2.909
+      },
+      "fps30_perf": {
+        "capFps": 30,
+        "validFrameSamples": 41,
+        "frameMsMean": 33.3366,
+        "frameMsP95": 33.3335,
+        "gpuMsMean": 7.4522,
+        "gpuMsP95": 7.779,
+        "estFps": 30.0,
+        "fpsSampleP05": 30.0
+      },
+      "screenshots": 31,
+      "contact_sheets": [
+        "hem_jog_side_L.jpg",
+        "hem_sprint_back.jpg",
+        "hem_sprint_front.jpg",
+        "sheet_fps_cap0.jpg",
+        "sheet_fps_cap30.jpg",
+        "sheet_fps_cap60.jpg",
+        "sheet_jog_side_L.jpg",
+        "sheet_sprint_back.jpg",
+        "sheet_sprint_front.jpg"
+      ],
+      "pose_samples": 654
+    },
+    "clothpass01_tuned_20261222_143126": {
+      "dir": "E:\\Projects\\ThreeBody\\Saved\\LocomotionQA\\clothpass01_tuned_20261222_143126",
+      "exists": true,
+      "result": "PASS",
+      "passed": 58,
+      "failed": 0,
+      "onlyFilter": null,
+      "interactor": {
+        "num_cloths": 1,
+        "kinematic_particles": 481,
+        "dynamic_particles": 1871,
+        "num_iterations": 2,
+        "num_substeps": 1,
+        "simulation_time_ms": 5.5965
+      },
+      "fps30_perf": {
+        "capFps": 30,
+        "validFrameSamples": 43,
+        "frameMsMean": 33.3404,
+        "frameMsP95": 33.3335,
+        "gpuMsMean": 7.3562,
+        "gpuMsP95": 7.8469,
+        "estFps": 29.99,
+        "fpsSampleP05": 30.0
+      },
+      "screenshots": 103,
+      "contact_sheets": [
+        "hem_crouch_walk_back.jpg",
+        "hem_jog_back.jpg",
+        "hem_jog_front.jpg",
+        "hem_jog_side_L.jpg",
+        "hem_jog_side_R.jpg",
+        "hem_sprint_back.jpg",
+        "hem_sprint_front.jpg",
+        "sheet_backlight_idle.jpg",
+        "sheet_backlit_jog_front.jpg",
+        "sheet_crouch_walk_back.jpg",
+        "sheet_default_hud.jpg",
+        "sheet_fps_cap0.jpg",
+        "sheet_fps_cap30.jpg",
+        "sheet_fps_cap60.jpg",
+        "sheet_idle_lit.jpg",
+        "sheet_jog_back.jpg",
+        "sheet_jog_front.jpg",
+        "sheet_jog_side_L.jpg",
+        "sheet_jog_side_R.jpg",
+        "sheet_jump.jpg",
+        "sheet_sprint_back.jpg",
+        "sheet_sprint_front.jpg",
+        "sheet_turn_180.jpg",
+        "sheet_turn_90.jpg"
+      ],
+      "pose_samples": 1445,
+      "compare_cloth_sim_time_ms": {
+        "metric": "cloth.simulationTimeMs",
+        "baseline": 8.4296,
+        "candidate": 5.5965,
+        "delta": -2.8331,
+        "pct": -33.61
+      },
+      "compare_fps30_frame_ms": {
+        "metric": "fps.cap30.perf.frameMsMean",
+        "baseline": 33.399,
+        "candidate": 33.3404,
+        "delta": -0.0586,
+        "pct": -0.18
+      }
+    },
+    "delta_tuned_vs_baseline": {
+      "cloth_sim_time_ms": -2.8331,
+      "cloth_sim_time_pct": -33.61
+    }
+  },
+  "stage_files": {
+    "Source/ThreeBody/ThreeBodyHemDynamics.inl": {
+      "bytes": 30448,
+      "sha256": "6b37ece5f71531e6be63b66795fd757b3705783cc58f7d09afbc8ef75af0d7a1"
+    },
+    "Content/Data/threebody-hem-dynamics.json": {
+      "bytes": 4654,
+      "sha256": "35f08c4be325df649d231b68308734d9a7db610806a8499b6d15931d40da3bad"
+    },
+    "Patches/01_hemdynamics_core.patch": {
+      "bytes": 37194,
+      "sha256": "e421b7865552ea4c175ccaabf0440ca0f2d1c71a85ab9a5519e599bdaaa1c9bb"
+    },
+    "Patches/02_hemdynamics_diag_optional.patch": {
+      "bytes": 414,
+      "sha256": "e378fa3dc727fe25a9009f63d390c3ce8327153e1af907c49eb553ea50619a0c"
+    },
+    "Tools/HemDynamics/hemdynamics_rt.py": {
+      "bytes": 21695,
+      "sha256": "f292c57f62187c1d5ba0f4f09bd9d208b8784854196ae66a07af3ff8cabadc9e"
+    },
+    "Tools/HemDynamics/hem_diag.py": {
+      "bytes": 9712,
+      "sha256": "4a7c7ffa075a996044ed1204e0ef39818e558c3fdc2ef7e7099686e4b3ecf1a4"
+    },
+    "Tools/HemDynamics/install_hemdynamics.py": {
+      "bytes": 13070,
+      "sha256": "d2e0a38451803fc7df4554ce17b34bef4bdeea51625096d3b73773067bb3ec1f"
+    },
+    "Baseline/control_hashes.json": {
+      "bytes": 2601,
+      "sha256": "eefc216eee785db63b60f40f344f479c27bd17d2da39f9525a4da016b3a43a3c"
+    }
+  },
+  "module_static": {
+    "reflection_types": 0,
+    "static_state": 0,
+    "direct_clothing_export_calls": 0,
+    "uses_ufunction_process_event": true,
+    "wait_for_parallel_cloth_default": false,
+    "single_production_call_point": "ThreeBodyHemDynamics::Apply(Body) in TryBuildVisuals; optional Sample() call in Update is separate and inert unless diagnostics.enable=true"
+  },
+  "boundaries": {
+    "ue_launched_or_operated": false,
+    "ue_mcp_used": false,
+    "compiled_or_live_coding": false,
+    "files_written_outside_stage": false
+  }
+}

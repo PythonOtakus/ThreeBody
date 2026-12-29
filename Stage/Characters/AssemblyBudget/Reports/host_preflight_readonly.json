@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "tool": "Stage/AssemblyBudget/preflight_host.py",
+  "read_only": true,
+  "at": "2026-12-22 20:31:07",
+  "root": "E:\\Projects\\ThreeBody",
+  "note": "No UE/MCP/process action is performed by this script.",
+  "memory": {
+    "total_physical_bytes": 34193154048,
+    "available_physical_bytes": 17582997504,
+    "commit_limit_bytes": 38076440576,
+    "committed_bytes": 28342951936,
+    "available_commit_bytes": 9733488640,
+    "memory_load_percent": 48,
+    "asset_compile_available_bytes": 9666379776,
+    "total_physical_gib": 31.845,
+    "available_physical_gib": 16.375,
+    "available_commit_gib": 9.065,
+    "asset_compile_available_mib": 9218.6
+  },
+  "memory_gate": {
+    "decision": "GREEN_RECOMMENDED",
+    "hard_floor": {
+      "available_physical_gib": 2.0,
+      "available_commit_gib": 2.0,
+      "asset_compile_available_gib": 2.0,
+      "pass": true
+    },
+    "recommended_green": {
+      "available_physical_gib": 4.0,
+      "available_commit_gib": 4.0,
+      "asset_compile_available_gib": 2.0,
+      "pass": true
+    },
+    "formula": "asset_compile_available = min(AvailablePhysical, AvailableCommit) - 64 MiB"
+  },
+  "protected": {
+    "candidate": {
+      "exists": true,
+      "bytes": 146662465,
+      "sha256": "b0309cc2347bdecb3e658c03d19be56fa00426eabbe10478faffd368305c3d09"
+    },
+    "bo_candidate": {
+      "exists": true,
+      "bytes": 146489824,
+      "sha256": "7b0078923378b8a19287b48d71cb36ed9af7f374a9e2d6f560283013e6963e5a"
+    },
+    "uproject": {
+      "exists": true,
+      "bytes": 554,
+      "sha256": "1d31c85e9a558778b1e1d6daa9c82ef0d78d6458044615faa12fe469b8d97550"
+    },
+    "open_editor_ps1": {
+      "exists": true,
+      "bytes": 9147,
+      "sha256": "297eb11d5dcb545c7a6aeeb7934b8c8869054b7caefaa8ed190853dab0b4423d"
+    },
+    "config_files": {
+      "DefaultEngine.ini": {
+        "bytes": 4150,
+        "sha256": "c3fe8532fc7de3c096950de3c6667e8fb307e21080a732f294fef6e7518aa873"
+      },
+      "DefaultGame.ini": {
+        "bytes": 780,
+        "sha256": "1143af91eb4e826e48e6fa9391383de5075b8e58a8902e28aa997cf66ba2cb5d"
+      },
+      "DefaultInput.ini": {
+        "bytes": 10191,
+        "sha256": "9ff123902c8d19fb2da6d250156af6f1414ccbd6f0c10efb743dfd1164b76930"
+      },
+      "DefaultUnrealSharp.ini": {
+        "bytes": 358,
+        "sha256": "cf864742d6c43fa3bbd3b644bfb661e51d0d6ad0d80e27a4c19cdf14048b9f21"
+      }
+    },
+    "source_tree": {
+      "exists": true,
+      "files": 42,
+      "bytes": 3516351,
+      "combined_sha256": "791b6617c86decc729706eca8e2f0cdcc43c2a8e4b511f3f99dfb0fed0ca0253"
+    },
+    "stage_wenwangcast_tree": {
+      "exists": true,
+      "files": 26,
+      "bytes": 20392667,
+      "combined_sha256": "4a7922e020548ad11563cc529e12285452146bddc3e6923098fbdb8eb62e918f"
+    }
+  },
+  "bo_tree": {
+    "exists": true,
+    "files": 250,
+    "bytes": 493912128,
+    "combined_sha256": "b249535f40f2c226449c581d2fb60d2038a118689b8221a114b44c52a1875d5b"
+  },
+  "task_paths": {
+    "build_root_abs": "E:\\Projects\\ThreeBody\\Content\\Chaoge\\Cast\\MH_Wenwang_Optimized",
+    "build_root_exists": false,
+    "budget_root_abs": "E:\\Projects\\ThreeBody\\Content\\Chaoge\\Cast\\AssemblyBudget",
+    "budget_root_exists": false,
+    "budget_asset_files": []
+  },
+  "checks": {
+    "candidate_exists_bytes_match": true,
+    "candidate_sha256_match": true,
+    "bo_candidate_exists_bytes_match": true,
+    "bo_candidate_sha256_match": true,
+    "bo_tree_count_bytes_match": true,
+    "uproject_exists": true,
+    "open_editor_ps1_exists": true,
+    "build_root_absent": true
+  },
+  "all_protected_checks_ok": true,
+  "budget_assets_prepared": false,
+  "ready_for_budget_build": false
+}

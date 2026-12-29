@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "asset_repair_manifest_no_binary_patch",
+  "note": "The actual repair mutates two already-new GaitStudio .uasset files inside the resident UE 5.9 editor through official MCP Python (Stage/IdleRescue/Tools/ue_idle_rescue_apply.py). Binary uasset changes are applied and verified by that script + ledger, not by git patch.",
+  "allowed_mutations": [
+    {
+      "asset": "/Game/Guard/GaitStudio/ABP_GuardGaitSource",
+      "class": "AnimBlueprint",
+      "current_state_evidence": "Saved/GaitStudio/Reports/build_step3_abp_v2.json (Idle SequencePlayer = /Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop)",
+      "edit": "Set the unique Idle AnimGraphNode_SequencePlayer sequence (currently MT_LookAtPOI_test_relaxed_idle_loop) to native /Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle; compile_blueprint + save_loaded_asset.",
+      "must_preserve": ["MM_Jump SequencePlayer", "MM_Land SequencePlayer", "MT_M_Relaxed_Jump_Loop_Fall SequencePlayer", "BS_GuardGaitStand BlendSpacePlayer", "ControlRig alpha (keep 0.0)"]
+    },
+    {
+      "asset": "/Game/Guard/GaitStudio/BS_GuardGaitStand",
+      "class": "BlendSpace",
+      "current_state_evidence": "Saved/GaitStudio/Reports/build_step2_bs_v2.json (samples 0..8 speed=0 -> MT_LookAtPOI_test_relaxed_idle_loop; 22 samples total; sample_index_with_markers=9; runtime_data_valid=true)",
+      "edit": "For every sample with |Speed| <= 0.01 (currently 9 samples, Direction -180..180), call BlendSpaceController.replace_sample_animation(index, MM_Idle, False, False).",
+      "must_preserve": ["sample count (22)", "sample_index_with_markers (9)", "marker_based_sync/loop", "axes Direction/Speed", "all 13 non-idle samples (anim/dir/speed/rate_scale)", "idle sample direction/speed/rate_scale=1.0/mirror/single_frame"]
+    }
+  ],
+  "must_not_mutate": [
+    "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed",
+    "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/BS_Idle_Walk_Run",
+    "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+    "/Game/Guard/MotionTransfer/Anims/MT_LookAtPOI_test_relaxed_idle_loop",
+    "any other MT_* clip or MotionTransfer retargeter",
+    "Source/ThreeBody/**",
+    "Content/Data/**",
+    "Config/**",
+    "Tools/**",
+    "Saved/GaitStudio/runtime_tuning.json runtime behavior (only optional metadata patch 01_runtime_tuning_idle_clip.patch)"
+  ],
+  "optional_metadata_patch": {
+    "file": "Patches/01_runtime_tuning_idle_clip.patch",
+    "target": "Saved/GaitStudio/runtime_tuning.json",
+    "change": "assets.idle_clip: LookAtPOI_test_relaxed_idle_loop -> MM_Idle",
+    "runtime_effect": "none; ThreeBodyHeroGait.inl LoadTuning() does not read assets.*"
+  },
+  "expected_readback": {
+    "bs_num_samples": 22,
+    "bs_idle_sample_count": 9,
+    "bs_idle_sample_animation": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+    "bs_sample_index_with_markers": 9,
+    "bs_runtime_data_valid": true,
+    "abp_idle_sequence": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle",
+    "abp_jump_sequence": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.MM_Jump",
+    "abp_fall_sequence": "/Game/Guard/MotionTransfer/Anims/MT_M_Relaxed_Jump_Loop_Fall.MT_M_Relaxed_Jump_Loop_Fall",
+    "abp_land_sequence": "/Game/Guard/Demo/ThirdPerson/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.MM_Land",
+    "abp_controlrig_alpha": 0.0
+  },
+  "quantitative_acceptance_gates": {
+    "reference": "Saved/LocomotionQA/baseline_20261222_135410 idle_front mm_idle metrics",
+    "file": "Stage/IdleRescue/Tools/idle_rescue_lib.py::THRESHOLDS",
+    "summary": {
+      "pelvis_above_ground_mean_cm": [99.0, 106.0],
+      "knee_ext_l_mean_deg": {"min": 148.0},
+      "knee_ext_r_mean_deg": {"min": 148.0},
+      "ball_l_mean_cm": [-2.5, 2.5],
+      "ball_r_mean_cm": [-2.5, 2.5],
+      "head_above_ground_mean_cm": [167.0, 176.0],
+      "sway_head_max_disp_cm": [0.15, 2.5],
+      "sway_pelvis_max_disp_cm": {"max": 1.2},
+      "sway_foot_l_max_disp_cm": {"max": 0.6},
+      "sway_foot_r_max_disp_cm": {"max": 0.6}
+    }
+  },
+  "rollback": "python Stage/IdleRescue/Tools/run_ue_idle_rescue.py --expected-pid <PID> --mode rollback --run-id <apply_run_id> (refuses if assets changed after apply unless --force-rollback)."
+}
